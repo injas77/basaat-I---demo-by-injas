@@ -9494,7 +9494,7 @@ const UI = {
     this._stopType();
     stopCallTimer();
     this.popOpen = false; this.modalLocked = false; popClosedAt = performance.now();
-    joyX = 0; joyY = 0; dragState = null;
+    joyX = 0; joyY = 0; joyRawX = 0; joyRawY = 0; joyKnobTgtX = 0; joyKnobTgtY = 0; dragState = null;
     $("pop").classList.remove("open");
     $("bar").style.opacity = "1"; $("stock-strip").style.opacity = "1";
     if ($("dock-fab")) $("dock-fab").style.opacity = "1";
@@ -9816,7 +9816,7 @@ document.addEventListener("pointerdown", e => {
 const cv = ren.domElement;
 const raycaster = new THREE.Raycaster();
 const keys = {};
-let joyX = 0, joyY = 0, yaw = 0, targetYaw = 0;
+let joyX = 0, joyY = 0, joyRawX = 0, joyRawY = 0, joyKnobX = 0, joyKnobY = 0, joyKnobTgtX = 0, joyKnobTgtY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
 let focusTarget = null, focusBlend = 0, zoneGraceT = 0, tutCooldown = 16, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
 const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
@@ -9979,11 +9979,13 @@ if (isTouch) {
   const joy = $("joy"), joyZone = $("joy-zone");
   joy.style.display = "block";
   joyZone.style.display = "block";
-  const maxR = 38;
+  const maxR = 40, deadR = 7;
   let joyOriginX = 0, joyOriginY = 0;
 
   const resetJoy = () => {
-    activeJoyPid = null; joyX = 0; joyY = 0;
+    activeJoyPid = null;
+    joyX = 0; joyY = 0; joyRawX = 0; joyRawY = 0;
+    joyKnobX = 0; joyKnobY = 0; joyKnobTgtX = 0; joyKnobTgtY = 0;
     joy.classList.remove("floating");
     joy.style.left = ""; joy.style.top = "";
     joy.firstChild.style.transform = "translate3d(0px,0px,0)";
@@ -9991,10 +9993,17 @@ if (isTouch) {
   const updateJoy = (clientX, clientY) => {
     const dx = clientX - joyOriginX, dy = clientY - joyOriginY;
     const dist = Math.hypot(dx, dy), cl = Math.min(dist, maxR), ang = Math.atan2(dy, dx);
-    const cx = Math.cos(ang) * cl, cy = Math.sin(ang) * cl;
-    joy.firstChild.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
-    joyX = dist > 5 ? cx / maxR : 0;
-    joyY = dist > 5 ? -cy / maxR : 0;
+    joyKnobTgtX = Math.cos(ang) * cl;
+    joyKnobTgtY = Math.sin(ang) * cl;
+    if (dist <= deadR) {
+      joyRawX = 0; joyRawY = 0;
+    } else {
+      // Smooth progressive curve: silky micro-steering near center, full 1.0 walk speed at rim!
+      const norm = clamp((cl - deadR) / (maxR - deadR), 0, 1);
+      const curved = Math.pow(norm, 1.32);
+      joyRawX = Math.cos(ang) * curved;
+      joyRawY = -Math.sin(ang) * curved;
+    }
   };
 
   joyZone.onpointerdown = e => {
@@ -10011,8 +10020,9 @@ if (isTouch) {
     joy.classList.add("floating");
     joy.style.left = (joyOriginX - half) + "px";
     joy.style.top = (joyOriginY - half) + "px";
+    joyKnobX = 0; joyKnobY = 0; joyKnobTgtX = 0; joyKnobTgtY = 0;
     joy.firstChild.style.transform = "translate3d(0px,0px,0)";
-    joyX = 0; joyY = 0;
+    joyX = 0; joyY = 0; joyRawX = 0; joyRawY = 0;
     try { joyZone.setPointerCapture(e.pointerId); } catch {}
   };
   joyZone.onpointermove = e => {
@@ -10159,7 +10169,23 @@ function loop(now) {
   document.body.classList.toggle("mg-open", !!MiniGame.active);
   MiniGame.tick();
   if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
-  yaw = lerp(yaw, targetYaw, Math.min(1, realDt * 12));
+  // Smooth joystick vector & knob visual for silky, non-twitchy steering (walking speed stays 100% identical!)
+  if (isTouch) {
+    const joyAlpha = Math.min(1, realDt * (activeJoyPid !== null ? 9.5 : 14));
+    joyX = lerp(joyX, joyRawX, joyAlpha);
+    joyY = lerp(joyY, joyRawY, joyAlpha);
+    if (Math.abs(joyX) < 0.004 && joyRawX === 0) joyX = 0;
+    if (Math.abs(joyY) < 0.004 && joyRawY === 0) joyY = 0;
+    if (activeJoyPid !== null) {
+      const kAlpha = Math.min(1, realDt * 16);
+      joyKnobX = lerp(joyKnobX, joyKnobTgtX, kAlpha);
+      joyKnobY = lerp(joyKnobY, joyKnobTgtY, kAlpha);
+      const jKnob = $("joy") && $("joy").firstChild;
+      if (jKnob) jKnob.style.transform = `translate3d(${joyKnobX.toFixed(1)}px,${joyKnobY.toFixed(1)}px,0)`;
+    }
+  }
+  const yawSmooth = (dragState || camManualTimer > 0) ? 12.5 : (activeJoyPid !== null ? 7.2 : 10.5);
+  yaw = lerp(yaw, targetYaw, Math.min(1, realDt * yawSmooth));
 
   if (!gameStarted) {
     const a = now * 0.00018;
@@ -10215,22 +10241,34 @@ function loop(now) {
         else if (!isBlocked(p.x, nz)) p.z = nz;
         else { walkGoal = null; walkRing.visible = false; }
       }
+      const joyMoving = Math.hypot(joyX, joyY) > 0.10;
       const targetRot = Math.atan2(moveVx, moveVz);
       const diff = Math.atan2(Math.sin(targetRot - me.rotation.y), Math.cos(targetRot - me.rotation.y));
-      me.rotation.y += diff * Math.min(1, d * 12);
-      // Auto-lock camera smoothly behind player's back while moving (especially responsive on mobile!)
-      const joyMoving = Math.hypot(joyX, joyY) > 0.14;
+      // Balanced, smooth character turning on joystick (no snappy whipping!) while walk speed 5.6 stays identical
+      const rotRate = joyMoving ? 6.5 : 11.0;
+      me.rotation.y += diff * Math.min(1, d * rotRate);
+      // Gentle, velocity-capped camera follow on joystick so turning never whips or spins dizzyingly!
       if (!dragState && (joyMoving || walkGoal) && camManualTimer > 0) {
-        camManualTimer = Math.max(0, camManualTimer - realDt * 3.8);
+        camManualTimer = Math.max(0, camManualTimer - realDt * (joyMoving ? 1.8 : 3.2));
       }
       if (!dragState && camManualTimer <= 0 && speed > 0.22 && !inHome) {
         const behindYaw = me.rotation.y + Math.PI;
         const yDiff = Math.atan2(Math.sin(behindYaw - targetYaw), Math.cos(behindYaw - targetYaw));
-        let followRate = 0;
-        if (walkGoal) followRate = 5.2;
-        else if (isTouch || joyMoving) followRate = fwd > -0.25 ? 4.4 : 2.2;
-        else followRate = fwd > 0.12 ? 3.2 : (Math.abs(side) > 0.25 && fwd >= -0.1 ? 1.9 : 0);
-        if (followRate > 0) targetYaw += yDiff * Math.min(1, realDt * followRate);
+        let followRate = 0, maxStep = Infinity;
+        if (walkGoal) {
+          followRate = 4.2;
+        } else if (joyMoving) {
+          // Calm, fluid turn rate: smooth alignment when moving forward/diagonal, gentle when strafing, calm when backing up
+          if (fwd > 0.18) { followRate = 1.45; maxStep = realDt * 1.55; }
+          else if (fwd >= -0.22 && Math.abs(side) > 0.18) { followRate = 1.15; maxStep = realDt * 1.35; }
+          else if (fwd < -0.22) { followRate = 0.28; maxStep = realDt * 0.45; }
+        } else {
+          followRate = fwd > 0.12 ? 3.2 : (Math.abs(side) > 0.25 && fwd >= -0.1 ? 1.9 : 0);
+        }
+        if (followRate > 0) {
+          const step = clamp(yDiff * Math.min(1, realDt * followRate), -maxStep, maxStep);
+          targetYaw += step;
+        }
       }
       walkAnim(me, d * speed * 0.72);
       if ((stepTimer += d) > 0.36) { stepTimer = 0; AudioFX.step(); }
