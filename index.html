@@ -1643,13 +1643,14 @@ body.mg-stall #bar-ctx {
   to   { transform: scale(1.09); box-shadow: 0 0 24px 6px rgba(120, 255, 180, 0.95); }
 }
 
-/* 4) Floating Virtual Joystick Touch Pad (Lower-Right Zone — ZERO conflict with Upper Camera Orbit!) */
+/* 4) v19 Exact-Calibrated Floating Mobile Joystick Zone & Default Rest Position (ZERO Camera Conflict!) */
+#bar-fixed, #bar-ctx { z-index: 15 !important; }
 #joy-zone {
   position: fixed;
   right: 0;
-  bottom: calc(96px + var(--safe-b));
-  width: min(48vw, 245px);
-  height: min(35vh, 235px);
+  bottom: calc(58px + var(--safe-b));
+  width: min(55.5vw, 275px);
+  height: min(27.5vh, 220px);
   z-index: 11;
   touch-action: none;
   display: none;
@@ -1657,14 +1658,27 @@ body.mg-stall #bar-ctx {
 #joy {
   pointer-events: none !important;
   z-index: 12;
-  opacity: 0.60;
+  right: calc(min(27.5vw, 138px) - 55px) !important;
+  bottom: max(calc(112px + var(--safe-b)), calc(min(23vh, 185px) - 55px + var(--safe-b))) !important;
+  opacity: 0.62;
   transition: opacity .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+@media (max-width: 640px) {
+  #joy {
+    width: 88px !important; height: 88px !important;
+    right: calc(min(27.5vw, 138px) - 44px) !important;
+    bottom: max(calc(108px + var(--safe-b)), calc(min(23vh, 185px) - 44px + var(--safe-b))) !important;
+  }
+  #toast, #eco-flash, #onboard-tip {
+    bottom: calc(58px + min(27.5vh, 220px) + 12px + var(--safe-b)) !important;
+    max-width: 90vw !important;
+  }
 }
 #joy.floating {
   right: auto !important; bottom: auto !important;
   opacity: 1 !important;
-  border-color: rgba(255, 214, 102, 0.88) !important;
-  box-shadow: 0 0 22px rgba(240, 184, 84, 0.34), inset 0 0 16px rgba(255,255,255,0.10);
+  border-color: rgba(255, 214, 102, 0.90) !important;
+  box-shadow: 0 0 22px rgba(240, 184, 84, 0.36), inset 0 0 16px rgba(255,255,255,0.10);
 }
 #joy i {
   transition: none !important;
@@ -8777,8 +8791,10 @@ function tapTargets() {
   return list;
 }
 
+let activeJoyPid = null;
 cv.onpointerdown = e => {
   if (Cutscene.active || UI.popOpen) return;
+  if (activeJoyPid !== null && e.pointerId === activeJoyPid) return;
   if (isTouch && !inKiosk && !MiniGame.active) {
     const jz = $("joy-zone");
     if (jz && jz.style.display !== "none") {
@@ -8851,10 +8867,10 @@ if (isTouch) {
   joy.style.display = "block";
   joyZone.style.display = "block";
   const maxR = 38;
-  let joyPid = null, joyOriginX = 0, joyOriginY = 0;
+  let joyOriginX = 0, joyOriginY = 0;
 
   const resetJoy = () => {
-    joyPid = null; joyX = 0; joyY = 0;
+    activeJoyPid = null; joyX = 0; joyY = 0;
     joy.classList.remove("floating");
     joy.style.left = ""; joy.style.top = "";
     joy.firstChild.style.transform = "translate3d(0px,0px,0)";
@@ -8870,15 +8886,15 @@ if (isTouch) {
 
   joyZone.onpointerdown = e => {
     if (UI.popOpen || Cutscene.active || MiniGame.active || inKiosk || performance.now() - popClosedAt < 240) return;
-    if (joyPid !== null) return;
+    if (activeJoyPid !== null || (dragState && dragState.id === e.pointerId)) return;
     e.preventDefault(); e.stopPropagation();
     AudioFX.init(); resetIdle();
-    joyPid = e.pointerId;
+    activeJoyPid = e.pointerId;
     const half = (joy.offsetWidth || 88) / 2;
-    const vw = window.innerWidth, vh = window.innerHeight;
-    // Anchor joystick origin right where the player placed their finger (clamped cleanly inside screen)
-    joyOriginX = clamp(e.clientX, half + 8, vw - half - 6);
-    joyOriginY = clamp(e.clientY, vh * 0.46, vh - half - 94);
+    const jr = joyZone.getBoundingClientRect();
+    // Anchor joystick strictly inside the calibrated lower-right zone (never leaks into upper camera zone!)
+    joyOriginX = clamp(e.clientX, jr.left + half * 0.65, jr.right - half - 4);
+    joyOriginY = clamp(e.clientY, jr.top + half * 0.65, jr.bottom - half * 0.65);
     joy.classList.add("floating");
     joy.style.left = (joyOriginX - half) + "px";
     joy.style.top = (joyOriginY - half) + "px";
@@ -8887,12 +8903,12 @@ if (isTouch) {
     try { joyZone.setPointerCapture(e.pointerId); } catch {}
   };
   joyZone.onpointermove = e => {
-    if (e.pointerId !== joyPid) return;
+    if (e.pointerId !== activeJoyPid) return;
     e.preventDefault(); e.stopPropagation();
     updateJoy(e.clientX, e.clientY);
   };
   joyZone.onpointerup = joyZone.onpointercancel = joyZone.onlostpointercapture = e => {
-    if (e.pointerId !== joyPid) return;
+    if (e.pointerId !== activeJoyPid) return;
     resetJoy();
   };
   addEventListener("blur", resetJoy);
