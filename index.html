@@ -69,7 +69,6 @@ html, body {
 canvas#game-canvas {
   display: block; width: 100vw; height: 100vh;
   touch-action: none;
-  filter: saturate(1.13) contrast(1.04);
 }
 body::after {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
@@ -1649,9 +1648,9 @@ body.mg-stall #bar-ctx {
 #joy-zone {
   position: fixed;
   right: 0;
-  bottom: calc(58px + var(--safe-b));
-  width: min(55.5vw, 275px);
-  height: min(27.5vh, 220px);
+  bottom: calc(56px + var(--safe-b));
+  width: min(50vw, 230px);
+  height: min(26vh, 210px);
   z-index: 11;
   touch-action: none;
   display: none;
@@ -1659,19 +1658,19 @@ body.mg-stall #bar-ctx {
 #joy {
   pointer-events: none !important;
   z-index: 12;
-  right: calc(min(27.5vw, 138px) - 55px) !important;
-  bottom: max(calc(112px + var(--safe-b)), calc(min(23vh, 185px) - 55px + var(--safe-b))) !important;
-  opacity: 0.62;
+  right: calc(18px + var(--safe-r)) !important;
+  bottom: calc(64px + var(--safe-b)) !important;
+  opacity: 0.66;
   transition: opacity .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 @media (max-width: 640px) {
   #joy {
     width: 88px !important; height: 88px !important;
-    right: calc(min(27.5vw, 138px) - 44px) !important;
-    bottom: max(calc(108px + var(--safe-b)), calc(min(23vh, 185px) - 44px + var(--safe-b))) !important;
+    right: calc(16px + var(--safe-r)) !important;
+    bottom: calc(64px + var(--safe-b)) !important;
   }
   #toast, #eco-flash, #onboard-tip {
-    bottom: calc(58px + min(27.5vh, 220px) + 12px + var(--safe-b)) !important;
+    bottom: calc(170px + var(--safe-b)) !important;
     max-width: 90vw !important;
   }
 }
@@ -2808,6 +2807,35 @@ body.mg-sell #bar-ctx .ctx-slot-l {
   transition: width 0.08s linear;
 }
 
+/* ── v26 Mobile Zero-Lag GPU CSS + Post-Cutscene Snitch Yellow Alert ── */
+@media (pointer: coarse), (max-width: 768px) {
+  body::after { display: none !important; }
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #focus-blur-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+  #box { background: rgba(13, 19, 34, 0.94) !important; }
+  .hud-card, #obj-pill, .act-btn, #dock-fab, #btn-phone-fab, #btn-behind-fab, #btn-inv-fab {
+    background: rgba(13, 19, 34, 0.88) !important;
+  }
+}
+#eco-flash.snitch-warn-alert {
+  background: linear-gradient(135deg, rgba(168, 108, 10, 0.96), rgba(92, 54, 6, 0.97)) !important;
+  border: 2px solid #ffd166 !important;
+  color: #fff6d6 !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  padding: 9px 15px !important;
+  border-radius: 16px !important;
+  line-height: 1.65 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 209, 102, 0.45) !important;
+}
 </style>
 </head>
 <body>
@@ -3473,8 +3501,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       shots: [{
         from: [tp[0] + 3.6, 2.25, tp[2] + 3.8], to: [tp[0] + 2.0, 1.85, tp[2] + 2.3], look: [tp[0], 1.55, tp[2]],
         speaker: "🕵️ حواست به این تیپ باشه!",
-        text: "این مشتری خبرچینه! هر وقت آدم‌هایی مثل این رو دیدی، گرون‌فروشی نکن و جنس زیرزمینی نده وگرنه سریع لو می‌ری.",
-        tip: "قیافه و استایلش رو به خاطر بسپار؛ دیگه بالای سرش علامتی نشون داده نمی‌شه!"
+        text: "این مشتری خبرچینه! هر وقت آدم‌هایی مثل این رو دیدی، گرون‌فروشی نکن و جنس زیرزمینی نده وگرنه سریع لو می‌ری."
       }]
     };
   }
@@ -4392,14 +4419,14 @@ const Director = {
    8. 3D ENGINE, PROCEDURAL PBR TEXTURES & LIVING TEHRAN WORLD
    ═══════════════════════════════════════════════════════════════════════ */
 const scene = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(58, 1, 0.1, 440);
 const isTouch = matchMedia("(pointer:coarse)").matches || (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
+const cam = new THREE.PerspectiveCamera(58, 1, 0.1, isTouch ? 175 : 360);
 const ren = new THREE.WebGLRenderer({ antialias: !isTouch, alpha: true, powerPreference: "high-performance" });
 ren.domElement.id = "game-canvas";
 document.body.prepend(ren.domElement);
-ren.setPixelRatio(Math.min(devicePixelRatio || 1, isTouch ? 1.5 : 2));
+ren.setPixelRatio(Math.min(devicePixelRatio || 1, isTouch ? 1.0 : 1.75));
 ren.shadowMap.enabled = true;
-ren.shadowMap.type = THREE.PCFSoftShadowMap;
+ren.shadowMap.type = isTouch ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 if (isTouch) { ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true; }
 function disposeObject3D(obj) {
   if (!obj) return;
@@ -4419,7 +4446,7 @@ ren.domElement.addEventListener("webglcontextrestored", () => {
   if (isTouch) ren.shadowMap.needsUpdate = true;
 }, false);
 ren.toneMapping = THREE.ACESFilmicToneMapping;
-ren.toneMappingExposure = 1.08;
+ren.toneMappingExposure = 1.13;
 ren.outputEncoding = THREE.sRGBEncoding;
 
 // Layered Atmospheric Perspective (FogExp2) + Sky-Bounce Hemisphere + Crisp Soft Sun + Cool Rim
@@ -4428,8 +4455,8 @@ const hemi = new THREE.HemisphereLight(0xbdd4f5, 0x453528, 0.72);
 const sun = new THREE.DirectionalLight(0xffd8a8, 1.32);
 sun.position.set(28, 36, 18);
 sun.castShadow = true;
-sun.shadow.mapSize.set(isTouch ? 1024 : 2048, isTouch ? 1024 : 2048);
-Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 120 });
+sun.shadow.mapSize.set(isTouch ? 512 : 1024, isTouch ? 512 : 1024);
+Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, far: 100 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.032;
 const rim = new THREE.DirectionalLight(0x96c2ff, 0.42);
@@ -4479,12 +4506,16 @@ function heightToNormalTex(hCanvas, strength = 2.4) {
 }
 function makePBR({ size = 128, repeat = [1, 1], draw, roughBase = 0.72, metal = 0.04, normalScale = 0.85, strength = 2.2 }) {
   const albC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "alb"));
+  const map = new THREE.CanvasTexture(albC); map.encoding = THREE.sRGBEncoding;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(repeat[0], repeat[1]);
+  if (isTouch) {
+    return new THREE.MeshStandardMaterial({ map, roughness: roughBase, metalness: metal });
+  }
   const hgtC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "hgt"));
   const rghC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "rgh"));
-  const map = new THREE.CanvasTexture(albC); map.encoding = THREE.sRGBEncoding;
   const normalMap = heightToNormalTex(hgtC, strength);
   const roughnessMap = new THREE.CanvasTexture(rghC);
-  [map, normalMap, roughnessMap].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); });
+  [normalMap, roughnessMap].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); });
   return new THREE.MeshStandardMaterial({
     map, normalMap, roughnessMap,
     normalScale: new THREE.Vector2(normalScale, normalScale),
@@ -4654,19 +4685,26 @@ function addMesh(geo, mOrCol, x, y, z, par = scene, shadow = true) {
 }
 function box(w, h, d, mOrCol, x, y, z, par = scene, shadow = true) {
   const m = new THREE.Mesh(GEO.box, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
-  m.scale.set(w, h, d); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; par.add(m); return m;
+  m.scale.set(w, h, d); m.position.set(x, y, z);
+  const sh = shadow && (!isTouch || Math.max(w, h, d) >= 1.15);
+  m.castShadow = sh; m.receiveShadow = shadow; par.add(m); return m;
 }
 function cyl(rt, rb, h, mOrCol, x, y, z, par = scene, shadow = true) {
-  return addMesh(new THREE.CylinderGeometry(rt, rb, h, 12), mOrCol, x, y, z, par, shadow);
+  const sh = shadow && (!isTouch || Math.max(rt, rb, h) >= 0.9);
+  return addMesh(new THREE.CylinderGeometry(rt, rb, h, isTouch ? 8 : 12), mOrCol, x, y, z, par, sh);
 }
 function ball(r, mOrCol, x, y, z, par = scene, shadow = true) {
   const m = new THREE.Mesh(GEO.sphere, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
-  m.scale.setScalar(r); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; par.add(m); return m;
+  m.scale.setScalar(r); m.position.set(x, y, z);
+  const sh = shadow && (!isTouch || r >= 0.65);
+  m.castShadow = sh; m.receiveShadow = shadow; par.add(m); return m;
 }
 // Single-owner ellipsoid helper (prevents accidental scale overwrites!)
 function ellipsoid(rx, ry, rz, mOrCol, x, y, z, par = scene, shadow = true) {
   const m = new THREE.Mesh(GEO.sphere, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
-  m.scale.set(rx, ry, rz); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; par.add(m); return m;
+  m.scale.set(rx, ry, rz); m.position.set(x, y, z);
+  const sh = shadow && (!isTouch || Math.max(rx, ry, rz) >= 0.65);
+  m.castShadow = sh; m.receiveShadow = shadow; par.add(m); return m;
 }
 function makeSign(text, bg, x, y, z, ry = 0, w = 4.6, sub = "") {
   const map = makeTex(420, sub ? 124 : 96, q => {
@@ -4698,14 +4736,15 @@ function createPerson(coat, legs, hair = 0x26180f, isFemale = R() < 0.45, opts =
   const old = (opts.age && opts.age > 55) || hair === 0xb8b6b0;
   g.f = isFemale;
 
+  const pSh = !isTouch;
   const sBall = (r, c, x, y, z, par = g, sx = 1, sy = 1, sz = 1) => {
     const m = new THREE.Mesh(GEO.sphereS, mat(c, 0.72));
-    m.scale.set(r * sx, r * sy, r * sz); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m;
+    m.scale.set(r * sx, r * sy, r * sz); m.position.set(x, y, z); m.castShadow = pSh; par.add(m); return m;
   };
   const limb = (x, y, rad, len, c, endCol, isLeg) => {
     const p = new THREE.Group(); p.position.set(x, y, 0);
     const seg = new THREE.Mesh(GEO.cyl, mat(c, 0.78));
-    seg.scale.set(rad, len, rad); seg.position.y = -len / 2; seg.castShadow = true; p.add(seg);
+    seg.scale.set(rad, len, rad); seg.position.y = -len / 2; seg.castShadow = pSh; p.add(seg);
     if (isLeg) sBall(0.11, endCol, 0, -len - 0.02, 0.06, p, 1, 0.65, 1.55);
     else sBall(0.062, endCol, 0, -len - 0.05, 0, p, 1, 1.2, 0.85);
     g.add(p); return p;
@@ -4891,8 +4930,7 @@ const ARCHETYPES = [
 const azadiTower = new THREE.Group();
 const chatPairs = [];
 const benchNPCs = [];
-const flashLight = new THREE.PointLight(0xffffff, 0, 12);
-scene.add(flashLight);
+const flashLight = { intensity: 0, position: new THREE.Vector3() };
 function buildAzadiSquare() {
   const s = new THREE.Shape();
   s.moveTo(-14, 0); s.quadraticCurveTo(-4, 7, -4, 18); s.lineTo(-4.5, 27);
@@ -4907,8 +4945,7 @@ function buildAzadiSquare() {
   for (let i = -3; i <= 3; i++) box(0.58, 1.9, 7.9, turqMat, i * 1.05, 25.0, 0, azadiTower, false);
   box(9.4, 0.55, 8.0, MAT_TRAVERTINE, 0, 27.2, 0, azadiTower, false);
   for (const x of [-9, 9]) {
-    const l = new THREE.PointLight(0xffb75e, 0.95, 26); l.position.set(x, 3.2, 6.5); azadiTower.add(l);
-    addGlow(x * 0.76, 2.4, 4.8, 4.8);
+    addGlow(x * 0.76, 2.4, 4.8, 5.2);
   }
   scene.add(azadiTower);
 
@@ -5328,7 +5365,7 @@ function buildMolaviBazaar() {
     ball(0.18, 0xffe9a8, MX, 5.2, z + 2.5, scene, false); addGlow(MX, 5.2, z + 2.5, 3.0);
   }
   box(7.2, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
-  for (const lz of [-4, 4, 13]) { const ml = new THREE.PointLight(0xffd291, 1.1, 16); ml.position.set(MX, 4.1, lz); scene.add(ml); }
+  /* Molavi warm lighting powered by pooled dynamic zone light */
 
   // Shop 0: Asghar Agha Tobacco Showcase
   box(4.8, 0.96, 1.0, MAT_DARKWOOD, MX, 0.48, -6.1);
@@ -5367,7 +5404,7 @@ function buildMolaviBazaar() {
     else if (s.icon === "🦜") { for (let i = -1; i <= 1; i++) { const pz = s.z + i * 0.95; cyl(0.34, 0.34, 0.68, MAT_GLASS, cx, 2.22, pz, scene, false); cyl(0.36, 0.36, 0.06, MAT_BRASS, cx, 1.88, pz, scene, false); cyl(0.36, 0.09, 0.20, MAT_BRASS, cx, 2.60, pz, scene, false); const mp = buildDetailedParrot(0.78); mp.position.set(cx, 1.96, pz); mp.rotation.y = dir * Math.PI / 2; scene.add(mp); molaviParrots.push(mp); } }
     else if (s.icon === "🧥") { cyl(0.03, 0.03, 2.8, MAT_BRASS, cx, 2.1, s.z, scene, false).rotation.x = Math.PI / 2; [0x1d3557, 0x3d5a40, 0x6d2e46, 0x2b2d42].forEach((col, i) => box(0.45, 0.85, 0.22, mat(col, 0.85), cx, 1.58, s.z - 0.95 + i * 0.64)); }
     else if (s.icon === "🫖") { for (let i = -1; i <= 1; i++) { cyl(0.20, 0.16, 0.45, MAT_BRASS, cx, 1.18, s.z + i * 0.9); ball(0.12, MAT_BRASS, cx, 1.48, s.z + i * 0.9); } box(0.6, 0.65, 0.9, MAT_GLASS, cx, 1.28, s.z); }
-    else if (s.icon === "🕶️") { box(0.25, 2.5, 1.8, mat(0x1b1d24, 0.5, 0.7), wx + dir * 0.1, 1.25, s.z); box(0.65, 0.55, 0.7, mat(0x7c5c3c, 0.92), cx, 1.22, s.z - 0.7); box(0.55, 0.48, 0.6, mat(0x6b4f32, 0.92), cx, 1.18, s.z + 0.6); const pl = new THREE.PointLight(0x9b5de5, 0.9, 6); pl.position.set(cx + dir * 0.6, 2.4, s.z); scene.add(pl); }
+    else if (s.icon === "🕶️") { box(0.25, 2.5, 1.8, mat(0x1b1d24, 0.5, 0.7), wx + dir * 0.1, 1.25, s.z); box(0.65, 0.55, 0.7, mat(0x7c5c3c, 0.92), cx, 1.22, s.z - 0.7); box(0.55, 0.48, 0.6, mat(0x6b4f32, 0.92), cx, 1.18, s.z + 0.6); addGlow(cx + dir * 0.6, 2.35, s.z, 2.2); }
     else if (s.icon === "🏠") { box(0.75, 0.48, 1.1, MAT_GOLD, cx, 1.20, s.z - 0.55); cyl(0.18, 0.18, 1.4, MAT_RUG, cx, 1.65, s.z + 0.85); cyl(0.16, 0.16, 1.3, MAT_RUG, cx - dir * 0.22, 1.60, s.z + 0.55); }
   });
   for (let i = 0; i < 4; i++) molaviShoppers.push(createPerson([0x49694f, 0x8d2b3a, 0x1e96c8, 0x2f3e56][i], 0x2b3445, undefined, i % 2 === 1));
@@ -5437,8 +5474,7 @@ function buildHomeBedroom() {
   cyl(0.05, 0.07, 0.50, MAT_DARKWOOD, HX + 1.35, 0.25, 0.75);
   cyl(0.06, 0.05, 0.11, mat(0xf6f1e6, 0.2), HX + 1.35, 0.60, 0.75, scene, false);
 
-  const hl = new THREE.PointLight(0xffcb88, 1.15, 14); hl.position.set(HX, 3.3, -0.5); scene.add(hl);
-  const hl2 = new THREE.PointLight(0xffb464, 0.55, 8); hl2.position.set(HX - 2.4, 1.6, -3.2); scene.add(hl2);
+  /* Home warm lighting powered by pooled dynamic zone light */
 }
 buildHomeBedroom();
 
@@ -5546,7 +5582,7 @@ function buildHonarmandanPark() {
   for (let i = -3; i <= 3; i++) box(1.15, 0.08, 0.62, i % 2 ? 0x1d4e89 : 0xf4ece0, KX_EXT + 1.95, 2.48, i * 0.62).rotation.z = -0.32;
   box(0.25, 1.35, 1.4, MAT_DARKWOOD, KX_EXT + 0.1, 0.72, -2.3);
   for (let i = 0; i < 4; i++) box(0.28, 0.28, 0.26, [0xe63946, 0x457b9d, 0xe9c46a, 0x2a9d8f][i], KX_EXT + 0.25, 0.95, -2.75 + i * 0.32);
-  const kel = new THREE.PointLight(0xffd28a, 1.1, 9); kel.position.set(KX_EXT + 1.2, 2.1, 0); scene.add(kel);
+  addGlow(KX_EXT + 1.2, 2.25, 0, 2.6);
   makeSign("دکه‌ی کافه ایرانشهر", "#14382c", KX_EXT + 2.25, 3.22, 0, Math.PI / 2, 4.0, "چای · سیگار · قهوه · کیک");
   for (const bz of [-3.4, 3.4]) {
     cyl(0.55, 0.55, 0.06, MAT_WOOD, KX_EXT + 3.0, 0.78, bz);
@@ -5595,8 +5631,7 @@ function buildKioskInterior() {
     cyl(0.015, 0.015, 0.55, 0x222222, KX + px, 2.65, 0.25, scene, false);
     ball(0.09, 0xffe49c, KX + px, 2.34, 0.25, scene, false); addGlow(KX + px, 2.34, 0.25, 1.4);
   }
-  const kl1 = new THREE.PointLight(0xffd596, 1.25, 10); kl1.position.set(KX, 2.3, -0.1); scene.add(kl1);
-  const kl2 = new THREE.PointLight(0xffe7c2, 0.65, 10); kl2.position.set(KX, 2.1, 2.0); scene.add(kl2);
+  /* Kiosk interior warm lighting powered by pooled dynamic zone light */
 }
 buildKioskInterior();
 
@@ -5677,7 +5712,7 @@ function buildTajrishSquare() {
 }
 buildTajrishSquare();
 
-const nearLights = [0, 1, 2].map(() => { const l = new THREE.PointLight(0xffc478, 0, 14, 1.5); scene.add(l); return l; });
+const nearLights = (isTouch ? [0] : [0, 1]).map(() => { const l = new THREE.PointLight(0xffc478, 0, 18, 1.4); scene.add(l); return l; });
 const questBeam = new THREE.Mesh(
   new THREE.CylinderGeometry(0.75, 0.75, 13, 16, 1, true),
   new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false })
@@ -5689,7 +5724,7 @@ const FLAKE_TEX = makeTex(32, 32, q => { q.fillStyle = "#fff"; q.beginPath(); q.
 const weatherPts = new THREE.Points(
   new THREE.BufferGeometry().setAttribute(
     "position",
-    new THREE.Float32BufferAttribute(Array.from({ length: 1800 }, (_, i) => i % 3 === 1 ? R() * 20 : R() * 40 - 20), 3)
+    new THREE.Float32BufferAttribute(Array.from({ length: isTouch ? 660 : 1500 }, (_, i) => i % 3 === 1 ? R() * 20 : R() * 40 - 20), 3)
   ),
   new THREE.PointsMaterial({ map: DROP_TEX, size: 0.45, transparent: true, depthWrite: false, opacity: 0.68 })
 );
@@ -10048,21 +10083,23 @@ const DOCK_TOOLS = [
 let lastGuidePingKey = "";
 const BannerQueue = {
   active: null,
-  push(type, msg, dur) {
+  push(type, msg, dur, extraCls = "") {
     const now = performance.now();
     if (type === "toast" && this.active && this.active.type === "news" && now < this.active.until) return;
     this.active = { type, msg, until: now + dur };
     $("toast").classList.remove("show");
-    $("eco-flash").classList.remove("show");
+    const ecoEl = $("eco-flash");
+    ecoEl.classList.remove("show", "snitch-warn-alert");
     const target = $(type === "news" ? "eco-flash" : "toast");
     target.textContent = msg;
+    if (extraCls && type === "news") target.classList.add(extraCls);
     target.classList.add("show");
     if (type === "news") flashTimer = this.active.until;
     else toastTimer = this.active.until;
   },
   clearForPolice() {
     $("toast").classList.remove("show");
-    $("eco-flash").classList.remove("show");
+    $("eco-flash").classList.remove("show", "snitch-warn-alert");
     $("onboard-tip").style.display = "none";
   }
 };
@@ -10071,8 +10108,8 @@ const UI = {
   toast(msg) {
     BannerQueue.push("toast", msg, 4600);
   },
-  flashNews(msg) {
-    BannerQueue.push("news", msg, 5600);
+  flashNews(msg, dur = 5600, extraCls = "") {
+    BannerQueue.push("news", msg, dur, extraCls);
   },
   floatAt(worldPos, text, color = "#6ef2a8", yExtra = 0) {
     const v = worldPos.clone().setY(2.2 + yExtra).project(cam);
@@ -10412,7 +10449,7 @@ const UI = {
     const activeGoalVal = Story.activeTargetAmount();
     $("nowruz-fill").style.width = clamp((State.cash / Math.max(1, activeGoalVal)) * 100, 0, 100) + "%";
 
-    // Zone Conquest Live Checklist Bar (ALL 6 zones: Azadi 0..3 + Tajrish 4 + Iranshahr 5!)
+    // Zone Conquest Live Checklist Bar (cached innerHTML to avoid 60Hz DOM thrashing!)
     const cqEl = $("conquest-bar");
     if (!inMolavi && !inHome && !inKiosk) {
       const bp = zoneBribeProgress(State.at);
@@ -10420,17 +10457,21 @@ const UI = {
       const done = State.conquered[State.at];
       const hasBr = State.branches.some(b => b.side === State.at);
       cqEl.style.display = "flex";
-      cqEl.innerHTML = done
+      const nextCqHtml = done
         ? `<span class="cq-chip done">🏴 ${ZONES[State.at].name} فتح شد ${hasBr ? "· 🧑‍🔧 شاگرد فعاله" : "· 🙋 حضوری شاگرد بگیر!"}</span>`
         : `<span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 امنیت: ${toFa(bp.done)}/${toFa(bp.goal)}</span>
            <span>|</span>
            <span class="cq-chip${kn >= SIDE_KNOWN_GOAL ? " done" : ""}">👥 آشنا: ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}</span>`;
+      if (nextCqHtml !== _lastCqHtml) { _lastCqHtml = nextCqHtml; cqEl.innerHTML = nextCqHtml; }
     } else cqEl.style.display = "none";
 
     this.updateStockStrip();
 
     $("zone-tag").textContent = inHome ? "خانه" : inMolavi ? "بازار مولوی" : inKiosk ? "دکه ایرانشهر" : ZONES[State.at].zoneLabel;
-    const ctx = $("map").getContext("2d");
+    const nowR = performance.now();
+    if (!_radarCtx || nowR - _lastRadarAt < 95) return;
+    _lastRadarAt = nowR;
+    const ctx = _radarCtx;
     ctx.clearRect(0, 0, 104, 104);
     const dot = (dx, dz, r, col) => {
       const px = clamp(52 + dx, 8, 96), py = clamp(52 + dz, 8, 96);
@@ -10788,7 +10829,7 @@ if (isTouch) {
   const joy = $("joy"), joyZone = $("joy-zone");
   joy.style.display = "block";
   joyZone.style.display = "block";
-  const maxR = 40, deadR = 7;
+  const maxR = 44, deadR = 8;
   let joyOriginX = 0, joyOriginY = 0;
 
   const resetJoy = () => {
@@ -10807,9 +10848,9 @@ if (isTouch) {
     if (dist <= deadR) {
       joyRawX = 0; joyRawY = 0;
     } else {
-      // Smooth progressive curve: silky micro-steering near center, full 1.0 walk speed at rim!
+      // Natural, smooth progressive response curve
       const norm = clamp((cl - deadR) / (maxR - deadR), 0, 1);
-      const curved = Math.pow(norm, 1.32);
+      const curved = Math.pow(norm, 1.45);
       joyRawX = Math.cos(ang) * curved;
       joyRawY = -Math.sin(ang) * curved;
     }
@@ -10851,6 +10892,10 @@ const chatBubbles = [0, 1].map(() => {
   document.body.append(e); return { e, c: null, t: 0 };
 });
 
+const _skyC1 = new THREE.Color(), _skyC2 = new THREE.Color(), _skyC3 = new THREE.Color();
+const _camBase = new THREE.Vector3(), _camLook = new THREE.Vector3(), _kCam = new THREE.Vector3(), _kLook = new THREE.Vector3();
+let _lastHudAt = 0, _lastRadarAt = 0, _lastTipAt = 0, _lastCqHtml = "";
+const _radarCtx = $("map") ? $("map").getContext("2d") : null;
 let lastFrame = performance.now();
 
 /* ── v20 Ultra-Smooth 60fps Progressive-Acceleration R-Y-G MiniGame Controller ── */
@@ -10965,7 +11010,7 @@ function loop(now) {
   const realDt = clamp((now - lastFrame) / 1000, 0, 0.05);
   lastFrame = now;
   frameCount++;
-  if (isTouch && (frameCount % 4 === 0)) ren.shadowMap.needsUpdate = true;
+  if (isTouch && !inMolavi && !inHome && !inKiosk && (frameCount % 8 === 0)) ren.shadowMap.needsUpdate = true;
 
   const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || TimeSkip.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
   timeScale += (targetScale - timeScale) * Math.min(1, realDt * 9);
@@ -10979,15 +11024,15 @@ function loop(now) {
   document.body.classList.toggle("mg-open", !!MiniGame.active);
   MiniGame.tick();
   if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
-  // Smooth joystick vector & knob visual for silky, non-twitchy steering (walking speed stays 100% identical!)
+  // Smooth, natural joystick vector & knob interpolation
   if (isTouch) {
-    const joyAlpha = Math.min(1, realDt * (activeJoyPid !== null ? 9.5 : 14));
+    const joyAlpha = Math.min(1, realDt * (activeJoyPid !== null ? 7.5 : 12));
     joyX = lerp(joyX, joyRawX, joyAlpha);
     joyY = lerp(joyY, joyRawY, joyAlpha);
     if (Math.abs(joyX) < 0.004 && joyRawX === 0) joyX = 0;
     if (Math.abs(joyY) < 0.004 && joyRawY === 0) joyY = 0;
     if (activeJoyPid !== null) {
-      const kAlpha = Math.min(1, realDt * 16);
+      const kAlpha = Math.min(1, realDt * 14);
       joyKnobX = lerp(joyKnobX, joyKnobTgtX, kAlpha);
       joyKnobY = lerp(joyKnobY, joyKnobTgtY, kAlpha);
       const jKnob = $("joy") && $("joy").firstChild;
@@ -10995,7 +11040,7 @@ function loop(now) {
     }
   }
   const isMovingNow = Math.hypot(moveVx, moveVz) > 0.2 || activeJoyPid !== null || !!walkGoal;
-  const yawSmooth = (dragState || camManualTimer > 0) ? 13.0 : (isMovingNow ? 12.0 : 10.5);
+  const yawSmooth = (dragState || camManualTimer > 0) ? 11.5 : (isMovingNow ? 9.0 : 8.5);
   yaw = lerp(yaw, targetYaw, Math.min(1, realDt * yawSmooth));
 
   if (!gameStarted) {
@@ -11035,12 +11080,13 @@ function loop(now) {
     const kSide = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
     const fwd  = clamp(kFwd + joyY, -1, 1), side = clamp(kSide + joyX, -1, 1);
     let tx = 0, tz = 0;
+    const WALK_SPEED = 3.65;
     if (Math.hypot(fwd, side) > 0.08) {
       walkGoal = null; walkRing.visible = false;
       const mag = Math.min(1, Math.hypot(fwd, side));
       const nf = fwd / (Math.hypot(fwd, side) || 1), ns = side / (Math.hypot(fwd, side) || 1);
-      tx = (-Math.sin(yaw) * nf + Math.cos(yaw) * ns) * 5.6 * mag;
-      tz = (-Math.cos(yaw) * nf - Math.sin(yaw) * ns) * 5.6 * mag;
+      tx = (-Math.sin(yaw) * nf + Math.cos(yaw) * ns) * WALK_SPEED * mag;
+      tz = (-Math.cos(yaw) * nf - Math.sin(yaw) * ns) * WALK_SPEED * mag;
     } else if (walkGoal) {
       const dx = walkGoal.x - me.position.x, dz = walkGoal.z - me.position.z, dist = Math.hypot(dx, dz);
       if (dist < 0.35) {
@@ -11052,12 +11098,12 @@ function loop(now) {
           UI.toast("📦 پشت بساط وایسادی اسمال آقا!");
         }
       }
-      else { const sp = Math.min(5.6, Math.max(1.8, dist * 3.2)); tx = (dx / dist) * sp; tz = (dz / dist) * sp; }
+      else { const sp = Math.min(WALK_SPEED, Math.max(1.5, dist * 2.3)); tx = (dx / dist) * sp; tz = (dz / dist) * sp; }
     }
-    moveVx = lerp(moveVx, tx, Math.min(1, d * ((tx || tz) ? 11 : 13)));
-    moveVz = lerp(moveVz, tz, Math.min(1, d * ((tx || tz) ? 11 : 13)));
+    moveVx = lerp(moveVx, tx, Math.min(1, d * ((tx || tz) ? 9.0 : 12.0)));
+    moveVz = lerp(moveVz, tz, Math.min(1, d * ((tx || tz) ? 9.0 : 12.0)));
     const speed = Math.hypot(moveVx, moveVz);
-    if (speed > 0.15) {
+    if (speed > 0.14) {
       const p = me.position; let nx = p.x + moveVx * d, nz = p.z + moveVz * d;
       if (inHome) p.set(clamp(nx, HX - 4.1, HX + 4.1), 0, clamp(nz, -2.0, 4.1));
       else if (inMolavi) p.set(clamp(nx, MX - 5.95, MX + 5.95), 0, clamp(nz, -5.2, 16.5));
@@ -11074,30 +11120,30 @@ function loop(now) {
       const keyMoving = Math.hypot(kFwd, kSide) > 0.10;
       const targetRot = Math.atan2(moveVx, moveVz);
       const diff = Math.atan2(Math.sin(targetRot - me.rotation.y), Math.cos(targetRot - me.rotation.y));
-      const rotRate = joyMoving ? 9.5 : 11.5;
+      const rotRate = joyMoving ? 7.2 : 9.5;
       me.rotation.y += diff * Math.min(1, d * rotRate);
       // Immediately release manual camera hold as soon as player moves, so camera locks right behind Esmaal Agha!
       if (!dragState && (joyMoving || keyMoving || walkGoal)) {
         camManualTimer = 0;
       }
-      if (!dragState && camManualTimer <= 0 && speed > 0.18 && !inHome) {
+      if (!dragState && camManualTimer <= 0 && speed > 0.16 && !inHome) {
         const behindYaw = me.rotation.y + Math.PI;
         const yDiff = Math.atan2(Math.sin(behindYaw - targetYaw), Math.cos(behindYaw - targetYaw));
         let followRate = 0;
         if (walkGoal) {
-          followRate = 7.2;
+          followRate = 5.6;
         } else if (joyMoving) {
-          // Immediately swing behind player's back & lock while moving in any direction
-          followRate = fwd >= -0.25 ? 6.4 : 4.2;
+          // Smooth behind-the-back camera lock in every direction without dizzy whipping
+          followRate = fwd >= -0.25 ? 4.6 : 3.2;
         } else {
-          followRate = fwd >= -0.25 ? 5.8 : 3.6;
+          followRate = fwd >= -0.25 ? 4.8 : 3.2;
         }
         if (followRate > 0) {
           targetYaw += yDiff * Math.min(1, realDt * followRate);
         }
       }
-      walkAnim(me, d * speed * 0.72);
-      if ((stepTimer += d) > 0.36) { stepTimer = 0; AudioFX.step(); }
+      walkAnim(me, d * speed * 0.88);
+      if ((stepTimer += d) > 0.42) { stepTimer = 0; AudioFX.step(); }
     } else idleAnim(me, d);
   }
 
@@ -11320,20 +11366,28 @@ function loop(now) {
   MAT_PLAZA.roughness = lerp(MAT_PLAZA.roughness, (weatherWet && !weatherSnow) ? 0.24 : 0.76, realDt * 2.5);
 
   const dayFactor = clamp(Math.sin(((State.clock - 6) / 24) * Math.PI * 2) * 1.3 + 0.25, 0.07, 1);
-  const sky = new THREE.Color(0x1f274e).lerp(new THREE.Color(0x9ed4ee), dayFactor);
-  if (weatherWet) sky.multiplyScalar(0.62);
-  scene.fog.color.copy(sky);
-  cv.style.background = `linear-gradient(#${sky.clone().multiplyScalar(0.55).getHexString()},#${sky.getHexString()} 52%,#${sky.clone().lerp(new THREE.Color(0xffbe7d), 0.48 * dayFactor).getHexString()} 62%)`;
   const isNight = State.clock >= 19 || State.clock < 6;
   const dusk = Math.max(0, 1 - Math.abs(State.clock - 18) / 2, 1 - Math.abs(State.clock - 7) / 1.5);
-  hemi.intensity = 0.28 + dayFactor * 0.44; sun.intensity = 0.22 + dayFactor * 1.48;
-  hemi.color.set(0x7ca2d6).lerp(new THREE.Color(0xffc994), dusk * 0.65);
-  sun.color.set(0xfff2da).lerp(new THREE.Color(0xff8c42), dusk);
-  scene.fog.density = (inMolavi || inHome) ? 0.0025 : (weatherWet ? 0.0115 : (isNight ? 0.0082 : 0.0062));
-  GLOW_MAT.opacity = (isNight || inMolavi || inHome) ? 0.95 : dusk * 0.60;
-  WIN_MAT.emissiveIntensity = isNight ? 1.15 : (dusk * 0.65 + 0.08);
-  LAMP_BULB_MAT.emissiveIntensity = (isNight || inMolavi || inHome) ? 1.65 : (dusk * 0.9 + 0.2);
-  groundFloor.material.color.setScalar(weatherSnow ? 1.85 : 1.0);
+  const skyKey = Math.round(dayFactor * 45) + "|" + (weatherWet ? 1 : 0) + "|" + (inMolavi ? 1 : 0) + "|" + (inHome ? 1 : 0);
+  if (skyKey !== window._lastSkyKey) {
+    window._lastSkyKey = skyKey;
+    const sky = _skyC1.setHex(0x1f274e).lerp(_skyC2.setHex(0x9ed4ee), dayFactor);
+    if (weatherWet) sky.multiplyScalar(0.62);
+    scene.fog.color.copy(sky);
+    const skyTop = _skyC3.copy(sky).multiplyScalar(0.55).getHexString();
+    const skyMid = sky.getHexString();
+    const skyHor = _skyC3.copy(sky).lerp(_skyC2.setHex(0xffbe7d), 0.48 * dayFactor).getHexString();
+    cv.style.background = `linear-gradient(#${skyTop},#${skyMid} 52%,#${skyHor} 62%)`;
+    hemi.intensity = (inMolavi || inHome || inKiosk) ? 0.78 : (0.30 + dayFactor * 0.44);
+    sun.intensity = (inMolavi || inHome || inKiosk) ? 0.35 : (0.24 + dayFactor * 1.48);
+    hemi.color.setHex(0x7ca2d6).lerp(_skyC2.setHex(0xffc994), dusk * 0.65);
+    sun.color.setHex(0xfff2da).lerp(_skyC2.setHex(0xff8c42), dusk);
+    scene.fog.density = (inMolavi || inHome) ? 0.0025 : (weatherWet ? 0.0115 : (isNight ? 0.0082 : 0.0062));
+    GLOW_MAT.opacity = (isNight || inMolavi || inHome) ? 0.95 : dusk * 0.60;
+    WIN_MAT.emissiveIntensity = isNight ? 1.15 : (dusk * 0.65 + 0.08);
+    LAMP_BULB_MAT.emissiveIntensity = (isNight || inMolavi || inHome) ? 1.65 : (dusk * 0.9 + 0.2);
+    groundFloor.material.color.setScalar(weatherSnow ? 1.85 : 1.0);
+  }
   weatherPts.visible = !inMolavi && !inHome && weatherWet;
   if (weatherPts.visible) {
     weatherPts.material.map = weatherSnow ? FLAKE_TEX : DROP_TEX; weatherPts.material.size = weatherSnow ? 0.24 : 0.48;
@@ -11346,30 +11400,49 @@ function loop(now) {
 
   const p = me.position;
   sun.target.position.copy(p); sun.position.set(p.x + 26, 20, p.z + 10);
-  LAMPS.map(l => [Math.hypot(l[0] - p.x, l[1] - p.z), l])
-    .sort((a, b) => a[0] - b[0]).slice(0, 3)
-    .forEach(([, l], i) => { nearLights[i].position.set(l[0], 3.8, l[1]); nearLights[i].intensity = (isNight && !inMolavi && !inHome) ? 1.55 : 0; });
+  // Pooled dynamic zone PointLight(s) (1 on mobile, 2 on desktop) — replaces 15 static PointLights!
+  if (inHome) {
+    nearLights[0].color.setHex(0xffcb88); nearLights[0].position.set(HX, 3.2, -0.8); nearLights[0].intensity = 1.35; nearLights[0].distance = 16;
+    if (nearLights[1]) nearLights[1].intensity = 0;
+  } else if (inMolavi) {
+    nearLights[0].color.setHex(0xffd291); nearLights[0].position.set(MX, 4.2, clamp(p.z, -4, 13)); nearLights[0].intensity = 1.45; nearLights[0].distance = 22;
+    if (nearLights[1]) { nearLights[1].color.setHex(0xffd291); nearLights[1].position.set(MX, 4.2, p.z > 4 ? -3 : 12); nearLights[1].intensity = 0.9; nearLights[1].distance = 18; }
+  } else if (inKiosk) {
+    nearLights[0].color.setHex(0xffd596); nearLights[0].position.set(KX, 2.3, 0.2); nearLights[0].intensity = 1.4; nearLights[0].distance = 14;
+    if (nearLights[1]) nearLights[1].intensity = 0;
+  } else if (frameCount % 6 === 0) {
+    // Find nearest 1-2 street lamps without allocating arrays every frame
+    let b1 = null, d1 = 1e9, b2 = null, d2 = 1e9;
+    for (let i = 0; i < LAMPS.length; i++) {
+      const l = LAMPS[i], dd = (l[0] - p.x) * (l[0] - p.x) + (l[1] - p.z) * (l[1] - p.z);
+      if (dd < d1) { d2 = d1; b2 = b1; d1 = dd; b1 = l; }
+      else if (dd < d2) { d2 = dd; b2 = l; }
+    }
+    const nlInt = isNight ? 1.55 : 0;
+    if (b1) { nearLights[0].color.setHex(0xffc478); nearLights[0].position.set(b1[0], 3.8, b1[1]); nearLights[0].intensity = nlInt; nearLights[0].distance = 16; }
+    if (nearLights[1] && b2) { nearLights[1].color.setHex(0xffc478); nearLights[1].position.set(b2[0], 3.8, b2[1]); nearLights[1].intensity = nlInt; nearLights[1].distance = 16; }
+  }
 
   /* Camera Rig */
   if (Cutscene.active) { me.visible = true; Cutscene.tick(realDt); }
   else if (inKiosk) {
     me.visible = false; targetYaw = clamp(targetYaw, -0.85, 0.85);
-    cam.position.lerp(new THREE.Vector3(KX - Math.sin(yaw) * 0.45, 1.72, -0.68), Math.min(1, realDt * 7));
-    cam.lookAt(new THREE.Vector3(KX + Math.sin(yaw) * 3.8, 1.48, 3.2));
+    cam.position.lerp(_kCam.set(KX - Math.sin(yaw) * 0.45, 1.72, -0.68), Math.min(1, realDt * 7));
+    cam.lookAt(_kLook.set(KX + Math.sin(yaw) * 3.8, 1.48, 3.2));
   } else {
     const rg = getCamRig();
-    const baseCam = new THREE.Vector3(p.x + Math.sin(yaw) * rg.dist + Math.cos(yaw) * rg.side, rg.height, p.z + Math.cos(yaw) * rg.dist - Math.sin(yaw) * rg.side);
-    const baseLook = new THREE.Vector3(p.x - Math.sin(yaw) * rg.lookDist + Math.cos(yaw) * (rg.side * 0.75), rg.lookY, p.z - Math.cos(yaw) * rg.lookDist - Math.sin(yaw) * (rg.side * 0.75));
+    _camBase.set(p.x + Math.sin(yaw) * rg.dist + Math.cos(yaw) * rg.side, rg.height, p.z + Math.cos(yaw) * rg.dist - Math.sin(yaw) * rg.side);
+    _camLook.set(p.x - Math.sin(yaw) * rg.lookDist + Math.cos(yaw) * (rg.side * 0.75), rg.lookY, p.z - Math.cos(yaw) * rg.lookDist - Math.sin(yaw) * (rg.side * 0.75));
     if (inHome) {
-      baseCam.x = clamp(baseCam.x, HX - 4.1, HX + 4.1);
-      baseCam.z = clamp(baseCam.z, -3.8, 7.0);
+      _camBase.x = clamp(_camBase.x, HX - 4.1, HX + 4.1);
+      _camBase.z = clamp(_camBase.z, -3.8, 7.0);
     } else if (inMolavi) {
-      baseCam.x = clamp(baseCam.x, MX - 8.1, MX + 8.1);
-      baseCam.z = Math.max(baseCam.z, -8.3);
+      _camBase.x = clamp(_camBase.x, MX - 8.1, MX + 8.1);
+      _camBase.z = Math.max(_camBase.z, -8.3);
     }
-    const camSmooth = Math.min(1, realDt * 10.5);
-    camPosCurr.lerp(baseCam, camSmooth);
-    camLookCurr.lerp(baseLook, camSmooth);
+    const camSmooth = Math.min(1, realDt * 9.5);
+    camPosCurr.lerp(_camBase, camSmooth);
+    camLookCurr.lerp(_camLook, camSmooth);
     cam.position.copy(camPosCurr); cam.lookAt(camLookCurr);
 
     focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 7.5);
@@ -11492,7 +11565,8 @@ function loop(now) {
   const tipEl = $("onboard-tip");
   const bannerBusy = nearCopWarn || toastActive || flashActive || UI.popOpen || Cutscene.active || now < hintDismissUntil;
 
-  if (!bannerBusy && gameStarted) {
+  if (!bannerBusy && gameStarted && (now - _lastTipAt >= 260)) {
+    _lastTipAt = now;
     let tip = "";
     const totalStock = State.items.reduce((a, it) => a + Math.floor(it.qty), 0);
     const cheapestCig = State.items[1] ? State.items[1].buy : 60;
@@ -11553,7 +11627,7 @@ function loop(now) {
     }
     tipEl.style.display = tip ? "block" : "none";
     if (tip) tipEl.textContent = tip;
-  } else {
+  } else if (bannerBusy) {
     tipEl.style.display = "none";
   }
 
@@ -11578,7 +11652,20 @@ function loop(now) {
   if (gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active && State.tutEnabled) {
     if (!inMolavi && !inHome && !inKiosk) {
       if (Crowd.ready() && Crowd.waiting.role === "snitch" && !State.seenTut.tut_snitch && State.seenTut.tut_customer) {
-        triggerTut("tut_snitch", { pos: Crowd.waiting.m.position.clone() });
+        let snitchEverSeen = false;
+        try { snitchEverSeen = localStorage.getItem("bassat1_snitch_tut_done") === "1"; } catch {}
+        if (snitchEverSeen) {
+          State.seenTut.tut_snitch = true; Save.write();
+        } else {
+          State.seenTut.tut_snitch = true;
+          try { localStorage.setItem("bassat1_snitch_tut_done", "1"); } catch {}
+          Save.write();
+          Cutscene.playTut("tut_snitch", { pos: Crowd.waiting.m.position.clone() }, () => {
+            AudioFX.alert();
+            Haptic.warn();
+            UI.flashNews("⚠️ قیافه و استایل خبرچین رو به خاطر بسپار؛ دیگه بالای سرش علامتی نشون داده نمی‌شه!", 6800, "snitch-warn-alert");
+          }, true);
+        }
       } else if (Crowd.ready() && !State.seenTut.tut_customer && tutCooldown <= 0) {
         triggerTut("tut_customer", { pos: Crowd.waiting.m.position.clone() });
       } else if (nearCopWarn && curCop && !State.seenTut.tut_police && State.sales >= 1 && tutCooldown <= 0) {
@@ -11597,11 +11684,14 @@ function loop(now) {
   }
 
   if (now > toastTimer) $("toast").classList.remove("show");
-  if (now > flashTimer) $("eco-flash").classList.remove("show");
+  if (now > flashTimer) $("eco-flash").classList.remove("show", "snitch-warn-alert");
   if ((autoSaveT += realDt) > 15) { autoSaveT = 0; Save.write(); }
 
-  UI.updateHUD();
-  UI.refreshActions();
+  if (now - _lastHudAt >= 110) {
+    _lastHudAt = now;
+    UI.updateHUD();
+    UI.refreshActions();
+  }
   ren.render(scene, cam);
 }
 
@@ -11613,7 +11703,8 @@ function bootWorldFromState() {
   syncPricesToDollar();
   Police.init();
   Crowd.reset();
-  for (let i = 0; i < 16; i++) Crowd.spawn(0);
+  const crowdCount = isTouch ? 11 : 16;
+  for (let i = 0; i < crowdCount; i++) Crowd.spawn(0);
   Object.keys(State.up).forEach(k => { if (State.up[k]) applyUpgradeVisual(k); });
   Object.keys(State.home).forEach(k => { if (State.home[k]) furnishHome(k); });
   if (State.cartGold) paintGoldCart();
