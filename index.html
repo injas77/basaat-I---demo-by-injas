@@ -2392,6 +2392,204 @@ body.cinematic #corner-hub-wrap, body.pop-open #corner-hub-wrap, body.mg-open #c
   #cine-sub-box { padding: 13px 15px 12px !important; }
 }
 
+
+/* ── v23 Final Polish: Subtle Dollar in Cash Card, Accordion Tasks + Claim FX,
+   Sell vs Greet Distinction, Focus Radial Depth Blur, Behind-Stall Blink & Story Goals Guidance ── */
+
+/* 1) Subtle Dollar Rate Inside Top Cash Card */
+#dollar-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.2px !important;
+  font-weight: 800 !important;
+  padding: 1px 6px !important;
+  border-radius: 99px !important;
+  background: rgba(240, 184, 84, 0.13) !important;
+  border: 1px solid rgba(240, 184, 84, 0.30) !important;
+  color: #f6d893 !important;
+  line-height: 1.35;
+  margin-top: 1px;
+  opacity: 0.92;
+}
+#dollar-pill:hover, #dollar-pill:active {
+  background: rgba(240, 184, 84, 0.28) !important;
+  border-color: var(--gold) !important;
+}
+
+/* 2) Distinct Styling for Sell (بفروش) vs Greet (سلام) Contextual Buttons */
+.act-btn.act-btn-sell {
+  background: linear-gradient(135deg, #28b86a 0%, #157a44 100%) !important;
+  border: 1.5px solid #8ef7bd !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  padding: 7px 16px !important;
+  box-shadow: 0 6px 20px rgba(34, 184, 102, 0.48) !important;
+}
+.act-btn.act-btn-sell.pulse-primary {
+  background: linear-gradient(135deg, #2ec975 0%, #178a4c 100%) !important;
+  border-color: #c2ffdc !important;
+  animation: sellGlow 0.95s infinite alternate ease-in-out !important;
+}
+@keyframes sellGlow {
+  from { transform: scale(1); box-shadow: 0 0 8px 1px rgba(46, 201, 117, 0.45); }
+  to   { transform: scale(1.07); box-shadow: 0 0 22px 5px rgba(110, 242, 168, 0.85); }
+}
+.act-btn.act-btn-greet {
+  background: linear-gradient(135deg, rgba(28, 76, 134, 0.86), rgba(18, 46, 88, 0.90)) !important;
+  border: 1.5px solid rgba(98, 206, 250, 0.72) !important;
+  color: #e4f7ff !important;
+  font-weight: 800 !important;
+}
+.act-btn.act-btn-home-night {
+  background: linear-gradient(135deg, #f0b854 0%, #c9811e 100%) !important;
+  border: 1.5px solid #fff0c2 !important;
+  color: #1a1002 !important;
+  font-weight: 900 !important;
+}
+
+/* 3) Minimal Collapsible Accordion Tasks UI + Click-Point Reward Motion */
+.task-top-actions {
+  display: flex; align-items: center; gap: 6px;
+}
+.task-acc {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color .16s ease, background .16s ease;
+}
+.task-acc.ready {
+  border-color: rgba(78, 201, 134, 0.68);
+  background: rgba(78, 201, 134, 0.10);
+}
+.task-acc.claimed { opacity: 0.54; }
+.task-acc-hdr {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; cursor: pointer;
+}
+.task-acc-ico {
+  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+  background: rgba(240, 184, 84, 0.14); border: 1px solid rgba(255,255,255,0.12);
+  display: grid; place-items: center; font-size: 15px;
+}
+.task-acc-main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+}
+.task-acc-title {
+  font-size: 12.2px; font-weight: 800; color: #f6f1e6;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.task-acc-rew {
+  font-size: 10.5px; font-weight: 800; color: #ffd67a;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.task-acc-chev {
+  font-size: 11px; color: var(--muted); transition: transform .18s ease; flex-shrink: 0;
+}
+.task-acc.open .task-acc-chev { transform: rotate(180deg); color: var(--gold); }
+.task-acc-body {
+  display: none;
+  padding: 0 11px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11.4px; color: #c7d1e6; line-height: 1.65;
+}
+.task-acc.open .task-acc-body { display: block; padding-top: 8px; }
+.task-acc-prog {
+  margin-top: 5px; font-size: 11px; font-weight: 700; color: #9eb0cf;
+}
+.task-acc-prog.done { color: #6ef2a8; }
+
+.claim-pop-fx {
+  position: fixed;
+  z-index: 95;
+  pointer-events: none;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #ffe082, #f0a830);
+  color: #191003;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(240, 184, 84, 0.65), 0 0 0 2px rgba(255,255,255,0.6);
+  transform: translate(-50%, -50%) scale(0.75);
+  animation: claimPopAnim 1.35s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+@keyframes claimPopAnim {
+  0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.65); }
+  20%  { opacity: 1; transform: translate(-50%, -70%) scale(1.12); }
+  45%  { opacity: 1; transform: translate(-50%, -105%) scale(1.0); }
+  100% { opacity: 0; transform: translate(-50%, -195%) scale(0.92); }
+}
+
+/* 4) Yellow Tutorial Guidance Ring inside Smartphone App Grid & Story Goals */
+.ph-app.goal-tut-pulse .ph-app-ico {
+  border: 2px solid #ffe082 !important;
+  box-shadow: 0 0 18px 4px rgba(255, 209, 102, 0.85), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+  animation: guideBeacon 0.85s infinite alternate ease-in-out !important;
+}
+.ph-app.goal-tut-pulse .ph-app-lbl { color: #ffe599 !important; }
+.goal-row-ready {
+  border-color: rgba(255, 209, 102, 0.85) !important;
+  background: rgba(240, 184, 84, 0.14) !important;
+  box-shadow: 0 0 16px rgba(240, 184, 84, 0.24);
+}
+.goal-btn-ready {
+  animation: guideBeacon 0.9s infinite alternate ease-in-out !important;
+}
+
+/* 5) Soft Radial Depth Blur Around Focused Talking NPC (Center Subject Crisp, Edges Blurred!) */
+#focus-blur-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .32s ease;
+  background: radial-gradient(circle at 50% 42%, rgba(6, 10, 20, 0) 24%, rgba(6, 10, 20, 0.42) 78%, rgba(4, 7, 15, 0.68) 100%);
+  backdrop-filter: blur(5.5px);
+  -webkit-backdrop-filter: blur(5.5px);
+  mask-image: radial-gradient(circle at 50% 42%, transparent 25%, rgba(0, 0, 0, 0.92) 66%);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 25%, rgba(0, 0, 0, 0.92) 66%);
+}
+body.npc-focus #focus-blur-overlay {
+  opacity: 1;
+}
+
+/* 6) Injas Coin Showcase Inside Stranger Gift Modal */
+.injas-coin-hero {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 12px; border-radius: 15px;
+  background: linear-gradient(135deg, rgba(166, 0, 40, 0.22), rgba(14, 20, 36, 0.85));
+  border: 1.5px solid rgba(229, 9, 20, 0.55);
+}
+.injas-coin-disc {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: radial-gradient(circle at 35% 30%, #ffe699 0%, #e0a030 58%, #8f560d 100%);
+  border: 2.5px solid #ff4d6d;
+  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.42), inset 0 2px 6px rgba(255,255,255,0.45);
+  display: grid; place-items: center;
+}
+.injas-coin-disc img { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); }
+
+/* 7) Unified Sleep Night Summary Grid */
+.sleep-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+}
+.sleep-stat {
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 13px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.sleep-stat span { font-size: 10.8px; color: var(--muted); }
+.sleep-stat b { font-size: 13.2px; font-weight: 900; color: #f8f3e9; direction: ltr; text-align: right; }
+.sleep-stat.good b { color: #6ef2a8; }
+.sleep-stat.bad b { color: #ff8e8c; }
+.sleep-stat.gold { border-color: rgba(240,184,84,0.45); background: rgba(240,184,84,0.10); }
+.sleep-stat.gold b { color: #ffd67a; }
+
 </style>
 </head>
 <body>
@@ -2490,6 +2688,7 @@ body.cinematic #corner-hub-wrap, body.pop-open #corner-hub-wrap, body.mg-open #c
   <div id="mg-btns"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="focus-blur-overlay"></div>
 <div id="danger-edge"></div>
 <div id="amber-edge"></div>
 <div id="eco-flash" role="status" aria-live="polite"></div>
@@ -2498,7 +2697,7 @@ body.cinematic #corner-hub-wrap, body.pop-open #corner-hub-wrap, body.mg-open #c
 <div id="cop-tag" class="say" hidden>👮 ○○○</div>
 <div id="cop-tag-2" class="say" hidden>👮 ○○○</div>
 <div id="seeker-tag" class="say" hidden>🙋 جویای کار</div>
-<div id="injas-tag" class="say" hidden><img src="data:image/png;base64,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" alt="اینجاس"><span>شخص ناشناس</span></div>
+<div id="injas-tag" class="say" hidden><span>🎭 شخص ناشناس</span></div>
 <div id="parrot-say" class="say" hidden>🦜 بیاید از اسمال آقا خرید کنید!</div>
 <div id="mark" class="say" hidden>
   <span id="mark-lbl">🚬 مشتری</span>
@@ -3748,28 +3947,10 @@ const InjasStranger = {
   active: false, mesh: null, timer: 8.5,
   buildMesh() {
     if (this.mesh) return this.mesh;
-    const g = createPerson(0x09090b, 0x0d0e14, 0x111111, false, { id: 999 });
-    // Sleek dark glasses
+    // Sleek mysterious coat & dark glasses + subtle crimson scarf (NO logo on person — logo lives ONLY on the coin!)
+    const g = createPerson(0x161924, 0x0e1018, 0x111111, false, { id: 999 });
     box(0.24, 0.055, 0.04, 0x050507, 0, 1.77, 0.20, g, false);
-    // Crimson scarf/trim accent (#A60028)
-    cyl(0.18, 0.19, 0.07, 0xa60028, 0, 1.54, 0, g, false);
-    // Official Injas crimson emblem painted on chest & floating above head!
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas"); c.width = 128; c.height = 128;
-      const q = c.getContext("2d");
-      q.fillStyle = "rgba(9,9,11,0.92)"; q.beginPath(); q.arc(64, 64, 60, 0, Math.PI * 2); q.fill();
-      q.strokeStyle = "#e50914"; q.lineWidth = 6; q.stroke();
-      q.drawImage(img, 18, 18, 92, 92);
-      const tex = new THREE.CanvasTexture(c);
-      const chestBadge = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
-      chestBadge.position.set(0, 1.24, 0.215);
-      g.add(chestBadge);
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-      sp.position.set(0, 2.55, 0); sp.scale.set(0.55, 0.55, 1);
-      g.add(sp);
-    };
-    img.src = INJAS_LOGO_URI;
+    cyl(0.18, 0.19, 0.065, 0xa60028, 0, 1.54, 0, g, false);
     g.visible = false;
     this.mesh = g;
     return g;
@@ -3780,39 +3961,44 @@ const InjasStranger = {
     m.visible = true;
     this.active = true;
     AudioFX.chime();
-    UI.toast("شخص ناشناسی با نشان «اینجاس» داره میاد سمتت!");
+    UI.toast("🎭 یه شخص ناشناس از طرف «اینجاس» داره میاد سمتت!");
     UI.refreshActions();
   },
   talk() {
     if (!this.active) return;
     focusTarget = this.mesh;
     const valNow = currentCoinSellPrice() * 2;
-    UI.showPop({
-      title: "شخص ناشناس · اینجاس",
-      badge: "هدیه ویژه ۲×",
-      logo: INJAS_LOGO_URI,
-      moral: true,
-      pages: [
-        "«سلام اسمال آقا... منو نمی‌شناسی، ولی از طرف «اینجاس» اومدم پیشت.»",
-        `«این سکه‌ی مخصوصِ «اینجاس» هدیه‌ی شروع کارته؛ هر وقت توی مولوی بفروشیش، ۲ برابر سکه‌های معمولی (${Eco.fmtShort(valNow)}) می‌ارزه!»`
-      ],
-      opts: [
-        {
-          label: "🤝 ممنون! سکه اینجاس رو بگیر (۲× ارزش)",
-          primary: true, span2: true,
-          fn: () => {
-            State.injasCoins = (State.injasCoins || 0) + 1;
-            State.injasGiftReceived = true;
-            this.active = false;
-            if (this.mesh) this.mesh.visible = false;
-            const tg = $("injas-tag"); if (tg) tg.hidden = true;
-            AudioFX.chime(); Haptic.success();
-            UI.floatAt(me.position, "سکه اینجاس +۱ (۲×)!", "#ff4d6d", 0.9);
-            UI.toast("سکه ویژه «اینجاس» رو گرفتی! (۲ برابر قیمت سکه معمولی)");
-            Save.write(); UI.refreshActions();
-          }
-        }
-      ]
+    UI.showCustomSheet(box => {
+      UI.modalLocked = true;
+      box.className = "";
+      box.innerHTML = `
+        <div class="pop-hdr">
+          <h3 class="pop-title">🎭 شخص ناشناس</h3>
+          <span class="pop-badge">هدیه اینجاس · ۲×</span>
+        </div>
+        <div class="injas-coin-hero">
+          <div class="injas-coin-disc"><img src="${INJAS_LOGO_URI}" alt="سکه اینجاس"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:900;color:#ffe6a3">سکه اختصاصی اینجاس (ارزش ۲ سکه بازی)</div>
+            <div style="font-size:11px;color:#d6def2;margin-top:2px">ارزش امروز: <b>${Eco.fmtShort(valNow)}</b> · قابل نگهداری یا خرج در مولوی</div>
+          </div>
+        </div>
+        <p class="pop-body minimal-body">«سلام اسمال آقا! از طرف <b>اینجاس</b> اومدم تا ازت تشکر کنم که بازی رو تا روز دوم ادامه دادی؛ این نشون می‌ده بازی برات جذابه! این هم هدیه‌ی اینجاس برات: یه سکه به قیمت ۲ تا سکه‌ی بازی — هم می‌تونی نگهش داری با تورم گرون‌تر شه، هم هر وقت خواستی توی مولوی خرجش کنی.»</p>
+        <div class="pop-grid single">
+          <button class="opt-btn primary" id="injas-take-coin">🤝 ممنون! سکه هدیه اینجاس رو بگیر</button>
+        </div>`;
+      box.querySelector("#injas-take-coin").onclick = () => {
+        State.injasCoins = (State.injasCoins || 0) + 1;
+        State.injasGiftReceived = true;
+        this.active = false;
+        if (this.mesh) this.mesh.visible = false;
+        const tg = $("injas-tag"); if (tg) tg.hidden = true;
+        AudioFX.chime(); Haptic.success();
+        UI.closePop();
+        UI.floatAt(me.position, "سکه اینجاس +۱ (۲×)!", "#ff4d6d", 0.9);
+        UI.toast("سکه هدیه «اینجاس» رو گرفتی! (به قیمت ۲ سکه بازی)");
+        Save.write(); UI.refreshActions();
+      };
     });
   },
   tick(d) {
@@ -4744,8 +4930,56 @@ catGroup.add(catTail);
 catGroup.position.set(-1.35, 0, 0.28); catGroup.rotation.y = -0.55; catGroup.visible = false; stall.add(catGroup);
 
 const musicianMesh = createPerson(0x6d3b47, 0x262626, 0x1a120b, false);
-box(0.16, 0.44, 0.1, MAT_WOOD, 0.22, 1.08, 0.26, musicianMesh);
-box(0.06, 0.52, 0.05, MAT_DARKWOOD, -0.04, 1.32, 0.28, musicianMesh).rotation.z = 0.85;
+(function buildAcousticGuitar(owner) {
+  const g = new THREE.Group();
+  const matTop   = mat(0xdba058, 0.42, 0.06); // Warm spruce top
+  const matBody  = mat(0x7a3d1c, 0.52, 0.08); // Mahogany body sides & back
+  const matNeck  = mat(0x3a2012, 0.55, 0.06); // Rosewood fretboard & bridge
+  const matHole  = mat(0x140b05, 0.90, 0.02); // Dark sound hole
+  const matGold  = mat(0xecc56d, 0.35, 0.45); // Rosette & tuning pegs
+  const matStr   = mat(0xe4e8f0, 0.28, 0.72); // Strings & saddle
+  // Figure-8 acoustic body (lower bout + upper bout + waist, flattened cleanly along Z)
+  const lowerSides = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.092, 18), matBody);
+  lowerSides.rotation.x = Math.PI / 2; lowerSides.scale.set(1.06, 1, 1.0); lowerSides.position.set(0, -0.09, 0); g.add(lowerSides);
+  const lowerTop = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.168, 0.012, 18), matTop);
+  lowerTop.rotation.x = Math.PI / 2; lowerTop.scale.set(1.05, 1, 1.0); lowerTop.position.set(0, -0.09, 0.044); g.add(lowerTop);
+
+  const upperSides = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.132, 0.090, 16), matBody);
+  upperSides.rotation.x = Math.PI / 2; upperSides.scale.set(1.04, 1, 1.0); upperSides.position.set(0, 0.135, 0); g.add(upperSides);
+  const upperTop = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.012, 16), matTop);
+  upperTop.rotation.x = Math.PI / 2; upperTop.scale.set(1.03, 1, 1.0); upperTop.position.set(0, 0.135, 0.044); g.add(upperTop);
+
+  // Waist connector so body forms a seamless figure-8
+  box(0.21, 0.15, 0.090, matBody, 0, 0.03, 0, g, false);
+  box(0.20, 0.15, 0.012, matTop, 0, 0.03, 0.044, g, false);
+
+  // Soundhole + golden rosette + dark rosewood pickguard & bridge
+  const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.008, 16), matGold);
+  rosette.rotation.x = Math.PI / 2; rosette.position.set(0, 0.065, 0.049); g.add(rosette);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.050, 0.010, 16), matHole);
+  hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.065, 0.051); g.add(hole);
+  box(0.12, 0.028, 0.014, matNeck, 0, -0.095, 0.053, g, false); // Bridge
+  box(0.095, 0.008, 0.016, matStr, 0, -0.095, 0.057, g, false); // White saddle
+
+  // Neck + rosewood fretboard + headstock + tuning pegs
+  box(0.052, 0.44, 0.024, matBody, 0, 0.44, 0.026, g, false);
+  box(0.048, 0.44, 0.010, matNeck, 0, 0.44, 0.041, g, false);
+  box(0.072, 0.12, 0.022, matBody, 0, 0.70, 0.024, g, false); // Headstock
+  for (let i = 0; i < 3; i++) {
+    cyl(0.009, 0.009, 0.022, matGold, -0.044, 0.665 + i * 0.032, 0.024, g, false);
+    cyl(0.009, 0.009, 0.022, matGold,  0.044, 0.665 + i * 0.032, 0.024, g, false);
+  }
+  // 4 subtle gleaming guitar strings spanning saddle to headstock
+  for (let s = -1.5; s <= 1.5; s += 1) {
+    box(0.0035, 0.74, 0.003, matStr, s * 0.011, 0.27, 0.054, g, false);
+  }
+  // Hold naturally angled across the musician's chest
+  g.position.set(0.09, 1.12, 0.27);
+  g.rotation.set(-0.08, 0.10, 0.96);
+  owner.add(g);
+  owner.arms[0].rotation.set(-0.78, 0, -0.32); // Left hand supporting neck
+  owner.arms[1].rotation.set(-0.62, 0, 0.26);  // Right hand ready to strum over soundhole
+})(musicianMesh);
 musicianMesh.visible = false;
 
 const me = createPerson(0x283244, 0x45423c, 0xc2c0ba, false, { age: 58 }); // Esmaal Agha!
@@ -5315,8 +5549,8 @@ const Crowd = {
     const coat = isSnitchNpc
       ? [0x9e1b26, 0x181b22, 0x132248][i % 3]
       : (p.tour
-          ? pickCol([0xff6b35, 0x00b4d8, 0x80ed99], 1)
-          : pickCol([0x1e96c8, 0x49694f, 0xd9a441, 0x6b4c8a, 0xc8553d, 0xd4cfc5, 0x4b778d], 7));
+          ? pickCol([0xff6b35, 0x00b4d8, 0x80ed99, 0xf4c430, 0xe76f51], 2)
+          : pickCol([0x2b6cb0, 0x3b6e52, 0xd49a3a, 0xc8553d, 0x4a5568, 0x2a8f8f, 0xd6cfc2, 0x8c3b4a, 0x5c6f46, 0x3d5a80, 0x7c5295], 5));
     const pants = isSnitchNpc ? 0x14171f : pickCol([0x2b3445, 0x3d3a35, 0x1f2a44, 0x5c4f3d], 3);
     const hair = isSnitchNpc ? 0x111111 : (p.age > 55 ? 0xbdbab4 : pickCol([0x17100c, 0x35210f, 0x5c3a1c, 0x0d0d0d], 5));
     const m = createPerson(coat, pants, hair, isSnitchNpc ? false : p.f, { id: i, tour: p.tour, age: p.age, seeker: p.seeker, snitch: isSnitchNpc });
@@ -6475,23 +6709,55 @@ const GUIDE_TASKS = [
 function countClaimableTasks() {
   return GUIDE_TASKS.filter(t => !State.claimedTasks[t.id] && t.prog().cur >= t.prog().max).length;
 }
-function claimGuideTask(id) {
+function spawnClaimBurst(btnEl, labelTxt) {
+  const el = document.createElement("div");
+  el.className = "claim-pop-fx";
+  el.textContent = labelTxt;
+  let cx = window.innerWidth / 2, cy = window.innerHeight * 0.45;
+  if (btnEl && btnEl.getBoundingClientRect) {
+    const r = btnEl.getBoundingClientRect();
+    cx = r.left + r.width / 2;
+    cy = r.top + r.height / 2;
+  }
+  el.style.left = clamp(cx, 80, window.innerWidth - 80) + "px";
+  el.style.top = clamp(cy, 70, window.innerHeight - 60) + "px";
+  document.body.append(el);
+  setTimeout(() => el.remove(), 1400);
+}
+
+function claimGuideTask(id, btnEl = null) {
   const t = GUIDE_TASKS.find(x => x.id === id);
   if (!t || State.claimedTasks[id]) return;
   const p = t.prog();
   if (p.cur < p.max) return;
   State.claimedTasks[id] = true;
-  if (t.coins) {
-    State.coins += t.coins;
-    UI.floatAt(me.position, `🪙 +${toFa(t.coins)} سکه طلا!`, "#ffd166", 0.7);
-  }
+  if (t.coins) State.coins += t.coins;
   if (t.cash) Eco.addCash(infl(t.cash), me.position);
   if (t.fame) addFame(t.fame);
-  AudioFX.chime(); Haptic.tap();
-  const rewTxt = [t.coins ? `🪙 ${toFa(t.coins)} سکه طلا` : "", t.cash ? `💵 ${Eco.fmtShort(infl(t.cash))}` : ""].filter(Boolean).join(" + ");
-  UI.toast(`✅ تسک «${t.title}» دریافت شد! ${rewTxt ? "(" + rewTxt + ")" : ""}`);
+  AudioFX.chime(); Haptic.success();
+  const rewParts = [];
+  if (t.coins) rewParts.push(`🪙 +${toFa(t.coins)} سکه طلا`);
+  if (t.cash) rewParts.push(`💵 +${Eco.fmtShort(infl(t.cash))}`);
+  if (t.fame) rewParts.push(`⭐ +${toFa(t.fame)} شهرت`);
+  const burstTxt = rewParts.length ? ("✨ " + rewParts.join(" · ")) : "✨ تسک کامل شد!";
+  spawnClaimBurst(btnEl, burstTxt);
   Save.write(); UI.refreshActions();
   openTasksCenter();
+}
+
+function openRoadmapPopup() {
+  AudioFX.paper(); Haptic.tap();
+  UI.showPop({
+    title: "🧭 نقشه راه برد در بساط ۱",
+    badge: "راهنمای سریع",
+    instant: true,
+    text:
+      "• فاز ۱: جنس‌های پرسودتر بخر (کبریت ← پیپر و بهمن کوچیک ← سماور ← سیب‌زمینی ← ویترین و طوطی).\n" +
+      "• فاز ۲: اضلاع میدان آزادی رو فتح کن (امن کردن پلیس + ۶ آشنا ← گذاشتن شاگرد) تا ۴ شاگرد برات پول دربیارن.\n" +
+      "• فاز ۳: برو سراغ تجریش، پارک هنرمندان و دکه‌ی پارک ← مغازه اصغر آقا ← پرداخت اهداف اصلی در گوشی!\n" +
+      "💡 نکته سکه: اوایل بازی اگه سر پلیس اول گیر کردی ۱ سکه رو پیش اصغر آقا بفروش؛ بقیه رو نگه دار تا با تورم جهشی گرون شن!",
+    opts: [{ label: "↩ برگشت به تسک‌ها", primary: true, span2: true, fn: () => openTasksCenter() }]
+  });
 }
 
 function openTasksCenter() {
@@ -6501,20 +6767,23 @@ function openTasksCenter() {
     const q = State.dq;
     const coinP = currentCoinSellPrice();
     let dqHtml = "";
-    if (State.day < 2) {
-      dqHtml = `<div class="ph-card"><div class="ph-card-title">🪙 مأموریت روزانه سکه</div><div class="ph-card-sub">از <b>روز دوم</b> به بعد هر روز یه مأموریت کاری برات میاد که با انجامش <b>۱ سکه طلا</b> جایزه می‌گیری!</div></div>`;
-    } else if (q.day === State.day) {
+    if (State.day >= 2 && q.day === State.day) {
       const need = q.type === "go" ? 1 : q.target;
       const pct = q.done ? 100 : Math.min(100, Math.round(((q.count || 0) / Math.max(1, need)) * 100));
       dqHtml = `
-        <div class="ph-card">
-          <div class="ph-card-top">
-            <span class="ph-card-title">📅 مأموریت روز ${toFa(State.day)}</span>
-            <span class="pop-badge" style="color:#ffd166">جایزه: 🪙 ${toFa(q.coins || 1)} سکه طلا</span>
+        <div class="task-acc ${q.done ? "claimed" : "ready"}" data-acc>
+          <div class="task-acc-hdr">
+            <div class="task-acc-ico">📅</div>
+            <div class="task-acc-main">
+              <div class="task-acc-title">مأموریت روز ${toFa(State.day)}</div>
+              <div class="task-acc-rew">🎁 🪙 ${toFa(q.coins || 1)} سکه طلا · ${q.done ? "✅ انجام شد" : `${toFa(q.count || 0)}/${toFa(need)}`}</div>
+            </div>
+            <span class="task-acc-chev">▾</span>
           </div>
-          <div class="ph-card-sub">${q.story}</div>
-          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${pct}%"></div></div>
-          <div class="ph-card-sub">${q.done ? "✅ انجام شد و سکه‌اش واریز شد!" : `پیشرفت: ${toFa(q.count || 0)} / ${toFa(need)}`}</div>
+          <div class="task-acc-body">
+            <div>${q.story}</div>
+            <div class="ph-bar-track" style="margin-top:6px"><div class="ph-bar-fill" style="width:${pct}%"></div></div>
+          </div>
         </div>`;
     }
 
@@ -6524,41 +6793,64 @@ function openTasksCenter() {
       const done = p.cur >= p.max;
       const claimed = !!State.claimedTasks[t.id];
       const rewBadge = t.coins > 0
-        ? `🪙 ${toFa(t.coins)} سکه طلا`
-        : (t.cash > 0 ? `💵 ${Eco.fmtShort(infl(t.cash))}` : "🏆 پایان داستان");
+        ? `🪙 +${toFa(t.coins)} سکه`
+        : (t.cash > 0 ? `💵 +${Eco.fmtShort(infl(t.cash))}` : "🏆 پایان داستان");
+      const statusPill = done && !claimed
+        ? `<button class="q-btn max" data-claim="${t.id}" style="padding:5px 10px">🎁 دریافت</button>`
+        : `<span class="pop-badge" style="font-size:10px">${claimed ? "✅" : "⏳"}</span>`;
       listHtml += `
-        <div class="shop-row" style="${claimed ? "opacity:0.55" : (done ? "border-color:rgba(78,201,134,0.65);background:rgba(78,201,134,0.10)" : "")}">
-          <div class="pack-ico" style="background:rgba(240,184,84,0.14)">${t.icon}</div>
-          <div class="shop-info">
-            <div class="shop-name">${toFa(idx + 1)}. ${t.title} <span class="pop-badge" style="color:#ffd166">${rewBadge}</span></div>
-            <div class="shop-meta"><span>${t.desc}</span></div>
-            <div class="shop-meta"><span class="${done ? "profit-tag" : ""}">وضعیت: ${claimed ? "دریافت شده ✅" : p.text}</span></div>
+        <div class="task-acc ${claimed ? "claimed" : (done ? "ready" : "")}" data-acc>
+          <div class="task-acc-hdr">
+            <div class="task-acc-ico">${t.icon}</div>
+            <div class="task-acc-main">
+              <div class="task-acc-title">${toFa(idx + 1)}. ${t.title}</div>
+              <div class="task-acc-rew"><span>پاداش: ${rewBadge}</span></div>
+            </div>
+            ${statusPill}
+            <span class="task-acc-chev">▾</span>
           </div>
-          ${done && !claimed
-            ? `<button class="q-btn max" data-claim="${t.id}">🎁 دریافت</button>`
-            : `<span class="pop-badge">${claimed ? "✅" : "⏳"}</span>`}
+          <div class="task-acc-body">
+            <div>${t.desc}</div>
+            <div class="task-acc-prog ${done ? "done" : ""}">وضعیت: ${claimed ? "دریافت شده ✅" : p.text}</div>
+          </div>
         </div>`;
     });
 
     box.innerHTML = `
-      <div class="pop-hdr">
-        <h3 class="pop-title">📋 تسک‌ها و ماموریت‌های سکه</h3>
-        <span class="pop-badge">🪙 ${toFa(State.coins)} سکه · هر سکه ${Eco.fmtShort(coinP)}</span>
+      <div class="shop-chrome">
+        <div class="pop-hdr">
+          <h3 class="pop-title">📋 تسک‌ها</h3>
+          <span class="pop-badge">🪙 ${toFa(State.coins)} سکه (${Eco.fmtShort(coinP)})</span>
+        </div>
+        <div class="task-top-actions">
+          <button class="ph-chip-btn" id="tsk-roadmap">🧭 راهنمای نقشه راه</button>
+          <button class="ph-chip-btn gold" id="tsk-goals">🎯 اهداف داستان</button>
+        </div>
       </div>
-      <div class="ph-tip">
-        🧭 <b>نقشه‌ی راه برد در بساط ۱ (گام‌به‌گام):</b><br>
-        <b>فاز ۱:</b> جنس‌های پرسودتر بخر (کبریت ← پیپر و بهمن کوچیک ← سماور ← سیب‌زمینی ← ویترین و طوطی).<br>
-        <b>فاز ۲:</b> تک‌تک اضلاع <b>میدان آزادی</b> رو فتح کن (امن کردن پلیس + ۶ آشنا ← گذاشتن شاگرد) تا ۴ شاگرد برات پول دربیارن.<br>
-        <b>فاز ۳:</b> برو سراغ <b>تجریش، پارک هنرمندان و دکه‌ی پارک</b> (به هر ترتیبی خواستی) ← مغازه اصغر آقا ← شهریه‌ی سارا!<br>
-        💡 <b>نکته‌ی سکه و پلیس:</b> اوایل بازی اگر سر خرید پلیس اول گیر کردی، می‌تونی ۱ سکه رو پیش اصغر آقا بفروشی و پلیس رو بخری؛ بقیه‌ی سکه‌ها رو نگه دار تا آخر بازی با تورم جهشی گرون شن!
+      <div class="shop-scroll">
+        ${dqHtml}
+        <div class="shop-list">${listHtml}</div>
       </div>
-      ${dqHtml}
-      <div class="shop-list">${listHtml}</div>
-      <button class="opt-btn primary" id="tsk-close">بستن</button>`;
+      <div class="shop-footer">
+        <button class="opt-btn primary" id="tsk-close">بستن</button>
+      </div>`;
 
-    box.querySelectorAll("[data-claim]").forEach(btn => {
-      btn.onclick = () => claimGuideTask(btn.dataset.claim);
+    box.querySelectorAll("[data-acc]").forEach(card => {
+      const hdr = card.querySelector(".task-acc-hdr");
+      if (hdr) hdr.onclick = (e) => {
+        if (e.target.closest("[data-claim]")) return;
+        AudioFX.click();
+        card.classList.toggle("open");
+      };
     });
+    box.querySelectorAll("[data-claim]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        claimGuideTask(btn.dataset.claim, btn);
+      };
+    });
+    box.querySelector("#tsk-roadmap").onclick = () => openRoadmapPopup();
+    box.querySelector("#tsk-goals").onclick = () => Story.openJournal();
     box.querySelector("#tsk-close").onclick = () => { AudioFX.click(); UI.closePop(); };
   });
 }
@@ -7206,32 +7498,42 @@ const Story = {
     if (!State.tuitionPaid) return currentTuitionGoal();
     return currentTuitionGoal();
   },
+  affordableStoryGoals() {
+    const res = [];
+    if (!State.cartGold && State.cash >= currentGoldCartCost()) res.push({ id: "gold", name: "گاری طلایی", cost: currentGoldCartCost() });
+    if (!State.depositPaid && State.cash >= currentDepositCost()) res.push({ id: "dep", name: "پول پیش صاحبخونه", cost: currentDepositCost() });
+    if (!State.asgharOwned && State.cash >= currentAsgharShopCost()) res.push({ id: "asghar", name: "مغازه اصغر آقا", cost: currentAsgharShopCost() });
+    if (!State.tuitionPaid && State.cash >= currentTuitionGoal()) res.push({ id: "tuit", name: "شهریه دانشگاه سارا", cost: currentTuitionGoal() });
+    return res;
+  },
   dynamicGoalText() {
+    const readyGoals = this.affordableStoryGoals();
+    if (readyGoals.length > 0) return `🎯 پول «${readyGoals[0].name}» جور شد! از گوشی ← اهداف بازی پرداخت کن`;
     const claimable = countClaimableTasks();
-    if (claimable > 0) return `🎁 ${toFa(claimable)} تسک کامل شده! از 📋 تسک‌ها جایزه‌ت رو بگیر`;
+    if (claimable > 0) return `🎁 ${toFa(claimable)} تسک کامل شد! جایزه‌ت رو از تسک‌ها بگیر`;
     const openSide = openSideWithoutBranch();
-    if (openSide >= 0) return `🙋 شاگرد حضوری بگیر برای ${ZONES[openSide].name} (G)`;
-    if ((State.itemSales[0] || 0) < 6) return `🔥 کبریت بفروش (${State.itemSales[0] || 0}/6) و از مولوی پیپر و بهمن کوچیک بخر`;
-    if (!State.up.tea) return `🫖 سماور چای بخر از مولوی (${Eco.fmtShort(infl(850))})`;
-    if ((State.itemSales[5] || 0) < 5) return `🥔 سیب‌زمینی بخر از مولوی و بفروش (${State.itemSales[5] || 0}/5)`;
-    if (!State.up.case) return `🗄️ ویترین بزرگ بخر از مولوی (${Eco.fmtShort(infl(1600))})`;
-    if (!State.up.parrot) return `🦜 طوطی سخنگو بخر از مولوی (${Eco.fmtShort(infl(2200))})`;
+    if (openSide >= 0) return `🙋 شاگرد حضوری بگیر برای ${ZONES[openSide].name}`;
+    if ((State.itemSales[0] || 0) < 6) return `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/۶) و از مولوی جنس بخر`;
+    if (!State.up.tea) return `🫖 سماور چای از مولوی بخر · قیمت: ${Eco.fmtShort(infl(850))}`;
+    if ((State.itemSales[5] || 0) < 5) return `🥔 سیب‌زمینی بخر و بفروش (${toFa(State.itemSales[5] || 0)}/۵)`;
+    if (!State.up.case) return `🗄️ ویترین بزرگ از مولوی بخر · قیمت: ${Eco.fmtShort(infl(1600))}`;
+    if (!State.up.parrot) return `🦜 طوطی سخنگو از مولوی بخر · قیمت: ${Eco.fmtShort(infl(2200))}`;
     if (this.claimedAzadi() < 4) {
       if (State.at < 4 && !State.conquered[State.at]) {
         const bp = zoneBribeProgress(State.at);
         const k = knownCountInZone(State.at);
-        if (k < SIDE_KNOWN_GOAL) return `👥 با مردم ${ZONES[State.at].name} آشنا شو (${k}/${SIDE_KNOWN_GOAL}) تا ضلع فتح شه`;
-        if (bp.done < bp.goal) return `👮 مأمور ${ZONES[State.at].name} رو امن کن (${bp.done}/${bp.goal}) — با فروش بار یا ۱ سکه!`;
+        if (k < SIDE_KNOWN_GOAL) return `👥 با مردم ${ZONES[State.at].name} آشنا شو (${toFa(k)}/${toFa(SIDE_KNOWN_GOAL)})`;
+        if (bp.done < bp.goal) return `👮 مأمور ${ZONES[State.at].name} رو امن کن (${toFa(bp.done)}/${toFa(bp.goal)})`;
       }
-      return `🏴 آزادی رو کامل کن (${this.claimedAzadi()}/4 ضلع) و در هر ضلع شاگرد بذار`;
+      return `🏴 آزادی رو فتح کن (${toFa(this.claimedAzadi())}/۴ ضلع) و شاگرد بذار`;
     }
-    if (!State.depositPaid) return `🏠 ۵۰M پول پیش صاحبخونه رو بده (${Math.min(100, Math.round(State.cash / currentDepositCost() * 100))}٪) یا برو تجریش/پارک`;
+    if (!State.depositPaid) return `🏠 پول پیش صاحبخونه · مبلغ: ${Eco.fmtShort(currentDepositCost())}`;
     if (!State.conquered[4] || !State.conquered[5] || !State.kioskOwned) {
-      return `🗺️ حالا برو تجریش، پارک هنرمندان و دکه‌ی پارک رو بگیر تا سودت چند برابر شه!`;
+      return `🗺️ تجریش، پارک هنرمندان و دکه‌ی پارک رو بگیر`;
     }
-    if (!State.asgharOwned) return `🏢 مغازه اصغر آقا رو بخر (${Eco.fmtShort(currentAsgharShopCost())}) تا خرید سیگار نصف شه`;
-    if (!State.tuitionPaid) return `🎓 رقابت با تورم! شهریه سارا: ${Eco.fmtShort(currentTuitionGoal())}`;
-    return "🏆 همه‌ی اهداف تکمیل شد · حالت آزاد";
+    if (!State.asgharOwned) return `🏢 مغازه اصغر آقا · قیمت: ${Eco.fmtShort(currentAsgharShopCost())}`;
+    if (!State.tuitionPaid) return `🎓 شهریه سارا · مبلغ: ${Eco.fmtShort(currentTuitionGoal())}`;
+    return "🏆 همه‌ی اهداف بازی تکمیل شد";
   },
   triggerLose() {
     if (State.ended) return;
@@ -7297,56 +7599,63 @@ const Story = {
 
     UI.showCustomSheet(box => {
       box.className = "solid-shop";
+      const canGold = !State.cartGold && State.cash >= goldNow;
+      const canDep  = !State.depositPaid && State.cash >= depNow;
+      const canAsg  = !State.asgharOwned && State.cash >= asgharNow;
+      const canTuit = !State.tuitionPaid && State.cash >= tuitionNow;
       box.innerHTML = `
-        <div class="pop-hdr">
-          <h3 class="pop-title">📖 اهداف و دفترچه اسمال آقا</h3>
-          <span class="pop-badge">روز ${State.day} / 30 (${toFa(daysLeft)} روز مانده)</span>
-        </div>
-        <div class="ph-kpi-row">
-          <div class="ph-kpi"><b>${Eco.fmtShort(State.cash)}</b><span>موجودی نقد</span></div>
-          <div class="ph-kpi"><b>${toFa(State.coins)} 🪙</b><span>ارزش: ${Eco.fmtShort(State.coins * currentCoinSellPrice())}</span></div>
-          <div class="ph-kpi"><b>${this.claimedTotal()}/6</b><span>مناطق فتح‌شده</span></div>
-        </div>
-        <div class="ph-tip">⏳ <b>مهلت یک‌ماهه (۳۰ روز):</b> برای بُرد باید تا پایان روز ۳۰ هم <b>پول پیش ۵۰ میلیونی (ثابت)</b> و هم <b>شهریه دانشگاه سارا در آمریکا (بروز با تورم)</b> رو پرداخت کنی!</div>
-        <div class="shop-list">
-          <div class="shop-row">
-            <div class="shop-info">
-              <div class="shop-name">🛺 گاری طلایی ${State.cartGold ? '<span class="pop-badge" style="color:#6ef2a8">خریداری شد ✅</span>' : '<span class="pop-badge">بروز با تورم</span>'}</div>
-              <div class="shop-meta"><span>قیمت امروز: <b>${Eco.fmt(goldNow)}</b></span><span>سود +۴۰٪ و جذب مشتری بیشتر</span></div>
-            </div>
-            ${State.cartGold ? "" : `<button class="q-btn max" id="g-gold" ${State.cash < goldNow ? "disabled" : ""}>خرید</button>`}
-          </div>
-          <div class="shop-row">
-            <div class="shop-info">
-              <div class="shop-name">🏠 پول پیش صاحبخونه ${State.depositPaid ? '<span class="pop-badge" style="color:#6ef2a8">پرداخت شد ✅</span>' : '<span class="pop-badge" style="color:#4cc9f0">ثابت بدون تورم</span>'}</div>
-              <div class="shop-meta"><span>مبلغ ثابت: <b>${Eco.fmt(depNow)}</b></span><span>الزامی تا روز ۳۰</span></div>
-            </div>
-            ${State.depositPaid ? "" : `<button class="q-btn max" id="g-dep" ${State.cash < depNow ? "disabled" : ""}>پرداخت</button>`}
-          </div>
-          <div class="shop-row">
-            <div class="shop-info">
-              <div class="shop-name">🏢 مغازه اصغر آقا (مولوی) ${State.asgharOwned ? '<span class="pop-badge" style="color:#6ef2a8">مالک شدی ✅</span>' : '<span class="pop-badge">بروز با تورم</span>'}</div>
-              <div class="shop-meta"><span>قیمت امروز: <b>${Eco.fmt(asgharNow)}</b></span><span>خرید سیگار نیم‌بها + شارژ اتومات + درآمد عمده</span></div>
-            </div>
-            ${State.asgharOwned ? "" : `<button class="q-btn max" id="g-asghar" ${State.cash < asgharNow ? "disabled" : ""}>خرید</button>`}
-          </div>
-          <div class="shop-row">
-            <div class="shop-info">
-              <div class="shop-name">🎓 شهریه دانشگاه سارا (آمریکا) ${State.tuitionPaid ? '<span class="pop-badge" style="color:#6ef2a8">پرداخت شد ✅</span>' : '<span class="pop-badge" style="color:#ff9c9a">بروز با تورم</span>'}</div>
-              <div class="shop-meta"><span>مبلغ امروز: <b>${Eco.fmt(tuitionNow)}</b></span><span>الزامی تا روز ۳۰</span></div>
-            </div>
-            ${State.tuitionPaid ? "" : `<button class="q-btn max" id="g-tuit" ${State.cash < tuitionNow ? "disabled" : ""}>پرداخت</button>`}
+        <div class="shop-chrome">
+          <div class="pop-hdr">
+            <h3 class="pop-title">🎯 اهداف بازی و پرداخت‌ها</h3>
+            <span class="pop-badge">روز ${toFa(State.day)} / ۳۰ (${toFa(daysLeft)} روز مانده)</span>
           </div>
         </div>
-        <div class="ph-card-sub" style="padding:2px 4px">
-          💵 دلار امروز: <b>${formatDollarFull(State.dollar)}</b> · سکه طلا: <b>${Eco.fmt(currentCoinSellPrice())}</b><br>
-          ${dqTxt}<br>
-          📌 فتح آزادی: ۱ مأمور (۳ رشوه) + ۶ آشنا | فتح تجریش و ایرانشهر: ۲ مأمور (۶ رشوه) + ۶ آشنا
+        <div class="shop-scroll">
+          <div class="ph-kpi-row">
+            <div class="ph-kpi"><b>${Eco.fmtShort(State.cash)}</b><span>موجودی نقد</span></div>
+            <div class="ph-kpi"><b>${toFa(State.coins)} 🪙</b><span>ارزش: ${Eco.fmtShort(State.coins * currentCoinSellPrice())}</span></div>
+            <div class="ph-kpi"><b>${toFa(this.claimedTotal())}/۶</b><span>مناطق فتح‌شده</span></div>
+          </div>
+          <div class="ph-tip" style="margin:0">🎯 <b>هدف نهایی تا روز ۳۰:</b> پرداخت <b>پول پیش صاحبخونه (۵۰ میلیون ثابت)</b> + <b>شهریه دانشگاه سارا (بروز با تورم)</b>. هر هدفِ داستان که پولش جور بشه از همین‌جا پرداخت می‌شه!</div>
+          <div class="shop-list">
+            <div class="shop-row ${canGold ? "goal-row-ready" : ""}">
+              <div class="shop-info">
+                <div class="shop-name">🛺 گاری طلایی ${State.cartGold ? '<span class="pop-badge" style="color:#6ef2a8">خریداری شد ✅</span>' : (canGold ? '<span class="pop-badge" style="background:#f0b854;color:#191003">✨ آماده خرید!</span>' : '<span class="pop-badge">بروز با تورم</span>')}</div>
+                <div class="shop-meta"><span>قیمت امروز: <b>${Eco.fmt(goldNow)}</b></span><span>سود +۴۰٪ و جذب مشتری بیشتر</span></div>
+              </div>
+              ${State.cartGold ? "" : `<button class="q-btn max ${canGold ? "goal-btn-ready" : ""}" id="g-gold" ${!canGold ? "disabled" : ""}>خرید</button>`}
+            </div>
+            <div class="shop-row ${canDep ? "goal-row-ready" : ""}">
+              <div class="shop-info">
+                <div class="shop-name">🏠 پول پیش صاحبخونه ${State.depositPaid ? '<span class="pop-badge" style="color:#6ef2a8">پرداخت شد ✅</span>' : (canDep ? '<span class="pop-badge" style="background:#f0b854;color:#191003">✨ پولت رسید!</span>' : '<span class="pop-badge" style="color:#4cc9f0">ثابت بدون تورم</span>')}</div>
+                <div class="shop-meta"><span>مبلغ ثابت: <b>${Eco.fmt(depNow)}</b></span><span>الزامی تا روز ۳۰</span></div>
+              </div>
+              ${State.depositPaid ? "" : `<button class="q-btn max ${canDep ? "goal-btn-ready" : ""}" id="g-dep" ${!canDep ? "disabled" : ""}>پرداخت</button>`}
+            </div>
+            <div class="shop-row ${canAsg ? "goal-row-ready" : ""}">
+              <div class="shop-info">
+                <div class="shop-name">🏢 مغازه اصغر آقا (مولوی) ${State.asgharOwned ? '<span class="pop-badge" style="color:#6ef2a8">مالک شدی ✅</span>' : (canAsg ? '<span class="pop-badge" style="background:#f0b854;color:#191003">✨ آماده خرید!</span>' : '<span class="pop-badge">بروز با تورم</span>')}</div>
+                <div class="shop-meta"><span>قیمت امروز: <b>${Eco.fmt(asgharNow)}</b></span><span>خرید سیگار نیم‌بها + شارژ اتومات + درآمد عمده</span></div>
+              </div>
+              ${State.asgharOwned ? "" : `<button class="q-btn max ${canAsg ? "goal-btn-ready" : ""}" id="g-asghar" ${!canAsg ? "disabled" : ""}>خرید</button>`}
+            </div>
+            <div class="shop-row ${canTuit ? "goal-row-ready" : ""}">
+              <div class="shop-info">
+                <div class="shop-name">🎓 شهریه دانشگاه سارا (آمریکا) ${State.tuitionPaid ? '<span class="pop-badge" style="color:#6ef2a8">پرداخت شد ✅</span>' : (canTuit ? '<span class="pop-badge" style="background:#f0b854;color:#191003">✨ پولت رسید!</span>' : '<span class="pop-badge" style="color:#ff9c9a">بروز با تورم</span>')}</div>
+                <div class="shop-meta"><span>مبلغ امروز: <b>${Eco.fmt(tuitionNow)}</b></span><span>الزامی تا روز ۳۰</span></div>
+              </div>
+              ${State.tuitionPaid ? "" : `<button class="q-btn max ${canTuit ? "goal-btn-ready" : ""}" id="g-tuit" ${!canTuit ? "disabled" : ""}>پرداخت</button>`}
+            </div>
+          </div>
+          <div class="ph-card-sub" style="padding:2px 4px">
+            💵 دلار امروز: <b>${formatDollarFull(State.dollar)}</b> · سکه طلا: <b>${Eco.fmt(currentCoinSellPrice())}</b><br>
+            ${dqTxt}
+          </div>
         </div>
-        <div class="pop-grid">
-          <button class="opt-btn" id="g-tasks">📋 تسک‌ها و سکه‌ها</button>
+        <div class="shop-footer">
+          <button class="opt-btn" id="g-tasks">📋 تسک‌ها</button>
           <button class="opt-btn" id="g-cut">🎬 کات‌سین فصل</button>
-          <button class="opt-btn primary span2" id="g-close">بستن</button>
+          <button class="opt-btn primary" id="g-close">بستن</button>
         </div>`;
 
       const bGold = box.querySelector("#g-gold");
@@ -8227,46 +8536,59 @@ function sleepNight() {
   const samovarSide = State.up.tea ? 140 : 0;
   const staffSum = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0);
   if (returns + samovarSide > 0) Eco.addCash(returns + samovarSide);
-  UI.showPop({
-    title: "🌙 جمع‌بندی شبِ روز " + State.day, badge: "فصل " + State.chapter,
-    text:
-      "💰 دخل امروز اسمال آقا و شاگردها: " + Eco.fmt(State.dayEarned) + "\n" +
-      "🧑‍🔧 سهم شاگردها: " + Eco.fmt(staffSum) + "\n" +
-      "🫖 درآمد جانبی سماور: " + Eco.fmt(samovarSide) + "\n" +
-      "🎁 پول‌های برگشتی: " + Eco.fmt(returns) + "\n" +
-      "🛒 خرج امروز: " + Eco.fmt(State.daySpent),
-    opts: [{
-      label: "☀️ شروع صبحِ روز " + (State.day + 1), primary: true, span2: true,
-      fn: () => {
-        // Check 30-day (1-month) deadline before starting Day 31!
-        if (State.day >= MAX_DAYS && !State.ended && (!State.depositPaid || !State.tuitionPaid)) {
-          inHome = false; inMolavi = false;
-          goToZone(State.at);
-          Story.triggerLose();
-          return;
-        }
-        const prevDay = State.day;
-        if (State.msgMaryamDay !== prevDay && State.homeChatDay !== prevDay) State.family = clamp(State.family - 3, 0, 100);
-        if (State.msgSaraDay !== prevDay && prevDay >= 2) State.family = clamp(State.family - 1, 0, 100);
-        State.day++; State.clock = 7.0; State.dayEarned = 0; State.daySpent = 0;
-        State.branches.forEach(b => { if (b.staff) b.staff.today = 0; });
-        if (State.kioskStaff) State.kioskStaff.today = 0;
-        State.mood = Object.keys(State.home).length * 25;
+  const netToday = State.dayEarned - State.daySpent;
+  const nextDollarPreview = Math.round(State.dollar * 1.05);
+  const remDaysNext = Math.max(0, MAX_DAYS - (State.day + 1));
+
+  // Single unified instant card showing the entire day's summary ALL AT ONCE!
+  UI.showCustomSheet(box => {
+    UI.modalLocked = true;
+    box.className = "solid-shop";
+    box.innerHTML = `
+      <div class="shop-chrome">
+        <div class="pop-hdr">
+          <h3 class="pop-title">🌙 خلاصه و جمع‌بندی روز ${toFa(State.day)}</h3>
+          <span class="pop-badge">فصل ${toFa(State.chapter)} · ${toFa(remDaysNext)} روز مانده</span>
+        </div>
+      </div>
+      <div class="shop-scroll">
+        <div class="sleep-grid">
+          <div class="sleep-stat good"><span>💰 دخل کل امروز</span><b>+${Eco.fmtShort(State.dayEarned)}</b></div>
+          <div class="sleep-stat bad"><span>🛒 کل خرج امروز</span><b>-${Eco.fmtShort(State.daySpent)}</b></div>
+          <div class="sleep-stat ${netToday >= 0 ? "gold" : "bad"}"><span>📊 سود خالص امروز</span><b>${(netToday >= 0 ? "+" : "") + Eco.fmtShort(netToday)}</b></div>
+          <div class="sleep-stat"><span>🧑‍🔧 سهم شاگردها</span><b>${Eco.fmtShort(staffSum)}</b></div>
+          <div class="sleep-stat"><span>🫖 درآمد سماور چای</span><b>+${Eco.fmtShort(samovarSide)}</b></div>
+          <div class="sleep-stat"><span>🎁 پول‌های برگشتی</span><b>+${Eco.fmtShort(returns)}</b></div>
+        </div>
+        <div class="ph-tip" style="margin:0">
+          💵 <b>موجودی فعلی:</b> ${Eco.fmt(State.cash)} · <b>دلار فردا:</b> ${formatDollarShort(nextDollarPreview)} (+۵٪ تورم روزانه)
+        </div>
+      </div>
+      <div class="shop-footer">
+        <button class="opt-btn primary" id="sleep-wake-btn">☀️ شروع صبح روز ${toFa(State.day + 1)}</button>
+      </div>`;
+    box.querySelector("#sleep-wake-btn").onclick = () => {
+      AudioFX.click(); Haptic.tap(); UI.closePop();
+      nightPromptShown = false;
+      if (State.day >= MAX_DAYS && !State.ended && (!State.depositPaid || !State.tuitionPaid)) {
         inHome = false; inMolavi = false;
-        // Daily +5% Dollar growth -> drives ALL inflation (rent, tuition, gold cart, Asghar shop, cigarettes, kiosk, coins!)
-        triggerInflationWave(0.05, "رشد ۵٪ روزانه دلار آزاد");
-        const remDays = MAX_DAYS - State.day;
-        if (!State.ended && remDays >= 0 && remDays <= 5) {
-          setTimeout(() => UI.flashNews(`⏳ فقط ${toFa(remDays)} روز تا پایان مهلت ۳۰ روزه باقی مونده!`), 2600);
-        }
-        const unlockedIds = State.items.map((it, i) => State.sales >= it.need && !it.hot ? i : -1).filter(i => i >= 0);
-        if (unlockedIds.length > 1) {
-          State.hotItemIdx = pick(unlockedIds);
-          setTimeout(() => UI.toast(`🔥 بازار داغ امروز: ${State.items[State.hotItemIdx].name} با ۲۵٪ سود بیشتر می‌ره!`), 1500);
-        }
-        goToZone(State.at); Story.checkProgress(); Save.write();
+        goToZone(State.at);
+        Story.triggerLose();
+        return;
       }
-    }]
+      const prevDay = State.day;
+      if (State.msgMaryamDay !== prevDay && State.homeChatDay !== prevDay) State.family = clamp(State.family - 3, 0, 100);
+      if (State.msgSaraDay !== prevDay && prevDay >= 2) State.family = clamp(State.family - 1, 0, 100);
+      State.day++; State.clock = 7.0; State.dayEarned = 0; State.daySpent = 0;
+      State.branches.forEach(b => { if (b.staff) b.staff.today = 0; });
+      if (State.kioskStaff) State.kioskStaff.today = 0;
+      State.mood = Object.keys(State.home).length * 25;
+      inHome = false; inMolavi = false;
+      triggerInflationWave(0.05, "رشد ۵٪ روزانه دلار آزاد");
+      const unlockedIds = State.items.map((it, i) => State.sales >= it.need && !it.hot ? i : -1).filter(i => i >= 0);
+      if (unlockedIds.length > 1) State.hotItemIdx = pick(unlockedIds);
+      goToZone(State.at); Story.checkProgress(); Save.write();
+    };
   });
 }
 
@@ -8609,6 +8931,7 @@ function openPhone() {
     return;
   }
   const claimableT = countClaimableTasks();
+  const readyGoals = Story.affordableStoryGoals();
   const activeDealers = (State.dealers || []).filter(Boolean).length;
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
   UI.showCustomPhone(box => {
@@ -8643,9 +8966,9 @@ function openPhone() {
           <div class="ph-app-ico" style="background:linear-gradient(145deg,#7b52d9,#45278a)">👤</div>
           <span class="ph-app-lbl">وضعیت</span>
         </button>
-        <button class="ph-app" id="ph-app-story">
-          <div class="ph-app-ico" style="background:linear-gradient(145deg,#c98627,#7a4a0c)">📖</div>
-          <span class="ph-app-lbl">داستان</span>
+        <button class="ph-app${readyGoals.length > 0 ? " goal-tut-pulse" : ""}" id="ph-app-story">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#e5a935,#9c5b0e)">🎯${readyGoals.length > 0 ? `<span class="ph-app-dot" style="background:#f0b854;color:#191003">${toFa(readyGoals.length)}</span>` : ""}</div>
+          <span class="ph-app-lbl">اهداف بازی</span>
         </button>
         <button class="ph-app" id="ph-app-inv">
           <div class="ph-app-ico" style="background:linear-gradient(145deg,#d97b2b,#8a440d)">🎒</div>
@@ -9508,23 +9831,31 @@ const UI = {
     const ringing = Director.phoneRing > 0;
     const openSide = openSideWithoutBranch();
     const claimableT = countClaimableTasks();
+    const readyGoals = Story.affordableStoryGoals();
+    const readyGoalCnt = readyGoals.length;
     const totalQtyNow = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
     const lowStock = totalQtyNow <= 4;
     const idleGuide = idleTime > 9 && !inMolavi && !inHome && !inKiosk && !Crowd.ready();
     const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(me.position) < 14.0);
+    const awayWithCustomer = !inMolavi && !inHome && !inKiosk && State.stallOut && Crowd.ready() && me.position.distanceTo(stall.position) > 3.2;
+    const lateNightHome = !inMolavi && !inHome && !inKiosk && State.clock >= 3.0 && State.clock < 6.8;
     const mgStall = (typeof MiniGame !== "undefined" && MiniGame.active && MiniGame.externalBtn) ? 1 : 0;
-    const sig = fixed.map(a => a.id).join(",") + "|" + ctxActs.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (State.stallOut ? 1 : 0) + "|" + (State.up.parrot ? 1 : 0) + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0) + "|" + mgStall;
+    const sig = fixed.map(a => a.id).join(",") + "|" + ctxActs.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (State.stallOut ? 1 : 0) + "|" + (State.up.parrot ? 1 : 0) + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + readyGoalCnt + "|" + (awayWithCustomer ? 1 : 0) + "|" + (lateNightHome ? 1 : 0) + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0) + "|" + mgStall;
     if (sig === lastActionSig) return;
     lastActionSig = sig;
 
-    const pingKey = (claimableT > 0 ? "T" + claimableT : "") + (lowStock && !inMolavi ? "L" : "");
+    const pingKey = (readyGoalCnt > 0 ? "G" + readyGoals[0].id : "") + (claimableT > 0 ? "T" + claimableT : "") + (lowStock && !inMolavi ? "L" : "");
     if (pingKey && pingKey !== lastGuidePingKey && gameStarted && !Cutscene.active) {
       lastGuidePingKey = pingKey;
       AudioFX.guidePing();
+      if (readyGoalCnt > 0 && !UI.popOpen) {
+        UI.toast(`🎯 پولت به «${readyGoals[0].name}» رسید! از 📱 گوشی ← اهداف بازی پرداختش کن`);
+      }
     } else if (!pingKey) { lastGuidePingKey = ""; }
 
     let pulseId = null;
     if (ringing) pulseId = "phone";
+    else if (lateNightHome) pulseId = "home";
     else {
       const top = [...ctxActs, ...fixed].filter(a => a.prio > 0).sort((a, b) => b.prio - a.prio)[0];
       if (top) pulseId = top.id;
@@ -9545,20 +9876,24 @@ const UI = {
     if (hubInv) {
       hubInv.innerHTML = `<span class="dock-badge" style="background:${lowStock ? "#e35d5b" : "#2b82d4"}">${totalQtyNow}</span><i>🎒</i><span>انبار</span>`;
     }
-    // Update Behind-Stall FAB (Right next to Smartphone FAB when stall is spread!)
+    // Update Behind-Stall FAB (Blinks urgently when stall is open, a customer is waiting, and player is away!)
     const bhFab = $("btn-behind-fab");
     if (bhFab) {
       const showBh = !inMolavi && !inHome && !inKiosk && State.stallOut;
       bhFab.style.display = showBh ? "flex" : "none";
+      bhFab.classList.toggle("guide-alert", showBh && awayWithCustomer);
+      bhFab.innerHTML = `${awayWithCustomer ? '<span class="dock-badge" style="background:#f0b854;color:#191003">🙋</span>' : ""}<i>📦</i><span>پشت بساط</span>`;
     }
-    // Update Right Standalone Smartphone FAB
+    // Update Right Standalone Smartphone FAB (Yellow tutorial pulse when story goal is affordable or task ready!)
     const phFab = $("btn-phone-fab");
     if (phFab) {
       phFab.classList.toggle("ringing", ringing);
-      phFab.classList.toggle("guide-alert", !ringing && claimableT > 0);
+      phFab.classList.toggle("guide-alert", !ringing && (claimableT > 0 || readyGoalCnt > 0));
       const phBadge = ringing
         ? '<span class="dock-badge" style="background:#2ea866">📞</span>'
-        : (claimableT > 0 ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>` : "");
+        : (readyGoalCnt > 0
+            ? `<span class="dock-badge" style="background:#f0b854;color:#191003">🎯</span>`
+            : (claimableT > 0 ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>` : ""));
       phFab.innerHTML = `${phBadge}<i>📱</i><span>${ringing ? "زنگ!" : "گوشی"}</span>`;
     }
 
@@ -9567,9 +9902,10 @@ const UI = {
       const isMgStop = (a.id === "stall" && mgStall);
       const isCopStall = (a.id === "stall" && copThreatNow && !isMgStop);
       const isDim = (typeof a.dimmed === "function" && a.dimmed());
-      b.className = "act-btn" + (isMgStop ? " mg-stop-btn" : (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : ""))) + (isDim ? " dimmed" : "");
+      const roleCls = a.id === "serve" ? " act-btn-sell" : (a.id === "greet" ? " act-btn-greet" : (a.id === "home" && lateNightHome ? " act-btn-home-night" : ""));
+      b.className = "act-btn" + roleCls + (isMgStop ? " mg-stop-btn" : (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : ""))) + (isDim ? " dimmed" : "");
       const rawLbl = typeof a.label === "function" ? a.label() : a.label;
-      const lbl = isMgStop ? "⚡ نگه دار (جمع کن!)" : (isCopStall ? "جمع کردن بساط!" : rawLbl);
+      const lbl = isMgStop ? "⚡ نگه دار (جمع کن!)" : (isCopStall ? "جمع کردن بساط!" : (a.id === "home" && lateNightHome ? "برو خونه بخواب" : rawLbl));
       b.setAttribute("aria-label", lbl);
       b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span>${isTouch ? "" : `<span class="k-hint"><bdi>${a.hint}</bdi></span>`}`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
@@ -9598,7 +9934,7 @@ const UI = {
     const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
     $("day-txt").textContent = "روز " + State.day + " / 30";
     $("time-txt").textContent = toFa(hh + ":" + mm);
-    $("dollar-pill").textContent = `دلار بازی: ${formatDollarShort(State.dollar)}${State.inflationStage > 0 ? " ▲" : " ▾"}`;
+    $("dollar-pill").textContent = `💵 دلار ${formatDollarShort(State.dollar)}${State.inflationStage > 0 ? " ▲" : ""}`;
     $("rush-badge").style.display = (!inMolavi && !inHome && isRushHour()) ? "inline-block" : "none";
     $("cash-val").textContent = Eco.fmt(State.cash);
     $("fame-title").textContent = fameRank();
@@ -9620,7 +9956,7 @@ const UI = {
     $("fam-num").textContent = toFa(State.family);
     $("fam-fill").style.width = clamp(State.family, 4, 100) + "%";
 
-    $("obj-chap").textContent = "فصل " + toFa(State.chapter);
+    $("obj-chap").textContent = "🎯 فعال · ف" + toFa(State.chapter);
     $("obj-text").textContent = Story.dynamicGoalText();
     const activeGoalVal = Story.activeTargetAmount();
     $("nowruz-fill").style.width = clamp((State.cash / Math.max(1, activeGoalVal)) * 100, 0, 100) + "%";
@@ -9818,7 +10154,7 @@ const raycaster = new THREE.Raycaster();
 const keys = {};
 let joyX = 0, joyY = 0, joyRawX = 0, joyRawY = 0, joyKnobX = 0, joyKnobY = 0, joyKnobTgtX = 0, joyKnobTgtY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
-let focusTarget = null, focusBlend = 0, zoneGraceT = 0, tutCooldown = 16, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
+let focusTarget = null, focusBlend = 0, zoneGraceT = 0, tutCooldown = 16, nightPromptShown = false, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
 const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
 function snapCamera() { camPosCurr.set(me.position.x + Math.sin(yaw) * 5.6, 3.35, me.position.z + Math.cos(yaw) * 5.6); camLookCurr.set(me.position.x - Math.sin(yaw) * 7.5, 2.3, me.position.z - Math.cos(yaw) * 7.5); }
 let weatherWet = false, weatherSnow = false, weatherT = 75;
@@ -10196,8 +10532,26 @@ function loop(now) {
   }
 
   if (!inMolavi && !inHome && !Cutscene.active) {
-    State.clock = (State.clock + d / 26) % 24;
-    if (State.clock >= 3.0 && State.clock < 6.8 && !UI.popOpen) goHome();
+    const nextClock = (State.clock + d / 26) % 24;
+    if (nextClock >= 3.0 && nextClock < 6.8) {
+      State.clock = 3.0; // Pause clock at 03:00 until player taps Go Home!
+      if (!nightPromptShown && !UI.popOpen && !SpotlightTour.active && !ControlsMotionGuide.active) {
+        nightPromptShown = true;
+        UI.refreshActions();
+        UI.showPop({
+          title: "🌙 شب شد اسمال آقا!",
+          badge: "۰۳:۰۰ بامداد",
+          instant: true,
+          text: "دیگه آخر شبه و خیابون خلوت شده؛ باید بری خونه استراحت کنی تا فردا صبح پرانرژی برگردی سر بساط.",
+          opts: [
+            { label: "🏠 رفتن به خونه برای استراحت", primary: true, span2: true, fn: () => goHome() },
+            { label: "⏳ یه لحظه دیگه خودم می‌رم", span2: true, fn: () => { UI.toast("🏠 هر وقت آماده بودی دکمه‌ی «خونه» رو بزن!"); UI.refreshActions(); } }
+          ]
+        });
+      }
+    } else {
+      State.clock = nextClock;
+    }
   }
 
   /* Smooth Movement */
@@ -10400,7 +10754,8 @@ function loop(now) {
   if (musicActive) {
     musicianMesh.position.set(stall.position.x + Math.cos(stall.rotation.y) * 2.1, 0, stall.position.z - Math.sin(stall.rotation.y) * 2.1);
     musicianMesh.rotation.y = stall.rotation.y + Math.PI;
-    musicianMesh.arms[1].rotation.x = -0.8 + Math.sin(totalTime * 7) * 0.25;
+    musicianMesh.arms[1].rotation.x = -0.68 + Math.sin(totalTime * 7.5) * 0.18;
+    musicianMesh.arms[0].rotation.x = -0.78 + Math.sin(totalTime * 3.2) * 0.06;
     if ((musicNoteT -= d) <= 0) { musicNoteT = 1.6 + R() * 1.2; AudioFX.guitar(); }
   }
 
@@ -10538,16 +10893,55 @@ function loop(now) {
     camLookCurr.lerp(baseLook, camSmooth);
     cam.position.copy(camPosCurr); cam.lookAt(camLookCurr);
 
-    focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 7);
-    if (focusBlend > 0.01 && focusTarget) {
-      const fp = focusTarget.position, dir = p.clone().sub(fp).setY(0).normalize(), h = focusTarget.scale.y;
-      if (focusTarget !== wifeMesh) turnToward(focusTarget, p, 0.2);
+    focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 7.5);
+    const isFocused = focusBlend > 0.01 && !!focusTarget;
+    document.body.classList.toggle("npc-focus", isFocused && focusBlend > 0.20);
+    if (isFocused) {
+      const fp = focusTarget.position;
+      const h = focusTarget.scale.y || 1;
+      const baseDir = p.clone().sub(fp).setY(0);
+      if (baseDir.lengthSq() < 0.001) baseDir.set(0, 0, 1);
+      else baseDir.normalize();
+      const camDist = 2.05 * h + 0.55;
+      const camY = Math.max(1.22, 1.62 * h + 0.10);
+      const lookY = Math.max(0.85, 1.24 * h);
+
+      // Compute clean unobstructed camera direction so stall/samovar NEVER sit between camera & talking NPC!
+      let bestDir = baseDir;
+      if (State.stallOut && !inMolavi && !inHome && !inKiosk) {
+        const segClearance = (dVec) => {
+          const cPos = fp.clone().addScaledVector(dVec, camDist);
+          // Distance from stall center to segment [fp -> cPos] in XZ
+          const abx = cPos.x - fp.x, abz = cPos.z - fp.z;
+          const len2 = abx * abx + abz * abz || 1;
+          const t = clamp(((stall.position.x - fp.x) * abx + (stall.position.z - fp.z) * abz) / len2, 0, 1);
+          const cx = fp.x + abx * t, cz = fp.z + abz * t;
+          return Math.hypot(stall.position.x - cx, stall.position.z - cz);
+        };
+        if (segClearance(baseDir) < 1.85) {
+          const baseAng = Math.atan2(baseDir.x, baseDir.z);
+          const awayStall = fp.clone().sub(stall.position).setY(0);
+          const awayAng = awayStall.lengthSq() > 0.001 ? Math.atan2(awayStall.x, awayStall.z) : baseAng + Math.PI;
+          const candAngs = [awayAng, baseAng + 1.05, baseAng - 1.05, awayAng + 0.6, awayAng - 0.6, baseAng + Math.PI];
+          let bestScore = -1;
+          for (const ang of candAngs) {
+            const dVec = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang));
+            const cl = segClearance(dVec);
+            if (cl > bestScore) { bestScore = cl; bestDir = dVec; }
+          }
+        }
+      }
+      const goalCam = fp.clone().addScaledVector(bestDir, camDist).setY(camY);
+      if (focusTarget !== wifeMesh) turnToward(focusTarget, goalCam, 0.22);
       turnToward(me, fp, 0.2);
-      cam.position.lerp(fp.clone().addScaledVector(dir, 2.75 * h + 0.35).setY(1.88 * h), focusBlend);
-      const tgtLook = camLookCurr.clone().lerp(fp.clone().setY(1.12 * h), focusBlend);
+      cam.position.lerp(goalCam, focusBlend);
+      const tgtLook = camLookCurr.clone().lerp(fp.clone().setY(lookY), focusBlend);
       cam.lookAt(tgtLook);
       me.visible = focusBlend < 0.45;
-    } else { me.visible = true; if (!UI.popOpen) focusTarget = null; }
+    } else {
+      me.visible = true;
+      if (!UI.popOpen) focusTarget = null;
+    }
   }
 
   /* Street Bubbles (Inflation-Aware + Esmaal Agha Greetings!) */
