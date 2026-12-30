@@ -2006,6 +2006,392 @@ body.cinematic #corner-hub-wrap, body.pop-open #corner-hub-wrap, body.mg-open #c
   #bar-ctx .act-btn   { min-height: 33px; padding: 4px 10px; font-size: 11px; }
 }
 
+
+/* ── v21 Final Polish: Fixed Shop Tabs + Snapp-Style 3D Product Grid + Cinema Cutscene Frame + Minimal Dialogues ── */
+
+/* 1) Solid Shop Drawer: Guaranteed Visible Pinned Header & Tabs + Scrollable Body (ZERO clipping!) */
+#box.solid-shop {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  width: min(540px, 100%) !important;
+  max-height: 84vh !important;
+  background: #0d1323 !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  border-top: 2.5px solid var(--gold) !important;
+}
+.shop-chrome {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px 9px;
+  background: linear-gradient(180deg, #141d34 0%, #0f1628 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 4;
+}
+.shop-chrome .pop-hdr { flex-shrink: 0; }
+.shop-chrome .mol-tabs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 2px;
+  border-bottom: 0 !important;
+  -webkit-overflow-scrolling: touch;
+}
+.shop-chrome .mol-tab {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e6ecf8;
+}
+.shop-chrome .mol-tab.active {
+  background: linear-gradient(135deg, #f3be5c, #cc8824);
+  color: #191003;
+  border-color: #ffe5a6;
+  box-shadow: 0 4px 12px rgba(240, 184, 84, 0.30);
+}
+.shop-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 11px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.shop-footer {
+  flex: 0 0 auto;
+  padding: 8px 13px 11px;
+  background: #0b101e;
+  border-top: 1px solid rgba(255,255,255,0.09);
+  display: flex;
+  gap: 7px;
+}
+.shop-footer .opt-btn { flex: 1; padding: 8px 10px; font-size: 12px; }
+
+/* 2) Reference-Inspired Side-by-Side 3D Product Card Grid */
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+}
+@media (max-width: 345px) {
+  .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.prod-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.prod-card.locked { opacity: 0.56; }
+.prod-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 17px;
+  background: radial-gradient(circle at 50% 34%, #ffffff 0%, #f5f1e8 62%, #e6dfd0 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34), inset 0 -6px 14px rgba(120, 96, 62, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12%;
+}
+.prod-card.locked .prod-frame {
+  background: linear-gradient(160deg, #27314a 0%, #192136 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  filter: grayscale(0.45);
+}
+.prod-3d {
+  width: 84%;
+  height: 84%;
+  display: block;
+  filter: drop-shadow(0 8px 10px rgba(18, 22, 34, 0.28));
+  transition: transform .16s ease;
+}
+.prod-card:not(.locked):active .prod-3d { transform: scale(0.93); }
+
+/* Top-right vibrant corner pill (profit % / hot / locked) */
+.prod-badge-tr {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 9.5px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b1a, #e03e1a);
+  box-shadow: 0 3px 8px rgba(224, 62, 26, 0.38);
+  z-index: 2;
+  white-space: nowrap;
+}
+.prod-badge-tr.hot {
+  background: linear-gradient(135deg, #ff9500, #e63946);
+}
+.prod-badge-tr.lock {
+  background: rgba(15, 21, 36, 0.88);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #d6dff2;
+  box-shadow: none;
+}
+
+/* Bottom-right stock pill (just like '۱۰ عدد مانده!' in reference) */
+.prod-badge-br {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 8.8px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  background: rgba(20, 28, 46, 0.84);
+  backdrop-filter: blur(4px);
+  z-index: 2;
+  white-space: nowrap;
+}
+.prod-badge-br.low {
+  background: linear-gradient(135deg, #ef5323, #c93212);
+}
+
+/* Bottom-left circular floating '+' button (matching reference) */
+.prod-plus-btn {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: #161d2f;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+  transition: transform .13s ease, background .13s ease;
+  padding: 0;
+}
+.prod-plus-btn:hover:not(:disabled) { background: #fff4d6; transform: scale(1.06); }
+.prod-plus-btn:active:not(:disabled) { transform: scale(0.90); }
+.prod-plus-btn:disabled { opacity: 0.36; cursor: not-allowed; box-shadow: none; }
+
+/* Card info & prices below frame */
+.prod-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f6f1e6;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+.prod-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 2px;
+}
+.prod-price {
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffd57a;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.prod-old-price {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #8f9bb5;
+  text-decoration: line-through;
+  direction: ltr;
+}
+.prod-sell-line {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #9fb0cc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 2px;
+}
+.prod-sell-line b { color: #6ef2a8; font-weight: 800; }
+.prod-bulk {
+  display: flex;
+  gap: 4px;
+  margin-top: 1px;
+}
+.prod-mini-btn {
+  flex: 1;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(34, 48, 78, 0.90);
+  color: #eef3ff;
+  border-radius: 9px;
+  padding: 4px 3px;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .12s ease;
+}
+.prod-mini-btn:active:not(:disabled) { transform: scale(0.94); }
+.prod-mini-btn.gold {
+  background: linear-gradient(135deg, #f0b854, #c98627);
+  color: #191104;
+  border: 0;
+}
+.prod-mini-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+.prod-desc-mini {
+  font-size: 9.5px;
+  color: #a9b5ce;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 0 2px;
+}
+
+/* 3) Minimal Snappy Inline Dialogue UI (Zero bulky top pager clutter!) */
+.pop-pager-top { display: none !important; }
+.pop-body.minimal-body {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 13.2px;
+  line-height: 1.78;
+  color: #f7f3ea;
+  min-height: 2.2em;
+}
+.pop-mini-next {
+  align-self: flex-end;
+  border: 1px solid rgba(240, 184, 84, 0.55);
+  background: rgba(240, 184, 84, 0.18);
+  color: #ffe7b3;
+  border-radius: 99px;
+  padding: 4px 13px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pop-mini-next:active { transform: scale(0.95); }
+
+/* 4) Cinema-Grade Cutscene Subtitle Frame & Editorial Typography */
+.cine-bar {
+  height: 9.5vh !important;
+  background: linear-gradient(180deg, #03050a 0%, #060912 100%) !important;
+}
+#cine-meta {
+  top: calc(11vh + var(--safe-t)) !important;
+  right: 5vw !important; left: 5vw !important;
+}
+#cine-tag {
+  font-size: 11.5px !important; font-weight: 800 !important;
+  padding: 5px 13px !important;
+  background: rgba(9, 13, 24, 0.84) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+#cine-sub-box {
+  bottom: calc(10.5vh + var(--safe-b)) !important;
+  width: min(580px, 92vw) !important;
+  text-align: right !important;
+  background: linear-gradient(165deg, rgba(14, 20, 36, 0.93) 0%, rgba(7, 11, 21, 0.96) 100%) !important;
+  backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-right: 4px solid var(--gold) !important;
+  border-radius: 20px !important;
+  padding: 15px 18px 13px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  overflow: hidden;
+}
+#cutscene.tut-mode #cine-sub-box {
+  border-color: rgba(76, 201, 240, 0.24) !important;
+  border-right: 4px solid #4cc9f0 !important;
+}
+#cine-speaker {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.8px !important;
+  font-weight: 900 !important;
+  color: #191104 !important;
+  background: linear-gradient(135deg, #f5c363, #d18d28);
+  padding: 3px 11px;
+  border-radius: 99px;
+  margin-bottom: 9px !important;
+  box-shadow: 0 4px 12px rgba(240, 184, 84, 0.28);
+}
+#cutscene.tut-mode #cine-speaker {
+  color: #061824 !important;
+  background: linear-gradient(135deg, #7be0ff, #38b2db);
+  box-shadow: 0 4px 12px rgba(76, 201, 240, 0.28);
+}
+#cine-text {
+  font-size: 15.2px !important;
+  font-weight: 500 !important;
+  line-height: 1.92 !important;
+  color: #f9f5ec !important;
+  letter-spacing: 0.01em;
+  min-height: 2.1em !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+#cine-action-tip {
+  margin-top: 10px !important;
+  padding: 7px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(240, 184, 84, 0.11) !important;
+  border: 1px solid rgba(240, 184, 84, 0.34) !important;
+  font-size: 11.6px !important;
+  font-weight: 700 !important;
+  color: #ffe8b5 !important;
+}
+#cine-next-hint {
+  margin-top: 9px !important;
+  font-size: 10.8px !important;
+  font-weight: 700 !important;
+  color: rgba(185, 198, 224, 0.78) !important;
+  text-align: left !important;
+}
+#cine-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3.5px !important;
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+@media (max-width: 640px) {
+  #cine-text { font-size: 14.2px !important; line-height: 1.86 !important; }
+  #cine-sub-box { padding: 13px 15px 12px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -3461,9 +3847,9 @@ const InjasStranger = {
 };
 
 const Director = {
-  cooldown: 26, phoneTimer: 60, phoneRing: 0, ringCaller: "maryam", phoneLastBeep: -1,
-  encTimer: 40, activeEnc: null, kidTimer: 115,
-  waveTimer: 55, waveUntil: 0,
+  cooldown: 42, phoneTimer: 115, phoneRing: 0, ringCaller: "maryam", phoneLastBeep: -1,
+  encTimer: 85, activeEnc: null, kidTimer: 165,
+  waveTimer: 90, waveUntil: 0,
   isBusy() {
     if (UI.popOpen || Cutscene.active || SpotlightTour.active || (typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) || (typeof MiniGame !== "undefined" && MiniGame.active)) return true;
     if (this.phoneRing > 0 || !!this.activeEnc || Quest.visible || InjasStranger.active || !!kidMesh) return true;
@@ -4452,7 +4838,7 @@ function paintGoldCart() {
 const MOLAVI_SECS = [
   { icon: "🚬", name: "دخانیات اصغر آقا", x: MX,       z: -4.6, items: [1,2,3,6,7,8],   ups: [],             col: "#a8242b" },
   { icon: "🔥", name: "کبریت و پیپر",      x: MX - 5.4, z: 3,    items: [0,4],           ups: [],             col: "#d9922b" },
-  { icon: "🥔", name: "خواروبار",           x: MX + 5.4, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
+  { icon: "🥔", name: "خاروبار",           x: MX + 5.4, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
   { icon: "🦜", name: "پرنده‌فروشی",       x: MX - 5.4, z: 10.5, items: [],              ups: ["parrot"],     col: "#24a85e" },
   { icon: "🧥", name: "پوشاک",             x: MX + 5.4, z: 10.5, items: [],              ups: ["coat"],       col: "#3b6e8c" },
   { icon: "🫖", name: "سماور و ویترین",    x: MX - 5.4, z: -2.8, items: [],              ups: ["tea","case"], col: "#c29424" },
@@ -5248,9 +5634,8 @@ const Crowd = {
     }
     opts.push({ label: "👋 ندارم", span2: opts.length % 2 === 0, fn: () => leave("مشتری رفت") });
 
-    const salePages = infLine.trim()
-      ? [infLine.trim(), "«اسمال آقا، " + want.icon + " " + want.name + " داری؟»"]
-      : ["«اسمال آقا، " + want.icon + " " + want.name + " داری؟»"];
+    const saleLine = (infLine.trim() ? infLine.trim() + " " : "") + "«اسمال آقا، " + want.icon + " " + want.name + " داری؟»";
+    const salePages = [saleLine];
     const saleMeta = "🏷️ قیمت: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : "") + "  ·  🎒 موجودی: " + toFa(Math.floor(want.qty)) + (quickBonus ? "  ·  ⚡ انعام سرعت!" : "");
     UI.showPop({
       title: c.name + (c.visits ? " · ⭐" + c.visits : ""),
@@ -5997,7 +6382,7 @@ const GUIDE_TASKS = [
   },
   {
     id: "t_potato", icon: "🥔", title: "فروش سیب‌زمینی و تخم‌مرغ داغ",
-    desc: "از غرفه «خواروبار» مولوی سیب‌زمینی بخر و ۵ تا بفروش",
+    desc: "از غرفه «خاروبار» مولوی سیب‌زمینی بخر و ۵ تا بفروش",
     coins: 0, cash: 650, fame: 6,
     prog: () => { const c = Math.min(5, State.itemSales[5] || 0); return { cur: c, max: 5, text: `${c} / ۵ فروش` }; }
   },
@@ -6744,6 +7129,7 @@ const Cutscene = {
     document.body.classList.remove("cinematic");
     $("cutscene").classList.remove("active", "tut-mode");
     targetYaw = yaw;
+    if (this.script && this.script.isTut) tutCooldown = 50;
     UI.refreshActions(); if (cb) cb();
   },
   tick(dt) {
@@ -6763,8 +7149,10 @@ const Cutscene = {
     cam.position.copy(this.camPos); cam.lookAt(this.camLook);
   }
 };
+const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch"]);
 function triggerTut(id, ctx = {}, onDone = null) {
   if (!gameStarted || !State.tutEnabled || State.seenTut[id]) { if (onDone) onDone(); return; }
+  if (!IMMEDIATE_TUTS.has(id) && tutCooldown > 0) { if (onDone) onDone(); return; }
   Cutscene.playTut(id, ctx, onDone, false);
 }
 $("cutscene").onclick = () => Cutscene.advance();
@@ -7244,27 +7632,49 @@ function openTajrishShop() {
   } else if (sh.id === "lavashak") {
     const it = State.items[10]; // لواشک و آجیل تجریش
     UI.showCustomSheet(box => {
+      box.className = "solid-shop";
       const cap = Eco.cap();
-      const canBuy = Math.max(0, cap - Math.floor(it.qty));
+      const qty = Math.floor(it.qty);
+      const canBuy = Math.max(0, cap - qty);
+      const maxBuy = Math.min(canBuy, Math.floor(State.cash / it.buy));
+      const pct = Math.max(1, Math.round(((it.sell - it.buy) / it.buy) * 100));
+      const giftP = Math.round(320 * State.inflation);
       box.innerHTML = `
-        <div class="pop-hdr"><h3 class="pop-title">🍓 لواشک و خشکبار تجریش</h3><span class="pop-badge">${Eco.fmt(State.cash)}</span></div>
-        <p class="pop-body">«اسمال آقا! لواشک آلوچه و آجیل دست‌چین تجریش رو ببری روی بساطت با سود عالی می‌فروشی!»</p>
-        <div class="shop-list">
-          <div class="shop-row">
-            <div class="pack-ico" style="background:${it.col}">${it.icon}</div>
-            <div class="shop-info">
-              <div class="shop-name">${it.name} <span class="pop-badge">موجود: ${Math.floor(it.qty)}/${cap}</span></div>
-              <div class="shop-meta"><span>خرید: ${Eco.fmt(it.buy)}</span><span>فروش: ${Eco.fmt(it.sell)}</span><span class="profit-tag">+${Eco.fmtShort(it.sell - it.buy)} سود</span></div>
+        <div class="shop-chrome">
+          <div class="pop-hdr"><h3 class="pop-title">🍓 لواشک و خشکبار تجریش</h3><span class="pop-badge">${Eco.fmtShort(State.cash)}</span></div>
+        </div>
+        <div class="shop-scroll">
+          <p class="pop-body">«اسمال آقا! لواشک آلوچه و آجیل دست‌چین تجریش رو ببری روی بساطت با سود عالی می‌فروشی!»</p>
+          <div class="prod-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="prod-card">
+              <div class="prod-frame">
+                <span class="prod-badge-tr hot">+${toFa(pct)}٪</span>
+                ${get3DProductSVG("item", 10)}
+                <span class="prod-badge-br${qty <= 4 ? " low" : ""}">${toFa(qty)}/${toFa(cap)}</span>
+                <button class="prod-plus-btn" id="tj-l1" ${maxBuy < 1 ? "disabled" : ""}>+</button>
+              </div>
+              <div class="prod-title">${it.name}</div>
+              <div class="prod-price-row"><span class="prod-price">${Eco.fmtShort(it.buy)}</span></div>
+              <div class="prod-sell-line"><span>فروش: ${Eco.fmtShort(it.sell)}</span><b>+${Eco.fmtShort(it.sell - it.buy)}</b></div>
+              <div class="prod-bulk">
+                <button class="prod-mini-btn" id="tj-l5" ${maxBuy < 5 ? "disabled" : ""}>+۵</button>
+                <button class="prod-mini-btn gold" id="tj-lm" ${maxBuy < 1 ? "disabled" : ""}>حداکثر${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
+              </div>
             </div>
-            <div class="qty-btns">
-              <button class="q-btn" id="tj-l1" ${canBuy < 1 ? "disabled" : ""}>+۱</button>
-              <button class="q-btn" id="tj-l5" ${canBuy < 5 ? "disabled" : ""}>+۵</button>
-              <button class="q-btn max" id="tj-lm" ${canBuy < 1 ? "disabled" : ""}>پر کن</button>
+            <div class="prod-card">
+              <div class="prod-frame">
+                <span class="prod-badge-tr hot">❤️ +۱۰</span>
+                ${get3DProductSVG("item", 10)}
+                <span class="prod-badge-br">هدیه خانه</span>
+                <button class="prod-plus-btn" id="tj-gift" ${State.cash < giftP ? "disabled" : ""}>+</button>
+              </div>
+              <div class="prod-title">جعبه آجیل برای خونه</div>
+              <div class="prod-price-row"><span class="prod-price">${Eco.fmtShort(giftP)}</span></div>
+              <div class="prod-desc-mini">خوشحالی مریم و سارا · رابطه خانه +۱۰</div>
             </div>
           </div>
         </div>
-        <div class="pop-grid">
-          <button class="opt-btn" id="tj-gift">🎁 جعبه آجیل برای خونه (${Eco.fmt(Math.round(320 * State.inflation))} · ❤️ +۱۰)</button>
+        <div class="shop-footer">
           <button class="opt-btn primary" id="tj-close">بستن</button>
         </div>`;
       const buyN = n => {
@@ -7347,6 +7757,186 @@ function nearMolaviSec() {
 }
 
 
+
+/* ── v21 Procedural 3D-Look Product Icon Generator (Crisp Isometric/Shaded SVGs in Card Frame) ── */
+function make3DCigPackSVG(mainHex, darkHex, stripeHex, labelTxt) {
+  return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="45" cy="77" rx="26" ry="6" fill="rgba(16,22,36,0.22)"/>
+    <!-- 3D Right Side Depth -->
+    <polygon points="60,18 71,24 71,69 60,75" fill="${darkHex}"/>
+    <!-- 3D Top Flip-Top Lid -->
+    <polygon points="24,18 35,12 71,24 60,29" fill="#f7f4ec" stroke="${darkHex}" stroke-width="0.6"/>
+    <!-- 3D Front Box Face -->
+    <polygon points="24,18 60,18 60,75 24,75" rx="3" fill="${mainHex}"/>
+    <rect x="24" y="18" width="36" height="15" fill="${stripeHex}"/>
+    <line x1="24" y1="33" x2="60" y2="33" stroke="rgba(255,255,255,0.65)" stroke-width="1.6"/>
+    <!-- Subtle glossy specular highlight -->
+    <polygon points="25,19 33,19 33,74 25,74" fill="rgba(255,255,255,0.16)"/>
+    <!-- Brand Emblem Circle -->
+    <circle cx="42" cy="49" r="9" fill="rgba(255,255,255,0.92)"/>
+    <circle cx="42" cy="49" r="6.5" fill="${mainHex}"/>
+    <text x="42" y="52" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fff" font-family="Vazirmatn,sans-serif">${labelTxt}</text>
+    <!-- Mini sticking-out cigarette -->
+    <rect x="47" y="9" width="5.5" height="12" rx="2" fill="#f4b158" transform="rotate(10 49 15)"/>
+    <rect x="47" y="14" width="5.5" height="7" fill="#fffdf8" transform="rotate(10 49 15)"/>
+  </svg>`;
+}
+
+function get3DProductSVG(kind, key) {
+  if (kind === "item") {
+    switch (key) {
+      case 0: // کبریت توکلی - 3D Matchbox + protruding matchstick
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="76" rx="28" ry="6" fill="rgba(16,22,36,0.20)"/>
+          <!-- Inner wooden tray sliding out -->
+          <polygon points="52,22 72,27 72,56 52,62" fill="#d9a55b" stroke="#9e6d2c" stroke-width="1"/>
+          <!-- Matchstick protruding -->
+          <line x1="58" y1="36" x2="77" y2="23" stroke="#e9c88c" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="77" cy="23" rx="4.2" ry="3.2" fill="#c92a2a" transform="rotate(-32 77 23)"/>
+          <!-- Outer 3D box sleeve -->
+          <polygon points="16,32 52,22 52,62 16,70" fill="#c84b31"/>
+          <polygon points="16,32 28,20 62,13 52,22" fill="#e86a48"/>
+          <!-- Label art -->
+          <polygon points="21,36 47,29 47,57 21,64" fill="#fff4d6"/>
+          <circle cx="34" cy="46" r="7.5" fill="#e0531f"/>
+          <path d="M34 39 C37 44 38 47 34 52 C30 47 31 44 34 39 Z" fill="#ffd166"/>
+          <!-- Striker dots -->
+          <polygon points="16,70 52,62 56,66 20,74" fill="#4a281d"/>
+        </svg>`;
+      case 1: return make3DCigPackSVG("#a81c24", "#6e0f15", "#f5efe0", "ب");
+      case 2: return make3DCigPackSVG("#c2252f", "#7a1219", "#d49a3a", "ب+");
+      case 3: return make3DCigPackSVG("#2a4d8f", "#182f5c", "#e6b44c", "C");
+      case 4: // پیپر و فیلتر - 3D Rolling Paper booklet + cotton filters
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="76" rx="28" ry="6" fill="rgba(16,22,36,0.20)"/>
+          <!-- 3D Paper Booklet -->
+          <polygon points="14,34 62,22 72,30 24,42" fill="#f0c05a"/>
+          <polygon points="14,34 24,42 24,62 14,54" fill="#9c6a1c"/>
+          <polygon points="24,42 72,30 72,50 24,62" fill="#d49a3a"/>
+          <!-- White rolling paper leaf sticking out -->
+          <polygon points="32,26 56,20 60,11 36,17" fill="#ffffff" stroke="#d8cfc0" stroke-width="0.9"/>
+          <!-- Cotton filter cylinders in front -->
+          <g transform="translate(24,54)">
+            <rect x="0" y="6" width="11" height="14" rx="4" fill="#fffdf8" stroke="#cfc6b5"/>
+            <ellipse cx="5.5" cy="6" rx="5.5" ry="2.4" fill="#f2ead9"/>
+            <rect x="13" y="4" width="11" height="14" rx="4" fill="#fffdf8" stroke="#cfc6b5"/>
+            <ellipse cx="18.5" cy="4" rx="5.5" ry="2.4" fill="#f2ead9"/>
+          </g>
+        </svg>`;
+      case 5: // سیب‌زمینی و تخم‌مرغ - 3D Steaming Bowl of Potatoes & Eggs
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="76" rx="28" ry="6" fill="rgba(16,22,36,0.22)"/>
+          <!-- Steam curls -->
+          <path d="M33 24 Q30 16 35 11" fill="none" stroke="#9aa8c2" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          <path d="M46 21 Q43 13 48 8" fill="none" stroke="#9aa8c2" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          <path d="M57 25 Q54 17 59 12" fill="none" stroke="#9aa8c2" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          <!-- Golden 3D Potatoes -->
+          <ellipse cx="32" cy="46" rx="15" ry="11" fill="#c79144" transform="rotate(-14 32 46)"/>
+          <ellipse cx="29" cy="43" rx="6" ry="3.5" fill="#e5b970" opacity="0.65" transform="rotate(-14 29 43)"/>
+          <ellipse cx="53" cy="47" rx="14" ry="10.5" fill="#b87e34" transform="rotate(12 53 47)"/>
+          <!-- Boiled Eggs -->
+          <ellipse cx="44" cy="39" rx="9.5" ry="12" fill="#fbf8f0" stroke="#dfd6c5" stroke-width="1"/>
+          <ellipse cx="41" cy="35" rx="3.5" ry="5" fill="#ffffff"/>
+          <!-- Ceramic 3D Bowl -->
+          <path d="M16 49 Q19 73 44 73 Q69 73 72 49 Z" fill="#4f7c3c"/>
+          <path d="M16 49 Q44 58 72 49 Q44 43 16 49 Z" fill="#6b9e52"/>
+        </svg>`;
+      case 6: return make3DCigPackSVG("#495867", "#2b3640", "#dce4ed", "K");
+      case 7: return make3DCigPackSVG("#1f4e8c", "#11305c", "#d9363e", "W");
+      case 8: return make3DCigPackSVG("#c83228", "#7d1912", "#f6f2e8", "M");
+      case 9: // جنس زیرزمینی - 3D Mysterious Purple-Black Briefcase / Box
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="76" rx="28" ry="6" fill="rgba(16,22,36,0.26)"/>
+          <path d="M35 28 V21 Q44 16 53 21 V28" fill="none" stroke="#2d2042" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="15,31 58,25 73,34 30,41" fill="#7c44b8"/>
+          <polygon points="15,31 30,41 30,68 15,58" fill="#3a1b5c"/>
+          <polygon points="30,41 73,34 73,61 30,68" fill="#5a2a82"/>
+          <rect x="47" y="45" width="9" height="7" rx="1.5" fill="#ffd166"/>
+          <circle cx="51.5" cy="48.5" r="1.8" fill="#2d1545"/>
+        </svg>`;
+      case 10: // لواشک و آجیل تجریش - 3D Berry Roll + Pistachio/Nut Box
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="76" rx="27" ry="6" fill="rgba(16,22,36,0.22)"/>
+          <!-- 3D Lavashak Roll -->
+          <rect x="16" y="34" width="38" height="22" rx="10" fill="#a62c4b" transform="rotate(-18 35 45)"/>
+          <ellipse cx="52" cy="39" rx="6" ry="10.5" fill="#d94b6b" stroke="#6b142a" stroke-width="1.2" transform="rotate(-18 52 39)"/>
+          <ellipse cx="52" cy="39" rx="3" ry="5.5" fill="#7a1830" transform="rotate(-18 52 39)"/>
+          <!-- Wooden Nut Cup -->
+          <path d="M40 54 L68 54 L64 72 L44 72 Z" fill="#c78a3b"/>
+          <circle cx="48" cy="52" r="5" fill="#6ca847"/><circle cx="56" cy="50" r="5.5" fill="#e0b56c"/><circle cx="62" cy="53" r="4.5" fill="#8f5b28"/>
+        </svg>`;
+    }
+  }
+  if (kind === "up") {
+    switch (key) {
+      case "tea": // سماور برنجی سه‌بعدی
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="78" rx="22" ry="5" fill="rgba(16,22,36,0.24)"/>
+          <rect x="30" y="68" width="28" height="8" rx="3" fill="#a86d1c"/>
+          <path d="M36 68 L39 58 L49 58 L52 68 Z" fill="#c98827"/>
+          <ellipse cx="44" cy="43" rx="19" ry="20" fill="#e8b34a"/>
+          <ellipse cx="38" cy="39" rx="7" ry="13" fill="#ffe08a" opacity="0.65"/>
+          <path d="M25 38 Q16 38 18 46 Q20 52 27 49" fill="none" stroke="#9e6216" stroke-width="3.2"/>
+          <path d="M63 38 Q72 38 70 46 Q68 52 61 49" fill="none" stroke="#9e6216" stroke-width="3.2"/>
+          <rect x="39" y="14" width="10" height="12" rx="2" fill="#d4962c"/>
+          <ellipse cx="44" cy="24" rx="14" ry="4" fill="#c28020"/>
+          <rect x="42" y="48" width="4" height="10" rx="1.5" fill="#8f5511"/>
+        </svg>`;
+      case "coat": // کت مرتب سه‌بعدی
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="78" rx="24" ry="5" fill="rgba(16,22,36,0.22)"/>
+          <path d="M28 20 L14 34 L22 46 L27 40 L27 72 L61 72 L61 40 L66 46 L74 34 L60 20 L51 16 L44 29 L37 16 Z" fill="#2d4c73"/>
+          <polygon points="37,16 44,29 51,16" fill="#f5efe3"/>
+          <line x1="44" y1="29" x2="44" y2="72" stroke="#1b314d" stroke-width="2"/>
+          <circle cx="48" cy="44" r="2.2" fill="#f0b854"/><circle cx="48" cy="54" r="2.2" fill="#f0b854"/>
+        </svg>`;
+      case "case": // ویترین شیشه‌ای سه‌بعدی
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="77" rx="30" ry="6" fill="rgba(16,22,36,0.22)"/>
+          <polygon points="16,28 54,18 72,26 34,36" fill="#bfe9ff" stroke="#5aa5cc" stroke-width="1.5"/>
+          <polygon points="16,28 34,36 34,70 16,62" fill="#9e6d36"/>
+          <polygon points="34,36 72,26 72,60 34,70" fill="rgba(155,220,255,0.48)" stroke="#7a5122" stroke-width="2"/>
+          <line x1="34" y1="53" x2="72" y2="43" stroke="#9e6d36" stroke-width="2.5"/>
+          <rect x="42" y="40" width="8" height="10" rx="1" fill="#c83228"/><rect x="54" y="37" width="8" height="10" rx="1" fill="#2a4d8f"/>
+        </svg>`;
+      case "parrot": // طوطی سخنگو سه‌بعدی
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="77" rx="22" ry="5" fill="rgba(16,22,36,0.20)"/>
+          <rect x="22" y="64" width="44" height="5" rx="2.5" fill="#9e6934"/>
+          <path d="M40 64 Q30 74 26 78 L34 78 Q42 70 46 64 Z" fill="#1b7a46"/>
+          <ellipse cx="45" cy="46" rx="15" ry="20" fill="#2ec46b"/>
+          <path d="M35 38 Q48 34 56 54 Q42 58 35 38 Z" fill="#18964e"/>
+          <circle cx="48" cy="24" r="12" fill="#32d976"/>
+          <circle cx="52" cy="22" r="3.2" fill="#fff"/><circle cx="53" cy="22" r="1.7" fill="#111"/>
+          <path d="M58 23 Q69 24 64 33 Q59 29 57 29 Z" fill="#f5a623"/>
+        </svg>`;
+      case "suit": // کت‌وشلوار تجریش سه‌بعدی
+        return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="78" rx="24" ry="5" fill="rgba(16,22,36,0.24)"/>
+          <path d="M27 22 L15 35 L23 45 L28 40 L28 73 L60 73 L60 40 L65 45 L73 35 L61 22 L51 17 L44 33 L37 17 Z" fill="#1a2236"/>
+          <polygon points="37,17 44,33 51,17" fill="#ffffff"/>
+          <polygon points="42,20 46,20 47,36 44,41 41,36" fill="#d49a3a"/>
+          <rect x="49" y="39" width="7" height="2.5" rx="1" fill="#ffd166"/>
+        </svg>`;
+    }
+  }
+  if (kind === "home") {
+    const mapHome = {
+      mirror: `<rect x="26" y="14" width="36" height="58" rx="18" fill="#c9933b"/><rect x="30" y="18" width="28" height="50" rx="14" fill="#cfefff"/><line x1="34" y1="30" x2="50" y2="20" stroke="#fff" stroke-width="3" opacity="0.8"/>`,
+      rug: `<polygon points="14,32 54,18 74,56 34,70" fill="#a81c2c"/><polygon points="21,35 52,24 67,53 36,64" fill="none" stroke="#f0b854" stroke-width="2.5"/><polygon points="38,44 46,38 50,48 42,54" fill="#f0b854"/>`,
+      samovar: `<ellipse cx="44" cy="46" rx="18" ry="19" fill="#e5b146"/><ellipse cx="38" cy="42" rx="6" ry="11" fill="#ffe294" opacity="0.7"/><rect x="32" y="65" width="24" height="8" rx="3" fill="#a66c1a"/><rect x="39" y="18" width="10" height="10" rx="2" fill="#cc8d24"/>`,
+      heater: `<rect x="20" y="24" width="48" height="44" rx="9" fill="#3a455e"/><rect x="26" y="31" width="36" height="10" rx="4" fill="#ff6b2b"/><rect x="26" y="46" width="36" height="10" rx="4" fill="#ff8f3a"/>`,
+      stove: `<polygon points="18,30 58,20 72,28 32,38" fill="#dce3ef"/><polygon points="18,30 32,38 32,70 18,62" fill="#a4b0c7"/><polygon points="32,38 72,28 72,60 32,70" fill="#eef3fa"/><rect x="38" y="43" width="28" height="18" rx="3" fill="#232c40"/>`,
+      closet: `<polygon points="20,18 56,12 68,18 32,24" fill="#b87c42"/><polygon points="20,18 32,24 32,72 20,66" fill="#7a4c22"/><polygon points="32,24 68,18 68,66 32,72" fill="#9c6430"/><line x1="50" y1="21" x2="50" y2="69" stroke="#5e3816" stroke-width="2"/>`,
+      tv: `<rect x="14" y="20" width="60" height="38" rx="6" fill="#182032"/><rect x="18" y="24" width="52" height="30" rx="3" fill="#3b82c4"/><rect x="36" y="58" width="16" height="7" fill="#2a354d"/><rect x="26" y="65" width="36" height="4" rx="2" fill="#3a4866"/>`,
+      bed: `<polygon points="14,42 52,28 74,40 36,54" fill="#d94f6c"/><polygon points="14,42 36,54 36,68 14,56" fill="#8f5a2b"/><polygon points="36,54 74,40 74,54 36,68" fill="#b3723b"/><ellipse cx="47" cy="36" rx="10" ry="5" fill="#fffdf8"/>`,
+      fridge: `<polygon points="24,14 54,10 66,16 36,20" fill="#f0f4fa"/><polygon points="24,14 36,20 36,74 24,68" fill="#bcc7d9"/><polygon points="36,20 66,16 66,70 36,74" fill="#e6edf7"/><line x1="36" y1="42" x2="66" y2="38" stroke="#9aa8c0" stroke-width="2"/>`
+    };
+    return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg"><ellipse cx="44" cy="77" rx="26" ry="5" fill="rgba(16,22,36,0.20)"/>${mapHome[key] || ""}</svg>`;
+  }
+  return "";
+}
+
 function molaviTabsHTML(activeSec) {
   return `<div class="mol-tabs">${MOLAVI_SECS.map((m, idx) => {
     const shortName = m.name.split(" ")[0];
@@ -7367,7 +7957,7 @@ function openMolaviShop(specificSec = null) {
 
   UI.showCustomSheet(box => {
     box.className = "solid-shop";
-    let itemsHtml = "";
+    let cardsHtml = "";
     sec.items.forEach(id => {
       const it = State.items[id];
       const locked = State.sales < it.need;
@@ -7376,42 +7966,49 @@ function openMolaviShop(specificSec = null) {
       const discMult = (State.molaviDiscUntil > totalTime) ? 0.85 : 1;
       const effBuy = Math.max(1, Math.round(it.buy * discMult));
       const profit = it.sell - effBuy;
+      const pct = Math.max(1, Math.round((profit / effBuy) * 100));
       const canAfford = Math.floor(State.cash / effBuy);
       const maxBuy = Math.min(room, canAfford);
-      itemsHtml += `
-        <div class="shop-row${locked ? " locked" : ""}">
-          <div class="pack-ico" style="background:${it.col}">${it.icon}</div>
-          <div class="shop-info">
-            <div class="shop-name">${it.name} ${locked ? `<span class="pop-badge">🔒 ${toFa(it.need)} فروش</span>` : `<span class="pop-badge">${toFa(qty)}/${toFa(cap)}</span>`}</div>
-            <div class="shop-meta">
-              <span>خرید: ${Eco.fmtShort(effBuy)}${discMult < 1 ? " 🚕" : ""}</span>
-              <span>فروش: ${Eco.fmtShort(it.sell)}</span>
-              <span class="profit-tag">+${Eco.fmtShort(profit)}</span>
-              ${locked ? "" : (canAfford > 0 ? `<span class="afford-tag">پولت می‌رسه: ${toFa(canAfford)} تا</span>` : `<span class="afford-tag low">پولت نمی‌رسه</span>`)}
-            </div>
+      const isHot = (id === State.hotItemIdx);
+      cardsHtml += `
+        <div class="prod-card${locked ? " locked" : ""}">
+          <div class="prod-frame">
+            ${locked
+              ? `<span class="prod-badge-tr lock">🔒 ${toFa(it.need)} فروش</span>`
+              : `<span class="prod-badge-tr${isHot ? " hot" : ""}">${isHot ? "🔥 " : "+"}${toFa(pct)}٪</span>`}
+            ${get3DProductSVG("item", id)}
+            ${locked ? "" : `<span class="prod-badge-br${qty <= 4 ? " low" : ""}">${qty === 0 ? "ناموجود" : `${toFa(qty)}/${toFa(cap)}`}</span>`}
+            ${locked ? "" : `<button class="prod-plus-btn" data-b="${id}:1" ${maxBuy < 1 ? "disabled" : ""} title="خرید ۱ عدد">+</button>`}
           </div>
-          <div class="qty-btns">
-            ${locked ? "" : `
-              <button class="q-btn" data-b="${id}:1" ${maxBuy < 1 ? "disabled" : ""}>+1</button>
-              <button class="q-btn" data-b="${id}:5" ${maxBuy < 5 ? "disabled" : ""}>+5</button>
-              <button class="q-btn max" data-b="${id}:max" ${maxBuy < 1 ? "disabled" : ""}>MAX${maxBuy > 0 ? ` (${maxBuy})` : ""}</button>
-            `}
+          <div class="prod-title" title="${it.name}">${it.name}</div>
+          <div class="prod-price-row">
+            <span class="prod-price">${Eco.fmtShort(effBuy)}</span>
+            ${discMult < 1 ? `<span class="prod-old-price">${Eco.fmtShort(it.buy)}</span>` : ""}
           </div>
+          <div class="prod-sell-line"><span>فروش: ${Eco.fmtShort(it.sell)}</span><b>+${Eco.fmtShort(profit)}</b></div>
+          ${locked ? "" : `
+            <div class="prod-bulk">
+              <button class="prod-mini-btn" data-b="${id}:5" ${maxBuy < 5 ? "disabled" : ""}>+۵</button>
+              <button class="prod-mini-btn gold" data-b="${id}:max" ${maxBuy < 1 ? "disabled" : ""}>حداکثر${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
+            </div>`}
         </div>`;
     });
 
-    let upsHtml = "";
     sec.ups.forEach(uKey => {
       const u = UPGRADES.find(x => x.key === uKey);
       if (u && !State.up[u.key]) {
         const upP = infl(u.price);
-        upsHtml += `
-          <div class="shop-row">
-            <div class="shop-info">
-              <div class="shop-name">${u.name}</div>
-              <div class="shop-meta">${u.desc}</div>
+        cardsHtml += `
+          <div class="prod-card">
+            <div class="prod-frame">
+              <span class="prod-badge-tr hot">⭐ ارتقا</span>
+              ${get3DProductSVG("up", u.key)}
+              <span class="prod-badge-br">دائمی</span>
+              <button class="prod-plus-btn" data-up="${u.key}" ${State.cash < upP ? "disabled" : ""} title="خرید ارتقا">+</button>
             </div>
-            <button class="q-btn max" data-up="${u.key}" ${State.cash < upP ? "disabled" : ""}>${Eco.fmtShort(upP)}</button>
+            <div class="prod-title" title="${u.name}">${u.name.replace(/^\S+\s/, "")}</div>
+            <div class="prod-price-row"><span class="prod-price">${Eco.fmtShort(upP)}</span></div>
+            <div class="prod-desc-mini">${u.desc}</div>
           </div>`;
       }
     });
@@ -7424,22 +8021,32 @@ function openMolaviShop(specificSec = null) {
       State.asgharTipCount = (State.asgharTipCount || 0) + 1;
       asgharShortTip = `<div class="ph-tip">🚬 <b>اصغر آقا:</b> «سکه داری بفروش، پول پلیس جور شه با این زانوهات هی جمع نکنی!»</div>`;
     }
+    const emptyShopMsg = !cardsHtml ? `<div class="ph-tip">✨ همه‌ی اجناس این غرفه رو قبلاً خریدی اسمال آقا!</div>` : "";
     box.innerHTML = `
-      <div class="pop-hdr">
-        <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "عمده‌فروشی اسمال آقا 🏢" : sec.name}</h3>
-        <span class="pop-badge">${Eco.fmtShort(State.cash)} · Cap ${cap}</span>
+      <div class="shop-chrome">
+        <div class="pop-hdr">
+          <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "عمده‌فروشی اسمال آقا 🏢" : sec.name}</h3>
+          <span class="pop-badge">${Eco.fmtShort(State.cash)} · ظرف ${toFa(cap)}</span>
+        </div>
+        ${molaviTabsHTML(sec)}
       </div>
-      ${molaviTabsHTML(sec)}
-      ${asgharShortTip}
-      ${isTobacco && State.asgharOwned ? `<div class="ph-tip">🏢 <b>مالک این مغازه‌ای!</b> قیمت خرید همه‌ی سیگارها نصف شده، سیگارهای بازت اتومات شارژ می‌شن و سود عمده‌فروشی مستقیم به حسابت میاد!</div>` : ""}
-      ${isTobacco && !State.asgharOwned ? `<div class="ph-card"><div class="ph-card-top"><span class="ph-card-title">🏢 خرید مغازه‌ی دخانیات اصغر آقا</span><span class="pop-badge">${Eco.fmtShort(asgharCost)}</span></div><div class="ph-card-sub">بعد از خرید: قیمت خرید همه‌ی سیگارها <b>نصف</b> می‌شه + سیگارهات <b>اتومات شارژ</b> می‌شن + درآمد عمده‌فروشی!</div><button class="opt-btn primary" id="mol-buy-asghar" ${State.cash < asgharCost ? "disabled" : ""}>🏢 خرید مغازه اصغر آقا (${Eco.fmt(asgharCost)})</button></div>` : ""}
-      ${isTobacco ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-quick">⚡ شارژ سریع سیگارهای باز (+10 هر کدام)</button></div>` : ""}
-      <div class="shop-list">${itemsHtml}${upsHtml}</div>
-      ${isTobacco && State.coins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-coin">🪙 فروش ۱ سکه (+${Eco.fmtShort(coinP)})</button>${State.coins > 1 ? `<button class="ph-chip-btn green" id="mol-coin-all">🪙 فروش همه (${toFa(State.coins)} سکه = +${Eco.fmtShort(coinP * State.coins)})</button>` : ""}</div>` : ""}
-      ${isTobacco && State.injasCoins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn" id="mol-injas-coin" style="background:linear-gradient(135deg,#a60028,#6b0019);border-color:#ff4d6d;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px"><img src="${INJAS_LOGO_URI}" style="width:16px;height:16px" alt=""> فروش سکه اینجاس ۲× (+${Eco.fmtShort(coinP * 2)})</button></div>` : ""}
-      <button class="opt-btn" id="mol-close">بستن مغازه</button>`;
+      <div class="shop-scroll">
+        ${asgharShortTip}
+        ${isTobacco && State.asgharOwned ? `<div class="ph-tip">🏢 <b>مالک این مغازه‌ای!</b> قیمت خرید همه‌ی سیگارها نصف شده، سیگارهای بازت اتومات شارژ می‌شن و سود عمده‌فروشی مستقیم به حسابت میاد!</div>` : ""}
+        ${isTobacco && !State.asgharOwned ? `<div class="ph-card"><div class="ph-card-top"><span class="ph-card-title">🏢 خرید مغازه‌ی دخانیات اصغر آقا</span><span class="pop-badge">${Eco.fmtShort(asgharCost)}</span></div><div class="ph-card-sub">بعد از خرید: قیمت خرید همه‌ی سیگارها <b>نصف</b> می‌شه + شارژ اتومات + درآمد عمده‌فروشی!</div><button class="opt-btn primary" id="mol-buy-asghar" ${State.cash < asgharCost ? "disabled" : ""}>🏢 خرید مغازه (${Eco.fmtShort(asgharCost)})</button></div>` : ""}
+        ${isTobacco ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-quick">⚡ شارژ سریع سیگارهای باز (+۱۰ هر کدام)</button></div>` : ""}
+        ${cardsHtml ? `<div class="prod-grid">${cardsHtml}</div>` : emptyShopMsg}
+        ${isTobacco && State.coins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-coin">🪙 فروش ۱ سکه (+${Eco.fmtShort(coinP)})</button>${State.coins > 1 ? `<button class="ph-chip-btn green" id="mol-coin-all">🪙 فروش همه (${toFa(State.coins)} سکه = +${Eco.fmtShort(coinP * State.coins)})</button>` : ""}</div>` : ""}
+        ${isTobacco && State.injasCoins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn" id="mol-injas-coin" style="background:linear-gradient(135deg,#a60028,#6b0019);border-color:#ff4d6d;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px"><img src="${INJAS_LOGO_URI}" style="width:16px;height:16px" alt=""> فروش سکه اینجاس ۲× (+${Eco.fmtShort(coinP * 2)})</button></div>` : ""}
+      </div>
+      <div class="shop-footer">
+        <button class="opt-btn" id="mol-close">بستن مغازه</button>
+      </div>`;
 
     bindMolaviTabs(box);
+    const activeTab = box.querySelector(".mol-tab.active");
+    if (activeTab && activeTab.scrollIntoView) { try { activeTab.scrollIntoView({ inline: "center", block: "nearest" }); } catch {} }
+
     box.querySelectorAll("[data-b]").forEach(btn => {
       btn.onclick = () => {
         const [idStr, amt] = btn.dataset.b.split(":");
@@ -7448,20 +8055,20 @@ function openMolaviShop(specificSec = null) {
         const unitP = Math.max(1, Math.round(it.buy * ((State.molaviDiscUntil > totalTime) ? 0.85 : 1)));
         const q = amt === "max" ? Math.min(room, Math.floor(State.cash / unitP)) : Math.min(room, +amt);
         if (q > 0 && Eco.pay(unitP * q)) {
-          it.qty += q; AudioFX.click();
+          it.qty += q; AudioFX.click(); Haptic.tap();
           if (it.hot) hotContraband = true;
-          openMolaviShop();
+          openMolaviShop(sec);
         }
       };
     });
     box.querySelectorAll("[data-up]").forEach(btn => {
       btn.onclick = () => {
         const u = UPGRADES.find(x => x.key === btn.dataset.up);
-        if (u && Eco.pay(infl(u.price))) { State.up[u.key] = true; applyUpgradeVisual(u.key); AudioFX.chime(); UI.toast("✨ " + u.name + " اضافه شد!"); openMolaviShop(); }
+        if (u && Eco.pay(infl(u.price))) { State.up[u.key] = true; applyUpgradeVisual(u.key); AudioFX.chime(); UI.toast("✨ " + u.name + " اضافه شد!"); openMolaviShop(sec); }
       };
     });
     const asgBtn = box.querySelector("#mol-buy-asghar");
-    if (asgBtn) asgBtn.onclick = () => { buyAsgharShop(); openMolaviShop(); };
+    if (asgBtn) asgBtn.onclick = () => { buyAsgharShop(); openMolaviShop(sec); };
     const qBtn = box.querySelector("#mol-quick");
     if (qBtn) qBtn.onclick = () => {
       let bought = 0;
@@ -7471,7 +8078,7 @@ function openMolaviShop(specificSec = null) {
         const need = Math.min(10, Math.max(0, cap - Math.floor(it.qty)));
         if (need > 0 && Eco.pay(it.buy * need, true)) { it.qty += need; bought += need; }
       });
-      if (bought > 0) { AudioFX.chime(); UI.toast(`⚡ ${bought} بسته سیگار سریع خریدی!`); openMolaviShop(); }
+      if (bought > 0) { AudioFX.chime(); UI.toast(`⚡ ${toFa(bought)} بسته سیگار سریع خریدی!`); openMolaviShop(sec); }
       else UI.toast("یا پول کافی نیست یا قفسه پره!");
     };
     const sellCoins = (count) => {
@@ -7479,7 +8086,7 @@ function openMolaviShop(specificSec = null) {
         const n = Math.min(count, State.coins); if (n <= 0) return;
         State.coins -= n; Eco.addCash(coinP * n); AudioFX.chime();
         UI.toast(`🪙 ${toFa(n)} سکه فروختی! (+${Eco.fmt(coinP * n)})`);
-        openMolaviShop();
+        openMolaviShop(sec);
       };
       if (State.day < 18) {
         const earlyPoliceHint = !State.conquered[0]
@@ -7490,7 +8097,7 @@ function openMolaviShop(specificSec = null) {
           badge: "روز " + State.day + " / 30",
           text: `ارزش امروز هر سکه ${Eco.fmt(coinP)} هست؛ ولی هر روز با تورم دلار خیلی گرون‌تر می‌شه (تا روز ۲۵–۳۰ حدود ۲۰۰ میلیون)!${earlyPoliceHint}`,
           opts: [
-            { label: "🪙 نگه می‌دارم گرون‌تر شه!", primary: true, fn: () => openMolaviShop() },
+            { label: "🪙 نگه می‌دارم گرون‌تر شه!", primary: true, fn: () => openMolaviShop(sec) },
             { label: `💵 نقد کن (+${Eco.fmtShort(coinP * count)})`, danger: true, fn: doSell }
           ]
         });
@@ -7508,11 +8115,11 @@ function openMolaviShop(specificSec = null) {
         title: "فروش سکه ویژه اینجاس (۲×)", logo: INJAS_LOGO_URI,
         text: `ارزش امروز سکه اینجاس ۲ برابر سکه معمولیه (${Eco.fmt(val)})! می‌خوای الان نقدش کنی یا نگه داری گرون‌تر شه؟`,
         opts: [
-          { label: "نگه می‌دارم گرون‌تر شه", primary: true, fn: () => openMolaviShop() },
+          { label: "نگه می‌دارم گرون‌تر شه", primary: true, fn: () => openMolaviShop(sec) },
           { label: `💵 نقد کن (+${Eco.fmtShort(val)})`, danger: true, fn: () => {
             State.injasCoins--; Eco.addCash(val); AudioFX.chime();
             UI.toast(`سکه اینجاس رو به ۲ برابر قیمت فروختی! (+${Eco.fmtShort(val)})`);
-            Save.write(); openMolaviShop();
+            Save.write(); openMolaviShop(sec);
           }}
         ]
       });
@@ -7527,32 +8134,42 @@ function openHomeShop() {
     box.className = "solid-shop";
     const items = HOME_ITEMS.filter(h => !State.home[h[0]]);
     const gcP = currentGoldCartCost();
-    const rowsHtml = items.map(([k, name, price, desc]) => {
+    const cardsHtml = items.map(([k, name, price, desc]) => {
       const pNow = infl(price);
       return `
-        <div class="shop-row">
-          <div class="pack-ico" style="background:#1d4e89">🏠</div>
-          <div class="shop-info">
-            <div class="shop-name">${name}</div>
-            <div class="shop-meta"><span>${desc}</span></div>
+        <div class="prod-card">
+          <div class="prod-frame">
+            <span class="prod-badge-tr hot">❤️ خانه</span>
+            ${get3DProductSVG("home", k)}
+            <button class="prod-plus-btn" data-home="${k}" ${State.cash < pNow ? "disabled" : ""} title="خرید">+</button>
           </div>
-          <button class="q-btn max" data-home="${k}" ${State.cash < pNow ? "disabled" : ""}>${Eco.fmtShort(pNow)}</button>
+          <div class="prod-title" title="${name}">${name.replace(/^\S+\s/, "")}</div>
+          <div class="prod-price-row"><span class="prod-price">${Eco.fmtShort(pNow)}</span></div>
+          <div class="prod-desc-mini">${desc}</div>
         </div>`;
-    }).join("") || `<div class="ph-tip">✨ همه‌ی لوازم خانه رو خریدی اسمال آقا!</div>`;
+    }).join("");
     box.innerHTML = `
-      <div class="pop-hdr">
-        <h3 class="pop-title">🏠 لوازم خانه و گاری</h3>
-        <span class="pop-badge">${Eco.fmtShort(State.cash)}</span>
+      <div class="shop-chrome">
+        <div class="pop-hdr">
+          <h3 class="pop-title">🏠 لوازم خانه و گاری</h3>
+          <span class="pop-badge">${Eco.fmtShort(State.cash)}</span>
+        </div>
+        ${molaviTabsHTML(homeSec)}
       </div>
-      ${molaviTabsHTML(homeSec)}
-      ${!State.cartGold ? `
-        <div class="ph-card">
-          <div class="ph-card-top"><span class="ph-card-title">🛺 گاری طلایی (+40% سود + صف شلوغ‌تر)</span><span class="pop-badge">${Eco.fmtShort(gcP)}</span></div>
-          <button class="opt-btn primary" id="buy-gold-cart" ${State.cash < gcP ? "disabled" : ""}>🛺 خرید گاری طلایی (${Eco.fmt(gcP)})</button>
-        </div>` : ""}
-      <div class="shop-list">${rowsHtml}</div>
-      <button class="opt-btn" id="hs-close">بستن مغازه</button>`;
+      <div class="shop-scroll">
+        ${!State.cartGold ? `
+          <div class="ph-card">
+            <div class="ph-card-top"><span class="ph-card-title">🛺 گاری طلایی (+40% سود + صف شلوغ‌تر)</span><span class="pop-badge">${Eco.fmtShort(gcP)}</span></div>
+            <button class="opt-btn primary" id="buy-gold-cart" ${State.cash < gcP ? "disabled" : ""}>🛺 خرید گاری طلایی (${Eco.fmtShort(gcP)})</button>
+          </div>` : ""}
+        ${cardsHtml ? `<div class="prod-grid">${cardsHtml}</div>` : `<div class="ph-tip">✨ همه‌ی لوازم خانه رو خریدی اسمال آقا!</div>`}
+      </div>
+      <div class="shop-footer">
+        <button class="opt-btn" id="hs-close">بستن مغازه</button>
+      </div>`;
     bindMolaviTabs(box);
+    const activeTab = box.querySelector(".mol-tab.active");
+    if (activeTab && activeTab.scrollIntoView) { try { activeTab.scrollIntoView({ inline: "center", block: "nearest" }); } catch {} }
     box.querySelectorAll("[data-home]").forEach(btn => {
       btn.onclick = () => {
         const it = HOME_ITEMS.find(x => x[0] === btn.dataset.home);
@@ -8742,19 +9359,18 @@ const UI = {
     this._advanceDialogue = null;
   },
   _splitDialoguePages(text) {
-    const rawLines = String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const clean = String(text || "").trim();
+    // Minimalist pacing: keep almost all dialogues in ONE single crisp page (no endless 'Next' clicking!)
+    if (!clean || clean.length <= 270) return [clean];
+    const rawLines = clean.split(/\n+/).map(s => s.trim()).filter(Boolean);
     const chunks = [];
+    let buf = "";
     rawLines.forEach(ln => {
-      if (ln.length <= 135) { chunks.push(ln); return; }
-      const parts = ln.split(/(?<=[.!؟!])\s+/).filter(Boolean);
-      let buf = "";
-      parts.forEach(pt => {
-        if ((buf + " " + pt).trim().length > 135 && buf) { chunks.push(buf.trim()); buf = pt; }
-        else buf = (buf ? buf + " " : "") + pt;
-      });
-      if (buf.trim()) chunks.push(buf.trim());
+      if ((buf + "\n" + ln).trim().length > 250 && buf) { chunks.push(buf.trim()); buf = ln; }
+      else buf = buf ? (buf + "\n" + ln) : ln;
     });
-    return chunks.length ? chunks : [""];
+    if (buf.trim()) chunks.push(buf.trim());
+    return chunks.length ? chunks : [clean];
   },
   showPop({ title, badge = "", badgeDanger = false, snitchAlert = "", text = "", pages = null, metaStrip = "", logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
@@ -8798,87 +9414,74 @@ const UI = {
     });
 
     const pageList = Array.isArray(pages) && pages.length ? pages : (text ? this._splitDialoguePages(text) : []);
-    const usePagedType = !instant && pageList.length > 0 && (pageList.length > 1 || pageList[0].length > 36);
+    const hasMulti = !instant && pageList.length > 1;
+    const hasSingleType = !instant && pageList.length === 1 && pageList[0].length > 24;
 
-    if (usePagedType) {
-      // Top Pager Bar sits ABOVE dialogue text -> physically separated from bottom choices!
-      const pagerTop = document.createElement("div"); pagerTop.className = "pop-pager-top";
-      const dots = document.createElement("span"); dots.className = "pop-page-dots";
-      const nextBtn = document.createElement("button"); nextBtn.className = "pop-next-pill";
-      pagerTop.append(dots, nextBtn);
-      box.append(pagerTop);
-
-      const p = document.createElement("p"); p.className = "pop-body typing-body"; box.append(p);
+    if (hasMulti) {
+      // Minimal multi-page only for truly long narrative texts (inline compact button, zero top clutter)
+      const p = document.createElement("p"); p.className = "pop-body minimal-body"; box.append(p);
+      const nextBtn = document.createElement("button"); nextBtn.className = "pop-mini-next";
+      box.append(nextBtn);
       grid.style.display = "none";
       box.append(grid);
 
-      let pIdx = 0, cIdx = 0, typing = false, chunkStartedAt = 0;
-      const revealChoicesSafely = () => {
-        pagerTop.style.display = "none";
-        p.classList.remove("has-next");
-        grid.style.display = "grid";
-        grid.classList.remove("choices-ready");
-        grid.classList.add("choices-guard");
-        choicesUnlockAt = performance.now() + 450;
-        if (this._choiceGuardTimer) clearTimeout(this._choiceGuardTimer);
-        this._choiceGuardTimer = setTimeout(() => {
-          grid.classList.remove("choices-guard");
-          grid.classList.add("choices-ready");
-        }, 450);
-      };
+      let pIdx = 0, cIdx = 0, typing = false;
       const finishChunk = () => {
         if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
-        typing = false;
-        p.textContent = pageList[pIdx];
+        typing = false; p.textContent = pageList[pIdx];
         if (pIdx >= pageList.length - 1) {
-          revealChoicesSafely();
+          nextBtn.style.display = "none";
+          grid.style.display = "grid";
+          choicesUnlockAt = performance.now() + 220;
         } else {
-          p.classList.add("has-next");
-          nextBtn.textContent = "ادامه ◀";
+          nextBtn.style.display = "inline-flex";
+          nextBtn.textContent = `ادامه (${toFa(pIdx + 1)}/${toFa(pageList.length)}) ◀`;
         }
       };
       const startChunk = () => {
-        const full = pageList[pIdx];
-        cIdx = 0; typing = true; chunkStartedAt = performance.now();
-        const isLast = pIdx >= pageList.length - 1;
-        dots.textContent = pageList.length > 1
-          ? `صفحه ${toFa(pIdx + 1)} از ${toFa(pageList.length)}`
-          : "💬 در حال صحبت...";
-        nextBtn.textContent = isLast ? "نمایش گزینه‌ها ✓" : "ادامه ◀";
-        pagerTop.style.display = "flex";
-        p.classList.toggle("has-next", !isLast);
+        const full = pageList[pIdx]; cIdx = 0; typing = true;
+        nextBtn.style.display = "inline-flex";
+        nextBtn.textContent = pIdx >= pageList.length - 1 ? "ادامه ◀" : `بعدی (${toFa(pIdx + 1)}/${toFa(pageList.length)}) ◀`;
         grid.style.display = "none";
-        p.innerHTML = '<span class="type-caret"></span>';
+        p.textContent = "";
         this._typeTimer = setInterval(() => {
-          cIdx += 3; // Brisk, lively typing so player never gets bored!
+          cIdx += 6;
           if (cIdx >= full.length) { finishChunk(); return; }
           p.textContent = full.slice(0, cIdx);
-          const cr = document.createElement("span"); cr.className = "type-caret"; p.append(cr);
-        }, 14);
+        }, 12);
       };
       const advance = (e) => {
         if (e) { e.preventDefault(); e.stopPropagation(); }
         AudioFX.click();
-        if (typing) {
-          // Single-click flow: if on a non-final page and typing is mostly done (>240ms), go straight to next page!
-          if (pIdx < pageList.length - 1 && (performance.now() - chunkStartedAt > 240)) {
-            if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
-            typing = false;
-            pIdx++;
-            startChunk();
-          } else {
-            finishChunk();
-          }
-          return;
-        }
+        if (typing) { finishChunk(); return; }
         if (pIdx < pageList.length - 1) { pIdx++; startChunk(); }
       };
       this._advanceDialogue = advance;
-      p.onclick = advance;
-      nextBtn.onclick = advance;
+      p.onclick = advance; nextBtn.onclick = advance;
       startChunk();
+    } else if (hasSingleType) {
+      // Minimal fast single-page reveal: choices appear IMMEDIATELY, ZERO extra 'Next' click required!
+      const full = pageList[0];
+      const p = document.createElement("p"); p.className = "pop-body minimal-body"; box.append(p);
+      box.append(grid);
+      choicesUnlockAt = performance.now() + 180;
+      let cIdx = 0;
+      p.textContent = "";
+      this._typeTimer = setInterval(() => {
+        cIdx += 6;
+        if (cIdx >= full.length) {
+          clearInterval(this._typeTimer); this._typeTimer = null;
+          p.textContent = full;
+          return;
+        }
+        p.textContent = full.slice(0, cIdx);
+      }, 12);
+      p.onclick = () => {
+        if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; p.textContent = full; }
+      };
     } else {
-      if (text) { const p = document.createElement("p"); p.className = "pop-body"; p.textContent = text; box.append(p); }
+      const displayTxt = pageList[0] || text;
+      if (displayTxt) { const p = document.createElement("p"); p.className = "pop-body"; p.textContent = displayTxt; box.append(p); }
       box.append(grid);
     }
 
@@ -9167,6 +9770,7 @@ const ControlsMotionGuide = {
     State.ctrlGuideDone = true;
     const ov = $("ctrl-motion-overlay");
     if (ov) ov.classList.remove("active");
+    tutCooldown = Math.max(tutCooldown, 14);
     Save.write();
   }
 };
@@ -9214,7 +9818,7 @@ const raycaster = new THREE.Raycaster();
 const keys = {};
 let joyX = 0, joyY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
-let focusTarget = null, focusBlend = 0, zoneGraceT = 0, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
+let focusTarget = null, focusBlend = 0, zoneGraceT = 0, tutCooldown = 16, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
 const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
 function snapCamera() { camPosCurr.set(me.position.x + Math.sin(yaw) * 5.6, 3.35, me.position.z + Math.cos(yaw) * 5.6); camLookCurr.set(me.position.x - Math.sin(yaw) * 7.5, 2.3, me.position.z - Math.cos(yaw) * 7.5); }
 let weatherWet = false, weatherSnow = false, weatherT = 75;
@@ -9548,6 +10152,7 @@ function loop(now) {
   const d = realDt * timeScale;
   totalTime += d;
   if (zoneGraceT > 0) zoneGraceT = Math.max(0, zoneGraceT - d);
+  if (tutCooldown > 0 && gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active) tutCooldown = Math.max(0, tutCooldown - realDt);
   if (slowMoT > 0) { slowMoT = Math.max(0, slowMoT - realDt); document.body.classList.add("slowmo"); }
   else { document.body.classList.remove("slowmo"); }
   document.body.classList.toggle("pop-open", !!UI.popOpen);
@@ -9991,7 +10596,7 @@ function loop(now) {
       } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 5) {
         tip = "💡 پولت می‌رسه! حتماً از «سماور و ویترین» سماور چای بخر";
       } else if (State.sales >= 6 && State.items[5].qty === 0 && (State.itemSales[5] || 0) < 5 && idleTime > 5) {
-        tip = "💡 از غرفه «خواروبار» سیب‌زمینی و تخم‌مرغ بخر؛ سودش عالیه!";
+        tip = "💡 از غرفه «خاروبار» سیب‌زمینی و تخم‌مرغ بخر؛ سودش عالیه!";
       } else if (!State.up.case && State.cash >= casePrice && idleTime > 5) {
         tip = "💡 از «سماور و ویترین» ویترین بزرگ بخر (جایزه: 🪙 ۱ سکه طلا در 📋 تسک‌ها!)";
       } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 5) {
@@ -10014,7 +10619,7 @@ function loop(now) {
       } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 8) {
         tip = "🫖 پولت به «سماور چای» می‌رسه! برو مولوی بخر تا درآمد شبانه بگیری و رفتگر بیاد سراغت";
       } else if (State.up.tea && State.sales >= 6 && (State.itemSales[5] || 0) < 5 && State.items[5].qty === 0 && idleTime > 8) {
-        tip = "🥔 برو مولوی از خواروبار «سیب‌زمینی و تخم‌مرغ» بخر — سودش خیلی بیشتره!";
+        tip = "🥔 برو مولوی از خاروبار «سیب‌زمینی و تخم‌مرغ» بخر — سودش خیلی بیشتره!";
       } else if (!State.up.case && State.cash >= casePrice && idleTime > 8) {
         tip = "🗄️ برو مولوی «ویترین بزرگ» بخر تا ظرفیتت ۳ برابر شه + ۱ سکه جایزه بگیری";
       } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 8) {
@@ -10058,23 +10663,23 @@ function loop(now) {
     markEl.hidden = v.z > 1; markEl.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; markEl.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
   }
 
-  // First-Encounter Interactive Tutorial Cutscene Triggers
-  if (gameStarted && !UI.popOpen && !Cutscene.active && State.tutEnabled) {
+  // First-Encounter Interactive Tutorial Cutscene Triggers (Paced smoothly with tutCooldown!)
+  if (gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active && State.tutEnabled) {
     if (!inMolavi && !inHome && !inKiosk) {
-      if (Crowd.ready() && Crowd.waiting.role === "snitch" && !State.seenTut.tut_snitch) {
+      if (Crowd.ready() && Crowd.waiting.role === "snitch" && !State.seenTut.tut_snitch && State.seenTut.tut_customer) {
         triggerTut("tut_snitch", { pos: Crowd.waiting.m.position.clone() });
-      } else if (Crowd.ready() && !State.seenTut.tut_customer) {
+      } else if (Crowd.ready() && !State.seenTut.tut_customer && tutCooldown <= 0) {
         triggerTut("tut_customer", { pos: Crowd.waiting.m.position.clone() });
-      } else if (nearCopWarn && curCop && !State.seenTut.tut_police) {
+      } else if (nearCopWarn && curCop && !State.seenTut.tut_police && State.sales >= 1 && tutCooldown <= 0) {
         Haptic.warn();
         triggerTut("tut_police", { pos: curCop.m.position.clone(), side: curCop.zone });
-      } else if (Director.phoneRing > 0 && !State.seenTut.tut_phone_maryam) {
+      } else if (Director.phoneRing > 0 && !State.seenTut.tut_phone_maryam && tutCooldown <= 0) {
         triggerTut("tut_phone_maryam");
-      } else if (Director.activeEnc && guestMesh.visible && !State.seenTut.tut_encounter) {
+      } else if (Director.activeEnc && guestMesh.visible && !State.seenTut.tut_encounter && tutCooldown <= 0) {
         triggerTut("tut_encounter", { pos: guestMesh.position.clone() });
-      } else if (Quest.visible && Quest.man.visible && State.sales >= 1 && !State.seenTut.tut_oldman && me.position.distanceTo(Quest.man.position) < 18) {
+      } else if (Quest.visible && Quest.man.visible && State.sales >= 2 && !State.seenTut.tut_oldman && tutCooldown <= 0 && me.position.distanceTo(Quest.man.position) < 18) {
         triggerTut("tut_oldman", { pos: Quest.man.position.clone() });
-      } else if (nearSk && !State.seenTut.tut_conquest_seeker) {
+      } else if (nearSk && !State.seenTut.tut_conquest_seeker && tutCooldown <= 0) {
         triggerTut("tut_conquest_seeker", { pos: nearSk.m.position.clone(), side: openSide });
       }
     }
@@ -10133,10 +10738,9 @@ $("btn-start").onclick = e => {
   }
   AudioFX.init(); Save.clear(); State = createFreshState();
   bootWorldFromState(); $("intro").remove(); State.seenCuts.intro = true;
+  State.seenTut.tut_controls = true;
   Cutscene.play("intro", () => {
-    Cutscene.playTut("tut_controls", {}, () => {
-      SpotlightTour.start(true);
-    });
+    SpotlightTour.start(true);
   });
 };
 
