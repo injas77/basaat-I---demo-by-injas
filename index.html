@@ -10607,14 +10607,36 @@ let joyX = 0, joyY = 0, joyRawX = 0, joyRawY = 0, joyKnobX = 0, joyKnobY = 0, jo
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
 let focusTarget = null, focusBlend = 0, zoneGraceT = 0, tutCooldown = 16, nightPromptShown = false, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
 const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
-function snapCamera() { camPosCurr.set(me.position.x + Math.sin(yaw) * 5.6, 3.35, me.position.z + Math.cos(yaw) * 5.6); camLookCurr.set(me.position.x - Math.sin(yaw) * 7.5, 2.3, me.position.z - Math.cos(yaw) * 7.5); }
+function getCamRig() {
+  const portrait = window.innerHeight > window.innerWidth;
+  if (inHome) {
+    return { dist: portrait ? 5.6 : 4.9, height: portrait ? 3.55 : 3.25, side: portrait ? 0.14 : 0.35, lookDist: 6.2, lookY: 1.85 };
+  }
+  if (inMolavi) {
+    return { dist: portrait ? 6.8 : 5.8, height: portrait ? 4.05 : 3.65, side: portrait ? 0.18 : 0.45, lookDist: 7.4, lookY: 2.15 };
+  }
+  return {
+    dist: portrait ? 8.3 : 6.9,
+    height: portrait ? 4.65 : 4.15,
+    side: portrait ? 0.22 : 0.55,
+    lookDist: portrait ? 8.4 : 7.8,
+    lookY: portrait ? 2.05 : 2.2
+  };
+}
+function snapCamera() {
+  const rg = getCamRig();
+  camPosCurr.set(me.position.x + Math.sin(yaw) * rg.dist + Math.cos(yaw) * rg.side, rg.height, me.position.z + Math.cos(yaw) * rg.dist - Math.sin(yaw) * rg.side);
+  camLookCurr.set(me.position.x - Math.sin(yaw) * rg.lookDist + Math.cos(yaw) * (rg.side * 0.75), rg.lookY, me.position.z - Math.cos(yaw) * rg.lookDist - Math.sin(yaw) * (rg.side * 0.75));
+}
 let weatherWet = false, weatherSnow = false, weatherT = 75;
 let timeScale = 1, totalTime = 0, stepTimer = 0, autoSaveT = 0, musicNoteT = 0, idleTime = 0, hintDismissUntil = 0;
 function resetIdle() { idleTime = 0; }
 
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
-  ren.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
+  ren.setSize(w, h); cam.aspect = w / h;
+  cam.fov = (h > w) ? 65 : 58;
+  cam.updateProjectionMatrix();
 }
 addEventListener("resize", resize); resize();
 
@@ -10972,7 +10994,8 @@ function loop(now) {
       if (jKnob) jKnob.style.transform = `translate3d(${joyKnobX.toFixed(1)}px,${joyKnobY.toFixed(1)}px,0)`;
     }
   }
-  const yawSmooth = (dragState || camManualTimer > 0) ? 12.5 : (activeJoyPid !== null ? 7.2 : 10.5);
+  const isMovingNow = Math.hypot(moveVx, moveVz) > 0.2 || activeJoyPid !== null || !!walkGoal;
+  const yawSmooth = (dragState || camManualTimer > 0) ? 13.0 : (isMovingNow ? 12.0 : 10.5);
   yaw = lerp(yaw, targetYaw, Math.min(1, realDt * yawSmooth));
 
   if (!gameStarted) {
@@ -11048,32 +11071,29 @@ function loop(now) {
         else { walkGoal = null; walkRing.visible = false; }
       }
       const joyMoving = Math.hypot(joyX, joyY) > 0.10;
+      const keyMoving = Math.hypot(kFwd, kSide) > 0.10;
       const targetRot = Math.atan2(moveVx, moveVz);
       const diff = Math.atan2(Math.sin(targetRot - me.rotation.y), Math.cos(targetRot - me.rotation.y));
-      // Balanced, smooth character turning on joystick (no snappy whipping!) while walk speed 5.6 stays identical
-      const rotRate = joyMoving ? 6.5 : 11.0;
+      const rotRate = joyMoving ? 9.5 : 11.5;
       me.rotation.y += diff * Math.min(1, d * rotRate);
-      // Gentle, velocity-capped camera follow on joystick so turning never whips or spins dizzyingly!
-      if (!dragState && (joyMoving || walkGoal) && camManualTimer > 0) {
-        camManualTimer = Math.max(0, camManualTimer - realDt * (joyMoving ? 1.8 : 3.2));
+      // Immediately release manual camera hold as soon as player moves, so camera locks right behind Esmaal Agha!
+      if (!dragState && (joyMoving || keyMoving || walkGoal)) {
+        camManualTimer = 0;
       }
-      if (!dragState && camManualTimer <= 0 && speed > 0.22 && !inHome) {
+      if (!dragState && camManualTimer <= 0 && speed > 0.18 && !inHome) {
         const behindYaw = me.rotation.y + Math.PI;
         const yDiff = Math.atan2(Math.sin(behindYaw - targetYaw), Math.cos(behindYaw - targetYaw));
-        let followRate = 0, maxStep = Infinity;
+        let followRate = 0;
         if (walkGoal) {
-          followRate = 4.2;
+          followRate = 7.2;
         } else if (joyMoving) {
-          // Calm, fluid turn rate: smooth alignment when moving forward/diagonal, gentle when strafing, calm when backing up
-          if (fwd > 0.18) { followRate = 1.45; maxStep = realDt * 1.55; }
-          else if (fwd >= -0.22 && Math.abs(side) > 0.18) { followRate = 1.15; maxStep = realDt * 1.35; }
-          else if (fwd < -0.22) { followRate = 0.28; maxStep = realDt * 0.45; }
+          // Immediately swing behind player's back & lock while moving in any direction
+          followRate = fwd >= -0.25 ? 6.4 : 4.2;
         } else {
-          followRate = fwd > 0.12 ? 3.2 : (Math.abs(side) > 0.25 && fwd >= -0.1 ? 1.9 : 0);
+          followRate = fwd >= -0.25 ? 5.8 : 3.6;
         }
         if (followRate > 0) {
-          const step = clamp(yDiff * Math.min(1, realDt * followRate), -maxStep, maxStep);
-          targetYaw += step;
+          targetYaw += yDiff * Math.min(1, realDt * followRate);
         }
       }
       walkAnim(me, d * speed * 0.72);
@@ -11337,10 +11357,17 @@ function loop(now) {
     cam.position.lerp(new THREE.Vector3(KX - Math.sin(yaw) * 0.45, 1.72, -0.68), Math.min(1, realDt * 7));
     cam.lookAt(new THREE.Vector3(KX + Math.sin(yaw) * 3.8, 1.48, 3.2));
   } else {
-    const baseCam = new THREE.Vector3(p.x + Math.sin(yaw) * 5.6 + Math.cos(yaw) * 0.9, 3.35, p.z + Math.cos(yaw) * 5.6 - Math.sin(yaw) * 0.9);
-    const baseLook = new THREE.Vector3(p.x - Math.sin(yaw) * 7.5 + Math.cos(yaw) * 0.7, 2.3, p.z - Math.cos(yaw) * 7.5 - Math.sin(yaw) * 0.7);
-    if (inHome) baseCam.z = Math.min(baseCam.z, 7.2);
-    const camSmooth = Math.min(1, realDt * 8.5);
+    const rg = getCamRig();
+    const baseCam = new THREE.Vector3(p.x + Math.sin(yaw) * rg.dist + Math.cos(yaw) * rg.side, rg.height, p.z + Math.cos(yaw) * rg.dist - Math.sin(yaw) * rg.side);
+    const baseLook = new THREE.Vector3(p.x - Math.sin(yaw) * rg.lookDist + Math.cos(yaw) * (rg.side * 0.75), rg.lookY, p.z - Math.cos(yaw) * rg.lookDist - Math.sin(yaw) * (rg.side * 0.75));
+    if (inHome) {
+      baseCam.x = clamp(baseCam.x, HX - 4.1, HX + 4.1);
+      baseCam.z = clamp(baseCam.z, -3.8, 7.0);
+    } else if (inMolavi) {
+      baseCam.x = clamp(baseCam.x, MX - 8.1, MX + 8.1);
+      baseCam.z = Math.max(baseCam.z, -8.3);
+    }
+    const camSmooth = Math.min(1, realDt * 10.5);
     camPosCurr.lerp(baseCam, camSmooth);
     camLookCurr.lerp(baseLook, camSmooth);
     cam.position.copy(camPosCurr); cam.lookAt(camLookCurr);
