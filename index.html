@@ -1689,6 +1689,323 @@ body.cinematic #joy, body.pop-open #joy, body.mg-open #joy {
   opacity: 0 !important; pointer-events: none !important;
 }
 
+
+/* ── v20 Final Polish: Unified Corner Hub, Landscape/Tablet Layout, R-Y-G Accelerating Lever,
+   Amber Out-of-Stock Glow, Motion Controls Tutorial & Call Slider Touch Fix ── */
+
+/* Fix touch-action conflict on incoming call slider (overrides v17 global manipulation rule!) */
+#call-track, #call-thumb, .call-slide-track, .call-slide-thumb {
+  touch-action: none !important;
+}
+
+/* Remove old scattered corner buttons; unify into #corner-hub-wrap */
+#btn-inv-fab, #dock-fab, #radar-col .mini-tools {
+  display: none !important;
+}
+
+/* Unified Corner Popup Hub (Left edge under radar: Molavi + Inventory + Menu + Sound + Help) */
+#corner-hub-wrap {
+  position: relative; display: inline-flex; flex-direction: column; align-items: flex-end;
+  pointer-events: auto;
+}
+#corner-hub-btn {
+  position: relative; width: 52px; height: 56px; border-radius: 16px;
+  background: linear-gradient(160deg, #1b2848 0%, #0d1428 100%);
+  border: 2px solid rgba(240, 184, 84, 0.58); color: #fff;
+  font-family: inherit; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 0; flex-shrink: 0; transition: transform .15s ease, opacity .2s ease, border-color .15s ease;
+}
+#corner-hub-btn i { font-style: normal; font-size: 20px; line-height: 1; }
+#corner-hub-btn span.hub-lbl { font-size: 9px; font-weight: 800; color: var(--gold); line-height: 1; }
+#corner-hub-btn:active { transform: scale(0.93); }
+#corner-hub-btn.amber-alert {
+  border-color: #ff9f1c !important;
+  background: linear-gradient(160deg, #5e3108 0%, #2a1403 100%) !important;
+  animation: amberBtnPulse 0.48s infinite alternate ease-in-out !important;
+}
+@keyframes amberBtnPulse {
+  from { transform: scale(1); box-shadow: 0 0 10px 2px rgba(255, 159, 28, 0.55); }
+  to   { transform: scale(1.12); box-shadow: 0 0 28px 8px rgba(255, 196, 61, 0.96); }
+}
+#corner-hub-pop {
+  position: absolute; top: 62px; left: 0; z-index: 30;
+  display: none; grid-template-columns: repeat(2, 74px); gap: 7px;
+  background: rgba(11, 16, 30, 0.96); border: 1.5px solid rgba(240, 184, 84, 0.52);
+  border-radius: 18px; padding: 9px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+  animation: fadeIn .14s ease;
+}
+#corner-hub-pop.open { display: grid; }
+.hub-item {
+  position: relative; border: 1px solid rgba(255,255,255,0.16); border-radius: 13px;
+  background: rgba(28, 40, 68, 0.88); color: #f6f0e4;
+  padding: 8px 4px; font-family: inherit; font-size: 10.5px; font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  cursor: pointer; transition: all .14s ease;
+}
+.hub-item i { font-style: normal; font-size: 19px; line-height: 1; }
+.hub-item:hover, .hub-item:active { border-color: var(--gold); background: rgba(46, 64, 102, 0.98); transform: scale(0.96); }
+.hub-item.amber-alert {
+  border-color: #ff9f1c !important;
+  background: linear-gradient(160deg, rgba(255, 159, 28, 0.34), rgba(110, 52, 8, 0.88)) !important;
+  box-shadow: 0 0 14px rgba(255, 159, 28, 0.55);
+}
+.hub-item.span2 { grid-column: 1 / -1; flex-direction: row; gap: 7px; padding: 7px 10px; }
+body.cinematic #corner-hub-wrap, body.pop-open #corner-hub-wrap, body.mg-open #corner-hub-wrap {
+  opacity: 0 !important; pointer-events: none !important;
+}
+
+/* Out-of-Stock Screen Edge Orange/Amber Glow Frame */
+#amber-edge {
+  position: fixed; inset: 0; pointer-events: none; z-index: 19;
+  opacity: 0;
+  box-shadow: inset 0 0 0 4px rgba(255, 159, 28, 0.85), inset 0 0 95px rgba(255, 145, 0, 0.62);
+  transition: opacity .28s ease;
+}
+#amber-edge.flash {
+  opacity: 1;
+  animation: amberFramePulse 0.48s ease-in-out 5 alternate;
+}
+@keyframes amberFramePulse {
+  from { box-shadow: inset 0 0 0 3px rgba(255, 175, 45, 0.55), inset 0 0 58px rgba(255, 145, 0, 0.32); }
+  to   { box-shadow: inset 0 0 0 6px rgba(255, 200, 65, 0.98), inset 0 0 125px rgba(255, 130, 0, 0.78); }
+}
+
+/* Timing Lever Track: Red (ends) -> Yellow (mid) -> Green (center) */
+#mg-track {
+  background: linear-gradient(90deg,
+    #b81d2a 0%, #e03e36 16%,
+    #f0b83a 27%, #ffd166 36%,
+    #f0b83a 64%, #e03e36 84%, #b81d2a 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48), 0 4px 16px rgba(0,0,0,0.45) !important;
+}
+#mg-zone {
+  top: 0 !important; bottom: 0 !important; border-radius: 0 !important;
+  background: linear-gradient(90deg, #27ae60 0%, #3ee888 50%, #27ae60 100%) !important;
+  border-left: 2px solid #e6fff0 !important; border-right: 2px solid #e6fff0 !important;
+  box-shadow: 0 0 16px rgba(62, 232, 136, 0.65) !important;
+}
+#mg-track.in-yellow #mg-needle {
+  background: linear-gradient(180deg, #ffffff 0%, #ffe699 55%, #f59f00 100%) !important;
+  box-shadow: 0 0 16px rgba(255, 200, 60, 0.95), 0 3px 8px rgba(0,0,0,0.5) !important;
+}
+#mg-track.in-red #mg-needle {
+  background: linear-gradient(180deg, #ffffff 0%, #ffb3b3 55%, #e53935 100%) !important;
+  box-shadow: 0 0 14px rgba(255, 82, 82, 0.92), 0 3px 8px rgba(0,0,0,0.5) !important;
+}
+
+/* Dark-Backdrop Motion Controls & Rotate Tutorial Overlay */
+#ctrl-motion-overlay {
+  position: fixed; inset: 0; z-index: 48; display: none;
+  background: rgba(5, 9, 18, 0.80);
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  pointer-events: auto; animation: fadeIn .24s ease;
+}
+#ctrl-motion-overlay.active { display: block; }
+.cm-zone {
+  position: fixed; border-radius: 22px; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px; text-align: center;
+}
+#cm-cam-zone {
+  top: calc(14vh + var(--safe-t)); left: 5vw; right: 5vw; height: 34vh;
+  border: 2px dashed rgba(76, 201, 240, 0.82);
+  background: radial-gradient(circle at 50% 50%, rgba(76, 201, 240, 0.14), rgba(76, 201, 240, 0.03));
+  box-shadow: inset 0 0 34px rgba(76, 201, 240, 0.18);
+}
+#cm-joy-zone {
+  right: 8px; bottom: calc(58px + var(--safe-b));
+  width: min(55vw, 270px); height: min(27.5vh, 215px);
+  border: 2px dashed rgba(240, 184, 84, 0.88);
+  background: radial-gradient(circle at 50% 50%, rgba(240, 184, 84, 0.18), rgba(240, 184, 84, 0.04));
+  box-shadow: inset 0 0 34px rgba(240, 184, 84, 0.22);
+}
+.cm-badge {
+  font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 99px;
+  background: rgba(9, 14, 26, 0.88); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+}
+.cm-desc {
+  font-size: 11.8px; font-weight: 700; color: #e8eefc; line-height: 1.55;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.85); max-width: 260px;
+}
+/* Animated Swipe Hand + Arrows for Camera */
+.cm-swipe-stage {
+  position: relative; width: 150px; height: 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cm-arrow {
+  font-size: 20px; font-weight: 900; color: #4cc9f0;
+  opacity: 0.85; animation: cmArrowPulse 1.2s infinite ease-in-out alternate;
+}
+@keyframes cmArrowPulse { from { opacity: 0.35; } to { opacity: 1; } }
+.cm-swipe-track {
+  position: absolute; left: 24px; right: 24px; top: 50%; height: 4px; transform: translateY(-50%);
+  border-radius: 99px; background: linear-gradient(90deg, transparent, rgba(76,201,240,0.75), transparent);
+}
+.cm-swipe-hand {
+  position: absolute; left: 50%; top: 50%; font-size: 30px; line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.75));
+  animation: cmSwipeMove 1.8s infinite ease-in-out;
+}
+@keyframes cmSwipeMove {
+  0%   { transform: translate(-50%, -45%) translateX(-46px) rotate(-10deg); }
+  50%  { transform: translate(-50%, -45%) translateX(46px) rotate(10deg); }
+  100% { transform: translate(-50%, -45%) translateX(-46px) rotate(-10deg); }
+}
+/* Animated Floating Joystick Orbit Motion */
+.cm-joy-stage {
+  position: relative; width: 74px; height: 74px; border-radius: 50%;
+  border: 2px solid rgba(240, 184, 84, 0.78);
+  background: rgba(240, 184, 84, 0.14);
+  display: grid; place-items: center;
+}
+.cm-joy-knob {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe6a3, #d4902c);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  animation: cmJoyOrbit 2.1s infinite ease-in-out;
+}
+.cm-joy-hand {
+  position: absolute; font-size: 26px; bottom: -10px; right: -4px;
+  animation: cmJoyOrbit 2.1s infinite ease-in-out;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+}
+@keyframes cmJoyOrbit {
+  0%   { transform: translate(0px, 0px); }
+  25%  { transform: translate(16px, -12px); }
+  50%  { transform: translate(-15px, -10px); }
+  75%  { transform: translate(-10px, 14px); }
+  100% { transform: translate(0px, 0px); }
+}
+/* Center Rotate-Phone Tip + Start CTA */
+#cm-footer {
+  position: fixed; left: 50%; top: 53%; transform: translate(-50%, -50%);
+  width: min(330px, 90vw); display: flex; flex-direction: column; align-items: center; gap: 9px;
+  background: rgba(12, 18, 34, 0.94); border: 1.5px solid var(--gold);
+  border-radius: 20px; padding: 12px 14px; text-align: center;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
+}
+.cm-rotate-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(78, 201, 134, 0.16); border: 1px solid rgba(78, 201, 134, 0.48);
+  border-radius: 12px; padding: 6px 10px; font-size: 11.2px; font-weight: 800; color: #b9ffd8;
+  line-height: 1.45;
+}
+.cm-rot-ico {
+  display: inline-block; font-size: 18px;
+  animation: cmPhoneRotate 2.4s infinite ease-in-out;
+}
+@keyframes cmPhoneRotate {
+  0%, 25%   { transform: rotate(0deg); }
+  50%, 75%  { transform: rotate(-90deg); }
+  100%      { transform: rotate(0deg); }
+}
+#cm-ok-btn {
+  width: 100%; border: 0; border-radius: 13px; padding: 10px 14px;
+  background: linear-gradient(135deg, #f0b854, #d28d26); color: #191104;
+  font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(240, 184, 84, 0.34);
+}
+#cm-ok-btn:active { transform: scale(0.96); }
+
+/* Mobile Portrait Adjustments */
+@media (max-width: 640px) {
+  #corner-hub-btn { width: 48px; height: 52px; }
+  #corner-hub-pop { top: 56px; grid-template-columns: repeat(2, 70px); }
+}
+
+/* ── Dedicated Landscape Phone & Tablet Edge-Docked Compact Layout (ZERO center clutter / overlap!) ── */
+@media (orientation: landscape) and (max-height: 560px) {
+  #hud {
+    padding: calc(4px + var(--safe-t)) calc(8px + var(--safe-r)) 0 calc(8px + var(--safe-l)) !important;
+    gap: 5px !important; row-gap: 4px !important; flex-wrap: nowrap !important; align-items: flex-start !important;
+  }
+  #status-card { min-width: 0 !important; padding: 4px 8px !important; border-radius: 12px !important; max-width: 30vw !important; }
+  #clock-pill { font-size: 9.5px !important; }
+  #dollar-pill { font-size: 8.5px !important; padding: 1px 5px !important; }
+  #cash-val { font-size: 12.5px !important; }
+  #fame-title { display: none !important; }
+  #obj-wrap {
+    order: 0 !important; flex: 1 1 auto !important; max-width: 40vw !important; margin-top: 0 !important;
+  }
+  #obj-pill { padding: 3px 9px !important; gap: 5px !important; }
+  #obj-chap { font-size: 8.5px !important; padding: 1px 6px !important; }
+  #obj-text { font-size: 10px !important; }
+  #conquest-bar { font-size: 9px !important; padding: 1px 7px !important; }
+  #nowruz-bar { width: 110px !important; height: 3px !important; }
+  #radar-wrap, #map { width: 52px !important; height: 52px !important; }
+  #zone-tag { font-size: 7.5px !important; padding: 1px 4px !important; bottom: 2px !important; }
+
+  /* Pin side FABs cleanly to left & right screen edges below top bar */
+  #side-fabs-row {
+    position: fixed !important; left: calc(8px + var(--safe-l)) !important; right: calc(8px + var(--safe-r)) !important;
+    top: calc(64px + var(--safe-t)) !important; width: auto !important; margin: 0 !important;
+    display: flex !important; justify-content: space-between !important; align-items: flex-start !important;
+    z-index: 14 !important;
+  }
+  #right-fabs-group { flex-direction: column !important; gap: 5px !important; }
+  #btn-phone-fab, #btn-behind-fab, #corner-hub-btn {
+    width: 42px !important; height: 42px !important; border-radius: 12px !important;
+  }
+  #btn-phone-fab i, #btn-behind-fab i, #corner-hub-btn i { font-size: 16px !important; }
+  #btn-phone-fab span, #btn-behind-fab span, #corner-hub-btn span.hub-lbl { font-size: 7.5px !important; }
+  #corner-hub-pop { top: 0 !important; left: 48px !important; grid-template-columns: repeat(2, 66px) !important; padding: 7px !important; }
+
+  /* Push Bottom Action Bars cleanly to bottom-left so lower-right joystick has full room! */
+  #bar-fixed, #bar-ctx {
+    left: calc(10px + var(--safe-l)) !important; right: auto !important; transform: none !important;
+    justify-content: flex-start !important; max-width: 62vw !important; gap: 5px !important;
+  }
+  #bar-fixed { bottom: calc(6px + var(--safe-b)) !important; }
+  #bar-ctx   { bottom: calc(46px + var(--safe-b)) !important; }
+  #bar-fixed .act-btn { min-height: 32px !important; padding: 4px 9px !important; font-size: 10.5px !important; }
+  #bar-ctx .act-btn   { min-height: 30px !important; padding: 3px 9px !important; font-size: 10.5px !important; }
+  .act-btn i { font-size: 13.5px !important; }
+  .act-btn .k-hint { display: none !important; }
+
+  /* Dedicated right-hand thumbstick zone in landscape (ZERO overlap with bottom-left buttons!) */
+  #joy-zone {
+    right: 0 !important; bottom: calc(6px + var(--safe-b)) !important;
+    width: min(34vw, 240px) !important; height: min(56vh, 210px) !important;
+  }
+  #joy {
+    width: 82px !important; height: 82px !important;
+    right: calc(18px + var(--safe-r)) !important;
+    bottom: calc(20px + var(--safe-b)) !important;
+  }
+  #joy i { left: 22px !important; top: 22px !important; width: 34px !important; height: 34px !important; }
+
+  /* Compact toast & minigame bar in landscape */
+  #toast, #eco-flash, #onboard-tip {
+    top: calc(58px + var(--safe-t)) !important; bottom: auto !important;
+    max-width: 58vw !important; font-size: 11px !important; padding: 4px 11px !important;
+  }
+  #minigame-bar {
+    bottom: calc(48px + var(--safe-b)) !important; width: min(300px, 56vw) !important; padding: 8px 12px !important;
+  }
+  body.mg-stall #minigame-bar { bottom: calc(46px + var(--safe-b)) !important; }
+
+  /* Landscape motion guide adjustments */
+  #cm-cam-zone { top: 8vh; left: 4vw; right: 38vw; height: 42vh; }
+  #cm-joy-zone { right: 8px; bottom: 10px; width: 33vw; height: 54vh; }
+  #cm-footer { left: 32%; top: auto; bottom: 12px; transform: translateX(-50%); padding: 8px 12px; gap: 6px; width: min(280px, 56vw); }
+  #box { max-height: 86vh; padding: 10px 12px; }
+  #box.phone.call-screen { min-height: 0 !important; max-height: 88vh; padding: 10px 14px; }
+  .call-hero { padding: 4px !important; gap: 4px !important; }
+  .call-avatar-wrap { width: 64px !important; height: 64px !important; }
+  .call-avatar { width: 56px !important; height: 56px !important; font-size: 26px !important; }
+}
+
+/* Tablet Portrait & Landscape (641px..1180px): push controls gently to edges & keep crisp */
+@media (min-width: 641px) and (max-width: 1180px) {
+  #hud { padding: calc(8px + var(--safe-t)) 12px 0; }
+  #side-fabs-row { padding: 0 2px; }
+  #btn-phone-fab, #btn-behind-fab, #corner-hub-btn { width: 48px !important; height: 50px !important; }
+  #bar-fixed .act-btn { min-height: 36px; padding: 5px 11px; font-size: 11.5px; }
+  #bar-ctx .act-btn   { min-height: 33px; padding: 4px 10px; font-size: 11px; }
+}
+
 </style>
 </head>
 <body>
@@ -1759,7 +2076,17 @@ body.cinematic #joy, body.pop-open #joy, body.mg-open #joy {
       <button id="btn-phone-fab" aria-label="گوشی اسمال آقا" title="گوشی (C)"><i>📱</i><span>گوشی</span></button>
       <button id="btn-behind-fab" aria-label="برگشت اتومات پشت بساط" title="پشت بساط (O)"><i>📦</i><span>پشت بساط</span></button>
     </div>
-    <button id="dock-fab" aria-label="بازار مولوی" title="بازار مولوی (M)"><i>🛒</i><span class="fab-lbl">مولوی</span></button>
+    <div id="corner-hub-wrap">
+      <button id="corner-hub-btn" aria-label="منوی سریع" title="انبار، مولوی، صدا و منو"><i>☰</i><span class="hub-lbl">ابزار</span></button>
+      <div id="corner-hub-pop" role="menu" aria-label="ابزارهای سریع">
+        <button class="hub-item" id="hub-molavi"><i>🛒</i><span>مولوی</span></button>
+        <button class="hub-item" id="hub-inv"><i>🎒</i><span>انبار</span></button>
+        <button class="hub-item" id="hub-mute"><i>🔊</i><span>صدا</span></button>
+        <button class="hub-item" id="hub-menu"><i>⏸️</i><span>منو</span></button>
+        <button class="hub-item span2" id="hub-help"><i>❓</i><span>راهنما و کات‌سین‌ها</span></button>
+      </div>
+    </div>
+    <button id="dock-fab" aria-label="بازار مولوی" style="display:none"><i>🛒</i><span class="fab-lbl">مولوی</span></button>
   </div>
 </div>
 
@@ -1778,6 +2105,7 @@ body.cinematic #joy, body.pop-open #joy, body.mg-open #joy {
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="danger-edge"></div>
+<div id="amber-edge"></div>
 <div id="eco-flash" role="status" aria-live="polite"></div>
 <div id="onboard-tip" role="status" aria-live="polite" title="برای رد کردن لمس کن"></div>
 <div id="kiosk-hud"></div>
@@ -1794,6 +2122,30 @@ body.cinematic #joy, body.pop-open #joy, body.mg-open #joy {
 <div id="joy"><i></i></div>
 
 <div id="pop" role="dialog" aria-modal="true"><div id="box"></div></div>
+<div id="ctrl-motion-overlay" role="dialog" aria-label="آموزش کنترل‌ها">
+  <div class="cm-zone" id="cm-cam-zone">
+    <div class="cm-badge">👁️ ناحیه زاویه دید و دوربین</div>
+    <div class="cm-swipe-stage">
+      <span class="cm-arrow">‹‹</span>
+      <div class="cm-swipe-track"></div>
+      <span class="cm-swipe-hand">👆</span>
+      <span class="cm-arrow">››</span>
+    </div>
+    <div class="cm-desc">انگشتت رو روی قسمت بالای تصویر بکش تا دوربین و زاویه دید بچرخه</div>
+  </div>
+  <div class="cm-zone" id="cm-joy-zone">
+    <div class="cm-badge">🕹️ ناحیه جوی‌استیک</div>
+    <div class="cm-joy-stage">
+      <div class="cm-joy-knob"></div>
+      <span class="cm-joy-hand">👆</span>
+    </div>
+    <div class="cm-desc">هرجای این کادر انگشت بذاری، جوی‌استیک شناور از همون‌جا حرکتت می‌ده</div>
+  </div>
+  <div id="cm-footer">
+    <div class="cm-rotate-pill"><span class="cm-rot-ico">📱</span><span>می‌تونی گوشیت رو افقی بچرخونی و هر جوری راحتی دودستی بازی کنی!</span></div>
+    <button id="cm-ok-btn">فهمیدم، بزن بریم! ▶</button>
+  </div>
+</div>
 <div id="spot-overlay"><div id="spot-ring"></div><div id="spot-card"><div id="spot-step">۱ / ۵</div><p id="spot-txt"></p><div id="spot-actions"><button id="spot-skip">رد کردن</button><button id="spot-next">بعدی ◀</button></div></div></div>
 <div id="webgl-lost"><div id="webgl-lost-card"><h3 style="margin:0;color:var(--gold)">ارتباط گرافیک موقتاً قطع شد</h3><p style="margin:0;font-size:13px;line-height:1.7">پیشرفتت ذخیره شده. برای ادامه بازی صفحه رو دوباره بارگذاری کن.</p><button class="opt-btn primary" onclick="location.reload()">🔄 بارگذاری مجدد</button></div></div>
 
@@ -1999,7 +2351,7 @@ const ENCOUNTERS = [
     no:  { label: "✋ اینجا شلوغ نشه", rep: -2, fame: 0, fam: 0, msg: "سرشو انداخت پایین و رفت" }
   },
   {
-    id: "meds", icon: "💊", female: false,
+    id: "meds", icon: "💊", female: false, minDay: 4, minCash: 350,
     title: "نسخه‌ی داروی مادر",
     text: "مردی مستأصل با نسخه‌ی مچاله‌شده: «اسمال آقا داروخونه ۳۵۰ هزار تومن کم آورده... فقط آبروم نره.»",
     yes: { label: "🤲 ۳۵۰ هزار بده", cost: 350, rep: 14, fame: 8, fam: 4, msg: "دستتو بوسید و دوید سمت داروخونه" },
@@ -2027,28 +2379,28 @@ const ENCOUNTERS = [
     no:  { label: "💰 بردار برای شهریه سارا", cost: 0, rep: -16, fame: -4, fam: -5, reward: 800, days: 0, msg: "پول توی جیبت سنگینی می‌کنه..." }
   },
   {
-    id: "landlord", icon: "🏠", female: false,
+    id: "landlord", icon: "🏠", female: false, minDay: 5, minCash: 750,
     title: "صاحبخونه‌ی عصبانی",
     text: "آقای رضایی جلوی بساطت پیداش شده: «اسمال آقا دو ماهه اجاره ندادی! یا الان ۹۰۰ تومن علی‌الحساب می‌دی یا تا سر ماه کلیدو تحویل بده.»",
     yes: { label: "💵 ۹۰۰ هزار علی‌الحساب بده", cost: 900, rep: 5, fame: 2, fam: 8, msg: "آرامش به چشم‌های مریم برمی‌گرده" },
     no:  { label: "⏳ تا آخر هفته مهلت بگیر", rep: -6, fame: 0, fam: -8, msg: "با اخم رفت؛ مریم امشب نگران می‌شه" }
   },
   {
-    id: "anniversary", icon: "🎂", female: true,
+    id: "anniversary", icon: "🎂", female: true, minDay: 3, minCash: 220,
     title: "سالگرد ازدواج",
     text: "شیرینی‌فروشی سر خیابون بوی خامه می‌ده؛ یهو یادت افتاد امشب سالگرد ازدواجته با مریم.",
     yes: { label: "🎂 جعبه شیرینی بخر (۲۰۰ هزار)", cost: 200, rep: 2, fame: 2, fam: 14, msg: "مریم امشب لبخندِ واقعی می‌زنه ❤️" },
     no:  { label: "😔 الان وقتش نیست", rep: 0, fame: 0, fam: -10, msg: "سرت رو انداختی پایین..." }
   },
   {
-    id: "soldier", icon: "🎒", female: false,
+    id: "soldier", icon: "🎒", female: false, minDay: 2, minCash: 150,
     title: "سربازِ جا مانده",
     text: "سرباز جوانی دم ترمینال غرب: «اسمال آقا اتوبوسم رفت، ۱۲۰ تومن کم دارم برای بلیت بعدی.»",
     yes: { label: "🤝 ۱۲۰ هزار بده", cost: 120, rep: 9, fame: 5, fam: 2, reward: 240, days: 3, msg: "شمارتو گرفت و گفت از مرخصی بعدی برمی‌گردونه" },
     no:  { label: "✋ شرمنده داداش", rep: -3, fame: 0, fam: 0, msg: "کنار جدول نشست" }
   },
   {
-    id: "student_shoes", icon: "🥾", female: false,
+    id: "student_shoes", icon: "🥾", female: false, minDay: 4, minCash: 450,
     title: "مصاحبه‌ی کاری",
     text: "جوونِ بیکاری با کفش پاره: «فردا اولین مصاحبه‌مه، ۴۵۰ تومن قرض می‌دی کفش بخرم؟ اگه قبول شم سه‌برابر جبران می‌کنم.»",
     yes: { label: "❤️ ۴۵۰ هزار قرض بده", cost: 450, rep: 12, fame: 6, fam: 3, reward: 1200, days: 4, msg: "با امید رفت سمت خیابون ولیعصر" },
@@ -2263,8 +2615,8 @@ function buildTutorialCutscene(id, ctx = {}) {
         {
           from: [px + 5.2, 3.0, pz + 6.2], to: [px + 3.2, 2.3, pz + 4.2], look: [px, 1.3, pz],
           speaker: "🎮 حرکت",
-          text: "جوی‌استیک / WASD = حرکت  ·  کشیدن صفحه = دوربین",
-          tip: "📦 دکمه «پشت بساط» و «داد بزن» همیشه راستِ صفحه‌ان."
+          text: "جوی‌استیک / WASD = حرکت  ·  کشیدن بالای صفحه = دوربین",
+          tip: "📱 روی موبایل می‌تونی گوشیت رو افقی بچرخونی و دودستی هم بازی کنی!"
         },
         {
           from: [stall.position.x - 3.8, 2.5, stall.position.z + 4.4], to: [stall.position.x - 1.8, 2.1, stall.position.z + 2.8], look: [stall.position.x, 1.0, stall.position.z],
@@ -2291,6 +2643,19 @@ function buildTutorialCutscene(id, ctx = {}) {
         speaker: "💰 فروش سریع",
         text: "روی حباب زرد یا «بفروش» بزن تا کومبو 🔥 بگیری.",
         tip: "نوار قرمز شه مشتری می‌ره."
+      }]
+    };
+  }
+
+  if (id === "tut_snitch") {
+    return {
+      tag: "🕵️ هشدار محله",
+      isTut: true,
+      shots: [{
+        from: [tp[0] + 3.6, 2.25, tp[2] + 3.8], to: [tp[0] + 2.0, 1.85, tp[2] + 2.3], look: [tp[0], 1.55, tp[2]],
+        speaker: "🕵️ حواست به این تیپ باشه!",
+        text: "این مشتری خبرچینه! هر وقت آدم‌هایی مثل این رو دیدی، گرون‌فروشی نکن و جنس زیرزمینی نده وگرنه سریع لو می‌ری.",
+        tip: "قیافه و استایلش رو به خاطر بسپار؛ دیگه بالای سرش علامتی نشون داده نمی‌شه!"
       }]
     };
   }
@@ -2478,7 +2843,7 @@ function createFreshState() {
     itemSales: INITIAL_ITEMS.map(() => 0),
     schemaVersion: 12, claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
     cop0IntroDone: false, cop0FreeTreats: 0, molaviDiscUntil: 0, dockCollapsed: true,
-    injasCoins: 0, injasGiftReceived: false, spotTourDone: false,
+    injasCoins: 0, injasGiftReceived: false, spotTourDone: false, ctrlGuideDone: false,
     dealers: [null, null, null],
     kidStage: 0, kidDay: 0, dadState: "idle", dadNextDay: 5, teaSweeperDay: {},
     dq: { day: 0, round: 0, type: "", target: 0, count: 0, base: 0, done: false, story: "" },
@@ -2862,7 +3227,8 @@ const AudioFX = {
   setMute(m) {
     State.muted = m;
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.98, this.ctx.currentTime, 0.04);
-    const btn = $("btn-mute"); btn.textContent = m ? "🔇" : "🔊"; btn.classList.toggle("muted", m);
+    const btn = $("btn-mute"); if (btn) { btn.textContent = m ? "🔇" : "🔊"; btn.classList.toggle("muted", m); }
+    const hMute = $("hub-mute"); if (hMute) hMute.innerHTML = `<i>${m ? "🔇" : "🔊"}</i><span>${m ? "صدا قطع" : "صدا وصل"}</span>`;
     Save.write();
   },
   tone(freq, dur, vol = 0.12, type = "sine", pan = 0, delay = 0, slideTo = 0) {
@@ -2889,6 +3255,12 @@ const AudioFX = {
   guidePing() {
     this.tone(587.33, 0.14, 0.07, "sine", 0, 0);
     this.tone(880.00, 0.28, 0.085, "triangle", 0, 0.09);
+  },
+  lowStockAlert() {
+    // Crisp, attention-grabbing amber warning chime (zero noise!)
+    this.tone(440, 0.16, 0.11, "triangle", -0.18, 0, 349.23);
+    this.tone(349.23, 0.18, 0.115, "sine", 0.18, 0.16, 293.66);
+    this.tone(587.33, 0.24, 0.095, "triangle", 0, 0.34, 440);
   },
   shopOpen() {
     this.tone(1046.5, 0.16, 0.065, "sine", -0.2, 0);
@@ -3060,7 +3432,7 @@ const InjasStranger = {
   tick(d) {
     if (State.injasGiftReceived) return;
     if (!this.active) {
-      if (gameStarted && State.day >= 2 && !inMolavi && !inHome && !inKiosk && !UI.popOpen && !Cutscene.active && !SpotlightTour.active) {
+      if (gameStarted && State.day >= 2 && !inMolavi && !inHome && !inKiosk && !Director.isBusy()) {
         this.timer -= d;
         if (this.timer <= 0) this.spawn();
       }
@@ -3089,26 +3461,32 @@ const InjasStranger = {
 };
 
 const Director = {
-  cooldown: 20, phoneTimer: 52, phoneRing: 0, phoneLastBeep: -1,
-  encTimer: 34, activeEnc: null, kidTimer: 110,
+  cooldown: 26, phoneTimer: 60, phoneRing: 0, ringCaller: "maryam", phoneLastBeep: -1,
+  encTimer: 40, activeEnc: null, kidTimer: 115,
   waveTimer: 55, waveUntil: 0,
-  canInterrupt() {
-    return !UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk && this.cooldown <= 0;
+  isBusy() {
+    if (UI.popOpen || Cutscene.active || SpotlightTour.active || (typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) || (typeof MiniGame !== "undefined" && MiniGame.active)) return true;
+    if (this.phoneRing > 0 || !!this.activeEnc || Quest.visible || InjasStranger.active || !!kidMesh) return true;
+    if (typeof Crowd !== "undefined" && Crowd.waiting && Crowd.waiting.arrived) return true;
+    if (typeof Police !== "undefined" && Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(stall.position) < 13.0)) return true;
+    return false;
   },
-  lock(sec = 34) { this.cooldown = Math.max(this.cooldown, sec); },
+  canInterrupt() {
+    return !inMolavi && !inHome && !inKiosk && this.cooldown <= 0 && !this.isBusy();
+  },
+  lock(sec = 36) { this.cooldown = Math.max(this.cooldown, sec); },
   tick(d) {
-    if (Cutscene.active || UI.popOpen) return;
+    if (Cutscene.active || UI.popOpen || SpotlightTour.active || (typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) || (typeof MiniGame !== "undefined" && MiniGame.active)) return;
     if (this.cooldown > 0) this.cooldown -= d;
 
     // Periodic BRT Bus / Metro Commuter Rush Wave for active excitement!
-    if (!inMolavi && !inHome && !inKiosk && State.stallOut && State.sales >= 2) {
+    if (!inMolavi && !inHome && !inKiosk && State.stallOut && State.sales >= 2 && !this.isBusy()) {
       this.waveTimer -= d;
       if (this.waveTimer <= 0) {
-        this.waveTimer = 78 + R() * 45;
+        this.waveTimer = 82 + R() * 45;
         this.waveUntil = totalTime + 26;
         AudioFX.horn();
         UI.flashNews("🚌 موج مسافرهای BRT پیاده شدن! تا ۲۵ ثانیه مشتری‌ها پشت‌سرهم می‌آن!");
-        // Pull up to 3 nearby walkers straight into queue!
         let pulled = 0;
         const sortedWalkers = Crowd.list
           .filter(c => c !== Crowd.waiting && !Crowd.queue.includes(c) && totalTime > (c.boughtUntil || 0))
@@ -3128,13 +3506,17 @@ const Director = {
       const b = Math.floor(this.phoneRing * 0.9);
       if (b !== this.phoneLastBeep) { this.phoneLastBeep = b; AudioFX.ring(); }
       if (this.phoneRing <= 0) {
-        addFamily(-8, "جواب مریم رو ندادی"); addRep(-3);
-        this.lock(30); UI.refreshActions();
+        this.phoneRing = 0;
+        const missedWho = this.ringCaller === "sara" ? "جواب سارا رو ندادی" : "جواب مریم رو ندادی";
+        addFamily(-8, missedWho); addRep(-3);
+        this.lock(32); UI.refreshActions();
       }
     } else if (!State.wifeBlocked && !inMolavi && !inHome) {
       this.phoneTimer -= d;
       if (this.phoneTimer <= 0 && this.canInterrupt()) {
-        this.phoneRing = 20; this.phoneTimer = 85 + R() * 45;
+        this.ringCaller = "maryam";
+        this.phoneRing = 22; this.phoneTimer = 92 + R() * 48;
+        this.lock(24);
         UI.toast("📱 مریم داره به اسمال آقا زنگ می‌زنه..."); UI.refreshActions();
       }
     }
@@ -3142,7 +3524,7 @@ const Director = {
     if (this.activeEnc) {
       this.activeEnc.ttl -= d;
       if (this.activeEnc.ttl <= 0) {
-        this.activeEnc = null; guestMesh.visible = false; this.encTimer = 52; UI.refreshActions();
+        this.activeEnc = null; guestMesh.visible = false; this.encTimer = 58; UI.refreshActions();
       } else {
         const v = me.position.clone().sub(guestMesh.position);
         if (v.length() > 2.2) { guestMesh.position.addScaledVector(v.normalize(), d * 2.1); walkAnim(guestMesh, d * 2.2); }
@@ -3153,15 +3535,21 @@ const Director = {
       if (this.encTimer <= 0 && this.canInterrupt()) this.spawnEncounter();
     }
 
-    if (State.kidStage === 0 && !inMolavi && !inHome && !inKiosk && State.sales >= 4) {
+    if (State.kidStage === 0 && !inMolavi && !inHome && !inKiosk && State.sales >= 5) {
       this.kidTimer -= d;
-      if (this.kidTimer <= 0 && this.canInterrupt() && State.stallOut) { spawnKidBeat(); this.lock(38); }
+      if (this.kidTimer <= 0 && this.canInterrupt() && State.stallOut) { spawnKidBeat(); this.lock(42); }
     } else if ((State.kidStage === 2 || State.kidStage === 3) && State.day >= State.kidDay + 2 && State.clock >= 10 && this.canInterrupt()) {
-      triggerKidPolicePayoff(); this.lock(45);
+      triggerKidPolicePayoff(); this.lock(48);
     }
 
+    // Sara calls cleanly via incoming ring (NEVER auto-pops over gameplay!)
     if (State.day >= 2 && State.saraDay !== State.day && State.clock >= 20.5 && this.canInterrupt()) {
-      State.saraDay = State.day; this.lock(45); openSaraCall();
+      State.saraDay = State.day;
+      this.ringCaller = "sara";
+      this.phoneRing = 24;
+      this.lock(45);
+      UI.toast("📱 سارا داره تماس تصویری می‌گیره! روی گوشی بزن");
+      UI.refreshActions();
     }
 
     // Secret Bazaar Benefactor on Day 25-26 if player still hasn't finished both mandatory goals!
@@ -3173,7 +3561,14 @@ const Director = {
   },
   spawnEncounter() {
     if (State.usedEnc.length >= ENCOUNTERS.length) State.usedEnc = [];
-    const pool = ENCOUNTERS.filter(e => !State.usedEnc.includes(e.id) && !(State.depositPaid && e.id === "landlord"));
+    // Filter out expensive missions in early days / when player can't reasonably afford them!
+    const affordable = ENCOUNTERS.filter(e =>
+      !(State.depositPaid && e.id === "landlord") &&
+      (!e.minDay || State.day >= e.minDay) &&
+      (!e.minCash || State.cash >= infl(e.minCash) * 0.72)
+    );
+    const unused = affordable.filter(e => !State.usedEnc.includes(e.id));
+    const pool = unused.length ? unused : (affordable.length ? affordable : ENCOUNTERS.filter(e => !e.minDay));
     const chosen = pick(pool.length ? pool : ENCOUNTERS);
     State.usedEnc.push(chosen.id);
     this.activeEnc = { data: chosen, ttl: 38 };
@@ -3182,7 +3577,7 @@ const Director = {
     guestMesh.position.copy(me.position).add(new THREE.Vector3(6, 0, 2.5));
     guestMesh.visible = true;
     UI.toast(chosen.icon + " " + chosen.title + " — یکی کارت داره اسمال آقا");
-    this.lock(40); UI.refreshActions();
+    this.lock(44); UI.refreshActions();
   }
 };
 
@@ -3543,10 +3938,17 @@ function createPerson(coat, legs, hair = 0x26180f, isFemale = R() < 0.45, opts =
   sBall(0.026, skin, 0, 1.745, 0.198, g, 0.95, 1.22, 1.0);
   box(0.072, 0.014, 0.018, isFemale ? 0xa44545 : 0x5a2a22, 0, 1.67, 0.186, g, false);
   if (opts.snitch) {
-    // Unmistakable dark sunglasses on Snitch NPCs
-    box(0.078, 0.044, 0.026, 0x0a0d14, -0.072, 1.815, 0.198, g, false);
-    box(0.078, 0.044, 0.026, 0x0a0d14,  0.072, 1.815, 0.198, g, false);
-    box(0.056, 0.014, 0.020, 0x1a2030,  0,     1.822, 0.200, g, false);
+    // Signature Snitch Look: dark sunglasses + sleek dark peaked fedora/cap + upturned collar (ONLY in 3 coat colors!)
+    box(0.082, 0.046, 0.028, 0x07090f, -0.072, 1.815, 0.200, g, false);
+    box(0.082, 0.046, 0.028, 0x07090f,  0.072, 1.815, 0.200, g, false);
+    box(0.058, 0.015, 0.022, 0x1a2030,  0,     1.822, 0.202, g, false);
+    // Sleek dark cap/brim so player recognizes snitch silhouette from any angle
+    const brim = new THREE.Mesh(GEO.cyl, mat(0x12151f, 0.65));
+    brim.scale.set(0.26, 0.028, 0.28); brim.position.set(0, 1.98, 0.03); brim.castShadow = true; g.add(brim);
+    const crown = new THREE.Mesh(GEO.cyl, mat(0x171b27, 0.68));
+    crown.scale.set(0.205, 0.13, 0.205); crown.position.set(0, 2.05, -0.01); crown.castShadow = true; g.add(crown);
+    const band = new THREE.Mesh(GEO.cyl, mat(coat, 0.55));
+    band.scale.set(0.212, 0.032, 0.212); band.position.set(0, 2.00, -0.01); g.add(band);
   }
 
   if (isFemale) {
@@ -4522,12 +4924,16 @@ const Crowd = {
     }
     const i = p.id;
     const pickCol = (arr, mul) => arr[(i * mul + 3) % arr.length];
-    const coat = p.tour
-      ? pickCol([0xff6b35, 0x00b4d8, 0x80ed99], 1)
-      : pickCol([0x1e96c8, 0x2f3e56, 0x8d2b3a, 0x49694f, 0xd9a441, 0x6b4c8a, 0x2a2d34, 0xc8553d, 0xd4cfc5], 7);
-    const pants = pickCol([0x2b3445, 0x3d3a35, 0x1f2a44, 0x5c4f3d], 3);
-    const hair = p.age > 55 ? 0xbdbab4 : pickCol([0x17100c, 0x35210f, 0x5c3a1c, 0x0d0d0d], 5);
-    const m = createPerson(coat, pants, hair, p.f, { id: i, tour: p.tour, age: p.age, seeker: p.seeker, snitch: p.role === "snitch" });
+    // Snitches appear ONLY in 3 signature dark coat colors (crimson red, black, dark navy) with identical snitch look!
+    const isSnitchNpc = p.role === "snitch";
+    const coat = isSnitchNpc
+      ? [0x9e1b26, 0x181b22, 0x132248][i % 3]
+      : (p.tour
+          ? pickCol([0xff6b35, 0x00b4d8, 0x80ed99], 1)
+          : pickCol([0x1e96c8, 0x49694f, 0xd9a441, 0x6b4c8a, 0xc8553d, 0xd4cfc5, 0x4b778d], 7));
+    const pants = isSnitchNpc ? 0x14171f : pickCol([0x2b3445, 0x3d3a35, 0x1f2a44, 0x5c4f3d], 3);
+    const hair = isSnitchNpc ? 0x111111 : (p.age > 55 ? 0xbdbab4 : pickCol([0x17100c, 0x35210f, 0x5c3a1c, 0x0d0d0d], 5));
+    const m = createPerson(coat, pants, hair, isSnitchNpc ? false : p.f, { id: i, tour: p.tour, age: p.age, seeker: p.seeker, snitch: isSnitchNpc });
     m.scale.setScalar(0.94 + (i % 5) * 0.025);
 
     const saved = State.ppl[i] || [0, 0, 0];
@@ -4656,7 +5062,11 @@ const Crowd = {
       }
       UI.toast(msg); UI.refreshActions();
     };
-    if (!available.length) { leave("جنس نداری! از دکمه 🛒 مولوی (M) برو خرید کن"); return; }
+    if (!available.length) {
+      triggerNoStockAlert();
+      leave("🛒 جنس نداری اسمال آقا! از منوی گوشه برو بازار مولوی خرید کن");
+      return;
+    }
 
     // Honarmandan Park (State.at === 5) actively craves Underground Goods (+25% premium)!
     const parkUnderground = (State.at === 5) ? available.find(i => i.hot) : null;
@@ -4672,7 +5082,7 @@ const Crowd = {
     const quickBonus = (c.arch.key === "rush" && c.patUsed < 7);
     const isAlly = c.role === "ally";
     const isSnitch = c.role === "snitch";
-    const archTag = isSnitch ? "🕵️ خبرچین!" : (isAlly ? "🚕 آشنای کاسب" : (c.known ? "⭐ آشنا" : c.arch.label));
+    const archTag = isAlly ? "🚕 آشنای کاسب" : (c.known ? "⭐ آشنا" : c.arch.label);
     const infLine = isSnitch ? "" : (isParkHot ? "«اینجا پارک هنرمندانه، جنس زیرزمینی اصل می‌خوام — بیشتر می‌دم!»\n" : weatherPremium
       ? (weatherSnow ? "«توی این برف جایی گیر نمیاد، بیشتر می‌دم عمو!»\n" : "«زیر این بارون کارمو راه بنداز، بیشتر می‌دم!»\n")
       : (State.inflation >= 1.08 ? pick(["«با این تورم یه کم راه بیا عمو!»", "«دلار باز رفت بالا...»"]) + "\n" : ""));
@@ -4795,7 +5205,7 @@ const Crowd = {
       {
         label: "⚡ چانه‌زنی لبِ تیغ (+۱۸٪)",
         fn: () => {
-          MiniGame.startTiming("⚡ وسط سبز بزن تا با انعام بخره!", "ببند معامله رو!", 3.2, 0.35, 0.28, ok => {
+          MiniGame.startTiming("⚡ وسط سبز بزن تا با انعام بخره!", "ببند معامله رو!", 5.0, 0.36, 0.28, ok => {
             if (ok) {
               addRep(1); addFame(1);
               completeSale(Math.round(listPrice * 1.18));
@@ -4806,7 +5216,7 @@ const Crowd = {
           });
         }
       },
-      { label: "🔺 ۱۲٪ گرون‌تر (" + (isSnitch ? "🚨 لو می‌ری!" : "ریسک") + ")", danger: isSnitch, fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
+      { label: "🔺 ۱۲٪ گرون‌تر (ریسک)", fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
     ];
     if (sideItem) {
       const comboTotal = Math.round((listPrice + sideItem.sell) * 1.85);
@@ -4843,10 +5253,8 @@ const Crowd = {
       : ["«اسمال آقا، " + want.icon + " " + want.name + " داری؟»"];
     const saleMeta = "🏷️ قیمت: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : "") + "  ·  🎒 موجودی: " + toFa(Math.floor(want.qty)) + (quickBonus ? "  ·  ⚡ انعام سرعت!" : "");
     UI.showPop({
-      title: (isSnitch ? "🕵️ " : "") + c.name + (c.visits ? " · ⭐" + c.visits : ""),
+      title: c.name + (c.visits ? " · ⭐" + c.visits : ""),
       badge: archTag,
-      badgeDanger: isSnitch,
-      snitchAlert: isSnitch ? "🕵️ این مشتری خبرچینه! گرون‌فروشی یا جنس زیرزمینی مستقیم گزارش پلیس می‌شه." : "",
       metaStrip: saleMeta,
       instant: isSnitch,
       text: isSnitch ? ("درخواست: " + want.icon + " " + want.name) : "",
@@ -5188,7 +5596,8 @@ const Police = {
       cyl(0.242, 0.242, 0.08, 0xc8e838, 0, 1.14, 0, m);
       box(0.09, 0.09, 0.04, 0xffd23f, 0.12, 1.34, 0.19, m);
       ball(0.055, sp.id === 0 ? 0x4ec986 : (sp.sub === 1 ? 0xff9f1c : 0x3b8cff), 0, 2.18, 0, m, false);
-      return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.sub * Math.PI + R() * 2.5, cool: 0 };
+      // Start Azadi South officer far away on his patrol arc so he NEVER bothers player at game start!
+      return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.55 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 18 : 0 };
     });
   },
   inCurrentZone() {
@@ -5239,8 +5648,8 @@ const Police = {
       }
       if (vis) walkAnim(p.m, d * 1.4);
 
-      // Proactive patrol bust: if stall is left open when un-bribed cop gets close (< 7.2m), cop busts Esmaal Agha!
-      if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
+      // Proactive patrol bust: never interrupt open modals, cutscenes, minigame, or active ringing phone!
+      if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
         if (p.m.position.distanceTo(stall.position) < 7.2) {
           p.cool = 28;
           AudioFX.whistle(); Haptic.warn();
@@ -6572,7 +6981,22 @@ const Story = {
 /* ═══════════════════════════════════════════════════════════════════════
    11. TRAVEL (PARK FOUNTAIN SPAWN!), VISUAL MOLAVI, TAJRISH SHOPS, HOME & PHONE
    ═══════════════════════════════════════════════════════════════════════ */
+function closeCornerHub() { const p = $("corner-hub-pop"); if (p) p.classList.remove("open"); }
+let _amberAlertTimer = null;
+function triggerNoStockAlert() {
+  AudioFX.lowStockAlert(); Haptic.warn();
+  const edge = $("amber-edge"), hub = $("corner-hub-btn"), hMol = $("hub-molavi");
+  if (edge) { edge.classList.remove("flash"); void edge.offsetWidth; edge.classList.add("flash"); }
+  if (hub) hub.classList.add("amber-alert");
+  if (hMol) hMol.classList.add("amber-alert");
+  if (_amberAlertTimer) clearTimeout(_amberAlertTimer);
+  _amberAlertTimer = setTimeout(() => {
+    if (edge) edge.classList.remove("flash");
+    if (hub) hub.classList.remove("amber-alert");
+  }, 2600);
+}
 function hideAllFloatingTags() {
+  closeCornerHub();
   ["mark", "seeker-tag", "injas-tag", "cop-tag", "cop-tag-2", "parrot-say"].forEach(id => {
     const el = $(id); if (el) el.hidden = true;
   });
@@ -6586,12 +7010,13 @@ function hideAllFloatingTags() {
 function goToZone(idx) {
   inMolavi = false; inHome = false; inKiosk = false;
   State.at = idx; walkGoal = null; walkRing.visible = false;
-  zoneGraceT = 12.0;
+  zoneGraceT = (idx === 0 && State.day === 1 && State.sales < 2) ? 22.0 : 14.0;
   if (typeof Police !== "undefined" && Array.isArray(Police.list)) {
     Police.list.forEach((p, pi) => {
       if (p.zone === idx && p.m) {
-        p.t = (pi === 0 ? 0.52 : 0.85);
-        p.cool = Math.max(p.cool || 0, 8);
+        // Place officer at the far end of patrol away from player spawn!
+        p.t = (pi === 0 ? 1.55 : 1.45);
+        p.cool = Math.max(p.cool || 0, (idx === 0 && State.day === 1) ? 18 : 10);
       }
     });
   }
@@ -6607,10 +7032,13 @@ function goToZone(idx) {
     yaw = targetYaw = 0; me.rotation.y = Math.PI;
     stall.position.set(0, 0, TZ); stall.rotation.y = 0;
   } else {
-    me.position.set(z.x * 1.12, 0, z.z * 1.12);
+    // Place Esmaal Agha right near the edge of Azadi Square (close to the monument ring!)
+    const nearScale = (idx === 0) ? 0.96 : 1.04;
+    const stallScale = (idx === 0) ? 0.89 : 0.97;
+    me.position.set(z.x * nearScale, 0, z.z * nearScale);
     yaw = targetYaw = Math.atan2(z.x, z.z) || 0;
     me.rotation.y = yaw + Math.PI;
-    stall.position.set(z.x, 0, z.z); stall.rotation.y = yaw;
+    stall.position.set(z.x * stallScale, 0, z.z * stallScale); stall.rotation.y = yaw;
   }
   State.stallOut = stall.visible = !State.branches.some(b => b.side === idx);
   azadiTower.visible = idx < 4;
@@ -7411,11 +7839,13 @@ function stopCallTimer() {
   if (activeCallInterval) { clearInterval(activeCallInterval); activeCallInterval = null; }
 }
 
-function openIncomingMaryamCall() {
+function openIncomingMaryamCall(caller = "maryam") {
   stopCallTimer();
+  const isSara = (caller === "sara");
   const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
-  const line = pick(WIFE_CALLS[tone]);
+  const line = isSara ? SARA_CALLS[tone] : pick(WIFE_CALLS[tone]);
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
+  const openedAt = performance.now();
 
   UI.showCustomPhone(box => {
     box.className = "phone call-screen";
@@ -7423,20 +7853,20 @@ function openIncomingMaryamCall() {
       box.innerHTML = `
         <div class="ph-notch">
           <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
-          <span style="color:#7ff0b0">تماس ورودی</span>
+          <span style="color:#7ff0b0">${isSara ? "تماس تصویری" : "تماس ورودی"}</span>
           <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
         </div>
         <div class="call-hero">
           <div class="call-avatar-wrap">
             <div class="call-sonar"></div>
             <div class="call-sonar s2"></div>
-            <div class="call-avatar">👩</div>
+            <div class="call-avatar">${isSara ? "👩‍🎓" : "👩"}</div>
           </div>
-          <h3 class="call-name">مریم (همسر)</h3>
+          <h3 class="call-name">${isSara ? "سارا (دخترت)" : "مریم (همسر)"}</h3>
           <div class="call-sub ringing">📱 در حال زنگ خوردن...</div>
         </div>
         <div class="call-slider-wrap">
-          <div class="call-slide-caption">برای پاسخ به راست و برای رد تماس به چپ بکشید</div>
+          <div class="call-slide-caption">دکمه وسط رو به راست بکش (پاسخ) یا به چپ بکش (رد)</div>
           <div class="call-slide-track" id="call-track" dir="ltr">
             <span class="call-slide-hint decline" id="hint-dec">‹‹ رد تماس</span>
             <div class="call-slide-thumb" id="call-thumb" title="بکش راست برای پاسخ، چپ برای رد">📞</div>
@@ -7445,17 +7875,20 @@ function openIncomingMaryamCall() {
         </div>
         <div class="ph-home-bar"></div>`;
 
+      let settled = false;
       const doAnswer = () => {
+        if (settled) return; settled = true;
         AudioFX.chime(); Haptic.tap();
         Director.phoneRing = 0;
         UI.refreshActions();
         renderActiveCall();
       };
       const doDecline = () => {
+        if (settled) return; settled = true;
         Haptic.warn(); AudioFX.click();
         Director.phoneRing = 0;
-        addFamily(-8, "تماس مریم رو رد کردی");
-        Director.lock(25);
+        addFamily(isSara ? -7 : -8, isSara ? "تماس سارا رو رد کردی" : "تماس مریم رو رد کردی");
+        Director.lock(32);
         UI.closePop();
       };
 
@@ -7463,37 +7896,43 @@ function openIncomingMaryamCall() {
       const thumb = box.querySelector("#call-thumb");
       const hintAns = box.querySelector("#hint-ans");
       const hintDec = box.querySelector("#hint-dec");
-      let slidePid = null, startX = 0, curOffset = 0, maxOffset = 95;
+      let slidePid = null, startX = 0, curOffset = 0, maxOffset = 95, movedPx = 0;
 
       const updateThumb = (dx) => {
         curOffset = clamp(dx, -maxOffset, maxOffset);
         thumb.style.transform = `translate3d(calc(-50% + ${curOffset}px), -50%, 0)`;
-        thumb.classList.toggle("answering", curOffset > maxOffset * 0.30);
-        thumb.classList.toggle("declining", curOffset < -maxOffset * 0.30);
-        hintAns.style.opacity = curOffset < -12 ? "0.22" : "1";
-        hintDec.style.opacity = curOffset > 12 ? "0.22" : "1";
+        thumb.classList.toggle("answering", curOffset > maxOffset * 0.34);
+        thumb.classList.toggle("declining", curOffset < -maxOffset * 0.34);
+        hintAns.style.opacity = curOffset < -14 ? "0.22" : "1";
+        hintDec.style.opacity = curOffset > 14 ? "0.22" : "1";
       };
 
       const beginSlide = e => {
-        e.stopPropagation(); AudioFX.init();
+        // Strict anti-auto-answer guard: ignore stray taps immediately after modal open!
+        if (settled || performance.now() - openedAt < 380) return;
+        e.preventDefault(); e.stopPropagation(); AudioFX.init();
         slidePid = e.pointerId;
         startX = e.clientX;
+        curOffset = 0; movedPx = 0;
         maxOffset = Math.max(66, (track.clientWidth - thumb.clientWidth) / 2 - 6);
         thumb.classList.add("dragging");
         try { track.setPointerCapture(e.pointerId); } catch {}
       };
-      track.onpointerdown = beginSlide;
+      // Start sliding ONLY when grabbing the center thumb (prevents accidental edge-tap auto-answer!)
+      thumb.onpointerdown = beginSlide;
       track.onpointermove = e => {
-        if (e.pointerId !== slidePid) return;
-        e.stopPropagation();
-        updateThumb(e.clientX - startX);
+        if (e.pointerId !== slidePid || settled) return;
+        e.preventDefault(); e.stopPropagation();
+        const dx = e.clientX - startX;
+        movedPx = Math.max(movedPx, Math.abs(dx));
+        updateThumb(dx);
       };
       const finishSlide = e => {
-        if (e.pointerId !== slidePid) return;
+        if (e.pointerId !== slidePid || settled) return;
         slidePid = null;
         thumb.classList.remove("dragging");
-        if (curOffset >= maxOffset * 0.50) { doAnswer(); return; }
-        if (curOffset <= -maxOffset * 0.50) { doDecline(); return; }
+        if (movedPx >= 36 && curOffset >= maxOffset * 0.58) { doAnswer(); return; }
+        if (movedPx >= 36 && curOffset <= -maxOffset * 0.58) { doDecline(); return; }
         updateThumb(0);
       };
       track.onpointerup = finishSlide;
@@ -7503,6 +7942,7 @@ function openIncomingMaryamCall() {
 
     const renderActiveCall = () => {
       let secs = 1;
+      const saraGiftCost = infl(500);
       box.innerHTML = `
         <div class="ph-notch">
           <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
@@ -7510,13 +7950,14 @@ function openIncomingMaryamCall() {
           <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
         </div>
         <div class="call-hero">
-          <div class="call-avatar" style="width:68px;height:68px;font-size:32px">👩</div>
-          <h3 class="call-name" style="font-size:18px">مریم (همسر)</h3>
+          <div class="call-avatar" style="width:68px;height:68px;font-size:32px">${isSara ? "👩‍🎓" : "👩"}</div>
+          <h3 class="call-name" style="font-size:18px">${isSara ? "سارا (دخترت)" : "مریم (همسر)"}</h3>
           <div class="call-sub">در حال مکالمه...</div>
         </div>
         <div class="call-msg-card">«${line}»</div>
-        <div class="call-btn-row" style="margin-top:6px">
-          <button class="opt-btn primary" style="width:100%;padding:12px" id="btn-call-end">❤️ دلداریش بده و خداحافظی کن (+۷ خانه · +۲ آبرو)</button>
+        <div class="call-btn-row" style="margin-top:6px;flex-direction:column;gap:7px">
+          <button class="opt-btn primary" style="width:100%;padding:11px" id="btn-call-end">${isSara ? "❤️ امیدش بده و خداحافظی کن (+۷ خانه · +۳ آبرو)" : "❤️ دلداریش بده و خداحافظی کن (+۷ خانه · +۲ آبرو)"}</button>
+          ${isSara ? `<button class="opt-btn" style="width:100%;padding:10px" id="btn-sara-gift" ${State.cash < saraGiftCost ? "disabled" : ""}>💵 ${Eco.fmtShort(saraGiftCost)} براش بفرست (+۱۲ خانه · +۵ آبرو)</button>` : ""}
         </div>
         <div class="ph-home-bar"></div>`;
       stopCallTimer();
@@ -7527,8 +7968,16 @@ function openIncomingMaryamCall() {
       }, 1000);
       box.querySelector("#btn-call-end").onclick = () => {
         stopCallTimer(); AudioFX.click(); Haptic.tap();
-        addFamily(7, "صحبت گرم با مریم"); addRep(2);
-        Director.lock(35);
+        addFamily(7, isSara ? "حرف زدن با سارا" : "صحبت گرم با مریم"); addRep(isSara ? 3 : 2);
+        Director.lock(38);
+        UI.closePop();
+      };
+      const sgBtn = box.querySelector("#btn-sara-gift");
+      if (sgBtn) sgBtn.onclick = () => {
+        if (!Eco.pay(saraGiftCost)) return;
+        stopCallTimer(); AudioFX.chime(); Haptic.success();
+        addFamily(12, "حمایت از سارا"); addRep(5);
+        Director.lock(38);
         UI.closePop();
       };
     };
@@ -7539,7 +7988,7 @@ function openIncomingMaryamCall() {
 
 function openPhone() {
   if (Director.phoneRing > 0) {
-    openIncomingMaryamCall();
+    openIncomingMaryamCall(Director.ringCaller || "maryam");
     return;
   }
   const claimableT = countClaimableTasks();
@@ -8137,8 +8586,8 @@ function toggleStall() {
       ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 12.0 || p.m.position.distanceTo(me.position) < 12.0))
       : null;
     if (closeCop && zoneGraceT <= 0) {
-      slowMoT = 3.4;
-      MiniGame.startTiming("⚡ پلیس نزدیکه! روی سبز دوباره «جمع کردن بساط» رو بزن", "", 3.4, 0.34, 0.32, (ok) => {
+      slowMoT = 5.4;
+      MiniGame.startTiming("⚡ پلیس نزدیکه! روی سبز دوباره «جمع کردن بساط» رو بزن", "", 5.4, 0.36, 0.28, (ok) => {
         slowMoT = 0;
         State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         if (ok) {
@@ -8478,13 +8927,20 @@ const UI = {
       if (top) pulseId = top.id;
     }
 
-    // Update Left Standalone Molavi Button (Direct travel — NO popup!)
-    const dockFab = $("dock-fab");
-    if (dockFab) {
-      const showMol = !inMolavi && !inHome && !inKiosk;
-      dockFab.style.display = showMol ? "flex" : "none";
-      dockFab.classList.toggle("guide-alert", lowStock && showMol);
-      dockFab.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}<i>🛒</i><span class="fab-lbl">مولوی</span>`;
+    // Update Unified Corner Hub Button (Molavi + Inventory + Sound + Menu + Help)
+    const hubWrap = $("corner-hub-wrap"), hubBtn = $("corner-hub-btn"), hubMol = $("hub-molavi"), hubInv = $("hub-inv");
+    const showMol = !inMolavi && !inHome && !inKiosk;
+    if (hubWrap && hubBtn) {
+      hubBtn.classList.toggle("guide-alert", lowStock && showMol && !hubBtn.classList.contains("amber-alert"));
+      hubBtn.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#ff9f1c;color:#1b1102">!</span>' : ""}<i>☰</i><span class="hub-lbl">ابزار</span>`;
+    }
+    if (hubMol) {
+      hubMol.style.display = showMol ? "flex" : "none";
+      hubMol.classList.toggle("amber-alert", lowStock && showMol);
+      hubMol.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#ff9f1c;color:#1b1102">!</span>' : ""}<i>🛒</i><span>مولوی</span>`;
+    }
+    if (hubInv) {
+      hubInv.innerHTML = `<span class="dock-badge" style="background:${lowStock ? "#e35d5b" : "#2b82d4"}">${totalQtyNow}</span><i>🎒</i><span>انبار</span>`;
     }
     // Update Behind-Stall FAB (Right next to Smartphone FAB when stall is spread!)
     const bhFab = $("btn-behind-fab");
@@ -8653,9 +9109,8 @@ const SpotlightTour = {
     this.steps = [
       { sel: "#status-card", txt: "روز، ساعت و پولت اینجاست. هر وقت روی پولت بزنی، وضعیت آبرو، شهرت و خونه‌ت زیرش باز می‌شه." },
       { sel: "#btn-phone-fab", txt: "گوشیت اینجاست! نقشه تهران، تسک‌ها، شاگردها، پیام به مریم و سارا، انبار و نرخ دلار همه تو گوشین." },
-      { sel: "#dock-fab", txt: "دکمه‌ی مستقیم بازار مولوی اینجاست؛ هر وقت بارت کم شد بزن مستقیم بری عمده‌فروشی مولوی." },
-      { sel: "#bar-fixed", txt: "دکمه‌های ثابتت این پایینن: پهن و جمع کردن بساط، داد بزن (تا قبل خرید طوطی) و استراحت خودم." },
-      { sel: "#btn-menu", txt: "منوی مکث، ذخیره و تنظیمات صدا هم اینجاست." }
+      { sel: "#corner-hub-btn", txt: "بازار مولوی، انبار، صدا و منوی بازی همه توی این دکمه‌ی گوشه جمع شدن تا صفحه خلوت بمونه." },
+      { sel: "#bar-fixed", txt: "دکمه‌های ثابتت این پایینن: پهن و جمع کردن بساط، داد بزن (تا قبل خرید طوطی) و استراحت خودم." }
     ].filter(s => { const el = document.querySelector(s.sel); return el && el.getBoundingClientRect().width > 0; });
     if (!this.steps.length) { State.spotTourDone = true; return; }
     this.active = true; this.idx = 0;
@@ -8695,10 +9150,60 @@ const SpotlightTour = {
     State.spotTourDone = true;
     $("spot-overlay").classList.remove("active");
     Save.write();
+    if (!State.ctrlGuideDone) ControlsMotionGuide.start();
   }
 };
+const ControlsMotionGuide = {
+  active: false,
+  start() {
+    this.active = true;
+    closeCornerHub();
+    const ov = $("ctrl-motion-overlay");
+    if (ov) ov.classList.add("active");
+  },
+  finish() {
+    if (!this.active) return;
+    this.active = false;
+    State.ctrlGuideDone = true;
+    const ov = $("ctrl-motion-overlay");
+    if (ov) ov.classList.remove("active");
+    Save.write();
+  }
+};
+$("cm-ok-btn").onclick = e => { e.stopPropagation(); AudioFX.click(); Haptic.tap(); ControlsMotionGuide.finish(); };
+$("ctrl-motion-overlay").onclick = e => { if (e.target === $("ctrl-motion-overlay")) { AudioFX.click(); ControlsMotionGuide.finish(); } };
 $("spot-next").onclick = () => SpotlightTour.next();
 $("spot-skip").onclick = () => { AudioFX.click(); SpotlightTour.finish(); };
+
+/* Unified Corner Hub Popup Bindings */
+$("corner-hub-btn").onclick = e => {
+  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  const pop = $("corner-hub-pop");
+  if (pop) pop.classList.toggle("open");
+};
+$("hub-molavi").onclick = e => {
+  e.stopPropagation(); closeCornerHub(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  if (!UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk) enterMolavi();
+};
+$("hub-inv").onclick = e => {
+  e.stopPropagation(); closeCornerHub(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  if (!UI.popOpen && !Cutscene.active) openInventory();
+};
+$("hub-mute").onclick = e => {
+  e.stopPropagation(); AudioFX.init(); Haptic.tap(); AudioFX.setMute(!State.muted);
+};
+$("hub-menu").onclick = e => {
+  e.stopPropagation(); closeCornerHub(); AudioFX.init(); AudioFX.click(); Haptic.tap();
+  if (!Cutscene.active) openMainMenu();
+};
+$("hub-help").onclick = e => {
+  e.stopPropagation(); closeCornerHub(); AudioFX.init(); AudioFX.click(); Haptic.tap();
+  if (!Cutscene.active) openHelpCenter();
+};
+document.addEventListener("pointerdown", e => {
+  const wrap = $("corner-hub-wrap"), pop = $("corner-hub-pop");
+  if (pop && pop.classList.contains("open") && wrap && !wrap.contains(e.target)) closeCornerHub();
+});
 
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -8732,6 +9237,10 @@ addEventListener("keydown", e => {
   if (SpotlightTour.active) {
     if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); SpotlightTour.next(); }
     if (e.code === "Escape") SpotlightTour.finish();
+    return;
+  }
+  if (ControlsMotionGuide.active) {
+    if (e.code === "Space" || e.code === "Enter" || e.code === "Escape") { e.preventDefault(); ControlsMotionGuide.finish(); }
     return;
   }
   if (e.code === "Escape") { if (UI.popOpen && !UI.modalLocked) UI.closePop(); else if (!UI.popOpen) openMainMenu(); return; }
@@ -8921,13 +9430,14 @@ const chatBubbles = [0, 1].map(() => {
 
 let lastFrame = performance.now();
 
-/* ── v18 Ultra-Smooth 60fps GPU-Composited MiniGame Controller ── */
+/* ── v20 Ultra-Smooth 60fps Progressive-Acceleration R-Y-G MiniGame Controller ── */
 const MiniGame = {
-  active: false, mode: "", externalBtn: false, startTs: 0, dur: 3, phase: 0, pos: 0, zL: 0.36, zW: 0.28,
+  active: false, mode: "", externalBtn: false, startTs: 0, lastTs: 0, dur: 5, phase: 0, pos: 0, zL: 0.36, zW: 0.28,
   cb: null, seq: [], step: 0, _trackW: 280, _needleEl: null, _trackEl: null, _timerFillEl: null,
   startTiming(title, btnText, dur, zL, zW, cb, externalBtn = false) {
     this.active = true; this.mode = "timing"; this.externalBtn = !!externalBtn;
-    this.startTs = performance.now(); this.dur = dur; this.phase = 0; this.pos = 0.04;
+    const now = performance.now();
+    this.startTs = now; this.lastTs = now; this.dur = dur; this.phase = 0; this.pos = 0.03;
     this.zL = zL; this.zW = zW; this.cb = cb;
     const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns");
     if (!bar) { cb(true); this.active = false; return; }
@@ -8936,7 +9446,7 @@ const MiniGame = {
     this._timerFillEl = $("mg-timer-fill");
     $("mg-title").textContent = title;
     track.style.display = "block";
-    track.classList.remove("in-zone");
+    track.classList.remove("in-zone", "in-yellow", "in-red");
     zone.style.left = (zL * 100) + "%"; zone.style.width = (zW * 100) + "%";
     btns.innerHTML = "";
     if (externalBtn) {
@@ -8965,7 +9475,8 @@ const MiniGame = {
   },
   startCombo(title, options, cb) {
     this.active = true; this.mode = "combo"; this.externalBtn = false;
-    this.startTs = performance.now(); this.dur = 4.2; this.cb = cb; this.step = 0; this.seq = options.slice(0, 2);
+    const now = performance.now();
+    this.startTs = now; this.lastTs = now; this.dur = 4.2; this.cb = cb; this.step = 0; this.seq = options.slice(0, 2);
     const bar = $("minigame-bar"), track = $("mg-track"), btns = $("mg-btns");
     if (!bar) { cb(false); this.active = false; return; }
     this._timerFillEl = $("mg-timer-fill");
@@ -8989,19 +9500,27 @@ const MiniGame = {
   },
   tick() {
     if (!this.active) return;
-    const elapsed = (performance.now() - this.startTs) / 1000;
+    const now = performance.now();
+    const dt = clamp((now - this.lastTs) / 1000, 0, 0.05);
+    this.lastTs = now;
+    const elapsed = (now - this.startTs) / 1000;
     const remFrac = clamp(1 - elapsed / this.dur, 0, 1);
     if (this._timerFillEl) this._timerFillEl.style.transform = `scaleX(${remFrac.toFixed(4)})`;
     if (this.mode === "timing") {
-      // Silky sinusoidal oscillation from performance.now() -> ZERO frame-delta jitter or stutter!
-      const speedRad = 2.95; // smooth natural sweep (~1.06s per pass)
-      this.pos = 0.03 + 0.94 * (0.5 - 0.5 * Math.cos(elapsed * speedRad));
+      // Gentle start (~1.8 rad/s) that smoothly accelerates on each back-and-forth pass (encouraging early hits!)
+      const passes = this.phase / Math.PI;
+      const omega = Math.min(5.6, 1.82 + passes * 0.62);
+      this.phase += omega * dt;
+      this.pos = 0.03 + 0.94 * (0.5 - 0.5 * Math.cos(this.phase));
       if (this._needleEl) {
         this._needleEl.style.transform = `translate3d(${(this.pos * this._trackW).toFixed(2)}px,0,0)`;
       }
       if (this._trackEl) {
-        const inZ = this.pos >= (this.zL - 0.015) && this.pos <= (this.zL + this.zW + 0.015);
-        this._trackEl.classList.toggle("in-zone", inZ);
+        const inGreen = this.pos >= (this.zL - 0.015) && this.pos <= (this.zL + this.zW + 0.015);
+        const inYellow = !inGreen && (this.pos >= 0.19 && this.pos <= 0.81);
+        this._trackEl.classList.toggle("in-zone", inGreen);
+        this._trackEl.classList.toggle("in-yellow", inYellow);
+        this._trackEl.classList.toggle("in-red", !inGreen && !inYellow);
       }
     }
     if (elapsed >= this.dur) {
@@ -9024,7 +9543,7 @@ function loop(now) {
   frameCount++;
   if (isTouch && (frameCount % 4 === 0)) ren.shadowMap.needsUpdate = true;
 
-  const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
+  const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
   timeScale += (targetScale - timeScale) * Math.min(1, realDt * 9);
   const d = realDt * timeScale;
   totalTime += d;
@@ -9051,7 +9570,7 @@ function loop(now) {
   }
 
   /* Smooth Movement */
-  if (!UI.popOpen && !Cutscene.active && !inKiosk) {
+  if (!UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active && !inKiosk) {
     const kFwd  = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
     const kSide = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
     const fwd  = clamp(kFwd + joyY, -1, 1), side = clamp(kSide + joyX, -1, 1);
@@ -9528,13 +10047,10 @@ function loop(now) {
   markEl.hidden = !showMark;
   if (showMark) {
     const c = Crowd.waiting;
-    const isSn = c.role === "snitch";
-    markEl.classList.toggle("snitch-mark", isSn);
-    $("mark-lbl").textContent = isSn
-      ? (!c.arrived ? ("🕵️ خبرچین! " + c.name + " (در راه)") : ("🕵️ خبرچین! " + c.name))
-      : (!c.arrived
-          ? ("🚶 " + c.name + " (در راه)")
-          : ((c.arch.key === "rush" ? "⚡ " : "🚬 ") + c.name));
+    markEl.classList.remove("snitch-mark");
+    $("mark-lbl").textContent = !c.arrived
+      ? ("🚶 " + c.name + " (در راه)")
+      : ((c.arch.key === "rush" ? "⚡ " : "🚬 ") + c.name);
     const patLeft = c.arrived ? clamp(1 - c.patUsed / c.arch.patience, 0, 1) : 1;
     const fill = $("mark-pat-fill"); fill.style.width = (patLeft * 100) + "%";
     fill.style.background = !c.arrived ? "#4cc9f0" : (patLeft > 0.5 ? "#1e9e54" : patLeft > 0.25 ? "#e09f1f" : "#d93b3b");
@@ -9545,7 +10061,9 @@ function loop(now) {
   // First-Encounter Interactive Tutorial Cutscene Triggers
   if (gameStarted && !UI.popOpen && !Cutscene.active && State.tutEnabled) {
     if (!inMolavi && !inHome && !inKiosk) {
-      if (Crowd.ready() && !State.seenTut.tut_customer) {
+      if (Crowd.ready() && Crowd.waiting.role === "snitch" && !State.seenTut.tut_snitch) {
+        triggerTut("tut_snitch", { pos: Crowd.waiting.m.position.clone() });
+      } else if (Crowd.ready() && !State.seenTut.tut_customer) {
         triggerTut("tut_customer", { pos: Crowd.waiting.m.position.clone() });
       } else if (nearCopWarn && curCop && !State.seenTut.tut_police) {
         Haptic.warn();
