@@ -1511,6 +1511,170 @@ body.cinematic #btn-behind-fab, body.pop-open #btn-behind-fab { opacity: 0 !impo
   #btn-behind-fab span { font-size: 8.2px; }
 }
 
+
+/* ── v18 Final Polish: Slide-Only Maryam Call, Clear Snitch Alert, 60fps Lever Gauge & Floating Mobile Joystick ── */
+
+/* 1) Slide-Only Incoming Call Track (Tactile & Sleek) */
+.call-slide-caption {
+  font-size: 11px; font-weight: 700; color: rgba(215, 224, 245, 0.78);
+  text-align: center; margin-bottom: 2px;
+}
+.call-slide-track {
+  height: 66px !important; padding: 0 18px !important;
+  background: linear-gradient(90deg, rgba(227,93,91,0.30) 0%, rgba(255,255,255,0.09) 50%, rgba(78,201,134,0.32) 100%) !important;
+  border: 2px solid rgba(255,255,255,0.24) !important;
+  box-shadow: inset 0 2px 14px rgba(0,0,0,0.45), 0 8px 26px rgba(0,0,0,0.42);
+}
+.call-slide-thumb {
+  width: 56px !important; height: 56px !important; font-size: 25px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.58), 0 0 0 4px rgba(240,184,84,0.22) !important;
+}
+.call-slide-hint {
+  font-size: 12px !important; font-weight: 900 !important;
+  animation: slideHintBreath 1.4s infinite ease-in-out;
+}
+@keyframes slideHintBreath {
+  0%, 100% { opacity: 0.65; }
+  50%      { opacity: 1; }
+}
+
+/* 2) Unmistakable Snitch Visuals (3D Floating Tag + Sale Tab Red Warning Banner) */
+#mark.snitch-mark {
+  background: linear-gradient(135deg, #c92434, #7c101b) !important;
+  color: #fff6d6 !important;
+  border: 2px solid #ffd166 !important;
+  box-shadow: 0 4px 20px rgba(227, 45, 58, 0.72) !important;
+  animation: snitchPulse 0.85s infinite alternate ease-in-out;
+}
+@keyframes snitchPulse {
+  from { transform: translate(-50%, -100%) scale(1); }
+  to   { transform: translate(-50%, -100%) scale(1.07); }
+}
+.pop-badge.danger-badge {
+  background: linear-gradient(135deg, #e53935, #9c151c) !important;
+  color: #fff !important; border: 1px solid rgba(255, 200, 200, 0.65);
+  font-weight: 900;
+}
+.snitch-banner {
+  background: linear-gradient(135deg, rgba(196, 30, 44, 0.34), rgba(92, 14, 22, 0.62));
+  border: 1.5px solid rgba(255, 107, 107, 0.72);
+  border-radius: 13px; padding: 7px 11px;
+  font-size: 11.8px; font-weight: 800; line-height: 1.55; color: #ffe3e3;
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 4px 16px rgba(200, 30, 40, 0.25);
+}
+
+/* 3) High-Craft 60fps GPU-Accelerated Timing Lever Bar (No Layout Thrashing!) */
+#minigame-bar {
+  bottom: calc(108px + var(--safe-b)) !important;
+  background: linear-gradient(180deg, rgba(15, 22, 42, 0.96), rgba(9, 13, 25, 0.98)) !important;
+  border: 1.5px solid rgba(240, 184, 84, 0.72) !important;
+  border-radius: 20px !important; padding: 12px 15px 11px !important;
+  width: min(350px, 92vw) !important; gap: 9px !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255,255,255,0.14) !important;
+}
+body.mg-stall #minigame-bar {
+  bottom: calc(64px + var(--safe-b)) !important;
+}
+body.mg-stall #bar-ctx {
+  opacity: 0 !important; pointer-events: none !important;
+}
+#mg-title {
+  font-size: 12.5px !important; font-weight: 900 !important; color: #ffe9b3 !important;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+#mg-track {
+  position: relative; width: 100%; height: 26px !important; border-radius: 99px !important;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,255,255,0.06) 18px 19px),
+    linear-gradient(180deg, #090e1c 0%, #15203b 100%) !important;
+  border: 1.5px solid rgba(255,255,255,0.22) !important;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.72) !important;
+  overflow: visible !important;
+}
+#mg-zone {
+  position: absolute; top: 1px; bottom: 1px; border-radius: 99px;
+  background: linear-gradient(90deg, rgba(46,204,113,0.38) 0%, rgba(56,232,135,0.88) 50%, rgba(46,204,113,0.38) 100%) !important;
+  border-left: 2px solid #c8ffe0 !important; border-right: 2px solid #c8ffe0 !important;
+  box-shadow: 0 0 14px rgba(56, 232, 135, 0.45);
+  transition: filter .08s linear;
+}
+#mg-zone::after {
+  content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px;
+  width: 2px; transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.65); border-radius: 2px;
+}
+#mg-track.in-zone #mg-zone {
+  filter: brightness(1.26);
+  box-shadow: 0 0 22px rgba(78, 240, 152, 0.85);
+}
+#mg-needle {
+  position: absolute; left: 0 !important; top: -4px !important; bottom: -4px !important;
+  width: 11px !important; border-radius: 6px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe399 55%, #e5a12e 100%) !important;
+  border: 1.5px solid #fff !important;
+  box-shadow: 0 0 14px rgba(255, 214, 102, 0.92), 0 3px 8px rgba(0,0,0,0.6) !important;
+  will-change: transform;
+  transform: translate3d(0px, 0, 0);
+  pointer-events: none;
+}
+#mg-track.in-zone #mg-needle {
+  background: linear-gradient(180deg, #ffffff 0%, #98ffd0 55%, #2ecc71 100%) !important;
+  box-shadow: 0 0 20px rgba(78, 255, 165, 1), 0 3px 10px rgba(0,0,0,0.5) !important;
+}
+#mg-timer-track {
+  width: 100%; height: 4px; border-radius: 99px;
+  background: rgba(255,255,255,0.10); overflow: hidden;
+}
+#mg-timer-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, #4ec986, #ffd166);
+  transform-origin: right center;
+  will-change: transform;
+}
+.act-btn.mg-stop-btn {
+  border-color: #6ef2a8 !important;
+  background: linear-gradient(180deg, rgba(46, 204, 113, 0.96), rgba(20, 118, 64, 0.98)) !important;
+  color: #fff !important; font-weight: 900 !important;
+  animation: mgStopPulse 0.42s infinite alternate ease-in-out !important;
+}
+@keyframes mgStopPulse {
+  from { transform: scale(1); box-shadow: 0 0 10px 2px rgba(78, 240, 152, 0.55); }
+  to   { transform: scale(1.09); box-shadow: 0 0 24px 6px rgba(120, 255, 180, 0.95); }
+}
+
+/* 4) Floating Virtual Joystick Touch Pad (Lower-Right Zone — ZERO conflict with Upper Camera Orbit!) */
+#joy-zone {
+  position: fixed;
+  right: 0;
+  bottom: calc(96px + var(--safe-b));
+  width: min(48vw, 245px);
+  height: min(35vh, 235px);
+  z-index: 11;
+  touch-action: none;
+  display: none;
+}
+#joy {
+  pointer-events: none !important;
+  z-index: 12;
+  opacity: 0.60;
+  transition: opacity .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+#joy.floating {
+  right: auto !important; bottom: auto !important;
+  opacity: 1 !important;
+  border-color: rgba(255, 214, 102, 0.88) !important;
+  box-shadow: 0 0 22px rgba(240, 184, 84, 0.34), inset 0 0 16px rgba(255,255,255,0.10);
+}
+#joy i {
+  transition: none !important;
+  will-change: transform;
+}
+body.cinematic #joy-zone, body.pop-open #joy-zone, body.mg-open #joy-zone,
+body.cinematic #joy, body.pop-open #joy, body.mg-open #joy {
+  opacity: 0 !important; pointer-events: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -1595,6 +1759,7 @@ body.cinematic #btn-behind-fab, body.pop-open #btn-behind-fab { opacity: 0 !impo
 <div id="minigame-bar" role="dialog" aria-label="چالش سریع">
   <div id="mg-title">چالش سریع</div>
   <div id="mg-track"><div id="mg-zone"></div><div id="mg-needle"></div></div>
+  <div id="mg-timer-track"><div id="mg-timer-fill"></div></div>
   <div id="mg-btns"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1611,6 +1776,7 @@ body.cinematic #btn-behind-fab, body.pop-open #btn-behind-fab { opacity: 0 !impo
   <span id="mark-lbl">🚬 مشتری</span>
   <div id="mark-pat-track"><div id="mark-pat-fill"></div></div>
 </div>
+<div id="joy-zone" aria-label="ناحیه حرکت جوی‌استیک"></div>
 <div id="joy"><i></i></div>
 
 <div id="pop" role="dialog" aria-modal="true"><div id="box"></div></div>
@@ -2508,17 +2674,17 @@ const AudioFX = {
       const AC = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AC();
       this.comp = this.ctx.createDynamicsCompressor();
-      this.comp.threshold.value = -14; this.comp.ratio.value = 3;
+      this.comp.threshold.value = -10; this.comp.ratio.value = 4;
       this.master = this.ctx.createGain();
-      this.master.gain.value = State.muted ? 0 : 0.90;
+      this.master.gain.value = State.muted ? 0 : 0.98;
       this.master.connect(this.comp).connect(this.ctx.destination);
 
-      // Pure-waveform, zero-noise Persian atmospheric music bus
+      // Pure-waveform, zero-noise Persian atmospheric music bus (boosted & crystal clear!)
       this.musicBus = this.ctx.createGain();
-      this.musicBus.gain.value = 0.38;
+      this.musicBus.gain.value = 0.86;
       this.musicFilter = this.ctx.createBiquadFilter();
       this.musicFilter.type = "lowpass";
-      this.musicFilter.frequency.value = 1480;
+      this.musicFilter.frequency.value = 1780;
       this.musicFilter.Q.value = 0.65;
       this.musicFilter.connect(this.musicBus).connect(this.master);
 
@@ -2620,48 +2786,48 @@ const AudioFX = {
       const now = this.ctx.currentTime;
       const isNight = State.clock >= 19.5 || State.clock < 6.5;
       const mode = inHome ? "home" : (inMolavi ? "molavi" : (State.at === 5 || inKiosk ? "park" : (isNight ? "streetNight" : "streetDay")));
-      const targetCutoff = this.copThreat ? 900 : (mode === "home" ? 950 : (mode === "molavi" ? 1850 : (mode === "park" ? 1700 : 1400)));
+      const targetCutoff = this.copThreat ? 1050 : (mode === "home" ? 1220 : (mode === "molavi" ? 2150 : (mode === "park" ? 1980 : 1720)));
       this.musicFilter.frequency.setTargetAtTime(targetCutoff, now, 0.35);
 
       const chList = SCENE_CHORDS[mode];
       const ch = chList[this.musicStep % chList.length];
-      // Warm velvet chord pad
+      // Warm velvet chord pad (rich, fuller presence)
       ch.forEach((f, idx) => {
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
         o.type = idx === 0 ? "sine" : "triangle";
         o.frequency.setValueAtTime(f, now);
-        const peak = (idx === 0 ? 0.062 : 0.024) * (mode === "home" ? 0.85 : 1.0);
+        const peak = (idx === 0 ? 0.095 : 0.040) * (mode === "home" ? 0.88 : 1.0);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(peak, now + 0.38);
+        g.gain.linearRampToValueAtTime(peak, now + 0.36);
         g.gain.exponentialRampToValueAtTime(0.0005, now + 2.85);
         o.connect(g).connect(this.musicFilter);
         o.start(now); o.stop(now + 2.95);
       });
 
-      // Expressive Santur / Setar melody line
+      // Expressive Santur / Setar melody line (clear & vibrant)
       const sc = mode === "park" ? SCALES.park : SCALES.persian;
       const mel = MELODIES[this.musicStep % MELODIES.length];
       const offsets = mode === "molavi"
         ? [0.0, 0.45, 0.90, 1.40, 1.85, 2.30]
         : (mode === "home" ? [0.25, 1.15, 2.05] : [0.0, 0.70, 1.40, 2.10]);
       offsets.forEach((off, k) => {
-        if (k > 0 && mode !== "molavi" && R() < 0.22) return;
+        if (k > 0 && mode !== "molavi" && R() < 0.18) return;
         const noteIdx = (mel[k % mel.length] + (this.musicStep % 2)) % sc.length;
         const freq = sc[noteIdx];
-        this.santurPluck(freq, off, mode === "home" ? 0.036 : 0.046, mode === "home" ? 1.45 : 1.05, (k % 2 ? 0.28 : -0.28));
+        this.santurPluck(freq, off, mode === "home" ? 0.058 : 0.074, mode === "home" ? 1.45 : 1.08, (k % 2 ? 0.28 : -0.28));
       });
 
       // Clean Tombak rhythmic groove (Molavi & Day Street) or Police Tension Heartbeat!
       if (this.copThreat) {
-        [0, 0.35, 1.4, 1.75].forEach((off, i) => this.tone(i % 2 ? 62 : 74, 0.20, 0.085, "sine", 0, off, 46));
+        [0, 0.35, 1.4, 1.75].forEach((off, i) => this.tone(i % 2 ? 62 : 74, 0.20, 0.11, "sine", 0, off, 46));
       } else if (mode === "molavi") {
-        this.tombak(0.0, true, 0.06);
-        this.tombak(0.7, false, 0.05);
-        this.tombak(1.4, true, 0.052);
-        this.tombak(2.1, false, 0.05);
+        this.tombak(0.0, true, 0.088);
+        this.tombak(0.7, false, 0.072);
+        this.tombak(1.4, true, 0.078);
+        this.tombak(2.1, false, 0.070);
       } else if (mode === "streetDay" && !UI.popOpen) {
-        this.tombak(0.0, true, 0.042);
-        this.tombak(1.4, false, 0.036);
+        this.tombak(0.0, true, 0.068);
+        this.tombak(1.4, false, 0.056);
       }
 
       // Soft musical rain droplets (ZERO static white noise!)
@@ -2681,7 +2847,7 @@ const AudioFX = {
   setCopThreat(active) { this.copThreat = !!active; },
   setMute(m) {
     State.muted = m;
-    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.90, this.ctx.currentTime, 0.04);
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.98, this.ctx.currentTime, 0.04);
     const btn = $("btn-mute"); btn.textContent = m ? "🔇" : "🔊"; btn.classList.toggle("muted", m);
     Save.write();
   },
@@ -3362,6 +3528,12 @@ function createPerson(coat, legs, hair = 0x26180f, isFemale = R() < 0.45, opts =
   }
   sBall(0.026, skin, 0, 1.745, 0.198, g, 0.95, 1.22, 1.0);
   box(0.072, 0.014, 0.018, isFemale ? 0xa44545 : 0x5a2a22, 0, 1.67, 0.186, g, false);
+  if (opts.snitch) {
+    // Unmistakable dark sunglasses on Snitch NPCs
+    box(0.078, 0.044, 0.026, 0x0a0d14, -0.072, 1.815, 0.198, g, false);
+    box(0.078, 0.044, 0.026, 0x0a0d14,  0.072, 1.815, 0.198, g, false);
+    box(0.056, 0.014, 0.020, 0x1a2030,  0,     1.822, 0.200, g, false);
+  }
 
   if (isFemale) {
     // Clean, stylish hair WITHOUT headscarf/maghnaeh — strictly behind eyes & forehead!
@@ -4341,7 +4513,7 @@ const Crowd = {
       : pickCol([0x1e96c8, 0x2f3e56, 0x8d2b3a, 0x49694f, 0xd9a441, 0x6b4c8a, 0x2a2d34, 0xc8553d, 0xd4cfc5], 7);
     const pants = pickCol([0x2b3445, 0x3d3a35, 0x1f2a44, 0x5c4f3d], 3);
     const hair = p.age > 55 ? 0xbdbab4 : pickCol([0x17100c, 0x35210f, 0x5c3a1c, 0x0d0d0d], 5);
-    const m = createPerson(coat, pants, hair, p.f, { id: i, tour: p.tour, age: p.age, seeker: p.seeker });
+    const m = createPerson(coat, pants, hair, p.f, { id: i, tour: p.tour, age: p.age, seeker: p.seeker, snitch: p.role === "snitch" });
     m.scale.setScalar(0.94 + (i % 5) * 0.025);
 
     const saved = State.ppl[i] || [0, 0, 0];
@@ -4486,11 +4658,10 @@ const Crowd = {
     const quickBonus = (c.arch.key === "rush" && c.patUsed < 7);
     const isAlly = c.role === "ally";
     const isSnitch = c.role === "snitch";
-    const archTag = isSnitch ? "👀 کنجکاو" : (isAlly ? "🚕 آشنای کاسب" : (c.known ? "⭐ آشنا" : c.arch.label));
-    const infLine = isParkHot ? "«اینجا پارک هنرمندانه، جنس زیرزمینی اصل می‌خوام — بیشتر می‌دم!»\n" : weatherPremium
+    const archTag = isSnitch ? "🕵️ خبرچین!" : (isAlly ? "🚕 آشنای کاسب" : (c.known ? "⭐ آشنا" : c.arch.label));
+    const infLine = isSnitch ? "" : (isParkHot ? "«اینجا پارک هنرمندانه، جنس زیرزمینی اصل می‌خوام — بیشتر می‌دم!»\n" : weatherPremium
       ? (weatherSnow ? "«توی این برف جایی گیر نمیاد، بیشتر می‌دم عمو!»\n" : "«زیر این بارون کارمو راه بنداز، بیشتر می‌دم!»\n")
-      : (isSnitch ? "«قیمتت رو منصفانه بگو عمو، همه چی رو حواسم هست...»\n"
-        : (State.inflation >= 1.08 ? pick(["«با این تورم یه کم راه بیا عمو!»", "«دلار باز رفت بالا...»"]) + "\n" : ""));
+      : (State.inflation >= 1.08 ? pick(["«با این تورم یه کم راه بیا عمو!»", "«دلار باز رفت بالا...»"]) + "\n" : ""));
 
     const completeSale = (finalPrice, isStick = false, packCount = 1) => {
       if (isStick) {
@@ -4621,7 +4792,7 @@ const Crowd = {
           });
         }
       },
-      { label: "🔺 ۱۲٪ گرون‌تر (" + (isSnitch ? "⚠️ خبرچین!" : "ریسک") + ")", fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
+      { label: "🔺 ۱۲٪ گرون‌تر (" + (isSnitch ? "🚨 لو می‌ری!" : "ریسک") + ")", danger: isSnitch, fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
     ];
     if (sideItem) {
       const comboTotal = Math.round((listPrice + sideItem.sell) * 1.85);
@@ -4658,9 +4829,14 @@ const Crowd = {
       : ["«اسمال آقا، " + want.icon + " " + want.name + " داری؟»"];
     const saleMeta = "🏷️ قیمت: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : "") + "  ·  🎒 موجودی: " + toFa(Math.floor(want.qty)) + (quickBonus ? "  ·  ⚡ انعام سرعت!" : "");
     UI.showPop({
-      title: c.name + (c.visits ? " · ⭐" + c.visits : ""), badge: archTag,
+      title: (isSnitch ? "🕵️ " : "") + c.name + (c.visits ? " · ⭐" + c.visits : ""),
+      badge: archTag,
+      badgeDanger: isSnitch,
+      snitchAlert: isSnitch ? "🕵️ این مشتری خبرچینه! گرون‌فروشی یا جنس زیرزمینی مستقیم گزارش پلیس می‌شه." : "",
       metaStrip: saleMeta,
-      pages: salePages,
+      instant: isSnitch,
+      text: isSnitch ? ("درخواست: " + want.icon + " " + want.name) : "",
+      pages: isSnitch ? null : salePages,
       opts
     });
   },
@@ -7246,14 +7422,11 @@ function openIncomingMaryamCall() {
           <div class="call-sub ringing">📱 در حال زنگ خوردن...</div>
         </div>
         <div class="call-slider-wrap">
+          <div class="call-slide-caption">برای پاسخ به راست و برای رد تماس به چپ بکشید</div>
           <div class="call-slide-track" id="call-track" dir="ltr">
             <span class="call-slide-hint decline" id="hint-dec">‹‹ رد تماس</span>
             <div class="call-slide-thumb" id="call-thumb" title="بکش راست برای پاسخ، چپ برای رد">📞</div>
             <span class="call-slide-hint answer" id="hint-ans">پاسخ ››</span>
-          </div>
-          <div class="call-btn-row">
-            <button class="call-circle-btn reject" id="btn-call-reject"><i>📵</i><span>رد تماس</span></button>
-            <button class="call-circle-btn accept" id="btn-call-accept"><i>📞</i><span>پاسخ</span></button>
           </div>
         </div>
         <div class="ph-home-bar"></div>`;
@@ -7272,9 +7445,6 @@ function openIncomingMaryamCall() {
         UI.closePop();
       };
 
-      box.querySelector("#btn-call-accept").onclick = doAnswer;
-      box.querySelector("#btn-call-reject").onclick = doDecline;
-
       const track = box.querySelector("#call-track");
       const thumb = box.querySelector("#call-thumb");
       const hintAns = box.querySelector("#hint-ans");
@@ -7283,22 +7453,23 @@ function openIncomingMaryamCall() {
 
       const updateThumb = (dx) => {
         curOffset = clamp(dx, -maxOffset, maxOffset);
-        thumb.style.transform = `translate(calc(-50% + ${curOffset}px), -50%)`;
-        thumb.classList.toggle("answering", curOffset > maxOffset * 0.35);
-        thumb.classList.toggle("declining", curOffset < -maxOffset * 0.35);
-        hintAns.style.opacity = curOffset < -12 ? "0.25" : "1";
-        hintDec.style.opacity = curOffset > 12 ? "0.25" : "1";
+        thumb.style.transform = `translate3d(calc(-50% + ${curOffset}px), -50%, 0)`;
+        thumb.classList.toggle("answering", curOffset > maxOffset * 0.30);
+        thumb.classList.toggle("declining", curOffset < -maxOffset * 0.30);
+        hintAns.style.opacity = curOffset < -12 ? "0.22" : "1";
+        hintDec.style.opacity = curOffset > 12 ? "0.22" : "1";
       };
 
-      thumb.onpointerdown = e => {
+      const beginSlide = e => {
         e.stopPropagation(); AudioFX.init();
         slidePid = e.pointerId;
         startX = e.clientX;
-        maxOffset = Math.max(64, (track.clientWidth - thumb.clientWidth) / 2 - 6);
+        maxOffset = Math.max(66, (track.clientWidth - thumb.clientWidth) / 2 - 6);
         thumb.classList.add("dragging");
-        thumb.setPointerCapture(e.pointerId);
+        try { track.setPointerCapture(e.pointerId); } catch {}
       };
-      thumb.onpointermove = e => {
+      track.onpointerdown = beginSlide;
+      track.onpointermove = e => {
         if (e.pointerId !== slidePid) return;
         e.stopPropagation();
         updateThumb(e.clientX - startX);
@@ -7307,12 +7478,13 @@ function openIncomingMaryamCall() {
         if (e.pointerId !== slidePid) return;
         slidePid = null;
         thumb.classList.remove("dragging");
-        if (curOffset >= maxOffset * 0.56) { doAnswer(); return; }
-        if (curOffset <= -maxOffset * 0.56) { doDecline(); return; }
+        if (curOffset >= maxOffset * 0.50) { doAnswer(); return; }
+        if (curOffset <= -maxOffset * 0.50) { doDecline(); return; }
         updateThumb(0);
       };
-      thumb.onpointerup = finishSlide;
-      thumb.onpointercancel = finishSlide;
+      track.onpointerup = finishSlide;
+      track.onpointercancel = finishSlide;
+      track.onlostpointercapture = finishSlide;
     };
 
     const renderActiveCall = () => {
@@ -7938,27 +8110,35 @@ function openMainMenu() {
    ═══════════════════════════════════════════════════════════════════════ */
 let toastTimer = 0, flashTimer = 0, lastActionSig = "", lastStockSig = "";
 function toggleStall() {
-  if (MiniGame.active) return;
+  if (MiniGame.active) {
+    // Same "جمع کردن بساط" button stops the timing lever cleanly!
+    if (MiniGame.mode === "timing" && MiniGame.externalBtn) {
+      MiniGame.finishTiming();
+    }
+    return;
+  }
   if (State.stallOut) {
     // Always pack up when stall is out (never accidentally re-spread if player walked away!)
     const closeCop = (typeof Police !== "undefined" && Police.list)
       ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 12.0 || p.m.position.distanceTo(me.position) < 12.0))
       : null;
     if (closeCop && zoneGraceT <= 0) {
-      slowMoT = 3.2;
-      MiniGame.startTiming("⚡ پلیس نزدیکه! وسط سبز بزن تا چیزی نریزه", "جمع کن!", 3.0, 0.34, 0.32, (ok) => {
+      slowMoT = 3.4;
+      MiniGame.startTiming("⚡ پلیس نزدیکه! روی سبز دوباره «جمع کردن بساط» رو بزن", "", 3.4, 0.34, 0.32, (ok) => {
         slowMoT = 0;
         State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         if (ok) {
+          Haptic.success();
           UI.toast("👌 تمیز و بی‌ریزش جمع کردی!");
         } else {
+          Haptic.warn();
           const it = State.items.find(x => Math.floor(x.qty) > 0);
           if (it) it.qty = Math.max(0, it.qty - 1);
           UI.toast("😅 هول شدی، یه بسته از بارت افتاد!");
         }
         UI.refreshActions();
         UI.updateStockStrip();
-      });
+      }, true);
       return;
     }
     State.stallOut = stall.visible = false;
@@ -8113,7 +8293,7 @@ const UI = {
     });
     return chunks.length ? chunks : [""];
   },
-  showPop({ title, badge = "", text = "", pages = null, metaStrip = "", logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
+  showPop({ title, badge = "", badgeDanger = false, snitchAlert = "", text = "", pages = null, metaStrip = "", logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
     const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : ""); box.innerHTML = phone ? phoneStatusHTML() : "";
@@ -8124,10 +8304,14 @@ const UI = {
       hdr.append(im);
     }
     const h = document.createElement("h3"); h.className = "pop-title"; h.textContent = title; hdr.append(h);
-    if (badge) { const b = document.createElement("span"); b.className = "pop-badge"; b.textContent = badge; hdr.append(b); }
+    if (badge) { const b = document.createElement("span"); b.className = "pop-badge" + (badgeDanger ? " danger-badge" : ""); b.textContent = badge; hdr.append(b); }
     box.append(hdr);
     if (!moral) this.injectTopClose(box);
 
+    if (snitchAlert) {
+      const sa = document.createElement("div"); sa.className = "snitch-banner"; sa.textContent = snitchAlert;
+      box.append(sa);
+    }
     if (metaStrip) {
       const ms = document.createElement("div"); ms.className = "pop-meta-strip"; ms.textContent = metaStrip;
       box.append(ms);
@@ -8262,7 +8446,8 @@ const UI = {
     const lowStock = totalQtyNow <= 4;
     const idleGuide = idleTime > 9 && !inMolavi && !inHome && !inKiosk && !Crowd.ready();
     const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(me.position) < 14.0);
-    const sig = fixed.map(a => a.id).join(",") + "|" + ctxActs.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (State.stallOut ? 1 : 0) + "|" + (State.up.parrot ? 1 : 0) + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0);
+    const mgStall = (typeof MiniGame !== "undefined" && MiniGame.active && MiniGame.externalBtn) ? 1 : 0;
+    const sig = fixed.map(a => a.id).join(",") + "|" + ctxActs.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (State.stallOut ? 1 : 0) + "|" + (State.up.parrot ? 1 : 0) + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0) + "|" + mgStall;
     if (sig === lastActionSig) return;
     lastActionSig = sig;
 
@@ -8306,11 +8491,12 @@ const UI = {
 
     const makeActBtn = (a) => {
       const b = document.createElement("button");
-      const isCopStall = (a.id === "stall" && copThreatNow);
+      const isMgStop = (a.id === "stall" && mgStall);
+      const isCopStall = (a.id === "stall" && copThreatNow && !isMgStop);
       const isDim = (typeof a.dimmed === "function" && a.dimmed());
-      b.className = "act-btn" + (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : "")) + (isDim ? " dimmed" : "");
+      b.className = "act-btn" + (isMgStop ? " mg-stop-btn" : (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : ""))) + (isDim ? " dimmed" : "");
       const rawLbl = typeof a.label === "function" ? a.label() : a.label;
-      const lbl = isCopStall ? "جمع کردن بساط!" : rawLbl;
+      const lbl = isMgStop ? "⚡ نگه دار (جمع کن!)" : (isCopStall ? "جمع کردن بساط!" : rawLbl);
       b.setAttribute("aria-label", lbl);
       b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span>${isTouch ? "" : `<span class="k-hint"><bdi>${a.hint}</bdi></span>`}`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
@@ -8538,6 +8724,9 @@ addEventListener("keydown", e => {
   if (e.code === "Space") e.preventDefault();
   if (e.repeat) return;
   AudioFX.init(); resetIdle(); keys[e.code] = true;
+  if (MiniGame.active && MiniGame.mode === "timing" && (e.code === "KeyE" || e.code === "Space")) {
+    e.preventDefault(); MiniGame.finishTiming(); return;
+  }
   if (UI.popOpen) {
     if ((e.code === "Space" || e.code === "Enter") && UI._advanceDialogue) { e.preventDefault(); UI._advanceDialogue(); }
     return;
@@ -8590,6 +8779,13 @@ function tapTargets() {
 
 cv.onpointerdown = e => {
   if (Cutscene.active || UI.popOpen) return;
+  if (isTouch && !inKiosk && !MiniGame.active) {
+    const jz = $("joy-zone");
+    if (jz && jz.style.display !== "none") {
+      const jr = jz.getBoundingClientRect();
+      if (e.clientX >= jr.left && e.clientX <= jr.right && e.clientY >= jr.top && e.clientY <= jr.bottom) return;
+    }
+  }
   if (dragState) return;
   AudioFX.init(); resetIdle();
   dragState = { id: e.pointerId, x: e.clientX, moved: 0 };
@@ -8651,31 +8847,55 @@ $("mark").onclick = () => { AudioFX.init(); if (Crowd.ready()) { Crowd.serve(); 
 $("seeker-tag").onclick = () => { AudioFX.init(); const sk = nearJobSeeker(); if (sk) greetOrHireCitizen(sk); };
 
 if (isTouch) {
-  const joy = $("joy"); joy.style.display = "block"; const maxR = 34;
-  let joyPid = null;
-  const setJoy = e => {
-    if (!e) { joyPid = null; joyX = 0; joyY = 0; joy.firstChild.style.transform = "translate(0px,0px)"; return; }
-    const r = joy.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+  const joy = $("joy"), joyZone = $("joy-zone");
+  joy.style.display = "block";
+  joyZone.style.display = "block";
+  const maxR = 38;
+  let joyPid = null, joyOriginX = 0, joyOriginY = 0;
+
+  const resetJoy = () => {
+    joyPid = null; joyX = 0; joyY = 0;
+    joy.classList.remove("floating");
+    joy.style.left = ""; joy.style.top = "";
+    joy.firstChild.style.transform = "translate3d(0px,0px,0)";
+  };
+  const updateJoy = (clientX, clientY) => {
+    const dx = clientX - joyOriginX, dy = clientY - joyOriginY;
     const dist = Math.hypot(dx, dy), cl = Math.min(dist, maxR), ang = Math.atan2(dy, dx);
     const cx = Math.cos(ang) * cl, cy = Math.sin(ang) * cl;
-    joy.firstChild.style.transform = `translate(${cx}px,${cy}px)`;
-    joyX = dist > 6 ? cx / maxR : 0; joyY = dist > 6 ? -cy / maxR : 0;
+    joy.firstChild.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+    joyX = dist > 5 ? cx / maxR : 0;
+    joyY = dist > 5 ? -cy / maxR : 0;
   };
-  joy.onpointerdown = e => {
-    if (UI.popOpen || performance.now() - popClosedAt < 280) return;
-    e.stopPropagation(); AudioFX.init(); resetIdle();
+
+  joyZone.onpointerdown = e => {
+    if (UI.popOpen || Cutscene.active || MiniGame.active || inKiosk || performance.now() - popClosedAt < 240) return;
+    if (joyPid !== null) return;
+    e.preventDefault(); e.stopPropagation();
+    AudioFX.init(); resetIdle();
     joyPid = e.pointerId;
-    try { joy.setPointerCapture(e.pointerId); } catch {}
-    setJoy(e);
+    const half = (joy.offsetWidth || 88) / 2;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    // Anchor joystick origin right where the player placed their finger (clamped cleanly inside screen)
+    joyOriginX = clamp(e.clientX, half + 8, vw - half - 6);
+    joyOriginY = clamp(e.clientY, vh * 0.46, vh - half - 94);
+    joy.classList.add("floating");
+    joy.style.left = (joyOriginX - half) + "px";
+    joy.style.top = (joyOriginY - half) + "px";
+    joy.firstChild.style.transform = "translate3d(0px,0px,0)";
+    joyX = 0; joyY = 0;
+    try { joyZone.setPointerCapture(e.pointerId); } catch {}
   };
-  joy.onpointermove = e => {
+  joyZone.onpointermove = e => {
     if (e.pointerId !== joyPid) return;
-    e.stopPropagation(); setJoy(e);
+    e.preventDefault(); e.stopPropagation();
+    updateJoy(e.clientX, e.clientY);
   };
-  joy.onpointerup = joy.onpointercancel = joy.onlostpointercapture = e => {
+  joyZone.onpointerup = joyZone.onpointercancel = joyZone.onlostpointercapture = e => {
     if (e.pointerId !== joyPid) return;
-    setJoy(null);
+    resetJoy();
   };
+  addEventListener("blur", resetJoy);
 }
 
 const chatBubbles = [0, 1].map(() => {
@@ -8685,34 +8905,58 @@ const chatBubbles = [0, 1].map(() => {
 
 let lastFrame = performance.now();
 
-/* ── v11 MiniGame Controller (Timing Slider & Minute-90 Combo) ── */
+/* ── v18 Ultra-Smooth 60fps GPU-Composited MiniGame Controller ── */
 const MiniGame = {
-  active: false, mode: "", t: 0, dur: 3, dir: 1, pos: 0, zL: 0.36, zW: 0.28, cb: null, seq: [], step: 0,
-  startTiming(title, btnText, dur, zL, zW, cb) {
-    this.active = true; this.mode = "timing"; this.t = 0; this.dur = dur; this.dir = 1; this.pos = 0.08;
+  active: false, mode: "", externalBtn: false, startTs: 0, dur: 3, phase: 0, pos: 0, zL: 0.36, zW: 0.28,
+  cb: null, seq: [], step: 0, _trackW: 280, _needleEl: null, _trackEl: null, _timerFillEl: null,
+  startTiming(title, btnText, dur, zL, zW, cb, externalBtn = false) {
+    this.active = true; this.mode = "timing"; this.externalBtn = !!externalBtn;
+    this.startTs = performance.now(); this.dur = dur; this.phase = 0; this.pos = 0.04;
     this.zL = zL; this.zW = zW; this.cb = cb;
     const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns");
     if (!bar) { cb(true); this.active = false; return; }
+    this._trackEl = track;
+    this._needleEl = $("mg-needle");
+    this._timerFillEl = $("mg-timer-fill");
     $("mg-title").textContent = title;
     track.style.display = "block";
+    track.classList.remove("in-zone");
     zone.style.left = (zL * 100) + "%"; zone.style.width = (zW * 100) + "%";
     btns.innerHTML = "";
-    const b = document.createElement("button"); b.className = "mg-btn good"; b.textContent = btnText;
-    b.onclick = (e) => { e.stopPropagation(); this.finishTiming(); };
-    btns.appendChild(b);
+    if (externalBtn) {
+      btns.style.display = "none";
+      document.body.classList.add("mg-stall");
+    } else {
+      btns.style.display = "flex";
+      document.body.classList.remove("mg-stall");
+      const b = document.createElement("button"); b.className = "mg-btn good"; b.textContent = btnText;
+      b.onclick = (e) => { e.stopPropagation(); this.finishTiming(); };
+      btns.appendChild(b);
+    }
     bar.classList.add("show");
+    document.body.classList.add("mg-open");
+    // Measure track width once after display so per-frame updates NEVER force layout reflow!
+    this._trackW = Math.max(120, track.clientWidth - 11);
+    if (this._needleEl) this._needleEl.style.transform = `translate3d(${(this.pos * this._trackW).toFixed(2)}px,0,0)`;
+    if (this._timerFillEl) this._timerFillEl.style.transform = "scaleX(1)";
+    UI.refreshActions();
   },
   finishTiming() {
     if (!this.active) return;
-    const ok = this.pos >= this.zL && this.pos <= (this.zL + this.zW);
+    AudioFX.click(); Haptic.tap();
+    const ok = this.pos >= (this.zL - 0.015) && this.pos <= (this.zL + this.zW + 0.015);
     const fn = this.cb; this.close(); if (fn) fn(ok);
   },
   startCombo(title, options, cb) {
-    this.active = true; this.mode = "combo"; this.t = 0; this.dur = 4.2; this.cb = cb; this.step = 0; this.seq = options.slice(0, 2);
+    this.active = true; this.mode = "combo"; this.externalBtn = false;
+    this.startTs = performance.now(); this.dur = 4.2; this.cb = cb; this.step = 0; this.seq = options.slice(0, 2);
     const bar = $("minigame-bar"), track = $("mg-track"), btns = $("mg-btns");
     if (!bar) { cb(false); this.active = false; return; }
+    this._timerFillEl = $("mg-timer-fill");
     $("mg-title").textContent = title;
     track.style.display = "none";
+    btns.style.display = "flex";
+    document.body.classList.remove("mg-stall");
     btns.innerHTML = "";
     this.seq.forEach((lbl, idx) => {
       const b = document.createElement("button"); b.className = "mg-btn"; b.textContent = lbl;
@@ -8724,24 +8968,35 @@ const MiniGame = {
       btns.appendChild(b);
     });
     bar.classList.add("show");
+    document.body.classList.add("mg-open");
+    if (this._timerFillEl) this._timerFillEl.style.transform = "scaleX(1)";
   },
-  tick(realDt) {
+  tick() {
     if (!this.active) return;
-    this.t += realDt;
+    const elapsed = (performance.now() - this.startTs) / 1000;
+    const remFrac = clamp(1 - elapsed / this.dur, 0, 1);
+    if (this._timerFillEl) this._timerFillEl.style.transform = `scaleX(${remFrac.toFixed(4)})`;
     if (this.mode === "timing") {
-      this.pos += this.dir * realDt * 0.92;
-      if (this.pos >= 0.96) { this.pos = 0.96; this.dir = -1; }
-      if (this.pos <= 0.02) { this.pos = 0.02; this.dir = 1; }
-      const n = $("mg-needle"); if (n) n.style.left = (this.pos * 100) + "%";
+      // Silky sinusoidal oscillation from performance.now() -> ZERO frame-delta jitter or stutter!
+      const speedRad = 2.95; // smooth natural sweep (~1.06s per pass)
+      this.pos = 0.03 + 0.94 * (0.5 - 0.5 * Math.cos(elapsed * speedRad));
+      if (this._needleEl) {
+        this._needleEl.style.transform = `translate3d(${(this.pos * this._trackW).toFixed(2)}px,0,0)`;
+      }
+      if (this._trackEl) {
+        const inZ = this.pos >= (this.zL - 0.015) && this.pos <= (this.zL + this.zW + 0.015);
+        this._trackEl.classList.toggle("in-zone", inZ);
+      }
     }
-    if (this.t >= this.dur) {
+    if (elapsed >= this.dur) {
       const fn = this.cb; this.close(); if (fn) fn(false);
     }
   },
   close() {
-    this.active = false; this.cb = null;
+    this.active = false; this.externalBtn = false; this.cb = null;
     const bar = $("minigame-bar"); if (bar) bar.classList.remove("show");
-    document.body.classList.remove("slowmo");
+    document.body.classList.remove("slowmo", "mg-stall", "mg-open");
+    UI.refreshActions();
   }
 };
 
@@ -8762,7 +9017,7 @@ function loop(now) {
   else { document.body.classList.remove("slowmo"); }
   document.body.classList.toggle("pop-open", !!UI.popOpen);
   document.body.classList.toggle("mg-open", !!MiniGame.active);
-  MiniGame.tick(realDt);
+  MiniGame.tick();
   if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
   yaw = lerp(yaw, targetYaw, Math.min(1, realDt * 12));
 
@@ -9257,9 +9512,13 @@ function loop(now) {
   markEl.hidden = !showMark;
   if (showMark) {
     const c = Crowd.waiting;
-    $("mark-lbl").textContent = !c.arrived
-      ? ("🚶 " + c.name + " (در راه)")
-      : ((c.arch.key === "rush" ? "⚡ " : "🚬 ") + c.name);
+    const isSn = c.role === "snitch";
+    markEl.classList.toggle("snitch-mark", isSn);
+    $("mark-lbl").textContent = isSn
+      ? (!c.arrived ? ("🕵️ خبرچین! " + c.name + " (در راه)") : ("🕵️ خبرچین! " + c.name))
+      : (!c.arrived
+          ? ("🚶 " + c.name + " (در راه)")
+          : ((c.arch.key === "rush" ? "⚡ " : "🚬 ") + c.name));
     const patLeft = c.arrived ? clamp(1 - c.patUsed / c.arch.patience, 0, 1) : 1;
     const fill = $("mark-pat-fill"); fill.style.width = (patLeft * 100) + "%";
     fill.style.background = !c.arrived ? "#4cc9f0" : (patLeft > 0.5 ? "#1e9e54" : patLeft > 0.25 ? "#e09f1f" : "#d93b3b");
