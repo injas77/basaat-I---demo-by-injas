@@ -1,0 +1,16 @@
+{
+  "name": "بساط ۱ — داستان اسمال آقا",
+  "short_name": "بساط ۱",
+  "description": "بازی سه‌بعدی داستان اسمال آقا زیر برج آزادی تهران تا بازار مولوی، میدان تجریش و پارک هنرمندان",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c101b",
+  "theme_color": "#0c101b",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

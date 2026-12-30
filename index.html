@@ -3,15 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>بساط ۱ — داستان اسمال آقا</title>
+<meta name="description" content="بازی سه‌بعدی داستان اسمال آقا زیر برج آزادی تهران تا بازار مولوی، میدان تجریش و دکه‌ی پارک هنرمندان.">
 <meta name="theme-color" content="#0c101b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="بساط اسمال آقا">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230c101b'/%3E%3Cpath d='M22 104 Q52 84 52 54 L50 26 L78 26 L76 54 Q76 84 106 104 L82 104 Q78 72 64 58 Q50 72 46 104 Z' fill='%23f0b854'/%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A8%D8%B3%D8%A7%D8%B7%20%D8%A7%D8%B3%D9%85%D8%A7%D9%84%20%D8%A2%D9%82%D8%A7%22%2C%22short_name%22%3A%22%D8%A8%D8%B3%D8%A7%D8%B7%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22any%22%2C%22background_color%22%3A%22%230c101b%22%2C%22theme_color%22%3A%22%230c101b%22%7D">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1120'/%3E%3Ctext x='64' y='86' text-anchor='middle' font-size='72'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
-<title>بساط ۱ — نسخه نهایی کامل</title>
+<meta name="apple-mobile-web-app-title" content="بساط ۱">
+
+<!-- پیش‌نمایش لینک برای گیت‌هاب پیجز، تلگرام، واتساپ و شبکه‌های اجتماعی -->
+<!-- نکته: در صورت نیاز می‌توانید به‌جای og-image.jpg آدرس کامل ریپوی خود (مثلاً https://injas77.github.io/REPO/og-image.jpg) را قرار دهید -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="بساط ۱ — اسمال آقا">
+<meta property="og:title" content="بساط ۱ — داستان اسمال آقا">
+<meta property="og:description" content="بازی سه‌بعدی بساط‌فروشی اسمال آقا در تهران: از برج آزادی و بازار مولوی تا میدان تجریش و دکه‌ی پارک هنرمندان.">
+<meta property="og:image" content="https://injas77.github.io/basaat-I---demo-by-injas/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="پروفایل بازی سه‌بعدی بساط ۱ — اسمال آقا">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بساط ۱ — داستان اسمال آقا">
+<meta name="twitter:description" content="بازی سه‌بعدی داستان اسمال آقا زیر برج آزادی تهران تا بازار مولوی، تجریش و پارک هنرمندان.">
+<meta name="twitter:image" content="https://injas77.github.io/basaat-I---demo-by-injas/og-image.jpg">
+
+<!-- آیکون مرورگر، آیفون و اپلیکیشن وب (PWA) -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -38,6 +59,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
 html, body {
   margin: 0; height: 100%; overflow: hidden;
   background: var(--bg); color: var(--text);
@@ -249,15 +271,34 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 .act-btn:hover { border-color: var(--gold); background: rgba(24, 32, 54, 0.68); }
 .act-btn:active { transform: scale(0.95); }
 
-/* Single-Pulse Primary Cue */
+/* Eye-Catching Primary & Guidance Pulse (Light + Scale!) */
 .pulse-primary {
   border-color: var(--gold) !important;
-  background: linear-gradient(180deg, rgba(240,184,84,0.28), rgba(14,19,32,0.92)) !important;
-  animation: singleGlow 1.05s infinite alternate ease-in-out !important;
+  background: linear-gradient(180deg, rgba(240,184,84,0.34), rgba(20,27,46,0.94)) !important;
+  animation: singleGlow 0.95s infinite alternate ease-in-out !important;
 }
 @keyframes singleGlow {
-  from { box-shadow: 0 0 0 0 rgba(240, 184, 84, 0.28), var(--shadow); }
-  to   { box-shadow: 0 0 22px 4px rgba(240, 184, 84, 0.68), var(--shadow); }
+  from { transform: scale(1); box-shadow: 0 0 4px 0 rgba(240, 184, 84, 0.35), var(--shadow); }
+  to   { transform: scale(1.07); box-shadow: 0 0 24px 5px rgba(240, 184, 84, 0.78), var(--shadow); }
+}
+.guide-alert {
+  border-color: #ffd166 !important;
+  background: linear-gradient(180deg, rgba(240, 184, 84, 0.32), rgba(28, 22, 12, 0.92)) !important;
+  animation: guideBeacon 0.9s infinite alternate ease-in-out !important;
+}
+.cop-blink {
+  border-color: #ff6b6b !important;
+  background: linear-gradient(180deg, rgba(235, 58, 66, 0.95), rgba(135, 18, 24, 0.96)) !important;
+  color: #fff !important;
+  animation: copUrgentBlink 0.36s infinite alternate ease-in-out !important;
+}
+@keyframes copUrgentBlink {
+  from { transform: scale(1); box-shadow: 0 0 8px 2px rgba(255, 65, 65, 0.55); }
+  to   { transform: scale(1.16); box-shadow: 0 0 28px 8px rgba(255, 195, 75, 0.95); }
+}
+@keyframes guideBeacon {
+  from { transform: scale(1); box-shadow: 0 0 6px 1px rgba(255, 209, 102, 0.45), var(--shadow); }
+  to   { transform: scale(1.10); box-shadow: 0 0 26px 6px rgba(255, 209, 102, 0.88), var(--shadow); }
 }
 @keyframes subtlePulse { 0%,100% { opacity: 1; } 50% { opacity: .68; } }
 
@@ -295,11 +336,12 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 #onboard-tip {
   position: fixed; top: calc(108px + var(--safe-t)); left: 50%; transform: translateX(-50%);
   z-index: 12; display: none;
-  background: rgba(14, 21, 38, 0.56); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(240, 184, 84, 0.36); border-radius: 99px;
-  padding: 4px 12px; font-size: 10.8px; color: #ffe7b3; font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.34); pointer-events: auto; cursor: pointer;
-  text-align: center; max-width: 86vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(14, 21, 38, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(240, 184, 84, 0.65); border-radius: 16px;
+  padding: 7px 14px; font-size: 12.8px; color: #fff1cc; font-weight: 700; line-height: 1.55;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.52), 0 0 16px rgba(240,184,84,0.22);
+  pointer-events: auto; cursor: pointer;
+  text-align: center; width: max-content; max-width: min(460px, 90vw); white-space: normal;
 }
 #kiosk-hud {
   position: fixed; top: calc(82px + var(--safe-t)); left: 50%; transform: translateX(-50%);
@@ -318,12 +360,12 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 #toast {
   position: fixed; left: 50%; top: calc(108px + var(--safe-t));
   transform: translateX(-50%) translateY(-6px); z-index: 13;
-  background: rgba(12, 17, 30, 0.68); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(240, 184, 84, 0.42); border-radius: 99px;
-  padding: 5px 14px; font-size: 11.5px; font-weight: 700;
-  color: var(--text); box-shadow: 0 8px 22px rgba(0,0,0,0.42);
+  background: rgba(12, 18, 34, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(240, 184, 84, 0.62); border-radius: 16px;
+  padding: 8px 16px; font-size: 13px; font-weight: 700;
+  color: #fdf8ee; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
   pointer-events: none; opacity: 0; transition: all .22s ease;
-  max-width: 88vw; text-align: center; line-height: 1.45;
+  width: max-content; max-width: min(460px, 90vw); text-align: center; line-height: 1.55; white-space: normal;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -414,39 +456,50 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
   background: #0e1424; backdrop-filter: none; -webkit-backdrop-filter: none;
   border-color: rgba(255,255,255,0.14); width: min(510px, 100%);
 }
-.pop-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pop-title { font-size: 15px; font-weight: 900; color: var(--gold); margin: 0; }
-.pop-badge {
-  font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
-  background: rgba(255,255,255,0.12); color: var(--text); white-space: nowrap;
+.pop-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+.pop-hdr-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pop-close-x {
+  width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.11);
+  color: #fff; font-family: inherit; font-size: 16px; font-weight: 900; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; transition: all .14s ease;
 }
-.pop-body { margin: 0; font-size: 12.8px; line-height: 1.68; color: var(--text); white-space: pre-line; }
-.pop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.pop-close-x:hover, .pop-close-x:active { background: rgba(227,93,91,0.34); border-color: #ff8e8c; transform: scale(0.95); }
+.pop-title { font-size: 15px; font-weight: 900; color: var(--gold); margin: 0; flex: 1; min-width: 0; }
+.pop-badge {
+  font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+  background: rgba(255,255,255,0.14); color: var(--text); white-space: nowrap;
+}
+.pop-body { margin: 0; font-size: 13px; line-height: 1.72; color: var(--text); white-space: pre-line; }
+.pop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pop-grid.single { grid-template-columns: 1fr; }
 .opt-btn {
-  border: 1px solid rgba(255,255,255,0.18); border-radius: 12px;
-  background: rgba(255,255,255,0.09); color: var(--text);
-  padding: 8px 10px; font-family: inherit; font-size: 12px; font-weight: 700;
-  cursor: pointer; text-align: center; line-height: 1.38; white-space: pre-line;
+  border: 1px solid rgba(255,255,255,0.24); border-radius: 13px;
+  background: rgba(34, 46, 74, 0.92); color: #f8f3e9;
+  padding: 9px 11px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; text-align: center; line-height: 1.42; white-space: pre-line;
   transition: all .14s ease;
 }
-#box.solid-shop .opt-btn, #box.phone .opt-btn {
-  background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12);
+#box.solid-shop .opt-btn:not(.primary):not(.danger),
+#box.phone .opt-btn:not(.primary):not(.danger) {
+  background: rgba(30, 42, 68, 0.95); border-color: rgba(255,255,255,0.22); color: #f8f3e9;
 }
 .afford-tag {
   color: #4cc9f0; font-weight: 800; background: rgba(76,201,240,0.14);
   padding: 1px 6px; border-radius: 99px;
 }
 .afford-tag.low { color: #ff9c9a; background: rgba(227,93,91,0.18); }
-.opt-btn:hover { background: rgba(255,255,255,0.14); border-color: var(--border-warm); transform: translateY(-1px); }
-.opt-btn.primary {
-  background: linear-gradient(135deg, #e5a944, #c57f21);
-  color: #191104; border-color: transparent;
+.opt-btn:hover:not(:disabled) { background: rgba(48, 64, 102, 0.98); border-color: var(--gold); transform: translateY(-1px); }
+#box .opt-btn.primary {
+  background: linear-gradient(135deg, #f0b854, #d28d26);
+  color: #191104; border-color: rgba(255,235,180,0.55); font-weight: 900;
 }
-.opt-btn.primary:hover { filter: brightness(1.08); }
-.opt-btn.danger { border-color: rgba(227,93,91,0.45); color: #ffb3b2; background: rgba(227,93,91,0.11); }
+#box .opt-btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+#box .opt-btn.danger {
+  border-color: rgba(235,105,102,0.58); color: #ffd0cf; background: rgba(156, 38, 42, 0.42);
+}
 .opt-btn.span2 { grid-column: 1 / -1; }
-.opt-btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+#box .opt-btn:disabled { opacity: .42; filter: grayscale(0.45); cursor: not-allowed; transform: none; }
 
 /* Visual Molavi Shop & Inventory Cards */
 .shop-list { display: flex; flex-direction: column; gap: 7px; }
@@ -467,9 +520,9 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 .profit-tag { color: #6ef2a8; font-weight: 700; }
 .qty-btns { display: flex; gap: 4px; flex-shrink: 0; }
 .q-btn {
-  border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.09);
-  color: var(--text); border-radius: 9px; padding: 6px 8px;
-  font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.26); background: rgba(34, 48, 78, 0.94);
+  color: #fff; border-radius: 10px; padding: 7px 9px;
+  font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
   transition: all .14s ease;
 }
 .q-btn:hover { background: rgba(240,184,84,0.28); border-color: var(--gold); }
@@ -556,18 +609,17 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 }
 #cine-skip:hover { background: rgba(255,255,255,0.22); }
 #cine-sub-box {
-  position: fixed; bottom: calc(13vh + var(--safe-b)); left: 50%; transform: translateX(-50%);
-  width: min(680px, 90vw); z-index: 42; text-align: center;
-  background: rgba(6, 9, 17, 0.80); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.14); border-radius: 20px;
-  padding: 16px 22px; box-shadow: 0 18px 50px rgba(0,0,0,0.65); cursor: pointer;
+  position: fixed; bottom: calc(12vh + var(--safe-b)); left: 50%; transform: translateX(-50%);
+  width: min(560px, 90vw); z-index: 42; text-align: center;
+  background: rgba(8, 12, 22, 0.84); backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(240,184,84,0.42); border-radius: 18px;
+  padding: 11px 18px; box-shadow: 0 14px 36px rgba(0,0,0,0.60); cursor: pointer;
 }
 #cine-speaker { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
 #cine-text { font-size: 16px; line-height: 1.85; color: #faf6ee; margin: 0; min-height: 2.2em; }
 #cine-next-hint { margin-top: 8px; font-size: 11px; color: var(--muted); }
 #cine-progress { width: 100%; height: 3px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-top: 10px; }
 #cine-progress-fill { height: 100%; width: 0%; background: var(--gold); transition: width .22s ease; }
-
 
 /* Market Pulse SVG Chart */
 .fx-chart-box {
@@ -679,7 +731,7 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
   #stock-strip { bottom: calc(52px + var(--safe-b)); }
   #joy { width: 88px; height: 88px; bottom: calc(88px + var(--safe-b)); right: calc(10px + var(--safe-r)); }
   #joy i { left: 25px; top: 25px; width: 34px; height: 34px; }
-  #police-warn, #eco-flash, #toast, #onboard-tip { top: calc(134px + var(--safe-t)); font-size: 10.5px; padding: 4px 11px; }
+  #police-warn, #eco-flash, #toast, #onboard-tip { top: calc(132px + var(--safe-t)); font-size: 13px; padding: 7px 14px; line-height: 1.55; max-width: 92vw; border-radius: 15px; }
   #cine-text { font-size: 14px; }
   #box.phone { margin: 0 auto; width: 94vw; }
   .inv-grid { grid-template-columns: 1fr; }
@@ -804,9 +856,29 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(typeof THREE==="undefined"){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');}</script>
 <script>
 
 "use strict";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   بساط ۱ (Bassat 1) — Clean Architecture Index
+   ───────────────────────────────────────────────────────────────────────
+    1. Guard, Utilities, Constants & Live Inflation Helpers
+    2. World Locations, Items, Kiosk Goods, Upgrades & Encounters
+    3. Story Chapters, Cinematic Cutscenes & 13 Short Tutorials
+    4. Central Game State, Save System (SAVE_KEY = bassat1_final_v4) & Conquest
+    5. Pure-Waveform Procedural Persian Audio Engine (Zero Noise)
+    6. Economy Helpers & Floating 3D Feedback
+    7. Dynamic Street Director (BRT Waves, Calls, Encounters)
+    8. Three.js Engine, PBR Materials & Named 3D World Builders
+    9. Street Entities (Crowd, Greeting, Hiring, Police, Tasks, Branches, Kiosk)
+   10. Story Progression & Cutscene Player
+   11. Travel, Molavi Bazaar, Tajrish Shops, Home, Smartphone OS & Modals
+   12. UI / UX Manager (HUD, Single-Row Bar, Dock, Radar)
+   13. Input Controls, Camera Rig & Main Game Loop
+   14. Bootstrap & Save Resume
+   ═══════════════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════════════
    1. GUARD & UTILITIES
@@ -1033,30 +1105,39 @@ const ENCOUNTERS = [
 function getDynamicChatLine(known) {
   const inf = State.inflation;
   const dol = formatDollarFull(State.dollar);
-  const base = [
-    "ترافیک آزادی امشب قفله",
-    "هوا امشب چقدر سوز داره",
-    "مترو جای سوزن انداختن نبود",
-    "بوی چای تازه از بساط اسمال آقا میاد",
-    "خدایا خودت یه فرجی برسون"
+  const complaints = [
+    "خدایا این چه زندگی‌ایه... هر روز از دیروز سخت‌تره!",
+    "از صبح تا شب جون می‌کنیم، آخر ماه جیبمون خالیه...",
+    "اجاره‌خونه کمر آدمو می‌شکنه، صاحبخونه هم رحم نداره",
+    "رفتم سوپرمارکت یه نون و پنیر گرفتم، نصف حقوقم پرید!",
+    "دیگه اعصابی برای آدم نمونده با این قیمت‌ها و ترافیک",
+    "قبض برق و گاز اومده، آدم می‌مونه بخنده یا گریه کنه",
+    "پارسال با این پول می‌شد زندگی کرد، الان پول خردم حساب نمی‌شه",
+    "ترافیک و دود و گرونی... نفس آدم می‌گیره تو این شهر",
+    "دو شیفت کار می‌کنم بازم به آخر برج نمی‌رسه...",
+    "خدایا خودت یه فرجی برسون، دیگه واقعاً بریدیم",
+    "کرایه تاکسی دوباره گرون شد، مجبورم پیاده برم",
+    "آدم دیگه جرات نمی‌کنه قیمت هیچی رو بپرسه!"
   ];
   const infLines = inf > 1.04 ? [
-    `دلار شده ${dol}، کی دیگه می‌رسونه...`,
+    `دلار شده ${dol}، کی دیگه می‌رسونه به این تورم...`,
     "همین پریروز سیگار ارزون‌تر بود، این تورم دیوونه‌مون کرده!",
-    "اجاره‌خونه و کرایه دوباره کشید بالا...",
-    "با این قیمت‌ها باید برگردیم به نخ‌فروشی!",
-    "حقوق ده روز اول ماه تموم می‌شه با این تورم"
+    "هر صبح چشم باز می‌کنیم همه چیز گرون‌تر شده!",
+    "با این قیمت‌ها باید برگردیم به نخ‌فروشی...",
+    "حقوق ده روز اول ماه تموم می‌شه با این وضعیت",
+    "طلا و دلار می‌ره بالا، فقط حقوق ما تکون نمی‌خوره!"
   ] : [
-    `دلار امروز روی ${dol} وایساده...`,
-    "می‌گن هفته دیگه قیمت سیگار می‌ره بالا"
+    `دلار امروز روی ${dol} وایساده، معلوم نیست فردا چی شه...`,
+    "می‌گن از فردا باز همه‌چیز می‌کشه بالا...",
+    "زندگی شده دویدنِ مدام که فقط عقب نمونی"
   ];
   const knownLines = known ? [
-    "مخلصیم اسمال آقا! خدا برکت بده",
-    "چطوری اسمال آقا؟ بازار چطوره؟",
-    "اسمال آقا دمت گرم همیشه جنست جوره!",
-    "سلام اسمال آقا، سلام برسون خونه!"
+    "مخلصیم اسمال آقا! تو این گرونی خدا بهت برکت بده",
+    "چطوری اسمال آقا؟ بازار چطوره؟ مردم دیگه پولی ندارن...",
+    "اسمال آقا دمت گرم، تو این اوضاع حداقل تو با انصافی!",
+    "خسته نباشی اسمال آقا، خدا قوت تو این سختی‌ها!"
   ] : [];
-  const pool = [...base, ...infLines, ...knownLines];
+  const pool = [...complaints, ...infLines, ...knownLines];
   return pick(pool);
 }
 
@@ -1191,7 +1272,6 @@ function buildCutscene(id) {
   };
 }
 
-
 /* ── 13 Interactive First-Encounter Tutorial Cutscenes ── */
 function buildTutorialCutscene(id, ctx = {}) {
   const [zx, zz] = zoneCenter();
@@ -1200,26 +1280,26 @@ function buildTutorialCutscene(id, ctx = {}) {
 
   if (id === "tut_controls") {
     return {
-      tag: "🎓 آموزش ابتدایی · کنترل‌ها و آشنایی با میدان",
+      tag: "🎓 شروع سریع",
       isTut: true,
       shots: [
         {
           from: [px + 5.2, 3.0, pz + 6.2], to: [px + 3.2, 2.3, pz + 4.2], look: [px, 1.3, pz],
-          speaker: "🎮 حرکت و دوربین",
-          text: "سلام اسمال آقا! روی موبایل با جوی‌استیک طلایی پایین-راست (و روی دسکتاپ با WASD یا کلیک روی زمین) راه برو. برای چرخاندن دوربین هم انگشتت یا ماوس رو روی صفحه بکش!",
-          tip: "💡 دکمه‌های کارهای فوری پایین صفحه چیده شدن و نوار ابزار سمت چپ (گوشی، انبار، قلمرو، مولوی، خودم) همیشه دم دسته."
+          speaker: "🎮 حرکت",
+          text: "جوی‌استیک / WASD = حرکت  ·  کشیدن صفحه = دوربین",
+          tip: "📦 دکمه «پشت بساط» و «داد بزن» همیشه راستِ صفحه‌ان."
         },
         {
           from: [stall.position.x - 3.8, 2.5, stall.position.z + 4.4], to: [stall.position.x - 1.8, 2.1, stall.position.z + 2.8], look: [stall.position.x, 1.0, stall.position.z],
-          speaker: "🧺 بساطِ کبریت و سیگار تو",
-          text: "با ۱۲ قوطی کبریت شروع می‌کنی. هر وقت مشتری بیاد، حباب زرد با نوار حوصله بالای سرش ظاهر می‌شه و دکمه‌ی «💰 بفروش» (Space) روشن می‌شه.",
-          tip: "💡 اگه مشتری نیومد می‌تونی با «📣 صدا بزن» (F) رهگذرها رو صدا کنی، یا با «👋 سلام» (G) با مردم آشنا شی تا شهرتت بره بالا!"
+          speaker: "🧺 فروش",
+          text: "مشتری اومد ← «💰 بفروش»  ·  سود بیشتر ← 🛒 مولوی",
+          tip: "📋 مسیر مرحله‌به‌مرحله تو «تسک‌ها» هست."
         },
         {
           from: [zx + 22, 11.5, zz + 36], to: [zx + 14, 9.0, zz + 30], look: [zx, 7.0, zz],
-          speaker: "📊 رادار، دلار آزاد و مسیر پیشرفت",
-          text: "بالای صفحه موجودی نقد، نرخ لحظه‌ای دلار آزاد (۲۸۹.۵ هزار تومان) و سه شاخص آبرو، ⭐ شهرت و ❤️ خانه رو می‌بینی. هر وقت روی بج «دلار» بزنی نمودار نبض بازار تهران باز می‌شه!",
-          tip: "💡 برای فتح هر ضلع آزادی: ۱) با ۶ نفر آشنا شو، ۲) ۳ بار با مأمور اون ضلع راه بیا تا امن شه، ۳) حضوری شاگرد استخدام کن! هر وقت خواستی آموزش‌ها رو از دکمه‌ی ❓ دوباره ببین."
+          speaker: "🏴 فتح ضلع",
+          text: "۶ آشنا + ۳ بار راه‌آمدن با مأمور ← شاگرد بذار",
+          tip: "🪙 سکه رو پیش اصغر آقا نقد کن."
         }
       ]
     };
@@ -1227,34 +1307,34 @@ function buildTutorialCutscene(id, ctx = {}) {
 
   if (id === "tut_customer") {
     return {
-      tag: "🎓 آموزش · اولین مشتری سر بساط",
+      tag: "🟡 مشتری",
       isTut: true,
       shots: [{
         from: [tp[0] + 4.4, 2.6, tp[2] + 4.6], to: [tp[0] + 2.4, 2.0, tp[2] + 2.9], look: [tp[0], 1.4, tp[2]],
-        speaker: "🟡 مشتری اومد پای بساط!",
-        text: "یک رهگذر جلوی بساطت ایستاده و نوار حوصله‌ی سبز بالای سرشه. اگه زیاد معطلش کنی نوار قرمز می‌شه و می‌ره!",
-        tip: "💡 روی دکمه‌ی «💰 بفروش» (یا مستقیم روی حباب زرد بالای سر مشتری) بزن. فروش‌های پشت‌سرهم کومبو (🔥) و سود اضافه می‌دن!"
+        speaker: "💰 فروش سریع",
+        text: "روی حباب زرد یا «بفروش» بزن تا کومبو 🔥 بگیری.",
+        tip: "نوار قرمز شه مشتری می‌ره."
       }]
     };
   }
 
   if (id === "tut_police") {
-    const zName = (ctx.side !== undefined && ZONES[ctx.side]) ? ZONES[ctx.side].name : "میدان آزادی";
+    const zName = (ctx.side !== undefined && ZONES[ctx.side]) ? ZONES[ctx.side].name : "آزادی";
     return {
-      tag: "🎓 آموزش حیاتی · مأمور سد معبر!",
+      tag: "👮 پلیس " + zName,
       isTut: true,
       shots: [
         {
           from: [tp[0] + 5.2, 2.9, tp[2] + 5.4], to: [tp[0] + 2.8, 2.1, tp[2] + 3.1], look: [tp[0], 1.45, tp[2]],
-          speaker: "👮 مأمور سد معبر " + zName,
-          text: "حواست باشه اسمال آقا! این مأمور توی این ضلع گشت می‌زنه. وقتی نزدیک بساط پهن‌شده‌ت شه، لبه‌ی صفحه قرمز می‌شه و هشدار میاد.",
-          tip: "💡 اوایل بازی اگه پول شیرینی نداری سریع دکمه‌ی «📦 بساط» (E) رو بزن تا بساط جمع شه و بارت ضبط نشه!"
+          speaker: "🏃 فرار و جمع‌کردن",
+          text: "دکمه «📦 بساط» چشمک زد ← سریع جمع کن و جابه‌جا شو!",
+          tip: "پول نداری با بساط فرار کن."
         },
         {
           from: [tp[0] - 4.2, 2.7, tp[2] + 4.2], to: [tp[0] - 2.4, 2.1, tp[2] + 2.6], look: [tp[0], 1.45, tp[2]],
-          speaker: "🏴 چطور ضلع رو امن و فتح کنی؟",
-          text: "بالای سر مأمور سه دایره (○○○) می‌بینی. هر وقت نزدیکش بری و «👮 راه بیا» (P) رو بزنی، یک دایره پر می‌شه. بعد از ۳ بار شیرینی + ۶ آشنا توی این ضلع، ضلع برای همیشه امن و فتح می‌شه!",
-          tip: "💡 بعد از فتح ضلع، ضلع بعدی باز می‌شه و می‌تونی اینجا حضوری شاگرد استخدام کنی."
+          speaker: "🤝 امن کردن",
+          text: "۳ بار «راه بیا» + ۶ آشنا ← ضلع امن و باز می‌شه.",
+          tip: "بعدش حضوری شاگرد استخدام کن."
         }
       ]
     };
@@ -1262,20 +1342,14 @@ function buildTutorialCutscene(id, ctx = {}) {
 
   if (id === "tut_molavi") {
     return {
-      tag: "🎓 آموزش · بازار عمده‌فروشی مولوی",
+      tag: "🛒 مولوی",
       isTut: true,
       shots: [
         {
           from: [MX + 4.4, 3.6, 11], to: [MX + 2.6, 2.6, 1], look: [MX, 1.8, -7],
-          speaker: "🛒 دخانیات اصغر آقا (ته راسته)",
-          text: "خوش اومدی به راسته‌ی بازار مولوی! روی حلقه‌های طلایی جلوی هر مغازه وایسا و دکمه‌ی «🛍️ خرید عمده» (B) رو بزن. مغازه‌ی دخانیات اصغر آقا تهِ راهروئه.",
-          tip: "💡 هرچی تعداد فروشت بیشتر شه، سیگارهای پرسودتر (بهمن، مونتانا، وینستون، کمل و مارلبرو) باز می‌شن!"
-        },
-        {
-          from: [MX - 3.6, 3.2, 6], to: [MX - 1.8, 2.4, 2], look: [MX - 4.6, 1.6, 1],
-          speaker: "🛠️ ابزار بساط و لوازم خانه",
-          text: "غرفه‌های دو طرف راسته ابزار بساط (سماور، کت، ویترین بزرگ، طوطی سخنگو)، لوازم خانه برای دلگرمی مریم و گاری طلایی رو می‌فروشن.",
-          tip: "💡 برای برگشتن به میدان، روی دکمه‌ی «↩️ برگشت» (X) بزن."
+          speaker: "🚬 عمده‌فروشی",
+          text: "روی هر مغازه بزن تا ویترینش باز شه · ته راسته: اصغر آقا",
+          tip: "سکه داری اینجا نقد کن."
         }
       ]
     };
@@ -1283,52 +1357,52 @@ function buildTutorialCutscene(id, ctx = {}) {
 
   if (id === "tut_encounter") {
     return {
-      tag: "🎓 آموزش · دیدارهای سرنوشت‌ساز",
+      tag: "❗ دیدار ویژه",
       isTut: true,
       shots: [{
         from: [tp[0] + 4.5, 2.6, tp[2] + 4.5], to: [tp[0] + 2.5, 2.0, tp[2] + 2.7], look: [tp[0], 1.4, tp[2]],
-        speaker: "❗ یک اتفاق ویژه در خیابان!",
-        text: "هر از گاهی آدم‌هایی میان سراغ اسمال آقا و یک دوراهی واقعی جلوت می‌ذارن. انتخاب‌های تو روی آبرو، ⭐ شهرت، ❤️ خانه و پایان داستان اثر می‌ذارن!",
-        tip: "💡 دکمه‌ی چشمک‌زن «❗ گوش کن» (V) رو بزن یا مستقیم روی اون شخص کلیک کن."
+        speaker: "❗ دوراهی خیابانی",
+        text: "انتخابت روی آبرو، ⭐ شهرت و ❤️ خانه اثر می‌ذاره.",
+        tip: "دکمه‌ی «❗ گوش کن» (V) رو بزن."
       }]
     };
   }
 
   if (id === "tut_oldman") {
     return {
-      tag: "🎓 آموزش · پدر مسن و مأموریت سکه",
+      tag: "💬 پدر مسن",
       isTut: true,
       shots: [{
         from: [tp[0] + 4.2, 2.5, tp[2] + 4.4], to: [tp[0] + 2.3, 1.9, tp[2] + 2.6], look: [tp[0], 1.35, tp[2]],
-        speaker: "💬 دیدارِ ویژه در میدان",
-        text: "یک پدر مسن کنار میدون منتظرته! اگه باهاش حرف بزنی و کمکش کنی، برات پاداش و احترام ویژه میاره.",
-        tip: "💡 دکمه‌ی «💬 پدر مسن» (T) رو بزن تا حرفش رو بشنوی."
+        speaker: "💬 مأموریت ویژه",
+        text: "پدر مسن کنارت منتظره — کمکش کن و جایزه بگیر.",
+        tip: "روی «💬 پدر مسن» (T) بزن."
       }]
     };
   }
 
   if (id === "tut_phone_maryam") {
     return {
-      tag: "🎓 آموزش · تماس مریم و شاخص ❤️ خانه",
+      tag: "📱 تماس مریم",
       isTut: true,
       shots: [{
         from: [px + 4.0, 2.4, pz + 4.2], to: [px + 2.3, 1.9, pz + 2.6], look: [px, 1.45, pz],
-        speaker: "📱 مریم داره زنگ می‌زنه!",
-        text: "وسط شلوغی کار، همسرت مریم زنگ می‌زنه. اگه قبل از قطع شدن جواب بدی، رابطه‌ی ❤️ خانه قوی‌تر می‌شه و اگه جواب ندی دلخور می‌شه.",
-        tip: "💡 دکمه‌ی چشمک‌زن «📱 زنگ!» (C) رو از نوار سمت چپ بزن تا جواب بدی."
+        speaker: "❤️ همسرت زنگ می‌زنه",
+        text: "جواب بده تا ❤️ خانه بالا بمونه!",
+        tip: "دکمه‌ی «📱 زنگ!» سمت چپ رو بزن."
       }]
     };
   }
 
   if (id === "tut_home") {
     return {
-      tag: "🎓 آموزش · خانه‌ی اسمال آقا و پایان روز",
+      tag: "🏠 خانه",
       isTut: true,
       shots: [{
         from: [HX + 3.4, 2.4, 3.0], to: [HX + 1.6, 2.0, 1.4], look: [HX, 1.3, -1.6],
-        speaker: "🏠 خانه، مریم و استراحت",
-        text: "هر شب می‌تونی برگردی خونه، با مریم احوالپرسی کنی تا ❤️ خانه بالا بره، و وسایلی که از مولوی می‌خری توی همین اتاق چیده می‌شن.",
-        tip: "💡 برو سمت تخت و دکمه‌ی «😴 بخواب» (Z) رو بزن تا دخل و خرج روز جمع‌بندی شه و صبح روز بعد شروع شه!"
+        speaker: "😴 پایان روز",
+        text: "با مریم گپ بزن و کنار تخت «بخواب» (Z) رو بزن.",
+        tip: "لوازم خونه از مولوی اینجا چیده می‌شن."
       }]
     };
   }
@@ -1336,13 +1410,13 @@ function buildTutorialCutscene(id, ctx = {}) {
   if (id === "tut_inflation") {
     const usdTxt = formatDollarFull(ctx.dollar || State.dollar);
     return {
-      tag: "🎓 آموزش · تورم زنده و نرخ دلار آزاد",
+      tag: "📈 تورم و دلار",
       isTut: true,
       shots: [{
         from: [zx + 24, 12, zz + 34], to: [zx + 14, 9.5, zz + 27], look: [zx, 7, zz],
-        speaker: "📈 موج تورم در بازار تهران!",
-        text: `نرخ دلار آزاد به ${usdTxt} رسید! توی این بازی اقتصاد زنده‌ست: همگام با تورم، قیمت عمده، فروش بساط، دکه‌ی پارک و قیمت سکه بالا می‌رن.`,
-        tip: "💡 هر وقت روی بج «دلار» بالای صفحه بزنی، نمودار و نبض بازار تهران باز می‌شه. نگه داشتن سکه‌های طلا بهترین سپر ضدتورمه!"
+        speaker: "💵 دلار: " + usdTxt,
+        text: "قیمت‌ها و سکه طلا با دلار بالا می‌رن.",
+        tip: "روی «دلار» بالا بزن تا نمودار باز شه."
       }]
     };
   }
@@ -1350,51 +1424,51 @@ function buildTutorialCutscene(id, ctx = {}) {
   if (id === "tut_conquest_seeker") {
     const zName = (ctx.side !== undefined && ZONES[ctx.side]) ? ZONES[ctx.side].name : "این ضلع";
     return {
-      tag: "🎓 آموزش · استخدام حضوری شاگرد!",
+      tag: "🙋 شاگرد حضوری",
       isTut: true,
       shots: [{
         from: [tp[0] + 4.4, 2.5, tp[2] + 4.4], to: [tp[0] + 2.4, 2.0, tp[2] + 2.6], look: [tp[0], 1.45, tp[2]],
-        speaker: "🙋 جویای کار در " + zName,
-        text: "آفرین اسمال آقا! چون این ضلع رو فتح کردی، جویای کار اومده پیشت تا پای بساط اینجا وایسه و حتی وقتی بار تموم شد خودش بره مولوی جنس بیاره!",
-        tip: "💡 نزدیکش برو و «👋 شاگرد / سلام» (G) رو بزن و استخدامش کن. بعدش از داخل «📱 گوشی» می‌تونی وضعیت شاگردهات رو مدیریت کنی."
+        speaker: "🧑‍🔧 " + zName + " فتح شد!",
+        text: "نزدیک هر رهگذری برو و «سلام» (G) بزن تا شاگردت شه.",
+        tip: "خودش می‌فروشه و از مولوی بار میاره!"
       }]
     };
   }
 
   if (id === "tut_tajrish") {
     return {
-      tag: "🎓 آموزش · میدان تجریش و مغازه‌های واقعی",
+      tag: "🏔️ تجریش",
       isTut: true,
       shots: [{
         from: [18, 9.5, TZ + 26], to: [9, 6.5, TZ + 18], look: [0, 3.0, TZ - 2],
-        speaker: "🏔️ خوش اومدی به میدان تجریش!",
-        text: "توی تجریش هم می‌تونی بساط پهن کنی و سود عالی بگیری، هم جلوی مغازه‌های اطراف (آش و حلیم، لواشک، کبابی، بازار قائم و خشکبار) وایسی و با دکمه‌ی B خرید کنی!",
-        tip: "💡 هدیه و خوراکی‌های تجریش روحیه و رابطه‌ی خونوادگی رو به اوج می‌رسونن."
+        speaker: "🛍️ میدان تجریش",
+        text: "هم بساط پرسود، هم مغازه‌های آش و لواشک و کبابی!",
+        tip: "جلوی حلقه‌ی طلایی هر مغازه B بزن."
       }]
     };
   }
 
   if (id === "tut_park_kiosk") {
     return {
-      tag: "🎓 آموزش · پارک هنرمندان و دکه‌ی ایرانشهر",
+      tag: "⛲ پارک هنرمندان",
       isTut: true,
       shots: [{
         from: [PX - 20, 7.2, 16], to: [PX - 31, 4.6, 9], look: [PX - 41.0, 2.0, 0],
-        speaker: "⛲ پارک هنرمندان و دکه‌ی ایرانشهر",
-        text: "سمت غربِ حوض، دکه‌ی ایرانشهر قرار داره! هر وقت از منوی «🗺️ قلمرو» دکه رو بگیری، می‌تونی واردش شی و چای، کیک، سیگار، اسپرسو و بستنی بفروشی!",
-        tip: "💡 جلوی در دکه برو و دکمه‌ی «🏪 ورود دکه» (B) رو بزن."
+        speaker: "🏪 دکه‌ی ایرانشهر",
+        text: "دکه‌ی پارک سمت غرب حوضه — بی‌دردسر و بدون پلیس!",
+        tip: "از 🗺️ قلمرو بخرش و با B وارد شو."
       }]
     };
   }
 
   return {
-    tag: "🎓 آموزش · مدیریت داخل دکه‌ی ایرانشهر",
+    tag: "🏪 داخل دکه",
     isTut: true,
     shots: [{
       from: [KX + 2.8, 2.2, 2.4], to: [KX + 1.2, 1.9, 1.2], look: [KX, 1.3, -1.2],
-      speaker: "☕ پشت پیشخوان دکه‌ی اسمال آقا",
-      text: "بالای صفحه موجودی قفسه‌های دکه (از جمله سیگار، چای، کیک و اسپرسو) رو می‌بینی. اینجا دیگه مأمور سد معبر وجود نداره!",
-      tip: "💡 با «🤝 تحویل بده» (Space) مشتری‌ها رو راه بنداز و با «📦 سفارش پیک» (B) قفسه‌ها رو پر کن یا تجهیزات جدید بخر."
+      speaker: "☕ دکه‌ی اسمال آقا",
+      text: "«🤝 تحویل» = فروش  ·  «📦 سفارش پیک» = شارژ قفسه",
+      tip: "مشتری‌ها باهات حرف می‌زنن!"
     }]
   };
 }
@@ -1424,7 +1498,7 @@ function createFreshState() {
     kioskOwned: false, kioskWelcomed: false, kioskStock: {}, kioskEq: 0, kioskStaff: null, kioskAuto: true, kioskTill: 0,
     wifeBlocked: false, loveDay: 0, homeChatDay: 0, saraDay: 0, molaviTrips: 0,
     itemSales: INITIAL_ITEMS.map(() => 0),
-    claimedTasks: {}, benefactorHelped: false,
+    claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
     kidStage: 0, kidDay: 0, dadState: "idle", dadNextDay: 5, teaSweeperDay: {},
     dq: { day: 0, round: 0, type: "", target: 0, count: 0, base: 0, done: false, story: "" },
     ppl: {}, policeBribes: [0, 0, 0, 0, 0, 0, 0, 0] // 0..3 Azadi, 4..5 Tajrish (2 cops), 6..7 Iranshahr (2 cops)
@@ -1484,8 +1558,8 @@ function fameRank() {
 function fameTrafficMult() { return 1 + clamp(State.fame, 0, 100) / 115; }
 function addFame(n, why = "", pos = null) {
   if (!n) return;
-  const mult = State.up.suit ? 1.35 : (State.up.coat ? 1.15 : 1);
-  const delta = n > 0 ? Math.round(n * mult) : n;
+  const mult = State.up.suit ? 1.15 : (State.up.coat ? 0.72 : 0.55);
+  const delta = n > 0 ? Math.max(1, Math.round(n * mult)) : Math.round(n * 0.75);
   State.fame = clamp(State.fame + delta, 0, 100);
   if (why) UI.toast((delta > 0 ? "⭐ +" : "⬇️ ") + delta + " شهرت · " + why);
   UI.floatAt(pos || me.position, (delta > 0 ? "⭐ +" : "⭐ ") + delta, "#c9a7ff", 0.6);
@@ -1568,7 +1642,8 @@ function currentCoinSellPrice() { return Math.round(BASE_COIN_PRICE * Math.pow(S
    5. UPGRADED PROCEDURAL AUDIO ENGINE
    ═══════════════════════════════════════════════════════════════════════ */
 const AudioFX = {
-  ctx: null, master: null, rainGain: null, started: false, noiseBuf: null,
+  ctx: null, master: null, comp: null, musicBus: null, musicFilter: null,
+  started: false, rainActive: false, copThreat: false, musicStep: 0,
   init() {
     if (this.started) {
       if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
@@ -1577,83 +1652,181 @@ const AudioFX = {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AC();
+      this.comp = this.ctx.createDynamicsCompressor();
+      this.comp.threshold.value = -14; this.comp.ratio.value = 3;
       this.master = this.ctx.createGain();
-      this.master.gain.value = State.muted ? 0 : 0.88;
-      this.master.connect(this.ctx.destination);
+      this.master.gain.value = State.muted ? 0 : 0.90;
+      this.master.connect(this.comp).connect(this.ctx.destination);
 
-      const buf = this.ctx.createBuffer(1, this.ctx.sampleRate * 3, this.ctx.sampleRate);
-      const ch = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < ch.length; i++) ch[i] = last = (last + 0.02 * (R() * 2 - 1)) / 1.02;
-      this.noiseBuf = buf;
-
-      // Removed harsh constant ambient noise! Soft rain only when raining:
-      const rSrc = this.ctx.createBufferSource(); rSrc.buffer = buf; rSrc.loop = true;
-      const rFilt = this.ctx.createBiquadFilter(); rFilt.type = "lowpass"; rFilt.frequency.value = 900;
-      this.rainGain = this.ctx.createGain(); this.rainGain.gain.value = 0.0001;
-      rSrc.connect(rFilt).connect(this.rainGain).connect(this.master); rSrc.start();
-
-      // Gentle, warm procedural Persian-flavored Lo-Fi ambient music loop
-      this.musicGain = this.ctx.createGain();
-      this.musicGain.gain.value = 0.28;
+      // Pure-waveform, zero-noise Persian atmospheric music bus
+      this.musicBus = this.ctx.createGain();
+      this.musicBus.gain.value = 0.38;
       this.musicFilter = this.ctx.createBiquadFilter();
       this.musicFilter.type = "lowpass";
-      this.musicFilter.frequency.value = 1050;
-      this.musicFilter.connect(this.musicGain).connect(this.master);
+      this.musicFilter.frequency.value = 1480;
+      this.musicFilter.Q.value = 0.65;
+      this.musicFilter.connect(this.musicBus).connect(this.master);
+
       this.musicStep = 0;
       this.startMusicLoop();
-
       this.started = true;
     } catch {}
   },
+  // Synthesized Santur / Setar expressive double-harmonic pluck (zero noise!)
+  santurPluck(freq, delay, vol = 0.048, dur = 1.15, pan = 0) {
+    if (State.muted || !this.ctx || !this.musicFilter) return;
+    const t = this.ctx.currentTime + delay;
+    const p = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+    const dest = p ? (p.pan.value = clamp(pan, -0.75, 0.75), p.connect(this.musicFilter), p) : this.musicFilter;
+    // Fundamental warm triangle + singing octave sine shimmer
+    [
+      { f: freq, type: "triangle", v: vol, d: dur },
+      { f: freq * 2.002, type: "sine", v: vol * 0.36, d: dur * 0.58 },
+      { f: freq * 3.0, type: "sine", v: vol * 0.09, d: dur * 0.28 }
+    ].forEach(h => {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = h.type; o.frequency.setValueAtTime(h.f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(h.v, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0004, t + h.d);
+      o.connect(g).connect(dest);
+      o.start(t); o.stop(t + h.d + 0.04);
+    });
+  },
+  // Soft pure-sine Tombak bass / rim beat (zero static noise!)
+  tombak(delay, isTon = true, vol = 0.055) {
+    if (State.muted || !this.ctx || !this.musicFilter) return;
+    const t = this.ctx.currentTime + delay;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = "sine";
+    if (isTon) {
+      o.frequency.setValueAtTime(118, t);
+      o.frequency.exponentialRampToValueAtTime(58, t + 0.16);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0004, t + 0.22);
+      o.connect(g).connect(this.musicFilter); o.start(t); o.stop(t + 0.25);
+    } else {
+      o.frequency.setValueAtTime(340, t);
+      o.frequency.exponentialRampToValueAtTime(190, t + 0.065);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol * 0.45, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0004, t + 0.085);
+      o.connect(g).connect(this.musicFilter); o.start(t); o.stop(t + 0.10);
+    }
+  },
   startMusicLoop() {
     if (this._musicTimer) return;
-    const chords = [
-      [146.83, 220.00, 261.63, 329.63], // Dm9
-      [116.54, 174.61, 220.00, 293.66], // Bbmaj7
-      [196.00, 233.08, 293.66, 349.23], // Gm7
-      [110.00, 164.81, 220.00, 277.18]  // A7
+    // Expressive Persian Esfahan / D-minor harmonic progressions per scene
+    const SCENE_CHORDS = {
+      streetDay: [
+        [146.83, 220.00, 261.63, 329.63], // Dm9 (Hopeful Tehran)
+        [116.54, 174.61, 220.00, 293.66], // Bbmaj7
+        [130.81, 196.00, 261.63, 329.63], // C6/9
+        [110.00, 164.81, 220.00, 277.18]  // A7 (resolves warmly to Dm)
+      ],
+      streetNight: [
+        [146.83, 220.00, 261.63, 349.23], // Dm7 (Nostalgic twilight)
+        [196.00, 233.08, 293.66, 349.23], // Gm7
+        [116.54, 174.61, 220.00, 261.63], // Bbmaj9
+        [110.00, 164.81, 207.65, 293.66]  // A7sus4
+      ],
+      molavi: [
+        [146.83, 220.00, 293.66, 349.23], // Dm (Bazaar energy)
+        [164.81, 233.08, 293.66, 392.00], // Em7b5
+        [196.00, 246.94, 293.66, 392.00], // G (warm modal shift)
+        [110.00, 164.81, 220.00, 277.18]  // A7
+      ],
+      home: [
+        [146.83, 220.00, 293.66, 329.63], // Dsus2 (Tender Maryam lullaby)
+        [116.54, 174.61, 220.00, 293.66], // Bbmaj7
+        [130.81, 196.00, 246.94, 293.66], // Cmaj9
+        [146.83, 220.00, 261.63, 329.63]  // Dm9
+      ],
+      park: [
+        [130.81, 196.00, 246.94, 329.63], // Cmaj7 (Airy Honarmandan Park)
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [146.83, 220.00, 261.63, 349.23], // Dm7
+        [196.00, 246.94, 293.66, 392.00]  // G6
+      ]
+    };
+    const SCALES = {
+      persian: [293.66, 329.63, 349.23, 392.00, 440.00, 466.16, 523.25, 554.37, 587.33],
+      park:    [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25]
+    };
+    const MELODIES = [
+      [0, 2, 4, 3, 2, 1],
+      [4, 5, 4, 2, 0, 2],
+      [6, 4, 3, 4, 2, 0],
+      [7, 6, 4, 5, 4, 2]
     ];
-    const santurScale = [293.66, 329.63, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33];
     const playBar = () => {
       if (State.muted || !this.ctx || this.ctx.state !== "running" || !this.musicFilter) return;
       const now = this.ctx.currentTime;
-      const ch = chords[this.musicStep % chords.length];
+      const isNight = State.clock >= 19.5 || State.clock < 6.5;
+      const mode = inHome ? "home" : (inMolavi ? "molavi" : (State.at === 5 || inKiosk ? "park" : (isNight ? "streetNight" : "streetDay")));
+      const targetCutoff = this.copThreat ? 900 : (mode === "home" ? 950 : (mode === "molavi" ? 1850 : (mode === "park" ? 1700 : 1400)));
+      this.musicFilter.frequency.setTargetAtTime(targetCutoff, now, 0.35);
+
+      const chList = SCENE_CHORDS[mode];
+      const ch = chList[this.musicStep % chList.length];
+      // Warm velvet chord pad
       ch.forEach((f, idx) => {
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
         o.type = idx === 0 ? "sine" : "triangle";
         o.frequency.setValueAtTime(f, now);
+        const peak = (idx === 0 ? 0.062 : 0.024) * (mode === "home" ? 0.85 : 1.0);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.024, now + 0.45);
-        g.gain.exponentialRampToValueAtTime(0.0005, now + 3.4);
+        g.gain.linearRampToValueAtTime(peak, now + 0.38);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + 2.85);
         o.connect(g).connect(this.musicFilter);
-        o.start(now); o.stop(now + 3.5);
+        o.start(now); o.stop(now + 2.95);
       });
-      const motif = [0, 1.0, 2.2];
-      motif.forEach((offset, k) => {
-        if (k === 1 && R() < 0.35) return;
-        const note = santurScale[(this.musicStep * 2 + k * 2 + ((R() * 2) | 0)) % santurScale.length];
-        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = "triangle";
-        o.frequency.setValueAtTime(note, now + offset);
-        g.gain.setValueAtTime(0.0001, now + offset);
-        g.gain.linearRampToValueAtTime(0.032, now + offset + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0004, now + offset + 0.85);
-        o.connect(g).connect(this.musicFilter);
-        o.start(now + offset); o.stop(now + offset + 0.9);
+
+      // Expressive Santur / Setar melody line
+      const sc = mode === "park" ? SCALES.park : SCALES.persian;
+      const mel = MELODIES[this.musicStep % MELODIES.length];
+      const offsets = mode === "molavi"
+        ? [0.0, 0.45, 0.90, 1.40, 1.85, 2.30]
+        : (mode === "home" ? [0.25, 1.15, 2.05] : [0.0, 0.70, 1.40, 2.10]);
+      offsets.forEach((off, k) => {
+        if (k > 0 && mode !== "molavi" && R() < 0.22) return;
+        const noteIdx = (mel[k % mel.length] + (this.musicStep % 2)) % sc.length;
+        const freq = sc[noteIdx];
+        this.santurPluck(freq, off, mode === "home" ? 0.036 : 0.046, mode === "home" ? 1.45 : 1.05, (k % 2 ? 0.28 : -0.28));
       });
+
+      // Clean Tombak rhythmic groove (Molavi & Day Street) or Police Tension Heartbeat!
+      if (this.copThreat) {
+        [0, 0.35, 1.4, 1.75].forEach((off, i) => this.tone(i % 2 ? 62 : 74, 0.20, 0.085, "sine", 0, off, 46));
+      } else if (mode === "molavi") {
+        this.tombak(0.0, true, 0.06);
+        this.tombak(0.7, false, 0.05);
+        this.tombak(1.4, true, 0.052);
+        this.tombak(2.1, false, 0.05);
+      } else if (mode === "streetDay" && !UI.popOpen) {
+        this.tombak(0.0, true, 0.042);
+        this.tombak(1.4, false, 0.036);
+      }
+
+      // Soft musical rain droplets (ZERO static white noise!)
+      if (this.rainActive) {
+        for (let r = 0; r < 3; r++) {
+          const rf = 1350 + R() * 950;
+          this.tone(rf, 0.06, 0.015, "sine", R() * 1.4 - 0.7, R() * 2.5, rf * 0.78);
+        }
+      }
+
       this.musicStep++;
     };
     playBar();
-    this._musicTimer = setInterval(playBar, 3600);
+    this._musicTimer = setInterval(playBar, 2850);
   },
-  setRain(active) {
-    if (!this.rainGain || !this.ctx) return;
-    this.rainGain.gain.setTargetAtTime(active ? 0.045 : 0.0001, this.ctx.currentTime, 0.7);
-  },
+  setRain(active) { this.rainActive = !!active; },
+  setCopThreat(active) { this.copThreat = !!active; },
   setMute(m) {
     State.muted = m;
-    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.88, this.ctx.currentTime, 0.04);
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.90, this.ctx.currentTime, 0.04);
     const btn = $("btn-mute"); btn.textContent = m ? "🔇" : "🔊"; btn.classList.toggle("muted", m);
     Save.write();
   },
@@ -1669,41 +1842,47 @@ const AudioFX = {
     g.gain.exponentialRampToValueAtTime(0.0007, now + dur);
     if (p) { p.pan.value = clamp(pan, -1, 1); o.connect(g).connect(p).connect(this.master); }
     else o.connect(g).connect(this.master);
-    o.start(now); o.stop(now + dur + 0.02);
+    o.start(now); o.stop(now + dur + 0.03);
   },
-  noiseBurst(dur, freq, q = 1.5, vol = 0.08, delay = 0) {
-    if (State.muted || !this.ctx || !this.master || !this.noiseBuf) return;
-    const now = this.ctx.currentTime + delay;
-    const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf;
-    const f = this.ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
-    const g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(vol, now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
-    s.connect(f).connect(g).connect(this.master); s.start(now); s.stop(now + dur + 0.02);
-  },
+  // Pure-waveform, zero-noise tactile SFX suite
   cash(streak = 1) {
     const mult = Math.pow(1.06, Math.min(streak - 1, 7));
-    this.noiseBurst(0.05, 3200, 2.2, 0.06, 0);
-    this.tone(987.77 * mult, 0.14, 0.10, "triangle", 0, 0);
-    this.tone(1318.5 * mult, 0.28, 0.12, "sine", 0, 0.06);
-    this.tone(1975.5 * mult, 0.22, 0.05, "sine", 0, 0.11);
+    this.tone(987.77 * mult, 0.13, 0.095, "triangle", -0.15, 0);
+    this.tone(1318.5 * mult, 0.26, 0.115, "sine", 0.15, 0.055);
+    this.tone(1975.5 * mult, 0.24, 0.055, "sine", 0, 0.11);
   },
-  click()   { this.tone(540, 0.04, 0.06, "triangle", 0, 0, 320); },
-  greet()   { this.tone(520, 0.09, 0.06, "sine", 0, 0, 680); this.tone(720, 0.12, 0.06, "sine", 0, 0.07); },
-  paper()   { this.noiseBurst(0.11, 2100, 1.2, 0.06); },
-  door()    { this.tone(160, 0.10, 0.09, "triangle", 0, 0, 95); this.noiseBurst(0.07, 900, 1.8, 0.06, 0.05); },
-  teaPour() { this.noiseBurst(0.55, 1800, 2.4, 0.07, 0); this.tone(420, 0.45, 0.03, "sine", 0, 0.06, 620); },
-  flutter() { this.noiseBurst(0.16, 1400, 1.1, 0.05, 0); this.noiseBurst(0.14, 1700, 1.3, 0.04, 0.09); },
-  parrot()  { this.tone(1180, 0.11, 0.075, "triangle", 0, 0, 1680); this.tone(1520, 0.13, 0.065, "sawtooth", 0, 0.11, 980); this.tone(1280, 0.12, 0.06, "triangle", 0, 0.25, 1740); },
-  motor()   { this.tone(95, 0.32, 0.024, "sawtooth", R() - 0.5, 0, 138); },
-  step()    { this.tone(88 + R() * 24, 0.055, 0.055, "triangle", (R() - 0.5) * 0.3); },
-  ring()    { this.tone(659.25, 0.13, 0.08, "sine", 0, 0); this.tone(783.99, 0.15, 0.08, "sine", 0, 0.14); this.tone(110, 0.22, 0.04, "sawtooth", 0, 0.02); },
-  whistle() { this.tone(1850, 0.16, 0.08, "triangle", 0, 0, 2180); this.tone(2180, 0.34, 0.09, "triangle", 0, 0.16, 1950); },
-  horn()    { const b = pick([293.66, 329.63, 369.99]); const p = R() * 1.5 - 0.75; this.tone(b, 0.22, 0.022, "sawtooth", p, 0); this.tone(b * 1.25, 0.22, 0.018, "sawtooth", p, 0); },
-  bird()    { const f = 2200 + R() * 900; const p = R() * 1.6 - 0.8; this.tone(f, 0.08, 0.03, "sine", p, 0, f * 1.28); this.tone(f * 1.15, 0.10, 0.025, "sine", p, 0.11, f * 0.92); },
+  guidePing() {
+    this.tone(587.33, 0.14, 0.07, "sine", 0, 0);
+    this.tone(880.00, 0.28, 0.085, "triangle", 0, 0.09);
+  },
+  shopOpen() {
+    this.tone(1046.5, 0.16, 0.065, "sine", -0.2, 0);
+    this.tone(1318.5, 0.30, 0.075, "sine", 0.2, 0.08);
+  },
+  stallToggle(isOpen) {
+    if (isOpen) {
+      this.tone(145, 0.11, 0.09, "triangle", 0, 0, 210);
+      this.tone(440, 0.16, 0.06, "sine", 0, 0.07, 587.33);
+    } else {
+      this.tone(220, 0.12, 0.09, "triangle", 0, 0, 115);
+    }
+  },
+  click()   { this.tone(560, 0.045, 0.055, "sine", 0, 0, 380); },
+  greet()   { this.tone(520, 0.09, 0.06, "sine", 0, 0, 680); this.tone(740, 0.13, 0.06, "sine", 0, 0.07); },
+  paper()   { this.tone(480, 0.05, 0.04, "triangle", 0, 0, 620); this.tone(660, 0.06, 0.035, "sine", 0, 0.03, 520); },
+  door()    { this.tone(175, 0.11, 0.085, "triangle", 0, 0, 105); this.tone(260, 0.09, 0.04, "sine", 0, 0.07, 190); },
+  teaPour() { [440, 520, 610, 720, 820].forEach((f, i) => this.tone(f, 0.09, 0.042, "sine", (i % 2 ? 0.15 : -0.15), i * 0.085, f * 1.18)); },
+  flutter() { [360, 440, 390, 480].forEach((f, i) => this.tone(f, 0.055, 0.032, "sine", (i % 2 ? 0.25 : -0.25), i * 0.055, f * 1.15)); },
+  parrot()  { this.tone(1120, 0.10, 0.07, "triangle", 0, 0, 1620); this.tone(1480, 0.11, 0.06, "sine", 0, 0.10, 1040); this.tone(1260, 0.13, 0.065, "triangle", 0, 0.22, 1780); },
+  motor()   { this.tone(92, 0.26, 0.022, "triangle", R() - 0.5, 0, 128); },
+  step()    { this.tone(86 + R() * 20, 0.05, 0.048, "sine", (R() - 0.5) * 0.25, 0, 62); },
+  ring()    { this.tone(659.25, 0.13, 0.075, "sine", 0, 0); this.tone(783.99, 0.15, 0.075, "sine", 0, 0.14); this.tone(523.25, 0.18, 0.035, "triangle", 0, 0.02); },
+  whistle() { this.tone(1780, 0.15, 0.075, "sine", 0, 0, 2120); this.tone(2120, 0.30, 0.08, "sine", 0, 0.15, 1920); },
+  horn()    { const b = pick([293.66, 329.63, 369.99]); const p = R() * 1.4 - 0.7; this.tone(b, 0.20, 0.020, "triangle", p, 0); this.tone(b * 1.25, 0.20, 0.016, "sine", p, 0); },
+  bird()    { const f = 2100 + R() * 850; const p = R() * 1.5 - 0.75; this.tone(f, 0.08, 0.028, "sine", p, 0, f * 1.26); this.tone(f * 1.15, 0.10, 0.024, "sine", p, 0.11, f * 0.92); },
   guitar()  { const sc = [293.66, 329.63, 349.23, 392.0, 440.0, 466.16, 523.25]; const n1 = pick(sc), n2 = pick(sc); this.tone(n1, 0.65, 0.055, "triangle", 0.22, 0); this.tone(n1 * 2, 0.35, 0.02, "sine", 0.22, 0); this.tone(n2, 0.55, 0.045, "triangle", 0.22, 0.24); },
-  chime()   { [440, 523.25, 659.25, 880].forEach((f, i) => this.tone(f, 0.45, 0.085, "sine", 0, i * 0.10)); },
-  cineChord() { [220, 329.63, 440, 523.25].forEach((f, i) => this.tone(f, 1.3, 0.05, "triangle", (i - 1.5) * 0.25, i * 0.07)); }
+  chime()   { [440, 523.25, 659.25, 880].forEach((f, i) => this.tone(f, 0.48, 0.08, "sine", (i - 1.5) * 0.18, i * 0.095)); },
+  cineChord() { [220, 329.63, 440, 523.25, 659.25].forEach((f, i) => this.tone(f, 1.45, 0.048, "triangle", (i - 2) * 0.22, i * 0.07)); }
 };
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1739,7 +1918,8 @@ const Eco = {
 
 function addRep(n, why = "", pos = null) {
   if (!n) return;
-  State.rep = clamp(State.rep + n, -100, 100);
+  const scaled = n > 0 ? Math.max(1, Math.round(n * 0.55)) : n;
+  State.rep = clamp(State.rep + scaled, -100, 100);
   if (why) UI.toast((n > 0 ? "😇 +" : "😠 ") + n + " آبرو · " + why);
   UI.floatAt(pos || me.position, (n > 0 ? "😇 +" : "😠 ") + n, n > 0 ? "#6ef2a8" : "#ff7b7b", 0.35);
 }
@@ -1859,24 +2039,25 @@ const isTouch = matchMedia("(pointer:coarse)").matches;
 const ren = new THREE.WebGLRenderer({ antialias: !isTouch, alpha: true, powerPreference: "high-performance" });
 ren.domElement.id = "game-canvas";
 document.body.prepend(ren.domElement);
-ren.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.25 : 1.75));
+ren.setPixelRatio(Math.min(devicePixelRatio || 1, isTouch ? 1.5 : 2));
 ren.shadowMap.enabled = true;
 ren.shadowMap.type = THREE.PCFSoftShadowMap;
 ren.toneMapping = THREE.ACESFilmicToneMapping;
-ren.toneMappingExposure = 1.16;
+ren.toneMappingExposure = 1.08;
 ren.outputEncoding = THREE.sRGBEncoding;
 
-scene.fog = new THREE.Fog(0x52607c, 48, 175);
-const hemi = new THREE.HemisphereLight(0xb8c8e8, 0x3b3026, 0.78);
-const sun = new THREE.DirectionalLight(0xffd29a, 1.22);
+// Layered Atmospheric Perspective (FogExp2) + Sky-Bounce Hemisphere + Crisp Soft Sun + Cool Rim
+scene.fog = new THREE.FogExp2(0x4b5c7a, 0.0072);
+const hemi = new THREE.HemisphereLight(0xbdd4f5, 0x453528, 0.72);
+const sun = new THREE.DirectionalLight(0xffd8a8, 1.32);
 sun.position.set(28, 36, 18);
 sun.castShadow = true;
-sun.shadow.mapSize.set(isTouch ? 1024 : 1536, isTouch ? 1024 : 1536);
-Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, far: 115 });
-sun.shadow.bias = -0.0005;
-sun.shadow.normalBias = 0.035;
-const rim = new THREE.DirectionalLight(0x9ec5ff, 0.34);
-rim.position.set(-22, 16, -28);
+sun.shadow.mapSize.set(isTouch ? 1024 : 2048, isTouch ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 120 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.032;
+const rim = new THREE.DirectionalLight(0x96c2ff, 0.42);
+rim.position.set(-24, 18, -28);
 scene.add(hemi, sun, sun.target, rim);
 
 /* ── Procedural PBR Generator (Albedo + Sobel Normal + Roughness) ── */
@@ -2079,8 +2260,17 @@ const GEO = {
   cone:    new THREE.ConeGeometry(1, 1, 7),
   blob:    new THREE.CircleGeometry(0.42, 12)
 };
-const BLOB_MAT = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false });
-const WIN_MAT  = new THREE.MeshBasicMaterial({ color: 0x8fb3c9 });
+const BLOB_MAT = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.30, depthWrite: false });
+const WIN_MAT  = new THREE.MeshStandardMaterial({
+  color: new THREE.Color(0x9ec0d6).convertSRGBToLinear(),
+  emissive: new THREE.Color(0xffbe55).convertSRGBToLinear(),
+  emissiveIntensity: 0.15, roughness: 0.22, metalness: 0.35
+});
+const LAMP_BULB_MAT = new THREE.MeshStandardMaterial({
+  color: new THREE.Color(0xfff4d4).convertSRGBToLinear(),
+  emissive: new THREE.Color(0xffcc66).convertSRGBToLinear(),
+  emissiveIntensity: 1.45, roughness: 0.2, metalness: 0.0
+});
 
 function addMesh(geo, mOrCol, x, y, z, par = scene, shadow = true) {
   const m = new THREE.Mesh(geo, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
@@ -2091,11 +2281,16 @@ function box(w, h, d, mOrCol, x, y, z, par = scene, shadow = true) {
   m.scale.set(w, h, d); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; par.add(m); return m;
 }
 function cyl(rt, rb, h, mOrCol, x, y, z, par = scene, shadow = true) {
-  return addMesh(new THREE.CylinderGeometry(rt, rb, h, 10), mOrCol, x, y, z, par, shadow);
+  return addMesh(new THREE.CylinderGeometry(rt, rb, h, 12), mOrCol, x, y, z, par, shadow);
 }
 function ball(r, mOrCol, x, y, z, par = scene, shadow = true) {
   const m = new THREE.Mesh(GEO.sphere, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
   m.scale.setScalar(r); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; par.add(m); return m;
+}
+// Single-owner ellipsoid helper (prevents accidental scale overwrites!)
+function ellipsoid(rx, ry, rz, mOrCol, x, y, z, par = scene, shadow = true) {
+  const m = new THREE.Mesh(GEO.sphere, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
+  m.scale.set(rx, ry, rz); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; par.add(m); return m;
 }
 function makeSign(text, bg, x, y, z, ry = 0, w = 4.6, sub = "") {
   const map = makeTex(420, sub ? 124 : 96, q => {
@@ -2140,45 +2335,86 @@ function createPerson(coat, legs, hair = 0x26180f, isFemale = R() < 0.45, opts =
     g.add(p); return p;
   };
 
-  g.legs = [-0.11, 0.11].map(x => limb(x, 0.88, 0.082, 0.82, legs, [0x26211e, 0xe8e4da, 0x5a3825][id % 3], true));
-  g.arms = [-0.26, 0.26].map(x => limb(x, 1.42, 0.062, 0.56, coat, skin, false));
+  const shoeCol = [0x26211e, 0xe8e4da, 0x5a3825][id % 3];
+  g.legs = [-0.105, 0.105].map(x => limb(x, 0.86, 0.078, 0.80, legs, shoeCol, true));
+  g.arms = [-0.255, 0.255].map(x => {
+    const a = limb(x, 1.41, 0.058, 0.54, coat, skin, false);
+    sBall(0.068, coat, 0, 0.01, 0, a, 1.05, 1.0, 1.05); // Smooth tailored shoulder cap
+    return a;
+  });
 
-  const torso = new THREE.Mesh(GEO.cyl, mat(coat, 0.76));
-  torso.scale.set(0.19, 0.58, 0.14); torso.position.y = 1.18; torso.castShadow = true; g.add(torso);
-  sBall(0.20, coat, 0, 1.43, 0, g, 1.22, 0.58, 0.70);
-  sBall(0.16, legs, 0, 0.90, 0, g, 1.0, 0.58, 0.72);
-  sBall(0.20, skin, 0, 1.79, 0, g, 1, 1.22, 1);
-  for (const x of [-0.08, 0.08]) {
-    sBall(0.055, 0xf6f1e6, x, 1.82, 0.16, g);
-    sBall(0.022, 0x15100c, x * 0.92, 1.815, 0.208, g);
+  // Clean non-overlapping torso, collar, neck & waist
+  const torso = new THREE.Mesh(GEO.cyl, mat(coat, 0.74));
+  torso.scale.set(isFemale ? 0.175 : 0.195, 0.56, isFemale ? 0.13 : 0.145);
+  torso.position.y = 1.18; torso.castShadow = true; g.add(torso);
+  sBall(isFemale ? 0.185 : 0.205, coat, 0, 1.43, 0, g, 1.24, 0.52, 0.68);
+  // Subtle clean inner shirt/collar detail
+  const shirtCol = isFemale ? 0xf2e9dc : 0xdbe2ea;
+  box(0.11, 0.18, 0.03, shirtCol, 0, 1.37, isFemale ? 0.125 : 0.138, g, false);
+  // Clean waist / belt band
+  const belt = new THREE.Mesh(GEO.cyl, mat(0x23201e, 0.65));
+  belt.scale.set(isFemale ? 0.182 : 0.202, 0.06, isFemale ? 0.136 : 0.15);
+  belt.position.y = 0.89; g.add(belt);
+  sBall(isFemale ? 0.165 : 0.175, legs, 0, 0.84, 0, g, 1.05, 0.56, 0.76);
+
+  // Smooth neck & clear expressive face
+  const neck = new THREE.Mesh(GEO.cyl, mat(skin, 0.72));
+  neck.scale.set(0.072, 0.14, 0.072); neck.position.y = 1.56; g.add(neck);
+  sBall(0.195, skin, 0, 1.79, 0, g, 1, 1.18, 0.98);
+  for (const x of [-0.075, 0.075]) {
+    sBall(0.044, 0xf8f4ec, x, 1.815, 0.165, g);
+    sBall(0.021, 0x15100c, x * 0.94, 1.815, 0.202, g);
+    box(0.062, 0.014, 0.016, hair, x, 1.872, 0.175, g, false); // Neat eyebrows
   }
-  sBall(0.03, skin, 0, 1.73, 0.20, g, 1, 1.3, 1);
-  box(0.08, 0.015, 0.02, 0x5a2a22, 0, 1.65, 0.19, g, false);
+  sBall(0.026, skin, 0, 1.745, 0.198, g, 0.95, 1.22, 1.0);
+  box(0.072, 0.014, 0.018, isFemale ? 0xa44545 : 0x5a2a22, 0, 1.67, 0.186, g, false);
 
   if (isFemale) {
-    const scarf = opts.scarf ?? [0x9d4edd, 0xc1121f, 0x2a9d8f, 0x1c1c1c, 0xe9c46a, 0xf2cc8f][id % 6];
-    if (opts.noScarf || opts.tour || id % 4 === 0) {
-      sBall(0.23, hair, 0, 1.88, -0.02, g, 1, 0.95, 1);
-      box(0.09, 0.36, 0.28, hair, -0.19, 1.70, -0.04, g);
-      box(0.09, 0.36, 0.28, hair, 0.19, 1.70, -0.04, g);
+    // Clean, stylish hair WITHOUT headscarf/maghnaeh — strictly behind eyes & forehead!
+    const fHair = [0x1c120c, 0x3b2314, 0x5c361c, 0x2a1c14, 0x7c4f2b][id % 5];
+    const hCol = old ? 0xb5b2ac : fHair;
+    const hStyle = id % 3;
+    // Top & back hair volume cleanly behind z = -0.055 so face/eyes are 100% unobstructed!
+    sBall(0.205, hCol, 0, 1.885, -0.055, g, 1.04, 0.86, 0.95);
+    sBall(0.195, hCol, 0, 1.76, -0.105, g, 1.06, 0.98, 0.72);
+    if (hStyle === 0) {
+      // Shoulder-length flowing hair tucked behind ears
+      sBall(0.085, hCol, -0.165, 1.66, -0.085, g, 0.78, 1.85, 0.92);
+      sBall(0.085, hCol,  0.165, 1.66, -0.085, g, 0.78, 1.85, 0.92);
+      sBall(0.165, hCol, 0, 1.62, -0.13, g, 1.12, 1.25, 0.52);
+    } else if (hStyle === 1) {
+      // Neat chic bob framing the back & sides
+      sBall(0.08, hCol, -0.165, 1.74, -0.075, g, 0.75, 1.25, 0.90);
+      sBall(0.08, hCol,  0.165, 1.74, -0.075, g, 0.75, 1.25, 0.90);
     } else {
-      sBall(0.235, scarf, 0, 1.85, -0.03, g, 1.04, 1.02, 1.04);
-      sBall(0.19, scarf, 0, 1.70, -0.11, g, 1.12, 1.35, 0.7);
+      // High neat ponytail / bun at the back
+      sBall(0.115, hCol, 0, 1.92, -0.21, g, 0.95, 0.95, 0.95);
+      sBall(0.075, hCol, 0, 1.74, -0.22, g, 0.80, 1.55, 0.75);
     }
-    const skirt = new THREE.Mesh(GEO.cyl, mat(old ? 0x161616 : coat, 0.8));
-    skirt.scale.set(old ? 0.31 : 0.24, old ? 1.0 : 0.52, old ? 0.23 : 0.18);
-    skirt.position.set(0, old ? 0.74 : 0.93, old ? -0.03 : 0);
-    g.add(skirt);
+    // Tailored non-clipping manto / tunic flare cleanly below belt
+    const tunic = new THREE.Mesh(GEO.cyl, mat(coat, 0.76));
+    tunic.scale.set(0.205, 0.34, 0.155);
+    tunic.position.set(0, 0.72, 0);
+    tunic.castShadow = true;
+    g.add(tunic);
   } else {
     const st = old && id % 2 ? 3 : id % 3;
-    if (st === 0) sBall(0.22, hair, 0, 1.93, -0.04, g, 1, 0.75, 1);
-    else if (st === 1) sBall(0.22, hair, 0, 1.95, -0.03, g, 1.05, 0.85, 1);
-    else if (st === 2) {
+    if (st === 0) sBall(0.205, hair, 0, 1.905, -0.052, g, 1.02, 0.72, 0.96);
+    else if (st === 1) {
+      sBall(0.208, hair, 0, 1.915, -0.048, g, 1.04, 0.78, 0.98);
+      sBall(0.185, hair, 0, 1.81, -0.10, g, 1.02, 0.68, 0.68);
+    } else if (st === 2) {
       const cap = [0xc1121f, 0x1d3557, 0xe76f51, 0x222222][id % 4];
-      sBall(0.22, cap, 0, 1.92, 0, g, 1.02, 0.75, 1.02);
-      box(0.22, 0.03, 0.18, cap, 0, 1.95, 0.22, g);
-    } else sBall(0.20, hair, 0, 1.76, -0.07, g, 1.06, 0.58, 1);
-    if (old || id % 5 === 1) sBall(0.10, hair, 0, 1.60, 0.09, g, 1.15, 0.75, 0.85);
+      sBall(0.208, cap, 0, 1.92, -0.02, g, 1.02, 0.68, 1.02);
+      box(0.20, 0.025, 0.15, cap, 0, 1.925, 0.19, g);
+    } else {
+      // Classic older hairline (receding cleanly on sides/back)
+      sBall(0.195, hair, 0, 1.83, -0.085, g, 1.05, 0.62, 0.85);
+    }
+    // Neat mustache for Esmaal Agha & older men (no face clipping!)
+    if (old || id % 5 === 1) {
+      box(0.105, 0.028, 0.032, hair, 0, 1.705, 0.192, g, false);
+    }
   }
   if (opts.tour) {
     box(0.30, 0.40, 0.18, 0x3a5a40, 0, 1.2, -0.24, g);
@@ -2215,25 +2451,33 @@ const PARK_XS = [-38, -12, 12, 38];
 const PARK_ZS = [-30, -10, 14, 32];
 
 function addLamp(x, z, h = 4.2) {
-  cyl(0.06, 0.11, h, mat(0x1c2326, 0.45, 0.6), x, h / 2, z, scene, false);
-  cyl(0.24, 0.14, 0.22, MAT_BRASS, x, h + 0.02, z, scene, false);
-  ball(0.22, 0xfff0c4, x, h + 0.20, z, scene, false);
-  addGlow(x, h + 0.20, z, 3.1);
+  const iron = mat(0x1b222a, 0.38, 0.72);
+  cyl(0.22, 0.28, 0.34, iron, x, 0.17, z, scene, false); // Grounded cast-iron plinth
+  cyl(0.055, 0.10, h, iron, x, h / 2, z, scene, false);
+  cyl(0.26, 0.12, 0.22, MAT_BRASS, x, h + 0.04, z, scene, false);
+  ball(0.21, LAMP_BULB_MAT, x, h + 0.22, z, scene, false);
+  addMesh(new THREE.ConeGeometry(0.28, 0.22, 8), iron, x, h + 0.42, z, scene, false); // Classic Tehran cap
+  addGlow(x, h + 0.22, z, 3.4);
   LAMPS.push([x, z]);
 }
 function addTreesInstanced(list, foliageCols) {
   const o = new THREE.Object3D();
-  const trunkM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.24, 2.5, 7), MAT_DARKWOOD, list.length);
-  list.forEach(([x, z, s], i) => { o.position.set(x, 1.25 * s, z); o.scale.setScalar(s); o.rotation.set(0, 0, 0); o.updateMatrix(); trunkM.setMatrixAt(i, o.matrix); });
-  trunkM.castShadow = true; scene.add(trunkM);
-  const fGeo = new THREE.IcosahedronGeometry(1.15, 1);
+  const baseM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.46, 0.52, 0.16, 8), MAT_TRAVERTINE, list.length);
+  const trunkM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.23, 2.55, 8), MAT_DARKWOOD, list.length);
+  list.forEach(([x, z, s], i) => {
+    o.position.set(x, 0.08, z); o.scale.setScalar(Math.min(1.15, s)); o.rotation.set(0, 0, 0); o.updateMatrix(); baseM.setMatrixAt(i, o.matrix);
+    o.position.set(x, 1.27 * s, z); o.scale.setScalar(s); o.updateMatrix(); trunkM.setMatrixAt(i, o.matrix);
+  });
+  baseM.receiveShadow = true; trunkM.castShadow = true; scene.add(baseM, trunkM);
+  const fGeo = new THREE.DodecahedronGeometry(1.12, 1);
   foliageCols.forEach((col, k) => {
-    const fm = new THREE.InstancedMesh(fGeo, mat(col, 0.85), list.length);
+    const fm = new THREE.InstancedMesh(fGeo, mat(col, 0.86, 0.02), list.length);
     list.forEach(([x, z, s], i) => {
-      o.position.set(x + Math.cos(i + k * 2.1) * 0.7 * s, (2.85 + k * 0.45) * s, z + Math.sin(i + k * 2.1) * 0.7 * s);
-      o.scale.setScalar(s * (1 - k * 0.14)); o.rotation.set(0, i, 0); o.updateMatrix(); fm.setMatrixAt(i, o.matrix);
+      o.position.set(x + Math.cos(i * 1.4 + k * 2.1) * 0.62 * s, (2.75 + k * 0.46) * s, z + Math.sin(i * 1.4 + k * 2.1) * 0.62 * s);
+      o.scale.set(s * (1.05 - k * 0.12), s * (0.88 - k * 0.08), s * (1.05 - k * 0.12));
+      o.rotation.set(k * 0.3, i * 0.7, 0); o.updateMatrix(); fm.setMatrixAt(i, o.matrix);
     });
-    fm.castShadow = true; scene.add(fm);
+    fm.castShadow = true; fm.receiveShadow = true; scene.add(fm);
   });
 }
 
@@ -2248,21 +2492,35 @@ const walkRing = new THREE.Mesh(
 walkRing.rotation.x = -Math.PI / 2; walkRing.position.y = 0.08; walkRing.visible = false;
 scene.add(walkRing);
 
+const ARCHETYPES = [
+  { key: "rush",    label: "⚡ عجول",       tip: 1.16, haggleChance: 0.06, patience: 16 },
+  { key: "haggler", label: "⚖️ چونه‌زن",    tip: 1.00, haggleChance: 0.72, patience: 28 },
+  { key: "calm",    label: "🙂 خوش‌برخورد", tip: 1.05, haggleChance: 0.18, patience: 26 }
+];
+
 /* ── 1) AZADI SQUARE + LIVING TEHRAN STREET LIFE ── */
 const azadiTower = new THREE.Group();
 const chatPairs = [];
+const benchNPCs = [];
 const flashLight = new THREE.PointLight(0xffffff, 0, 12);
 scene.add(flashLight);
-{
+function buildAzadiSquare() {
   const s = new THREE.Shape();
   s.moveTo(-14, 0); s.quadraticCurveTo(-4, 7, -4, 18); s.lineTo(-4.5, 27);
   s.lineTo(4.5, 27); s.lineTo(4, 18); s.quadraticCurveTo(4, 7, 14, 0);
   s.lineTo(6, 0); s.quadraticCurveTo(5, 12, 0, 17); s.quadraticCurveTo(-5, 12, -6, 0);
-  const t = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 7, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2 }), MAT_TRAVERTINE);
-  t.position.z = -3.5; t.castShadow = t.receiveShadow = true;
+  const t = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 7.4, bevelEnabled: true, bevelThickness: 0.24, bevelSize: 0.24, bevelSegments: 2 }), MAT_TRAVERTINE);
+  t.position.z = -3.7; t.castShadow = t.receiveShadow = true;
   azadiTower.scale.setScalar(0.76); azadiTower.add(t);
-  for (let i = -3; i <= 3; i++) box(0.62, 1.65, 7.3, mat(0x1c788a, 0.35, 0.25), i, 25, 0, azadiTower, false);
-  for (const x of [-9, 9]) { const l = new THREE.PointLight(0xffb75e, 0.72, 22); l.position.set(x, 2.8, 6.2); azadiTower.add(l); }
+  // Stepped travertine plinth & iconic turquoise Persian tile accents
+  box(30, 0.75, 10.6, MAT_TRAVERTINE, 0, 0.37, 0, azadiTower, false);
+  const turqMat = mat(0x168096, 0.28, 0.22);
+  for (let i = -3; i <= 3; i++) box(0.58, 1.9, 7.9, turqMat, i * 1.05, 25.0, 0, azadiTower, false);
+  box(9.4, 0.55, 8.0, MAT_TRAVERTINE, 0, 27.2, 0, azadiTower, false);
+  for (const x of [-9, 9]) {
+    const l = new THREE.PointLight(0xffb75e, 0.95, 26); l.position.set(x, 3.2, 6.5); azadiTower.add(l);
+    addGlow(x * 0.76, 2.4, 4.8, 4.8);
+  }
   scene.add(azadiTower);
 
   const ring = (a, b, mOrCol, y) => {
@@ -2290,70 +2548,150 @@ scene.add(flashLight);
     const m = addMesh(new THREE.ConeGeometry(34, h, 5), 0x677792, Math.cos(a) * 175, h / 2 - 4, Math.sin(a) * 175, scene, false);
     addMesh(new THREE.ConeGeometry(11, 10, 5), 0xf2f5fa, m.position.x, m.position.y + h / 2 - 4.5, m.position.z, scene, false);
   }
-  // Coffee Van & Benches
-  box(4.4, 2.0, 2.2, mat(0xf4a261, 0.45, 0.25), -14, 1.35, -14);
-  box(3.0, 0.85, 0.1, MAT_GLASS, -14, 1.85, -12.85);
-  box(3.4, 0.12, 0.9, 0xe9c46a, -14, 2.45, -12.5);
-  makeSign("کافه‌ون آزادی", "#264653", -14, 2.8, -12.7, 0, 2.8);
-  COLLIDERS.push([-14, -14, 4.6, 2.6]);
-
-  for (const [bx, bz] of [[12, 13], [-20, 6], [20, -6], [6, -16]]) {
-    box(2.4, 0.12, 0.7, MAT_WOOD, bx, 0.55, bz);
-    box(2.4, 0.58, 0.1, MAT_WOOD, bx, 0.98, bz - 0.34);
-    const p = createPerson(pick([0x555b6e, 0x89b0ae, 0xbe6e46]), 0x333333);
-    p.position.set(bx, -0.28, bz); p.legs.forEach(l => l.rotation.x = -1.4);
-    COLLIDERS.push([bx, bz, 2.6, 1.1]);
+  // Detailed Grounded Coffee Van (wheels on y=0, serving awning, headlights & barista!)
+  const vanGrp = new THREE.Group(); vanGrp.position.set(-14, 0, -14);
+  box(4.5, 1.95, 2.2, mat(0xee9b4d, 0.42, 0.24), 0, 1.38, 0, vanGrp);
+  box(4.56, 0.32, 2.26, mat(0xf6f1e6, 0.52, 0.12), 0, 0.68, 0, vanGrp); // Cream lower trim
+  box(2.8, 0.92, 0.10, MAT_DARKWOOD, 0, 1.72, 1.10, vanGrp); // Serving opening
+  box(2.9, 0.10, 0.42, MAT_WOOD, 0, 1.24, 1.28, vanGrp); // Outer serving counter
+  const awning = box(3.4, 0.08, 0.95, mat(0x264653, 0.8), 0, 2.38, 1.48, vanGrp); awning.rotation.x = 0.26;
+  const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 12);
+  for (const wx of [-1.45, 1.45]) for (const wz of [-1.05, 1.05]) {
+    const wh = addMesh(wheelGeo, mat(0x16181c, 0.85), wx, 0.36, wz, vanGrp, false);
+    wh.rotation.x = Math.PI / 2;
   }
+  for (const hz of [-0.65, 0.65]) ball(0.11, LAMP_BULB_MAT, 2.26, 0.88, hz, vanGrp, false);
+  const barista = createPerson(0x264653, 0x1b222a, 0x1f140d, false, { id: 350 });
+  barista.position.set(0, 0.15, 0.45); vanGrp.add(barista);
+  scene.add(vanGrp);
+  makeSign("کافه‌ون آزادی", "#264653", -14, 2.9, -12.7, 0, 2.8);
+  COLLIDERS.push([-14, -14, 4.7, 2.7]);
+
+  // Grounded Cast-Iron & Wood Benches + Animated Interactive Seated Citizens
+  const benchSpecs = [
+    [12, 13, "حمیدِ نیمکت", false], [-20, 6, "سحرِ نیمکت", true],
+    [20, -6, "مرتضیِ نیمکت", false], [6, -16, "نیلوفرِ نیمکت", true]
+  ];
+  benchSpecs.forEach(([bx, bz, bName, isFem], bi) => {
+    const legMat = mat(0x1d232b, 0.42, 0.78);
+    for (const lx of [-0.96, 0.96]) {
+      for (const lz of [-0.26, 0.26]) box(0.08, 0.44, 0.08, legMat, bx + lx, 0.22, bz + lz);
+      box(0.07, 0.50, 0.07, legMat, bx + lx, 0.68, bz - 0.30);
+    }
+    box(2.4, 0.09, 0.66, MAT_WOOD, bx, 0.47, bz);
+    box(2.4, 0.22, 0.07, MAT_WOOD, bx, 0.68, bz - 0.32);
+    box(2.4, 0.20, 0.07, MAT_WOOD, bx, 0.92, bz - 0.32);
+    const p = createPerson([0x555b6e, 0x89b0ae, 0xbe6e46, 0x6d4c7d][bi], 0x2a2f3a, undefined, isFem, { id: 850 + bi });
+    p.position.set(bx - 0.22, -0.34, bz + 0.04);
+    p.legs.forEach(l => { l.position.y = 0.86; l.rotation.x = -Math.PI / 2; });
+    COLLIDERS.push([bx, bz, 2.6, 1.1]);
+    const bObj = { id: 850 + bi, name: bName, m: p, f: isFem, tour: false, known: false, loyal: 0, visits: 0, greetUntil: 0, boughtUntil: 0, arch: ARCHETYPES[1], ph: bx + bz };
+    benchNPCs.push(bObj);
+  });
 
   // Animated Social Chatting Pairs + Tourist Photographer Taking Shots of Azadi!
   const pairCoords = [[-10, 14], [15, -10], [-14, -10]];
   pairCoords.forEach(([px, pz], idx) => {
-    const a = createPerson([0x264653, 0x9b2226, 0x3a5a40][idx], 0x222222, undefined, idx % 2 === 0);
-    const b = createPerson([0xe9c46a, 0x457b9d, 0x6d3b47][idx], 0x2b3445, undefined, idx % 2 === 1);
+    const a = createPerson([0x264653, 0x9b2226, 0x3a5a40][idx], 0x222222, undefined, idx % 2 === 0, { id: 200 + idx });
+    const b = createPerson([0xe9c46a, 0x457b9d, 0x6d3b47][idx], 0x2b3445, undefined, idx % 2 === 1, { id: 210 + idx });
     a.position.set(px - 0.65, 0, pz); a.rotation.y = Math.PI / 2;
     b.position.set(px + 0.65, 0, pz); b.rotation.y = -Math.PI / 2;
-    chatPairs.push({ a, b, isPhoto: idx === 0, flashT: 2 + idx });
+    const pObj = { id: 900 + idx, name: idx === 0 ? "عکاسِ آزادی" : "رهگذرِ میدان", m: a, f: idx % 2 === 0, tour: idx === 0, known: false, loyal: 0, visits: 0, greetUntil: 0, boughtUntil: 0, arch: ARCHETYPES[2] };
+    chatPairs.push({ a, b, pObj, isPhoto: idx === 0, flashT: 2 + idx });
     if (idx === 0) { // Camera in hand facing Azadi Tower!
       a.rotation.y = Math.PI;
-      box(0.20, 0.14, 0.14, 0x111111, 0, -0.58, 0.18, a.arms[1], false);
+      box(0.20, 0.14, 0.14, 0x111111, 0, -0.52, 0.18, a.arms[1], false);
       flashLight.position.set(px - 0.65, 1.7, pz - 0.5);
     }
   });
 }
+buildAzadiSquare();
 
-/* Passing Taxis, BRT Buses & Tehran Delivery Motor-Peyk Scooters! */
+/* Passing Tehran Taxis, BRT Buses & Delivery Motor-Peyk Scooters (Real Wheels & Lights!) */
 const cars = [];
+const carWheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 12);
+const tailLightMat = new THREE.MeshStandardMaterial({ color: 0xe63946, emissive: 0xff2233, emissiveIntensity: 1.2, roughness: 0.3 });
 for (let i = 0; i < 7; i++) {
   const g = new THREE.Group(), isBus = i < 2;
-  box(isBus ? 6.8 : 3.0, isBus ? 2.2 : 0.82, 1.8, mat(isBus ? 0x2a9d8f : 0xf4c430, 0.38, 0.35), 0, isBus ? 1.5 : 0.8, 0, g);
-  if (!isBus) box(1.6, 0.62, 1.7, mat(0x9fc3d6, 0.18, 0.3), 0, 1.48, 0, g);
-  for (const x of [-1, 1]) for (const z of [-0.88, 0.88]) ball(0.34, 0x151515, x * (isBus ? 2.3 : 1), 0.34, z, g, false);
+  const bodyCol = isBus ? 0xc93b3b : (i % 3 === 0 ? 0xf4c430 : (i % 3 === 1 ? 0x2a9d8f : 0xe8e4da));
+  box(isBus ? 7.0 : 3.2, isBus ? 2.25 : 0.78, 1.85, mat(bodyCol, 0.34, 0.42), 0, isBus ? 1.52 : 0.74, 0, g);
+  if (isBus) {
+    box(7.06, 0.28, 1.88, mat(0xf4f1ea, 0.45, 0.1), 0, 1.15, 0, g, false); // BRT stripe
+    box(6.4, 0.78, 1.89, MAT_GLASS, 0, 1.98, 0, g, false); // Bus windows
+  } else {
+    box(1.68, 0.58, 1.66, mat(bodyCol, 0.34, 0.42), -0.05, 1.38, 0, g);
+    box(1.72, 0.46, 1.68, MAT_GLASS, -0.05, 1.36, 0, g, false);
+    if (bodyCol === 0xf4c430) box(0.36, 0.16, 0.58, LAMP_BULB_MAT, 0, 1.74, 0, g, false); // Tehran Taxi roof sign!
+  }
+  const frontX = isBus ? 3.52 : 1.62;
+  for (const lz of [-0.62, 0.62]) {
+    box(0.06, 0.18, 0.28, LAMP_BULB_MAT, frontX, 0.76, lz, g, false);
+    box(0.06, 0.16, 0.28, tailLightMat, -frontX, 0.76, lz, g, false);
+  }
+  for (const x of [-1, 1]) for (const z of [-0.88, 0.88]) {
+    const wh = addMesh(carWheelGeo, mat(0x14161a, 0.85), x * (isBus ? 2.35 : 1.05), 0.34, z, g, false);
+    wh.rotation.x = Math.PI / 2;
+  }
   scene.add(g); cars.push({ g, a: i * 0.9, r: isBus ? 47.2 : 43.4, v: isBus ? 0.08 : 0.14 });
 }
 const scooters = [];
+const scWheelGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.12, 10);
 for (let i = 0; i < 4; i++) {
   const g = new THREE.Group();
-  box(1.35, 0.48, 0.42, mat(0xc1121f, 0.35, 0.4), 0, 0.62, 0, g);
-  box(0.55, 0.48, 0.50, mat(0xf4a261, 0.5), -0.52, 1.02, 0, g); // Delivery box on back!
-  ball(0.24, 0x151515, 0.55, 0.24, 0, g, false); ball(0.24, 0x151515, -0.55, 0.24, 0, g, false);
-  ball(0.18, 0x1d3557, 0.1, 1.58, 0, g, false); // Helmet
-  box(0.28, 0.52, 0.30, 0x2a2d34, 0.05, 1.15, 0, g, false);
+  box(1.35, 0.44, 0.38, mat(i % 2 ? 0xc1121f : 0x1d3557, 0.35, 0.42), 0, 0.58, 0, g);
+  box(0.56, 0.48, 0.50, mat(0xf4a261, 0.48), -0.52, 0.98, 0, g);
+  box(0.06, 0.14, 0.16, LAMP_BULB_MAT, 0.68, 0.74, 0, g, false);
+  for (const wx of [-0.52, 0.52]) {
+    const wh = addMesh(scWheelGeo, mat(0x151515, 0.85), wx, 0.24, 0, g, false);
+    wh.rotation.x = Math.PI / 2;
+  }
+  ball(0.17, 0x1d3557, 0.08, 1.54, 0, g, false);
+  box(0.28, 0.52, 0.30, 0x2a2d34, 0.04, 1.12, 0, g, false);
   scene.add(g); scooters.push({ g, a: i * 1.55, r: 41.8, v: 0.24 + i * 0.02 });
 }
 
-/* Interactive Flocks of Pigeons (Pecking & Fluttering Up When You Walk Near!) */
+/* Interactive Flocks of Sculpted Tehran Pigeons (Single-Owner Scale, Zero Giant Eggs!) */
 const pigeons = [];
+const pigeonSphereGeo = new THREE.SphereGeometry(1, 10, 8);
 for (let i = 0; i < 16; i++) {
   const g = new THREE.Group();
-  ball(0.11, i % 3 ? 0x9aa4b2 : 0xdfe4ea, 0, 0.14, 0, g, false);
-  ball(0.065, 0x5c6773, 0.09, 0.23, 0, g, false);
-  const wl = box(0.04, 0.02, 0.18, 0x7b8594, 0, 0.16, -0.10, g, false);
-  const wr = box(0.04, 0.02, 0.18, 0x7b8594, 0, 0.16,  0.10, g, false);
+  const bodyCol = i % 3 === 0 ? 0xe5e9f0 : (i % 3 === 1 ? 0x8f9ba8 : 0x768394);
+  const wingCol = i % 3 === 0 ? 0xcbd2dc : 0x5b6674;
+  const neckCol = i % 3 === 0 ? 0xd2dae4 : 0x45605a;
+
+  const body = new THREE.Mesh(pigeonSphereGeo, mat(bodyCol, 0.72));
+  body.scale.set(0.072, 0.068, 0.132);
+  body.position.set(0, 0.148, 0); body.rotation.x = -0.22; body.castShadow = true; g.add(body);
+
+  const headGrp = new THREE.Group(); headGrp.position.set(0, 0.188, 0.088);
+  const neck = cyl(0.028, 0.038, 0.078, neckCol, 0, 0.028, 0, headGrp, false); neck.rotation.x = 0.16;
+  const headM = new THREE.Mesh(pigeonSphereGeo, mat(bodyCol, 0.72));
+  headM.scale.setScalar(0.042); headM.position.set(0, 0.078, 0.014); headGrp.add(headM);
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(pigeonSphereGeo, mat(0x111111, 0.2));
+    eye.scale.setScalar(0.0085); eye.position.set(s * 0.031, 0.084, 0.032); headGrp.add(eye);
+  }
+  const beak = addMesh(new THREE.ConeGeometry(0.011, 0.042, 6), 0xd4a448, 0, 0.072, 0.064, headGrp, false);
+  beak.rotation.x = Math.PI / 2;
+  g.add(headGrp);
+
+  const tail = box(0.078, 0.013, 0.138, 0x434b56, 0, 0.112, -0.138, g, false); tail.rotation.x = -0.32;
+  const wl = new THREE.Group(); wl.position.set(-0.064, 0.168, 0.01);
+  const wlm = box(0.016, 0.052, 0.155, wingCol, -0.01, -0.01, -0.02, wl, false); wlm.rotation.x = -0.16;
+  const wr = new THREE.Group(); wr.position.set(0.064, 0.168, 0.01);
+  const wrm = box(0.016, 0.052, 0.155, wingCol, 0.01, -0.01, -0.02, wr, false); wrm.rotation.x = -0.16;
+  g.add(wl, wr);
+
+  for (const s of [-1, 1]) {
+    cyl(0.0065, 0.0065, 0.10, 0xc76b6b, s * 0.026, 0.05, 0.005, g, false);
+    box(0.020, 0.008, 0.038, 0xc76b6b, s * 0.026, 0.005, 0.016, g, false);
+  }
+
   const homeZone = i < 11 ? 0 : 4;
   const ang = i * 0.62, rad = 11 + (i % 4) * 3.5;
   const hx = Math.cos(ang) * rad, hz = Math.sin(ang) * rad + (homeZone === 4 ? TZ : 0);
-  g.position.set(hx, 0, hz); scene.add(g);
-  pigeons.push({ g, wl, wr, hx, hz, homeZone, flyT: 0, vx: 0, vz: 0, ph: R() * 6 });
+  g.position.set(hx, 0, hz); g.rotation.y = R() * Math.PI * 2; scene.add(g);
+  pigeons.push({ g, headGrp, wl, wr, hx, hz, homeZone, flyT: 0, vx: 0, vz: 0, ph: R() * 6 });
 }
 
 const clouds = [];
@@ -2379,10 +2717,54 @@ cyl(0.18, 0.14, 0.50, mat(0x7c858e, 0.5, 0.4), 1.32, 0.25, 0, stall);
 scene.add(stall);
 
 const catGroup = new THREE.Group();
-ball(0.18, 0xe09f3e, 0, 0.18, 0, catGroup); ball(0.13, 0xe09f3e, 0.18, 0.27, 0.04, catGroup);
-box(0.06, 0.08, 0.04, 0xd4872a, 0.20, 0.38, -0.02, catGroup); box(0.06, 0.08, 0.04, 0xd4872a, 0.20, 0.38, 0.10, catGroup);
-cyl(0.03, 0.03, 0.28, 0xe09f3e, -0.18, 0.28, 0, catGroup).rotation.z = 0.6;
-catGroup.position.set(-1.35, 0, 0.3); catGroup.visible = false; stall.add(catGroup);
+const catBody = new THREE.Group();
+const catGinger = mat(0xe09638, 0.78);
+const catDark   = mat(0xb5681e, 0.80);
+const catCream  = mat(0xf6e6cc, 0.82);
+const catPink   = mat(0xe88ca5, 0.65);
+
+// Cozy curled/resting torso (~44cm long, single-owner ellipsoid — ZERO double-scaling!)
+ellipsoid(0.215, 0.132, 0.148, catGinger, 0, 0.132, 0, catBody);
+ellipsoid(0.095, 0.092, 0.086, catCream, 0.135, 0.118, 0, catBody, false);
+for (let s = -1; s <= 1; s++) {
+  const st = box(0.042, 0.018, 0.21, catDark, s * 0.072, 0.245, 0, catBody, false);
+  st.rotation.y = 0.08 * s;
+}
+// Tucked front paws resting naturally on y = 0.03
+for (const pz of [-0.072, 0.072]) {
+  ellipsoid(0.062, 0.028, 0.036, catCream, 0.215, 0.030, pz, catBody, false);
+}
+catGroup.add(catBody);
+
+// Expressive animated cat head (realistic 22cm head, ears, green eyes, muzzle, pink nose)
+const catHead = new THREE.Group();
+catHead.position.set(0.205, 0.228, 0);
+ellipsoid(0.112, 0.104, 0.116, catGinger, 0, 0, 0, catHead);
+ellipsoid(0.040, 0.033, 0.052, catCream, 0.092, -0.025, 0, catHead, false);
+ball(0.017, catPink, 0.128, -0.016, 0, catHead, false); // cute nose
+for (const s of [-1, 1]) {
+  // Triangular pointed ears + soft pink inner ear
+  const ear = addMesh(new THREE.ConeGeometry(0.042, 0.095, 4), catGinger, 0.005, 0.11, s * 0.068, catHead, false);
+  ear.rotation.x = s * 0.22; ear.rotation.y = Math.PI / 4;
+  const earIn = addMesh(new THREE.ConeGeometry(0.024, 0.062, 4), catPink, 0.022, 0.102, s * 0.068, catHead, false);
+  earIn.rotation.x = s * 0.22; earIn.rotation.y = Math.PI / 4;
+  // Bright green cat eyes
+  ball(0.024, 0x76c84d, 0.095, 0.018, s * 0.046, catHead, false);
+  ball(0.012, 0x111111, 0.112, 0.018, s * 0.046, catHead, false);
+  // Subtle whiskers
+  box(0.006, 0.004, 0.085, 0xf2ede4, 0.105, -0.025, s * 0.075, catHead, false).rotation.y = s * 0.25;
+}
+catGroup.add(catHead);
+
+// Articulated gently swaying cat tail
+const catTail = new THREE.Group();
+catTail.position.set(-0.20, 0.11, 0);
+const tSeg1 = cyl(0.026, 0.032, 0.22, catGinger, -0.07, 0.06, 0, catTail, false); tSeg1.rotation.z = 0.85;
+const tSeg2 = cyl(0.020, 0.026, 0.16, catDark, -0.15, 0.14, 0.02, catTail, false); tSeg2.rotation.z = 0.35;
+ball(0.022, catCream, -0.18, 0.21, 0.03, catTail, false);
+catGroup.add(catTail);
+
+catGroup.position.set(-1.35, 0, 0.28); catGroup.rotation.y = -0.55; catGroup.visible = false; stall.add(catGroup);
 
 const musicianMesh = createPerson(0x6d3b47, 0x262626, 0x1a120b, false);
 box(0.16, 0.44, 0.1, MAT_WOOD, 0.22, 1.08, 0.26, musicianMesh);
@@ -2405,8 +2787,9 @@ function buildDetailedParrot(scale = 1.0) {
   const matBlueW = mat(0x1e78d6, 0.52, 0.10);
   const matRedC  = mat(0xe63946, 0.55, 0.05);
   const matBeak  = mat(0x262626, 0.35, 0.25);
-  const body = ball(0.155, matGreen, 0, 0.18, 0, g); body.scale.set(0.92, 1.24, 0.96);
-  const chest = ball(0.125, matGoldB, 0, 0.18, -0.055, g); chest.scale.set(0.88, 1.05, 0.72);
+  // Single-owner ellipsoid proportions (ZERO balloon bug! Fits snugly inside pet shop cages!)
+  ellipsoid(0.118, 0.158, 0.122, matGreen, 0, 0.18, 0, g);
+  ellipsoid(0.095, 0.115, 0.078, matGoldB, 0, 0.18, -0.052, g, false);
   const head = new THREE.Group(); head.position.set(0, 0.37, -0.03);
   ball(0.115, matGreen, 0, 0, 0, head);
   for (let i = 0; i < 3; i++) {
@@ -2454,7 +2837,12 @@ function applyUpgradeVisual(k) {
     stall.add(perchGrp);
     stallParrot = p;
   }
-  if (k === "tea") { cyl(0.21, 0.18, 0.42, MAT_BRASS, 0.72, 1.14, 0, stall); ball(0.13, MAT_BRASS, 0.72, 1.45, 0, stall); }
+  if (k === "tea") {
+    cyl(0.20, 0.16, 0.42, MAT_BRASS, 0.72, 1.12, 0, stall);
+    ellipsoid(0.12, 0.09, 0.12, MAT_BRASS, 0.72, 1.38, 0, stall);
+    cyl(0.05, 0.06, 0.12, MAT_BRASS, 0.72, 1.49, 0, stall); // Crown finial
+    cyl(0.07, 0.05, 0.14, mat(0xf2ece1, 0.35), 0.72, 1.60, 0, stall); // Porcelain teapot on top!
+  }
   if (k === "case") { box(1.86, 0.52, 0.34, MAT_GLASS, 0, 1.18, -0.34, stall); box(1.90, 0.04, 0.36, MAT_BRASS, 0, 1.44, -0.34, stall); }
   if (k === "coat" || k === "suit") {
     const c = cyl(0.24, 0.20, 0.62, mat(k === "suit" ? 0x161b26 : 0x1d3557, 0.55), 0, 1.18, 0, me);
@@ -2472,27 +2860,27 @@ function paintGoldCart() {
 /* ── 3) MOLAVI BAZAAR — ARCHITECTURAL STOREFRONTS & SHOWCASES ── */
 const MOLAVI_SECS = [
   { icon: "🚬", name: "دخانیات اصغر آقا", x: MX,       z: -4.6, items: [1,2,3,6,7,8],   ups: [],             col: "#a8242b" },
-  { icon: "🔥", name: "کبریت و پیپر",      x: MX - 3.6, z: 3,    items: [0,4],           ups: [],             col: "#d9922b" },
-  { icon: "🥔", name: "خواربار",           x: MX + 3.6, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
-  { icon: "🦜", name: "پرنده‌فروشی",       x: MX - 3.6, z: 10.5, items: [],              ups: ["parrot"],     col: "#24a85e" },
-  { icon: "🧥", name: "پوشاک",             x: MX + 3.6, z: 10.5, items: [],              ups: ["coat"],       col: "#3b6e8c" },
-  { icon: "🫖", name: "سماور و ویترین",    x: MX - 3.6, z: -2.8, items: [],              ups: ["tea","case"], col: "#c29424" },
-  { icon: "🕶️", name: "دالانِ پشتی",       x: MX + 3.6, z: -2.8, items: [9],             ups: [],             col: "#643a96" },
-  { icon: "🏠", name: "لوازم خانه و گاری", x: MX - 3.6, z: 15.2, items: [],              ups: ["home"],       col: "#1d4e89" }
+  { icon: "🔥", name: "کبریت و پیپر",      x: MX - 4.3, z: 3,    items: [0,4],           ups: [],             col: "#d9922b" },
+  { icon: "🥔", name: "خواربار",           x: MX + 4.3, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
+  { icon: "🦜", name: "پرنده‌فروشی",       x: MX - 4.3, z: 10.5, items: [],              ups: ["parrot"],     col: "#24a85e" },
+  { icon: "🧥", name: "پوشاک",             x: MX + 4.3, z: 10.5, items: [],              ups: ["coat"],       col: "#3b6e8c" },
+  { icon: "🫖", name: "سماور و ویترین",    x: MX - 4.3, z: -2.8, items: [],              ups: ["tea","case"], col: "#c29424" },
+  { icon: "🕶️", name: "دالانِ پشتی",       x: MX + 4.3, z: -2.8, items: [9],             ups: [],             col: "#643a96" },
+  { icon: "🏠", name: "لوازم خانه و گاری", x: MX - 4.3, z: 15.2, items: [],              ups: ["home"],       col: "#1d4e89" }
 ];
 const molaviShoppers = [];
 const molaviParrots = [];
-{
-  for (const k of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8.2, 32), MAT_BRICK); w.position.set(MX + k * 5.9, 4.1, 5.5); w.receiveShadow = true; scene.add(w); }
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(12.2, 8.2, 0.6), MAT_BRICK); backW.position.set(MX, 4.1, -9.2); backW.receiveShadow = true; scene.add(backW);
+function buildMolaviBazaar() {
+  for (const k of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8.2, 32), MAT_BRICK); w.position.set(MX + k * 7.8, 4.1, 5.5); w.receiveShadow = true; scene.add(w); }
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(16.2, 8.2, 0.6), MAT_BRICK); backW.position.set(MX, 4.1, -9.2); backW.receiveShadow = true; scene.add(backW);
   for (let z = -6; z <= 18; z += 6) {
-    addMesh(new THREE.TorusGeometry(5.6, 0.34, 8, 22, Math.PI), MAT_BRICK, MX, 4.3, z, scene, false);
-    for (const k of [-1, 1]) box(0.65, 4.4, 0.65, MAT_BRICK, MX + k * 5.5, 2.2, z, scene, false);
+    addMesh(new THREE.TorusGeometry(7.4, 0.36, 8, 24, Math.PI), MAT_BRICK, MX, 4.3, z, scene, false);
+    for (const k of [-1, 1]) box(0.65, 4.4, 0.65, MAT_BRICK, MX + k * 7.4, 2.2, z, scene, false);
     cyl(0.03, 0.03, 1.4, MAT_BRASS, MX, 6.2, z + 2.5, scene, false);
     cyl(0.22, 0.30, 0.45, MAT_BRASS, MX, 5.4, z + 2.5, scene, false);
     ball(0.18, 0xffe9a8, MX, 5.2, z + 2.5, scene, false); addGlow(MX, 5.2, z + 2.5, 3.0);
   }
-  box(3.2, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
+  box(4.8, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
   for (const lz of [-4, 4, 13]) { const ml = new THREE.PointLight(0xffd291, 1.1, 16); ml.position.set(MX, 4.1, lz); scene.add(ml); }
 
   // Shop 0: Asghar Agha Tobacco Showcase
@@ -2510,18 +2898,21 @@ const molaviParrots = [];
   const pad0 = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.86, 20), new THREE.MeshBasicMaterial({ color: 0xf0b854, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
   pad0.rotation.x = -Math.PI / 2; pad0.position.set(MX, 0.05, -4.6); scene.add(pad0);
 
-  MOLAVI_SECS.slice(1).forEach(s => {
-    const dir = s.x < MX ? 1 : -1, wx = MX - dir * 5.25, cx = MX - dir * 4.55, ry = dir * Math.PI / 2;
-    makeSign(s.icon + " " + s.name, s.col, wx + dir * 0.15, 3.65, s.z, ry, 3.3);
-    box(1.3, 0.12, 3.6, parseInt(s.col.slice(1), 16), wx + dir * 0.55, 2.95, s.z).rotation.z = -dir * 0.25;
+  MOLAVI_SECS.slice(1).forEach((s, si) => {
+    const dir = s.x < MX ? 1 : -1, wx = MX - dir * 7.35, cx = MX - dir * 5.65, ry = dir * Math.PI / 2;
+    makeSign(s.icon + " " + s.name, s.col, wx + dir * 0.18, 3.65, s.z, ry, 3.4);
+    box(1.75, 0.12, 3.6, parseInt(s.col.slice(1), 16), wx + dir * 0.95, 2.95, s.z).rotation.z = -dir * 0.22;
     box(0.85, 0.95, 3.1, MAT_WOOD, cx, 0.48, s.z);
-    box(0.35, 2.7, 3.2, MAT_DARKWOOD, wx - dir * 0.15, 1.4, s.z);
-    const pad = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.72, 20), new THREE.MeshBasicMaterial({ color: 0xf0b854, transparent: true, opacity: 0.48, side: THREE.DoubleSide }));
+    box(0.35, 2.7, 3.2, MAT_DARKWOOD, wx + dir * 0.12, 1.4, s.z);
+    // Shopkeeper properly standing BEHIND counter facing into the bazaar!
+    const keeper = createPerson([0x2a6f97, 0x8d5b4c, 0x386641, 0x5c4d7d, 0x9c6644, 0x3d405b, 0x7f4f24][si % 7], 0x242933, undefined, si % 2 === 1, { id: 300 + si });
+    keeper.position.set(cx - dir * 0.92, 0, s.z + 0.15); keeper.rotation.y = dir * Math.PI / 2;
+    const pad = new THREE.Mesh(new THREE.RingGeometry(0.58, 0.78, 22), new THREE.MeshBasicMaterial({ color: 0xf0b854, transparent: true, opacity: 0.56, side: THREE.DoubleSide }));
     pad.rotation.x = -Math.PI / 2; pad.position.set(s.x, 0.05, s.z); scene.add(pad);
 
     if (s.icon === "🔥") { box(0.75, 0.44, 2.8, MAT_GLASS, cx, 1.18, s.z); for (let i = -3; i <= 3; i++) box(0.32, 0.18, 0.28, i % 2 ? 0xd9922b : 0xc1121f, cx, 1.06, s.z + i * 0.36); }
     else if (s.icon === "🥔") { for (let i = -1; i <= 1; i++) { cyl(0.34, 0.40, 0.72, mat(0xb58d5a, 0.95), cx + dir * 0.65, 0.36, s.z + i * 0.95); for (let k = 0; k < 4; k++) ball(0.11, 0xd4a448, cx + dir * 0.65 + (k % 2 - 0.5) * 0.18, 0.75, s.z + i * 0.95 + ((k > 1 ? 1 : -1) * 0.12)); } }
-    else if (s.icon === "🦜") { for (let i = -1; i <= 1; i++) { const pz = s.z + i * 0.95; cyl(0.30, 0.30, 0.64, MAT_GLASS, cx, 2.18, pz, scene, false); cyl(0.32, 0.32, 0.06, MAT_BRASS, cx, 1.86, pz, scene, false); cyl(0.32, 0.08, 0.20, MAT_BRASS, cx, 2.56, pz, scene, false); const mp = buildDetailedParrot(0.76); mp.position.set(cx, 1.98, pz); mp.rotation.y = dir * Math.PI / 2; scene.add(mp); molaviParrots.push(mp); } }
+    else if (s.icon === "🦜") { for (let i = -1; i <= 1; i++) { const pz = s.z + i * 0.95; cyl(0.34, 0.34, 0.68, MAT_GLASS, cx, 2.22, pz, scene, false); cyl(0.36, 0.36, 0.06, MAT_BRASS, cx, 1.88, pz, scene, false); cyl(0.36, 0.09, 0.20, MAT_BRASS, cx, 2.60, pz, scene, false); const mp = buildDetailedParrot(0.78); mp.position.set(cx, 1.96, pz); mp.rotation.y = dir * Math.PI / 2; scene.add(mp); molaviParrots.push(mp); } }
     else if (s.icon === "🧥") { cyl(0.03, 0.03, 2.8, MAT_BRASS, cx, 2.1, s.z, scene, false).rotation.x = Math.PI / 2; [0x1d3557, 0x3d5a40, 0x6d2e46, 0x2b2d42].forEach((col, i) => box(0.45, 0.85, 0.22, mat(col, 0.85), cx, 1.58, s.z - 0.95 + i * 0.64)); }
     else if (s.icon === "🫖") { for (let i = -1; i <= 1; i++) { cyl(0.20, 0.16, 0.45, MAT_BRASS, cx, 1.18, s.z + i * 0.9); ball(0.12, MAT_BRASS, cx, 1.48, s.z + i * 0.9); } box(0.6, 0.65, 0.9, MAT_GLASS, cx, 1.28, s.z); }
     else if (s.icon === "🕶️") { box(0.25, 2.5, 1.8, mat(0x1b1d24, 0.5, 0.7), wx + dir * 0.1, 1.25, s.z); box(0.65, 0.55, 0.7, mat(0x7c5c3c, 0.92), cx, 1.22, s.z - 0.7); box(0.55, 0.48, 0.6, mat(0x6b4f32, 0.92), cx, 1.18, s.z + 0.6); const pl = new THREE.PointLight(0x9b5de5, 0.9, 6); pl.position.set(cx + dir * 0.6, 2.4, s.z); scene.add(pl); }
@@ -2529,12 +2920,13 @@ const molaviParrots = [];
   });
   for (let i = 0; i < 4; i++) molaviShoppers.push(createPerson([0x49694f, 0x8d2b3a, 0x1e96c8, 0x2f3e56][i], 0x2b3445, undefined, i % 2 === 1));
 }
+buildMolaviBazaar();
 
 /* ── 4) HOME BEDROOM, DETAILED BED & MARYAM ── */
 const homeBedBase = box(2.8, 0.46, 3.2, MAT_DARKWOOD, HX - 2.4, 0.23, -2.35);
 const homeQuilt   = box(2.68, 0.26, 2.15, mat(0x8e2c3a, 0.88), HX - 2.4, 0.64, -1.85);
-const wifeMesh = createPerson(0x7b3b6b, 0x2d2a32, 0x1c120c, true, { id: 101, scarf: 0xd9a94e });
-{
+const wifeMesh = createPerson(0x7b3b6b, 0x2d2a32, 0x1c120c, true, { id: 102 });
+function buildHomeBedroom() {
   box(9.6, 0.12, 9.6, MAT_WOOD, HX, -0.04, 0, scene, false);
   box(4.8, 0.03, 4.2, MAT_RUG, HX + 0.9, 0.03, 0.4, scene, false);
   box(9.6, 4.0, 0.22, MAT_PLASTER, HX, 2.0, -4.4, scene, false);
@@ -2578,7 +2970,7 @@ const wifeMesh = createPerson(0x7b3b6b, 0x2d2a32, 0x1c120c, true, { id: 101, sca
   box(2.96, 0.08, 0.22, MAT_BRASS, HX - 2.4, 1.63, -4.02);
   box(2.64, 0.24, 3.04, mat(0xf5efe2, 0.92), HX - 2.4, 0.56, -2.35);
   box(2.68, 0.28, 0.36, mat(0xfaf6ee, 0.9), HX - 2.4, 0.65, -3.02);
-  for (const px of [-3.05, -1.75]) { const pil = ball(0.45, mat(0xfdf9f0, 0.92), HX + px, 0.78, -3.55); pil.scale.set(0.56, 0.18, 0.36); }
+  for (const px of [-3.05, -1.75]) { ellipsoid(0.52, 0.16, 0.34, mat(0xfdf9f0, 0.92), HX + px, 0.78, -3.55); }
   for (const nx of [-4.22, -0.58]) {
     box(0.62, 0.62, 0.56, MAT_DARKWOOD, HX + nx, 0.31, -3.65);
     cyl(0.06, 0.08, 0.24, MAT_BRASS, HX + nx, 0.74, -3.65, scene, false);
@@ -2596,6 +2988,7 @@ const wifeMesh = createPerson(0x7b3b6b, 0x2d2a32, 0x1c120c, true, { id: 101, sca
   const hl = new THREE.PointLight(0xffcb88, 1.15, 14); hl.position.set(HX, 3.3, -0.5); scene.add(hl);
   const hl2 = new THREE.PointLight(0xffb464, 0.55, 8); hl2.position.set(HX - 2.4, 1.6, -3.2); scene.add(hl2);
 }
+buildHomeBedroom();
 
 const homeBuilt = {};
 function furnishHome(k) {
@@ -2632,7 +3025,7 @@ const kioskDoorRing = new THREE.Mesh(
 );
 const fountainJet = ball(0.42, mat(0x9fd8ef, 0.15, 0.2), PX + 4, 1.6, 2);
 const parkJoggers = [];
-{
+function buildHonarmandanPark() {
   // Expanded spacious Honarmandan Park (104 x 94) with wide open central plaza & tidy perimeter trees!
   box(104, 0.1, 94, mat(0x496833, 0.94), PX, -0.02, 0, scene, false);
   for (const x of PARK_XS) box(4.6, 0.04, 72, MAT_PLAZA, PX + x, 0.04, 1, scene, false);
@@ -2710,11 +3103,12 @@ const parkJoggers = [];
   }
   kioskDoorRing.rotation.x = -Math.PI / 2; kioskDoorRing.position.set(KX_EXT + 3.2, 0.07, 0); scene.add(kioskDoorRing);
 }
+buildHonarmandanPark();
 
 /* ── 6) IRANSHAHR KIOSK INTERIOR (BARISTA VIEW + CIGARETTE DISPLAY!) ── */
 let kioskStockGroup = new THREE.Group();
 scene.add(kioskStockGroup);
-{
+function buildKioskInterior() {
   const kb = (w, h, d, m, x, y, z) => box(w, h, d, m, KX + x, y, z);
   kb(36, 0.05, 6.2, MAT_PLAZA, 0, 0.02, 3.5);
   kb(64, 0.06, 6.6, MAT_ASPHALT, 0, 0.03, 9.6);
@@ -2752,6 +3146,7 @@ scene.add(kioskStockGroup);
   const kl1 = new THREE.PointLight(0xffd596, 1.25, 10); kl1.position.set(KX, 2.3, -0.1); scene.add(kl1);
   const kl2 = new THREE.PointLight(0xffe7c2, 0.65, 10); kl2.position.set(KX, 2.1, 2.0); scene.add(kl2);
 }
+buildKioskInterior();
 
 function rebuildKioskStock() {
   scene.remove(kioskStockGroup); kioskStockGroup = new THREE.Group(); scene.add(kioskStockGroup);
@@ -2786,7 +3181,7 @@ const TAJRISH_SHOPS = [
   { id: "boutique", icon: "🎩", name: "بازار قائم و پوشاک",   x:  23.5, z: TZ - 0.6  },
   { id: "shrine",   icon: "🕌", name: "صحن امامزاده صالح",    x:  0,    z: TZ - 32.5 }
 ];
-{
+function buildTajrishSquare() {
   box(58, 0.04, 58, MAT_PLAZA, 0, 0.03, TZ, scene, false);
   const tNames = ["میوه‌فروشی", "آش و حلیم", "لواشک تجریش", "بازار قائم", "خشکبار", "کبابی تجریش", "پارچه‌سرا", "سبزی تازه"];
   for (const k of [-1, 1]) {
@@ -2796,8 +3191,12 @@ const TAJRISH_SHOPS = [
       box(1.6, 0.1, 5.8, [0xc1121f, 0x2a9d8f, 0xe9a23b, 0x7b4bb0][i % 4], x - k * 0.8, 2.75, z).rotation.z = k * 0.28;
       makeSign(tNames[(i + (k > 0 ? 4 : 0)) % 8], "#5a2a22", x - k * 0.12, 3.35, z, -k * Math.PI / 2, 3.8);
       box(1.2, 0.7, 4.6, MAT_WOOD, x - k * 1.0, 0.35, z);
-      // Colorful produce/wares on Tajrish display counters!
+      // Colorful produce/wares on Tajrish display counters + Shopkeeper!
       for (let m = -1; m <= 1; m++) ball(0.24, [0xd62828, 0xe9c46a, 0x52b788, 0x9b2226][(i + m + 4) % 4], x - k * 1.0, 0.86, z + m * 1.3);
+      if (i % 2 === 1) {
+        const tk = createPerson([0x2b59c3, 0x8d2b3a, 0x2a9d8f, 0x7f4f24][(i + (k > 0 ? 2 : 0)) % 4], 0x22262e, undefined, false, { id: 400 + i * 2 + (k > 0 ? 1 : 0) });
+        tk.position.set(x - k * 0.25, 0, z); tk.rotation.y = -k * Math.PI / 2;
+      }
     }
   }
   // Golden interactive rings in front of shoppable Tajrish stores!
@@ -2824,6 +3223,7 @@ const TAJRISH_SHOPS = [
   addTreesInstanced(tTrees, [0x4f7d3a, 0x7a9a3a, 0xc98a2b]);
   for (const x of [-13, 13]) for (const z of [TZ - 10, TZ + 10]) addLamp(x, z, 4.2);
 }
+buildTajrishSquare();
 
 const nearLights = [0, 1, 2].map(() => { const l = new THREE.PointLight(0xffc478, 0, 14, 1.5); scene.add(l); return l; });
 const questBeam = new THREE.Mesh(
@@ -2902,12 +3302,6 @@ const BOYS = "علی رضا محمد حسین مهدی امیر سعید حمی�
 const GIRLS = "مریم فاطمه زهرا سارا نگار لیلا شیرین الناز مینا نسترن پریسا شیما مهسا نازنین یاسمن ترانه آیدا دریا رها بهار نیلوفر سحر صبا عسل کیمیا هلیا ستایش غزل فرشته مرضیه اعظم طاهره ژاله شهلا فریبا ندا پگاه رویا سمیرا الهام".split(" ");
 const TOURISTS = [["Hans", "🇩🇪", false], ["Yuki", "🇯🇵", true], ["Marco", "🇮🇹", false], ["Claire", "🇫🇷", true], ["Liam", "🇮🇪", false], ["Ana", "🇧🇷", true], ["Olga", "🇷🇺", true], ["Lucía", "🇪🇸", true]];
 
-const ARCHETYPES = [
-  { key: "rush",    label: "⚡ عجول",       tip: 1.16, haggleChance: 0.06, patience: 16 },
-  { key: "haggler", label: "⚖️ چونه‌زن",    tip: 1.00, haggleChance: 0.72, patience: 28 },
-  { key: "calm",    label: "🙂 خوش‌برخورد", tip: 1.05, haggleChance: 0.18, patience: 26 }
-];
-
 const RESIDENTS = [
   ...BOYS.map((n, i) => ({ name: n, f: false, age: 18 + (i * 11) % 52, tour: false })),
   ...GIRLS.map((n, i) => ({ name: n, f: true,  age: 18 + (i * 9) % 48,  tour: false })),
@@ -2924,6 +3318,7 @@ const Crowd = {
   list: [], waiting: null, lastBuyer: null, queue: [], qTimer: 4, popTimer: 0,
   spawn(loyalSeed = 0) {
     const activeIds = new Set(this.list.map(c => c.id));
+    State.branches.forEach(b => { if (b.staff && b.staff.id != null) activeIds.add(b.staff.id); });
     let p;
     for (let k = 0; k < RESIDENTS.length; k++) {
       p = RESIDENTS[residentPtr++ % RESIDENTS.length];
@@ -2941,7 +3336,7 @@ const Crowd = {
 
     const saved = State.ppl[i] || [0, 0, 0];
     const c = {
-      id: i, m, name: p.name, f: p.f, tour: p.tour, seeker: p.seeker, arch: p.arch,
+      id: i, m, name: p.name, f: p.f, coat, pants, hair, tour: p.tour, seeker: p.seeker, arch: p.arch,
       visits: saved[0], loyal: Math.max(loyalSeed, saved[1]), known: !!saved[2] || saved[0] > 0,
       v: p.age > 58 ? 1.08 : 1.38 + (i % 4) * 0.18,
       baseV: 1.38 + (i % 4) * 0.18,
@@ -3382,10 +3777,22 @@ const Crowd = {
 
 /* ── Outside-Stall Greeting & IN-PERSON Apprentice Hiring! ── */
 function nearCitizen() {
-  return Crowd.list.find(c => c !== Crowd.waiting && c.m.position.distanceTo(me.position) < 3.4);
+  let best = null, bestD = 3.8;
+  for (const c of Crowd.list) {
+    if (c === Crowd.waiting) continue;
+    const dist = c.m.position.distanceTo(me.position);
+    if (dist < bestD) { bestD = dist; best = c; }
+  }
+  return best;
 }
 function nearJobSeeker() {
-  return Crowd.list.find(c => c !== Crowd.waiting && c.seeker && c.m.position.distanceTo(me.position) < 4.5);
+  let best = null, bestD = 4.2;
+  for (const c of Crowd.list) {
+    if (c === Crowd.waiting || !c.seeker) continue;
+    const dist = c.m.position.distanceTo(me.position);
+    if (dist < bestD) { bestD = dist; best = c; }
+  }
+  return best;
 }
 
 function hireApprenticeInPerson(person, targetSide) {
@@ -3395,9 +3802,20 @@ function hireApprenticeInPerson(person, targetSide) {
   else if (targetSide === 5) { bx = PX + 1.6; bz = 7.6; r = 0; }
   State.branches.push({
     side: targetSide, x: bx, z: bz, r,
-    staff: { name: person.name, f: person.f, xp: 0, total: 0, today: 0, till: 0, restocks: 0, rate: 0.08, boostDay: 0, autoRestock: true }
+    staff: {
+      id: person.id, name: person.name, f: !!person.f,
+      coat: person.coat || 0x2a9d8f, pants: person.pants || 0x2b3445, hair: person.hair || 0x26180f,
+      xp: 0, total: 0, today: 0, till: 0, restocks: 0, rate: 0.08, boostDay: 0, autoRestock: true
+    }
   });
-  // If Esmaal Agha's own stall was sitting right on that side, pack it so he can move on!
+  // Remove the EXACT recruited citizen from the street crowd so they move to the stall!
+  const ci = Crowd.list.indexOf(person);
+  if (ci >= 0) {
+    if (Crowd.waiting === person) Crowd.waiting = null;
+    Crowd.queue = Crowd.queue.filter(q => q !== person);
+    scene.remove(person.m);
+    Crowd.list.splice(ci, 1);
+  }
   if (State.at === targetSide && State.stallOut) {
     State.stallOut = stall.visible = false; Crowd.clearQueue();
   }
@@ -3427,8 +3845,9 @@ function greetOrHireCitizen(c) {
     addFame(1, "", c.m.position);
   }
 
+  const targetCitizen = c;
   const openSide = openSideWithoutBranch();
-  const canHireHere = (openSide >= 0) && !c.tour;
+  const canHireHere = (openSide >= 0) && !targetCitizen.tour;
   const greetingText = newlyKnown
     ? `«سلام! شما اسمال آقایی؟ خوشبختم عمو! ${getDynamicChatLine(false)}»`
     : `«سلام اسمال آقا! ${getDynamicChatLine(true)}»`;
@@ -3446,7 +3865,7 @@ function greetOrHireCitizen(c) {
             ? `«جدی می‌گی اسمال آقا؟ خیلی وقته دنبال کارم! پایه ۸٪ پورسانت می‌ایستم پای بساطِ ${ZONES[openSide].name} و هر وقت جنس تموم شد خودمم می‌رم مولوی بار میارم!»`
             : `«به خاطر اعتبار و اسمِ اسمال آقا قبول می‌کنم! می‌ایستم پای بساطِ ${ZONES[openSide].name} (۸٪ پورسانت) و خرید خودکار از مولوی هم با من.»`,
           opts: [
-            { label: "🤝 یاعلی! برو سر بساط", primary: true, fn: () => hireApprenticeInPerson(c, openSide) },
+            { label: "🤝 یاعلی! برو سر بساط", primary: true, fn: () => hireApprenticeInPerson(targetCitizen, openSide) },
             { label: "فعلاً نه", fn: () => {} }
           ]
         });
@@ -3998,7 +4417,13 @@ function openTasksCenter() {
         <h3 class="pop-title">📋 تسک‌ها و ماموریت‌های سکه</h3>
         <span class="pop-badge">🪙 ${toFa(State.coins)} سکه · هر سکه ${Eco.fmtShort(coinP)}</span>
       </div>
-      <div class="ph-tip">💡 <b>قانون طلایی:</b> سکه‌های جایزه رو زود نفروش! هر روز با تورم دلار ارزش سکه جهشی بالا می‌ره (روز اول ۸M → روز ۳۰ حدود ۲۵۸M!).</div>
+      <div class="ph-tip">
+        🧭 <b>نقشه‌ی راه برد در بساط ۱ (گام‌به‌گام):</b><br>
+        <b>فاز ۱:</b> جنس‌های پرسودتر بخر (کبریت ← پیپر و بهمن کوچیک ← سماور ← سیب‌زمینی ← ویترین و طوطی).<br>
+        <b>فاز ۲:</b> تک‌تک اضلاع <b>میدان آزادی</b> رو فتح کن (امن کردن پلیس + ۶ آشنا ← گذاشتن شاگرد) تا ۴ شاگرد برات پول دربیارن.<br>
+        <b>فاز ۳:</b> برو سراغ <b>تجریش، پارک هنرمندان و دکه‌ی پارک</b> (به هر ترتیبی خواستی) ← مغازه اصغر آقا ← شهریه‌ی سارا!<br>
+        💡 <b>نکته‌ی سکه و پلیس:</b> اوایل بازی اگر سر خرید پلیس اول گیر کردی، می‌تونی ۱ سکه رو پیش اصغر آقا بفروشی و پلیس رو بخری؛ بقیه‌ی سکه‌ها رو نگه دار تا آخر بازی با تورم جهشی گرون شن!
+      </div>
       ${dqHtml}
       <div class="shop-list">${listHtml}</div>
       <button class="opt-btn primary" id="tsk-close">بستن</button>`;
@@ -4043,7 +4468,7 @@ function rebuildBranches() {
     const s = stall.clone(); s.visible = true; s.position.set(b.x, 0, b.z); s.rotation.y = b.r; scene.add(s);
     let p = null;
     if (b.staff) {
-      p = createPerson(0x2a9d8f, 0x333333, undefined, b.staff.f);
+      p = createPerson(b.staff.coat || 0x2a9d8f, b.staff.pants || 0x2b3445, b.staff.hair, !!b.staff.f, { id: b.staff.id ?? 77 });
       p.position.set(b.x + Math.sin(b.r) * 1.15, 0, b.z + Math.cos(b.r) * 1.15);
       p.rotation.y = b.r + Math.PI;
     }
@@ -4323,6 +4748,7 @@ const Kiosk = {
         const b = this.artsyPerson(KX + 8.5, 1.55);
         const stocked = this.openGoods().filter(g => (State.kioskStock[g.key] || 0) > 0);
         b.want = pick(stocked.length ? stocked : this.openGoods());
+        b.speech = `«اسمال آقا، ${b.want.name} داری؟ تو این گرونی فقط دکه‌ی تو می‌چسبه!»`;
         this.buyer = b; UI.refreshActions();
       }
     }
@@ -4353,6 +4779,7 @@ const Kiosk = {
     if (!this.bub.hidden) {
       this.bub.textContent = this.buyer.p.name + ": «" + this.buyer.line + "» ← " + this.buyer.want.name + " (" + Eco.fmt(kioskSellPrice(this.buyer.want)) + ")";
       const v = this.buyer.m.position.clone().setY(2.38).project(cam);
+      this.bub.hidden = v.z > 1;
       this.bub.style.left = clamp((v.x + 1) / 2, 0.22, 0.78) * cv.clientWidth + "px";
       this.bub.style.top = Math.max(132, (1 - v.y) / 2 * cv.clientHeight) + "px";
     }
@@ -4516,16 +4943,19 @@ const Story = {
     if ((State.itemSales[5] || 0) < 5) return `🥔 سیب‌زمینی بخر از مولوی و بفروش (${State.itemSales[5] || 0}/5)`;
     if (!State.up.case) return `🗄️ ویترین بزرگ بخر از مولوی (${Eco.fmtShort(infl(1600))})`;
     if (!State.up.parrot) return `🦜 طوطی سخنگو بخر از مولوی (${Eco.fmtShort(infl(2200))})`;
-    if (!State.conquered[State.at]) {
-      const bp = zoneBribeProgress(State.at);
-      const k = knownCountInZone(State.at);
-      if (k < SIDE_KNOWN_GOAL) return `آشنا شو با مردم ${ZONES[State.at].name} (${k}/${SIDE_KNOWN_GOAL})`;
-      if (bp.done < bp.goal) return `مأمور${State.at >= 4 ? "های" : ""} ${ZONES[State.at].name} رو امن کن (${bp.done}/${bp.goal})`;
+    if (this.claimedAzadi() < 4) {
+      if (State.at < 4 && !State.conquered[State.at]) {
+        const bp = zoneBribeProgress(State.at);
+        const k = knownCountInZone(State.at);
+        if (k < SIDE_KNOWN_GOAL) return `👥 با مردم ${ZONES[State.at].name} آشنا شو (${k}/${SIDE_KNOWN_GOAL}) تا ضلع فتح شه`;
+        if (bp.done < bp.goal) return `👮 مأمور ${ZONES[State.at].name} رو امن کن (${bp.done}/${bp.goal}) — با فروش بار یا ۱ سکه!`;
+      }
+      return `🏴 آزادی رو کامل کن (${this.claimedAzadi()}/4 ضلع) و در هر ضلع شاگرد بذار`;
     }
-    if (this.claimedAzadi() < 4) return `🏴 برو ضلع بعدی آزادی رو فتح کن (${this.claimedAzadi()}/4)`;
-    if (!State.depositPaid) return `🏠 پول پیش صاحبخونه: ۵۰M ثابت (${Math.min(100, Math.round(State.cash / currentDepositCost() * 100))}٪)`;
-    if (!State.conquered[4]) return `🏔️ برو میدان تجریش رو فتح کن و شاگرد بذار`;
-    if (!State.conquered[5]) return `⛲ برو پارک هنرمندان رو فتح کن و شاگرد بذار`;
+    if (!State.depositPaid) return `🏠 ۵۰M پول پیش صاحبخونه رو بده (${Math.min(100, Math.round(State.cash / currentDepositCost() * 100))}٪) یا برو تجریش/پارک`;
+    if (!State.conquered[4] || !State.conquered[5] || !State.kioskOwned) {
+      return `🗺️ حالا برو تجریش، پارک هنرمندان و دکه‌ی پارک رو بگیر تا سودت چند برابر شه!`;
+    }
     if (!State.asgharOwned) return `🏢 مغازه اصغر آقا رو بخر (${Eco.fmtShort(currentAsgharShopCost())}) تا خرید سیگار نصف شه`;
     if (!State.tuitionPaid) return `🎓 رقابت با تورم! شهریه سارا: ${Eco.fmtShort(currentTuitionGoal())}`;
     return "🏆 همه‌ی اهداف تکمیل شد · حالت آزاد";
@@ -4666,10 +5096,21 @@ const Story = {
 /* ═══════════════════════════════════════════════════════════════════════
    11. TRAVEL (PARK FOUNTAIN SPAWN!), VISUAL MOLAVI, TAJRISH SHOPS, HOME & PHONE
    ═══════════════════════════════════════════════════════════════════════ */
+function hideAllFloatingTags() {
+  ["mark", "seeker-tag", "cop-tag", "cop-tag-2", "parrot-say"].forEach(id => {
+    const el = $(id); if (el) el.hidden = true;
+  });
+  const pw = $("police-warn"); if (pw) pw.style.display = "none";
+  const de = $("danger-edge"); if (de) de.classList.remove("warn");
+  if (typeof chatBubbles !== "undefined") {
+    chatBubbles.forEach(b => { b.e.hidden = true; b.c = null; b.t = 0; });
+  }
+}
+
 function goToZone(idx) {
   inMolavi = false; inHome = false; inKiosk = false;
   State.at = idx; walkGoal = null; walkRing.visible = false;
-  Crowd.clearQueue();
+  Crowd.clearQueue(); hideAllFloatingTags();
   const z = ZONES[idx];
   if (idx === 5) {
     // ALWAYS load Esmaal Agha right next to the Fountain in Honarmandan Park!
@@ -4844,13 +5285,14 @@ function openTajrishShop() {
 /* ── STREAMLINED VISUAL MOLAVI BAZAAR SHOP ── */
 let molaviStartSpent = 0;
 function enterMolavi() {
-  AudioFX.door();
+  AudioFX.shopOpen();
   if (State.dadState === "helped") { State.dadState = "return"; Quest.timer = 6; }
   molaviStartSpent = State.daySpent;
   inMolavi = true; inHome = false; inKiosk = false;
   walkGoal = null; walkRing.visible = false; yaw = targetYaw = 0;
-  Crowd.clearQueue(); me.position.set(MX, 0, 14); me.rotation.y = Math.PI;
-  UI.toast("🛒 بازار مولوی — روی حلقه‌ی طلایی هر مغازه وایسا و B بزن (دخانیات اصغر آقا ته راسته!)");
+  Crowd.clearQueue(); hideAllFloatingTags();
+  me.position.set(MX, 0, 14); me.rotation.y = Math.PI;
+  UI.toast("🛒 بازار مولوی — مستقیم روی هر مغازه یا حلقه‌ی طلاییش بزن تا ویترینش باز شه!");
   UI.refreshActions();
   triggerTut("tut_molavi");
 }
@@ -4860,10 +5302,18 @@ function leaveMolavi() {
   goToZone(State.at);
   if (hotContraband) { hotContraband = false; Police.witness(0.55, "حمل جنس زیرزمینی"); }
 }
-function nearMolaviSec() { return MOLAVI_SECS.find(s => Math.hypot(me.position.x - s.x, me.position.z - s.z) < 2.9); }
+function nearMolaviSec() {
+  let best = null, bestD = 4.2;
+  for (const s of MOLAVI_SECS) {
+    const dist = Math.hypot(me.position.x - s.x, me.position.z - s.z);
+    if (dist < bestD) { bestD = dist; best = s; }
+  }
+  return best;
+}
 
-function openMolaviShop() {
-  const sec = nearMolaviSec(); if (!sec) return;
+function openMolaviShop(specificSec = null) {
+  const sec = specificSec || nearMolaviSec(); if (!sec) return;
+  AudioFX.shopOpen();
   if (sec.ups.includes("home")) { openHomeShop(); return; }
   const cap = Eco.cap();
 
@@ -4919,11 +5369,17 @@ function openMolaviShop() {
     const isTobacco = sec.icon === "🚬";
     const coinP = currentCoinSellPrice();
     const asgharCost = currentAsgharShopCost();
+    let asgharShortTip = "";
+    if (isTobacco && !State.conquered[0] && State.coins > 0 && (State.asgharTipCount || 0) < 3) {
+      State.asgharTipCount = (State.asgharTipCount || 0) + 1;
+      asgharShortTip = `<div class="ph-tip">🚬 <b>اصغر آقا:</b> «سکه داری بفروش، پول پلیس جور شه با این زانوهات هی جمع نکنی!»</div>`;
+    }
     box.innerHTML = `
       <div class="pop-hdr">
         <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "عمده‌فروشی دخانیات اسمال آقا 🏢" : sec.name}</h3>
         <span class="pop-badge">${Eco.fmt(State.cash)} · ظرفیت ${cap}</span>
       </div>
+      ${asgharShortTip}
       ${isTobacco && State.asgharOwned ? `<div class="ph-tip">🏢 <b>مالک این مغازه‌ای!</b> قیمت خرید همه‌ی سیگارها نصف شده، سیگارهای بازت اتومات شارژ می‌شن و سود عمده‌فروشی مستقیم به حسابت میاد!</div>` : ""}
       ${isTobacco && !State.asgharOwned ? `<div class="ph-card"><div class="ph-card-top"><span class="ph-card-title">🏢 خرید مغازه‌ی دخانیات اصغر آقا</span><span class="pop-badge">${Eco.fmtShort(asgharCost)}</span></div><div class="ph-card-sub">بعد از خرید: قیمت خرید همه‌ی سیگارها <b>نصف</b> می‌شه + سیگارهات <b>اتومات شارژ</b> می‌شن + درآمد عمده‌فروشی!</div><button class="opt-btn primary" id="mol-buy-asghar" ${State.cash < asgharCost ? "disabled" : ""}>🏢 خرید مغازه اصغر آقا (${Eco.fmt(asgharCost)})</button></div>` : ""}
       ${isTobacco ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-quick">⚡ پر کردن سریع سیگارهای باز (+۱۰ تا از هر کدوم)</button></div>` : ""}
@@ -4972,13 +5428,16 @@ function openMolaviShop() {
         openMolaviShop();
       };
       if (State.day < 18) {
+        const earlyPoliceHint = !State.conquered[0]
+          ? "\n💡 البته اگر الان اوایل بازی سر خرید پلیس اول گیر افتادی، فروش ۱ سکه برای رد کردن پلیس و باز کردن ضلع اول کاملاً منطقیه!"
+          : "";
         UI.showPop({
-          title: "⚠️ مطمئنی الان سکه بفروشی؟",
+          title: "🪙 فروش سکه پیش اصغر آقا",
           badge: "روز " + toFa(State.day) + " / ۳۰",
-          text: `ارزش امروز هر سکه ${Eco.fmt(coinP)} هست؛ ولی اگه نگهش داری تا روز ۲۵–۳۰، با تورم دلار هر سکه تا ۲۰۰–۲۵۰ میلیون تومن هم می‌رسه!\nمی‌خوای همین الان بفروشی یا نگهش داری؟`,
+          text: `ارزش امروز هر سکه ${Eco.fmt(coinP)} هست؛ ولی هر روز با تورم دلار خیلی گرون‌تر می‌شه (تا روز ۲۵–۳۰ حدود ۲۰۰ میلیون)!${earlyPoliceHint}`,
           opts: [
             { label: "🪙 نگه می‌دارم گرون‌تر شه!", primary: true, fn: () => openMolaviShop() },
-            { label: `💵 همین الان بفروش (+${Eco.fmtShort(coinP * count)})`, danger: true, fn: doSell }
+            { label: `💵 نقد کن (+${Eco.fmtShort(coinP * count)})`, danger: true, fn: doSell }
           ]
         });
       } else doSell();
@@ -5022,7 +5481,8 @@ function goHome() {
   AudioFX.door();
   inHome = true; inMolavi = true; inKiosk = false;
   walkGoal = null; walkRing.visible = false; yaw = targetYaw = 0;
-  Crowd.clearQueue(); me.position.set(HX, 0, 2.7); me.rotation.y = Math.PI;
+  Crowd.clearQueue(); hideAllFloatingTags();
+  me.position.set(HX, 0, 2.7); me.rotation.y = Math.PI;
   const late = State.clock >= 23.5 || State.clock < 6.5;
   UI.toast(late ? "🏠 آروم اسمال آقا... مریم خوابیده. برو سمت تخت برای استراحت" : "🏠 خوش اومدی خونه اسمال آقا! مریم بیداره — می‌تونی باهاش گپ بزنی یا بخوابی");
   UI.refreshActions();
@@ -5380,7 +5840,6 @@ function startSelfAction(kind) {
   UI.toast("😌 سرحال شدی: تا ۱۰۰ ثانیه مشتری‌ها کمتر چونه می‌زنن");
 }
 
-
 /* ── MARKET PULSE MODAL (LIVE USD 289,500+ TOMAN + SVG CHART) ── */
 function openMarketPulse() {
   AudioFX.paper(); Haptic.tap();
@@ -5527,12 +5986,12 @@ function openMainMenu() {
 let toastTimer = 0, flashTimer = 0, lastActionSig = "", lastStockSig = "";
 function toggleStall() {
   if (State.stallOut && me.position.distanceTo(stall.position) < 3.6) {
-    State.stallOut = stall.visible = false; Crowd.clearQueue();
-    UI.toast("📦 بساط رو جمع کردی — حالا آزادانه بچرخ و به مردم سلام کن!"); UI.refreshActions(); return;
+    State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
+    UI.toast("📦 بساط رو جمع کردی — حالا سریع از مأمور دور شو یا به مردم سلام کن!"); UI.refreshActions(); return;
   }
   const q = State.at >= 4 ? State.at : sideOf(me.position);
   if (!State.open[q]) { UI.toast("این ضلع هنوز باز نشده — اول ضلع قبلی رو فتح کن!"); return; }
-  State.at = q; State.stallOut = stall.visible = true;
+  State.at = q; State.stallOut = stall.visible = true; AudioFX.stallToggle(true);
   stall.position.copy(me.position); stall.rotation.y = yaw;
   me.position.x += Math.sin(yaw) * 1.5; me.position.z += Math.cos(yaw) * 1.5;
   Crowd.clearQueue(); UI.toast("📦 بساط اسمال آقا پهن شد!"); UI.refreshActions();
@@ -5555,7 +6014,7 @@ const CONTEXT_ACTIONS = [
   { id: "leaveH", icon: "🚪", label: "خروج",         key: "KeyX",  hint: "X",     prio: 0, fn: () => { AudioFX.door(); inHome = false; inMolavi = false; goToZone(State.at); }, when: () => inHome },
   { id: "kenter", icon: "🏪", label: "ورود دکه",     key: "KeyB",  hint: "B",     prio: 2, fn: () => Kiosk.enter(5),             when: () => !inKiosk && !inMolavi && State.kioskOwned && me.position.distanceTo(new THREE.Vector3(PX - 38.3, 0, 0)) < 6.0 },
   { id: "cop",    icon: "👮", label: "راه بیا",      key: "KeyP",  hint: "P",     prio: 2, fn: () => Police.approachOfficer(),   when: () => !!Police.nearOfficer() },
-  { id: "greet",  icon: "👋", label: "سلام",         key: "KeyG",  hint: "G",     prio: 1, fn: () => greetOrHireCitizen(nearJobSeeker() || nearCitizen()), when: () => !inMolavi && !inHome && !inKiosk && !!(nearJobSeeker() || nearCitizen()) },
+  { id: "greet",  icon: "👋", label: "سلام",         key: "KeyG",  hint: "G",     prio: 1, fn: () => greetOrHireCitizen(nearCitizen() || nearJobSeeker()), when: () => !inMolavi && !inHome && !inKiosk && !!(nearCitizen() || nearJobSeeker()) },
   // Shout (KeyF) & Behind Stall (KeyO) are permanently in the fixed right-side #quick-corner!
   { id: "stall",  icon: "📦", label: "بساط",         key: "KeyE",  hint: "E",     prio: 0, fn: toggleStall,                      when: () => !inMolavi && !inHome && !inKiosk },
   { id: "kids",   icon: "⚽", label: "بچه‌ها",        key: "KeyK",  hint: "K",     prio: 0, fn: () => Kids.talk(),                when: () => Kids.near() },
@@ -5574,44 +6033,56 @@ const DOCK_TOOLS = [
   { id: "self",   icon: "☕", label: "خودم",    key: "KeyQ", fn: openSelfCare,       when: () => !inMolavi && !inHome && !inKiosk }
 ];
 
+let lastGuidePingKey = "";
 const UI = {
   popOpen: false, modalLocked: false,
   toast(msg) {
     const el = $("toast"); el.textContent = msg; el.classList.add("show");
-    toastTimer = performance.now() + 3600;
+    toastTimer = performance.now() + 5800;
   },
   flashNews(msg) {
     const el = $("eco-flash"); el.textContent = msg; el.classList.add("show");
-    flashTimer = performance.now() + 5200;
+    flashTimer = performance.now() + 6800;
   },
   floatAt(worldPos, text, color = "#6ef2a8", yExtra = 0) {
     const v = worldPos.clone().setY(2.2 + yExtra).project(cam);
     if (v.z > 1) return;
     const el = document.createElement("div"); el.className = "flt"; el.textContent = text; el.style.color = color;
     el.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; el.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
-    document.body.append(el); setTimeout(() => el.remove(), 1400);
+    document.body.append(el); setTimeout(() => el.remove(), 1450);
+  },
+  injectTopClose(box) {
+    const hdr = box.querySelector(".pop-hdr");
+    if (!hdr || hdr.querySelector(".pop-close-x")) return;
+    const xBtn = document.createElement("button");
+    xBtn.className = "pop-close-x"; xBtn.title = "بستن"; xBtn.textContent = "✕";
+    xBtn.onclick = () => { AudioFX.click(); Haptic.tap(); this.closePop(); };
+    hdr.append(xBtn);
   },
   showCustomSheet(renderFn) {
-    this.popOpen = true; this.modalLocked = false;
+    this.popOpen = true; this.modalLocked = false; hideAllFloatingTags();
     const box = $("box"); box.className = ""; box.innerHTML = "";
     renderFn(box);
+    this.injectTopClose(box);
     $("pop").classList.add("open");
     $("bar").style.opacity = "0"; $("dock").style.opacity = "0"; $("stock-strip").style.opacity = "0"; $("quick-corner").style.opacity = "0";
   },
   showCustomPhone(renderFn) {
-    this.popOpen = true; this.modalLocked = false;
+    this.popOpen = true; this.modalLocked = false; hideAllFloatingTags();
     const box = $("box"); box.className = "phone"; box.innerHTML = "";
     renderFn(box);
+    this.injectTopClose(box);
     $("pop").classList.add("open");
     $("bar").style.opacity = "0"; $("dock").style.opacity = "0"; $("stock-strip").style.opacity = "0"; $("quick-corner").style.opacity = "0";
   },
   showPop({ title, badge = "", text = "", opts = [], phone = false, solid = false, moral = false }) {
-    this.popOpen = true; this.modalLocked = !!moral;
+    this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
     const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : ""); box.innerHTML = phone ? phoneStatusHTML() : "";
     const hdr = document.createElement("div"); hdr.className = "pop-hdr";
     const h = document.createElement("h3"); h.className = "pop-title"; h.textContent = title; hdr.append(h);
     if (badge) { const b = document.createElement("span"); b.className = "pop-badge"; b.textContent = badge; hdr.append(b); }
     box.append(hdr);
+    if (!moral) this.injectTopClose(box);
     if (text) { const p = document.createElement("p"); p.className = "pop-body"; p.textContent = text; box.append(p); }
     const grid = document.createElement("div");
     grid.className = "pop-grid" + (phone || opts.length <= 2 ? " single" : "");
@@ -5640,12 +6111,22 @@ const UI = {
     const ringing = Director.phoneRing > 0;
     const openSide = openSideWithoutBranch();
     const claimableT = countClaimableTasks();
-    const lowStock = State.items.reduce((a, i) => a + Math.floor(i.qty), 0) <= 2;
+    const totalQtyNow = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
+    const lowStock = totalQtyNow <= 4;
+    const idleGuide = idleTime > 9 && !inMolavi && !inHome && !inKiosk && !Crowd.ready();
+    const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(me.position) < 14.0);
     const qcEl = $("quick-corner");
     if (qcEl) qcEl.style.display = (!inMolavi && !inHome && !inKiosk) ? "flex" : "none";
-    const sig = acts.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT;
+    const sig = acts.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0);
     if (sig === lastActionSig) return;
     lastActionSig = sig;
+
+    // Gentle sound cue when an important guidance alert triggers!
+    const pingKey = (claimableT > 0 ? "T" + claimableT : "") + (lowStock && !inMolavi ? "L" : "");
+    if (pingKey && pingKey !== lastGuidePingKey && gameStarted && !Cutscene.active) {
+      lastGuidePingKey = pingKey;
+      AudioFX.guidePing();
+    } else if (!pingKey) { lastGuidePingKey = ""; }
 
     let pulseId = null;
     if (ringing) pulseId = "phone";
@@ -5657,19 +6138,25 @@ const UI = {
     $("dock").replaceChildren(...docks.map(d => {
       const b = document.createElement("button");
       const isTaskReady = (d.id === "tasks" && claimableT > 0);
-      b.className = "dock-btn" + ((d.id === pulseId || isTaskReady) ? " pulse-primary" : "");
-      const badge = (d.id === "molavi" && lowStock)
-        ? `<span class="dock-badge">!</span>`
-        : (isTaskReady ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>` : "");
-      b.innerHTML = `${badge}<i>${d.icon}</i><span>${d.id === "phone" && ringing ? "زنگ!" : d.label}</span>`;
+      const isTaskIdle  = (d.id === "tasks" && idleGuide && !lowStock && claimableT === 0);
+      const isMolAlert  = (d.id === "molavi" && lowStock);
+      const cls = isMolAlert || isTaskReady ? " guide-alert" : ((d.id === pulseId || isTaskIdle) ? " pulse-primary" : "");
+      b.className = "dock-btn" + cls;
+      const badge = isMolAlert
+        ? `<span class="dock-badge" style="background:#e35d5b">!</span>`
+        : (isTaskReady
+            ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>`
+            : (isTaskIdle ? `<span class="dock-badge" style="background:#f0b854;color:#191104">؟</span>` : ""));
+      b.innerHTML = `${badge}<i>${d.icon}</i><span>${d.id === "phone" && ringing ? "زنگ!" : (isMolAlert ? "بار بیار!" : d.label)}</span>`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) d.fn(); this.refreshActions(); };
       return b;
     }));
 
     $("bar").replaceChildren(...acts.map(a => {
       const b = document.createElement("button");
-      b.className = "act-btn" + (a.id === pulseId ? " pulse-primary" : "");
-      const lbl = a.label;
+      const isCopStall = (a.id === "stall" && copThreatNow);
+      b.className = "act-btn" + (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : ""));
+      const lbl = isCopStall ? "جمع کن!" : a.label;
       b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span><span class="k-hint">${a.hint}</span>`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
       return b;
@@ -5840,6 +6327,17 @@ function tapTargets() {
       list.push([c.m, () => greetOrHireCitizen(c)]);
     }
   });
+  chatPairs.forEach(cp => {
+    if (cp.a.visible && cp.a.position.distanceTo(me.position) < 7.5) {
+      list.push([cp.a, () => greetOrHireCitizen(cp.pObj)]);
+      list.push([cp.b, () => greetOrHireCitizen(cp.pObj)]);
+    }
+  });
+  benchNPCs.forEach(bn => {
+    if (bn.m.visible && bn.m.position.distanceTo(me.position) < 7.2) {
+      list.push([bn.m, () => greetOrHireCitizen(bn)]);
+    }
+  });
   return list;
 }
 
@@ -5848,7 +6346,15 @@ cv.onpointermove = e => { if (!dragState) return; const dx = e.clientX - dragSta
 cv.onpointerup = e => {
   if (dragState && dragState.moved < 8 && !UI.popOpen && !Cutscene.active) {
     const rect = cv.getBoundingClientRect();
-    if (!inMolavi && !inKiosk) {
+    if (inMolavi && !inHome) {
+      for (const s of MOLAVI_SECS) {
+        const sv = new THREE.Vector3(s.x, 1.35, s.z).project(cam);
+        const sx = (sv.x + 1) / 2 * rect.width + rect.left, sy = (1 - sv.y) / 2 * rect.height + rect.top;
+        if (sv.z < 1 && Math.hypot(sx - e.clientX, sy - e.clientY) < 74) {
+          dragState = null; openMolaviShop(s); UI.refreshActions(); return;
+        }
+      }
+    } else if (!inMolavi && !inKiosk) {
       for (const [m, fn] of tapTargets()) {
         const v = m.position.clone().setY(1.25).project(cam);
         if (v.z < 1 && Math.hypot((v.x + 1) / 2 * rect.width + rect.left - e.clientX, (1 - v.y) / 2 * rect.height + rect.top - e.clientY) < 54) {
@@ -5946,7 +6452,7 @@ function loop(now) {
     if (speed > 0.15) {
       const p = me.position; let nx = p.x + moveVx * d, nz = p.z + moveVz * d;
       if (inHome) p.set(clamp(nx, HX - 4.1, HX + 4.1), 0, clamp(nz, -2.0, 4.1));
-      else if (inMolavi) p.set(clamp(nx, MX - 4.2, MX + 4.2), 0, clamp(nz, -5.2, 16.5));
+      else if (inMolavi) p.set(clamp(nx, MX - 4.75, MX + 4.75), 0, clamp(nz, -5.2, 16.5));
       else {
         const isPark = State.at === 5, isTaj = State.at === 4;
         nx = clamp(nx, isPark ? PX - 48 : -44, isPark ? PX + 48 : 44);
@@ -5981,7 +6487,7 @@ function loop(now) {
     });
   } else parkJoggers.forEach(jg => { jg.m.visible = false; });
 
-  // Pigeon flocks pecking & scattering when Esmaal Agha walks near!
+  // Sculpted Pigeons: natural head-bob pecking + graceful flapping flight!
   pigeons.forEach(pg => {
     const show = !inMolavi && !inHome && !inKiosk && ((pg.homeZone === 0 && State.at < 4) || (pg.homeZone === 4 && State.at === 4));
     pg.g.visible = show; if (!show) return;
@@ -5989,11 +6495,16 @@ function loop(now) {
       pg.flyT -= d;
       pg.g.position.x += pg.vx * d; pg.g.position.z += pg.vz * d;
       pg.g.position.y = Math.max(0, Math.sin(clamp(pg.flyT / 2.2, 0, 1) * Math.PI) * 3.4);
-      const fl = Math.sin(now * 0.032 + pg.ph) * 0.7;
-      pg.wl.rotation.x = fl; pg.wr.rotation.x = -fl;
-      if (pg.flyT <= 0) { pg.g.position.y = 0; pg.wl.rotation.x = pg.wr.rotation.x = 0; }
+      const fl = Math.sin(now * 0.036 + pg.ph) * 0.85;
+      pg.wl.rotation.z = -0.35 - fl; pg.wr.rotation.z = 0.35 + fl;
+      pg.headGrp.rotation.x = -0.12;
+      if (pg.flyT <= 0) { pg.g.position.y = 0; pg.wl.rotation.z = pg.wr.rotation.z = 0; }
     } else {
-      pg.g.position.y = Math.abs(Math.sin(now * 0.005 + pg.ph)) * 0.03;
+      const peckCycle = Math.sin(now * 0.0042 + pg.ph);
+      pg.headGrp.rotation.x = peckCycle > 0.55 ? (peckCycle - 0.55) * 1.45 : Math.sin(now * 0.008 + pg.ph) * 0.10;
+      pg.headGrp.rotation.y = Math.sin(now * 0.0018 + pg.ph * 1.7) * 0.28;
+      pg.wl.rotation.z = pg.wr.rotation.z = 0;
+      pg.g.position.y = 0;
       if (pg.g.position.distanceTo(me.position) < 2.6) {
         pg.flyT = 2.2 + R() * 0.6;
         const a = R() * Math.PI * 2;
@@ -6009,12 +6520,20 @@ function loop(now) {
   chatPairs.forEach((cp, idx) => {
     const vis = !inMolavi && !inHome && !inKiosk && State.at < 4;
     cp.a.visible = cp.b.visible = vis; if (!vis) return;
-    cp.a.arms[1].rotation.x = cp.isPhoto ? -1.45 : (-0.35 + Math.sin(totalTime * 3.2 + idx) * 0.22);
-    cp.b.arms[0].rotation.x = -0.3 + Math.cos(totalTime * 2.8 + idx) * 0.2;
+    cp.a.arms[1].rotation.x = cp.isPhoto ? -1.35 : (-0.35 + Math.sin(totalTime * 3.2 + idx) * 0.24);
+    cp.b.arms[0].rotation.x = -0.3 + Math.cos(totalTime * 2.8 + idx) * 0.22;
+    cp.a.rotation.y = cp.isPhoto ? (Math.PI + Math.sin(totalTime * 0.6) * 0.18) : (Math.PI / 2 + Math.sin(totalTime * 0.8 + idx) * 0.12);
     if (cp.isPhoto) {
       cp.flashT -= d;
-      if (cp.flashT <= 0) { cp.flashT = 5.5 + R() * 5; flashLight.intensity = 5.5; }
+      if (cp.flashT <= 0) { cp.flashT = 5.5 + R() * 5; flashLight.intensity = 4.2; }
     }
+  });
+  benchNPCs.forEach(bn => {
+    const vis = !inMolavi && !inHome && !inKiosk && State.at < 4;
+    bn.m.visible = vis; if (!vis) return;
+    bn.m.arms[0].rotation.x = -0.25 + Math.sin(totalTime * 1.4 + bn.ph) * 0.12;
+    bn.m.arms[1].rotation.x = -0.22 + Math.cos(totalTime * 1.2 + bn.ph) * 0.10;
+    bn.m.rotation.y = Math.sin(totalTime * 0.55 + bn.ph) * 0.18;
   });
 
   if (inMolavi && !inHome) molaviParrots.forEach((pr, i) => {
@@ -6063,6 +6582,14 @@ function loop(now) {
   if (shakeAnim > 0) { shakeAnim = Math.max(0, shakeAnim - realDt * 2.8); me.arms[1].rotation.x = -Math.sin(shakeAnim * Math.PI) * 1.1; }
 
   catGroup.visible = State.hasCat && State.stallOut && !inMolavi && !inHome && !inKiosk;
+  if (catGroup.visible) {
+    const breath = Math.sin(now * 0.0032) * 0.045;
+    catBody.scale.set(1 + breath * 0.4, 1 + breath, 1 + breath * 0.5);
+    catTail.rotation.y = Math.sin(now * 0.0026) * 0.42;
+    catTail.rotation.z = Math.cos(now * 0.0019) * 0.14;
+    catHead.rotation.y = Math.sin(now * 0.0012) * 0.36;
+    catHead.rotation.z = Math.sin(now * 0.0016) * 0.08;
+  }
   const musicActive = State.musicianUntil > totalTime && State.stallOut && !inMolavi && !inHome && !inKiosk;
   musicianMesh.visible = musicActive;
   if (musicActive) {
@@ -6167,10 +6694,13 @@ function loop(now) {
   cv.style.background = `linear-gradient(#${sky.clone().multiplyScalar(0.55).getHexString()},#${sky.getHexString()} 52%,#${sky.clone().lerp(new THREE.Color(0xffbe7d), 0.48 * dayFactor).getHexString()} 62%)`;
   const isNight = State.clock >= 19 || State.clock < 6;
   const dusk = Math.max(0, 1 - Math.abs(State.clock - 18) / 2, 1 - Math.abs(State.clock - 7) / 1.5);
-  hemi.intensity = 0.24 + dayFactor * 0.36; sun.intensity = 0.18 + dayFactor * 1.65;
-  sun.color.set(0xfff1d6).lerp(new THREE.Color(0xff8a3d), dusk);
-  GLOW_MAT.opacity = (isNight || inMolavi || inHome) ? 0.95 : dusk * 0.55;
-  WIN_MAT.color.set(isNight ? 0xffd58a : 0x8fb3c9);
+  hemi.intensity = 0.28 + dayFactor * 0.44; sun.intensity = 0.22 + dayFactor * 1.48;
+  hemi.color.set(0x7ca2d6).lerp(new THREE.Color(0xffc994), dusk * 0.65);
+  sun.color.set(0xfff2da).lerp(new THREE.Color(0xff8c42), dusk);
+  scene.fog.density = (inMolavi || inHome) ? 0.0025 : (weatherWet ? 0.0115 : (isNight ? 0.0082 : 0.0062));
+  GLOW_MAT.opacity = (isNight || inMolavi || inHome) ? 0.95 : dusk * 0.60;
+  WIN_MAT.emissiveIntensity = isNight ? 1.15 : (dusk * 0.65 + 0.08);
+  LAMP_BULB_MAT.emissiveIntensity = (isNight || inMolavi || inHome) ? 1.65 : (dusk * 0.9 + 0.2);
   groundFloor.material.color.setScalar(weatherSnow ? 1.85 : 1.0);
   weatherPts.visible = !inMolavi && !inHome && weatherWet;
   if (weatherPts.visible) {
@@ -6231,6 +6761,8 @@ function loop(now) {
     .sort((a, b) => a.m.position.distanceTo(me.position) - b.m.position.distanceTo(me.position))[0] || null;
   const curCop = threatCop || zoneCops[0] || null;
   const nearCopWarn = !!threatCop;
+  if (nearCopWarn !== (AudioFX.copThreat || false)) UI.refreshActions();
+  AudioFX.setCopThreat(nearCopWarn && !UI.popOpen && !Cutscene.active);
   $("danger-edge").classList.toggle("warn", !!nearCopWarn && !UI.popOpen && !Cutscene.active);
   const pWarnEl = $("police-warn");
   pWarnEl.style.display = (nearCopWarn && !UI.popOpen && !Cutscene.active) ? "flex" : "none";
@@ -6298,32 +6830,39 @@ function loop(now) {
         tip = "💡 روی حلقه طلایی هر غرفه وایسا و «خرید عمده» بزن";
       }
     } else if (!inHome && !inKiosk) {
-      if (countClaimableTasks() > 0 && idleTime > 4) {
-        tip = "🎁 جایزه تسک آماده‌ست! روی 📋 تسک‌ها بزن و سکه‌ت رو بگیر";
+      if (idleTime > 9.1 && idleTime < 9.4) UI.refreshActions();
+      if (countClaimableTasks() > 0 && idleTime > 3) {
+        tip = "🎁 جایزه تسک آماده‌ست! روی دکمه درخشان 📋 تسک‌ها بزن و جایزه‌ت رو بگیر";
       } else if (totalStock === 0 && State.cash < cheapestCig) {
-        tip = "💡 پولت به سیگار نمی‌رسه؛ برو مولوی کبریت بخر بفروش تا سرمایت جمع شه!";
-      } else if (totalStock <= 2) {
-        tip = "💡 بارت داره تموم می‌شه؛ از چپ روی 🛒 مولوی بزن و جنس بیار";
-      } else if (Crowd.ready() && idleTime > 7) {
-        tip = "💡 مشتری منتظره! دکمه «بفروش» رو بزن";
-      } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 10) {
-        tip = "💡 پولت به «سماور چای» می‌رسه! برو مولوی بخر تا رفتگر هم بیاد سراغت";
-      } else if (State.up.tea && State.sales >= 6 && (State.itemSales[5] || 0) < 5 && State.items[5].qty === 0 && idleTime > 10) {
-        tip = "💡 برو مولوی از خواربار «سیب‌زمینی و تخم‌مرغ» بخر و بفروش!";
-      } else if (!State.up.case && State.cash >= casePrice && idleTime > 10) {
-        tip = "💡 پولت به «ویترین بزرگ» می‌رسه! برو مولوی بخر + ۱ سکه طلا جایزه بگیر";
-      } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 10) {
-        tip = "💡 پولت به «طوطی سخنگو» می‌رسه! برو مولوی بخر تا داد بزنه مشتری بیاره";
-      } else if (openSide >= 0 && idleTime > 9) {
-        tip = `💡 ${ZONES[openSide].name} فتح شد! نزدیک رهگذرها «سلام» بزن و حضوری شاگرد بگیر`;
-      } else if (!State.conquered[State.at] && knownCountInZone(State.at) >= SIDE_KNOWN_GOAL && zoneBribeProgress(State.at).done < zoneBribeProgress(State.at).goal && idleTime > 10) {
-        tip = `💡 ۶ نفر می‌شناسنت! وقتی پول شیرینی جمع شد نزدیک مأمور${State.at >= 4 ? "های" : ""} ${ZONES[State.at].name} برو «راه بیا» بزن`;
-      } else if ((State.clock >= 22 || State.clock < 6.5) && idleTime > 12) {
-        tip = "💡 شب شده؛ دکمه «خونه» رو بزن تا استراحت کنی و روز بعد شروع شه";
-      } else if (idleTime > 16) {
+        tip = "💡 بارت تمومه! روی 🛒 مولوی بزن، از «کبریت و پیپر» جنس پرسود بخر و برگرد بفروش";
+      } else if (totalStock <= 4) {
+        tip = "🛒 بارت داره تموم می‌شه! بزن روی «مولوی» و جنس‌های با سود بالاتر بیار";
+      } else if (Crowd.ready() && idleTime > 5.5) {
+        tip = "💰 مشتری جلوی بساطه! روی «بفروش» بزن تا سود بگیری";
+      } else if (!State.conquered[0] && State.coins >= 1 && State.cash < Police.bribeCost(Police.list[0]) && idleTime > 7) {
+        tip = "🪙 سر پلیس اول گیر کردی؟ برو مولوی پیش اصغر آقا ۱ سکه‌ات رو نقد کن و پلیس رو بخر!";
+      } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 8) {
+        tip = "🫖 پولت به «سماور چای» می‌رسه! برو مولوی بخر تا درآمد شبانه بگیری و رفتگر بیاد سراغت";
+      } else if (State.up.tea && State.sales >= 6 && (State.itemSales[5] || 0) < 5 && State.items[5].qty === 0 && idleTime > 8) {
+        tip = "🥔 برو مولوی از خواربار «سیب‌زمینی و تخم‌مرغ» بخر — سودش خیلی بیشتره!";
+      } else if (!State.up.case && State.cash >= casePrice && idleTime > 8) {
+        tip = "🗄️ برو مولوی «ویترین بزرگ» بخر تا ظرفیتت ۳ برابر شه + ۱ سکه جایزه بگیری";
+      } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 8) {
+        tip = "🦜 برو مولوی «طوطی سخنگو» بخر تا خودش مشتری‌ها رو صدا بزنه + ۱ سکه جایزه!";
+      } else if (openSide >= 0 && idleTime > 7) {
+        tip = `🙋 ${ZONES[openSide].name} فتح شد! نزدیک رهگذرها «سلام» بزن و حضوری شاگرد بذار تا اتومات پول بیاره`;
+      } else if (!State.conquered[State.at] && knownCountInZone(State.at) >= SIDE_KNOWN_GOAL && zoneBribeProgress(State.at).done < zoneBribeProgress(State.at).goal && idleTime > 8) {
+        tip = `👮 ۶ نفر می‌شناسنت! پولت که رسید نزدیک مأمور${State.at >= 4 ? "های" : ""} ${ZONES[State.at].name} برو «راه بیا» بزن تا منطقه امن شه`;
+      } else if (Story.claimedAzadi() < 4 && State.conquered[State.at] && openSide < 0 && idleTime > 8) {
+        tip = `🏴 این ضلع تکمیله! از 🗺️ قلمرو برو ضلع بعدی آزادی رو فتح کن و شاگرد بذار (${Story.claimedAzadi()}/4)`;
+      } else if (Story.claimedAzadi() >= 4 && (!State.conquered[4] || !State.conquered[5] || !State.kioskOwned) && idleTime > 9) {
+        tip = "🗺️ آزادی کامل شد! حالا از قلمرو برو سراغ تجریش، پارک هنرمندان و دکه‌ی پارک";
+      } else if ((State.clock >= 22 || State.clock < 6.5) && idleTime > 10) {
+        tip = "🏠 شب شده؛ دکمه «خونه» رو بزن تا استراحت کنی و روز بعد شروع شه";
+      } else if (idleTime > 12) {
         tip = State.stallOut
-          ? "💡 دکمه «صدا بزن» رو بزن تا مشتری بیاد، یا با «سلام» با مردم آشنا شو"
-          : "💡 دکمه «بساط» رو بزن تا بساطت رو پهن کنی و فروش رو شروع کنی";
+          ? "💡 روی دکمه‌ی «📣 داد بزن» کلیک کن تا مشتری بیاد، یا از 📋 تسک‌ها ببین قدم بعدیت چیه!"
+          : "💡 دکمه‌ی «📦 بساط» رو بزن تا بساطت رو پهن کنی و فروش رو شروع کنی";
       }
     }
     tipEl.style.display = tip ? "block" : "none";
@@ -6347,7 +6886,6 @@ function loop(now) {
     const v = c.m.position.clone().setY(2.68).project(cam);
     markEl.hidden = v.z > 1; markEl.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; markEl.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
   }
-
 
   // First-Encounter Interactive Tutorial Cutscene Triggers
   if (gameStarted && !UI.popOpen && !Cutscene.active && State.tutEnabled) {
