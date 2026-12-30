@@ -1,4 +1,4 @@
-const CACHE_NAME = "bassat1-v23-final-cache";
+const CACHE_NAME = "bassat1-v24-final-cache";
 const CORE_ASSETS = [
   "./",
   "./index.html",
