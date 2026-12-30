@@ -1179,6 +1179,265 @@ body.cinematic #btn-inv-fab, body.pop-open #btn-inv-fab { opacity: 0 !important;
   #toast, #eco-flash, #onboard-tip { bottom: calc(58px + var(--safe-b)) !important; }
 }
 
+
+/* ── v15 Zero-Overlap Flex HUD & Stable Two-Tier Bottom Action Bar (Desktop + Mobile) ── */
+#quick-corner, #dock, #stock-strip { display: none !important; }
+
+/* Make #hud wrap cleanly so #side-fabs-row ALWAYS sits below top cards on BOTH Desktop & Mobile */
+#hud { flex-wrap: wrap; row-gap: 8px; }
+#side-fabs-row {
+  order: 4; flex: 1 0 100%; width: 100%;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  pointer-events: none; margin-top: 2px;
+}
+#side-fabs-row > * { pointer-events: auto; }
+
+/* Convert Phone FAB & Dock FAB from brittle fixed pixel coordinates to pure flex flow! */
+#btn-phone-fab {
+  position: relative !important; top: auto !important; right: auto !important;
+  left: auto !important; bottom: auto !important; margin: 0 !important;
+  width: 52px; height: 56px; flex-shrink: 0;
+}
+#dock-fab-wrap {
+  position: relative; display: inline-flex; flex-direction: column; align-items: flex-end;
+}
+#dock-fab {
+  position: relative !important; top: auto !important; left: auto !important;
+  right: auto !important; bottom: auto !important; margin: 0 !important;
+  width: 48px; height: 48px; flex-shrink: 0;
+}
+#dock-pop {
+  position: absolute !important; top: 56px !important; left: 0 !important; right: auto !important;
+  grid-template-columns: repeat(2, 68px) !important;
+}
+
+/* Police warning sits inside #obj-wrap flow -> NEVER overlaps #obj-pill or #conquest-bar! */
+#police-warn {
+  position: relative !important; top: auto !important; left: auto !important;
+  right: auto !important; bottom: auto !important; transform: none !important;
+  margin-top: 3px; width: fit-content; max-width: 92vw;
+}
+
+/* Stable Two-Tier Bottom Bar:
+   - #bar-fixed (bottom: 10px): NEVER shifts or jumps! Fixed slots: [پهن/جمع کردن بساط] [داد بزن (تا قبل طوطی)] [خودم]
+   - #bar-ctx   (bottom: 58px): Dedicated contextual interaction row (فروش، سلام، پلیس...) */
+#bar { display: none !important; }
+#bar-fixed, #bar-ctx {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  max-width: calc(100vw - 16px); flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none; padding: 2px 4px; transition: opacity .25s ease;
+}
+#bar-fixed::-webkit-scrollbar, #bar-ctx::-webkit-scrollbar { display: none; }
+#bar-fixed { bottom: calc(10px + var(--safe-b)); }
+#bar-ctx   { bottom: calc(58px + var(--safe-b)); pointer-events: none; }
+#bar-ctx > * { pointer-events: auto; }
+#bar-ctx:empty { display: none; }
+#bar-fixed .act-btn {
+  min-height: 40px; padding: 6px 13px;
+  background: rgba(14, 20, 36, 0.84); border-color: rgba(255,255,255,0.22);
+}
+#bar-fixed .act-btn.dimmed { opacity: 0.46; }
+#bar-ctx .act-btn {
+  min-height: 36px; padding: 5px 12px;
+  background: rgba(18, 26, 46, 0.88);
+}
+body.cinematic #bar-fixed, body.cinematic #bar-ctx,
+body.pop-open #bar-fixed, body.pop-open #bar-ctx {
+  opacity: 0 !important; pointer-events: none !important;
+}
+
+/* Bottom-Left Inventory Button & Bottom-Right Touch Joystick — cleanly above BOTH bottom rows! */
+#btn-inv-fab {
+  left: calc(12px + var(--safe-l)) !important;
+  bottom: calc(108px + var(--safe-b)) !important;
+}
+#joy {
+  right: calc(12px + var(--safe-r)) !important;
+  bottom: calc(108px + var(--safe-b)) !important;
+}
+body.mg-open #btn-inv-fab, body.mg-open #joy { opacity: 0 !important; pointer-events: none !important; }
+
+/* Dedicated Notification Lane (Zero overlap with top HUD, bottom bars, inventory FAB, or joystick!) */
+#toast, #eco-flash, #onboard-tip {
+  top: auto !important;
+  bottom: calc(110px + var(--safe-b)) !important;
+  max-width: min(360px, calc(100vw - 170px)) !important;
+}
+
+@media (max-width: 640px) {
+  #hud { row-gap: 5px; }
+  #btn-phone-fab { width: 48px; height: 52px; }
+  #dock-fab { width: 46px; height: 46px; }
+  #dock-pop { top: 52px !important; }
+  #bar-fixed { bottom: calc(8px + var(--safe-b)); gap: 5px; }
+  #bar-ctx   { bottom: calc(54px + var(--safe-b)); gap: 5px; }
+  #bar-fixed .act-btn { min-height: 38px; padding: 5px 10px; font-size: 11px; }
+  #bar-ctx .act-btn   { min-height: 34px; padding: 4px 10px; font-size: 11px; }
+  #btn-inv-fab { left: calc(8px + var(--safe-l)) !important; bottom: calc(104px + var(--safe-b)) !important; width: 48px; height: 50px; }
+  #joy { width: 88px !important; height: 88px !important; right: calc(8px + var(--safe-r)) !important; bottom: calc(104px + var(--safe-b)) !important; }
+  /* Place mobile notifications cleanly ABOVE joystick & inv FAB so zero overlap ever happens! */
+  #toast, #eco-flash, #onboard-tip {
+    bottom: calc(200px + var(--safe-b)) !important;
+    max-width: 90vw !important;
+  }
+}
+
+
+/* ── v16 Final Polish: Direct Molavi FAB, Mobile Call Slider Screen & Interactive Tehran GPS Map ── */
+#dock-pop, #dock-pop-backdrop { display: none !important; }
+#dock-fab {
+  width: 52px !important; height: 56px !important; border-radius: 16px !important;
+  background: linear-gradient(160deg, #1b2848 0%, #0d1428 100%) !important;
+  border: 2px solid rgba(240, 184, 84, 0.58) !important; color: #fff !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  justify-content: center !important; gap: 2px !important; padding: 0 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55) !important;
+}
+#dock-fab i { font-style: normal; font-size: 20px; line-height: 1; }
+#dock-fab span.fab-lbl { font-size: 9.5px; font-weight: 800; color: var(--gold); line-height: 1; }
+
+/* Realistic Smartphone Incoming Call Screen */
+#box.phone.call-screen {
+  background: radial-gradient(circle at 50% 18%, #341d47 0%, #11182d 55%, #070b16 100%);
+  border-color: #0b0f1c; padding: 14px 16px 18px;
+  justify-content: space-between; min-height: 468px;
+}
+.call-hero {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 8px; padding: 14px 6px 6px;
+}
+.call-avatar-wrap {
+  position: relative; width: 92px; height: 92px; display: grid; place-items: center; margin-bottom: 4px;
+}
+.call-sonar {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(78, 201, 134, 0.65);
+  animation: callSonar 1.7s infinite ease-out;
+}
+.call-sonar.s2 { animation-delay: 0.75s; border-color: rgba(240, 101, 149, 0.55); }
+@keyframes callSonar {
+  0%   { transform: scale(0.84); opacity: 0.9; }
+  100% { transform: scale(1.58); opacity: 0; }
+}
+.call-avatar {
+  width: 78px; height: 78px; border-radius: 50%; z-index: 2;
+  background: linear-gradient(145deg, #f06595, #9c2552);
+  border: 2.5px solid rgba(255, 224, 236, 0.75);
+  display: grid; place-items: center; font-size: 38px;
+  box-shadow: 0 10px 26px rgba(240, 101, 149, 0.35);
+}
+.call-name { font-size: 20px; font-weight: 900; color: #fff; margin: 0; }
+.call-sub { font-size: 12px; font-weight: 700; color: #7ff0b0; letter-spacing: 0.3px; }
+.call-sub.ringing { animation: subtlePulse 1.1s infinite ease-in-out; }
+.call-msg-card {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.75;
+  color: #fff7eb; text-align: center; margin: 4px 0;
+}
+
+/* Interactive Slide-to-Answer / Decline Bar */
+.call-slider-wrap {
+  width: 100%; display: flex; flex-direction: column; gap: 12px; align-items: center; padding-bottom: 4px;
+}
+.call-slide-track {
+  position: relative; width: 100%; height: 58px; border-radius: 99px;
+  background: linear-gradient(90deg, rgba(227,93,91,0.22) 0%, rgba(255,255,255,0.08) 50%, rgba(78,201,134,0.24) 100%);
+  border: 1.5px solid rgba(255,255,255,0.20); overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+  touch-action: none; user-select: none;
+}
+.call-slide-hint {
+  font-size: 11px; font-weight: 800; pointer-events: none; transition: opacity .15s ease;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.call-slide-hint.decline { color: #ff9c9a; }
+.call-slide-hint.answer  { color: #8ef5ba; }
+.call-slide-thumb {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(145deg, #fff5d6, #f0b854); color: #191104;
+  border: 2px solid #fff; font-size: 22px; display: grid; place-items: center;
+  cursor: grab; box-shadow: 0 4px 18px rgba(0,0,0,0.55); z-index: 3;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), background .15s ease;
+}
+.call-slide-thumb.dragging { cursor: grabbing; transition: none; }
+.call-slide-thumb.answering { background: linear-gradient(145deg, #6ef2a8, #229954); color: #fff; }
+.call-slide-thumb.declining { background: linear-gradient(145deg, #ff7b79, #c0392b); color: #fff; }
+
+.call-btn-row {
+  width: 100%; display: flex; justify-content: space-around; align-items: center; gap: 14px;
+}
+.call-circle-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  background: transparent; border: 0; color: #eef3ff; font-family: inherit;
+  font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.call-circle-btn i {
+  width: 56px; height: 56px; border-radius: 50%; font-style: normal; font-size: 24px;
+  display: grid; place-items: center; transition: transform .15s ease;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+}
+.call-circle-btn:active i { transform: scale(0.92); }
+.call-circle-btn.accept i {
+  background: linear-gradient(145deg, #3bd67e, #1d8a4b);
+  border: 2px solid rgba(180,255,210,0.55);
+  animation: callBounce 1.2s infinite ease-in-out;
+}
+.call-circle-btn.reject i {
+  background: linear-gradient(145deg, #ef5350, #a82020);
+  border: 2px solid rgba(255,190,190,0.45);
+}
+@keyframes callBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-4px) scale(1.06); }
+}
+
+/* Interactive Visual Tehran GPS Map inside Smartphone */
+#box.phone.map-mode {
+  width: min(376px, 95vw); padding: 11px 12px 13px; gap: 8px;
+}
+.tmap-wrap {
+  position: relative; width: 100%; border-radius: 18px; overflow: hidden;
+  border: 1.5px solid rgba(240, 184, 84, 0.36);
+  background: radial-gradient(circle at 50% 45%, #16223d 0%, #0b1224 100%);
+  box-shadow: inset 0 0 28px rgba(0,0,0,0.55);
+}
+.tmap-svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.tmap-pin { cursor: pointer; transition: transform .16s ease; }
+.tmap-pin:hover .pin-core { filter: brightness(1.18); }
+.tmap-pin-lbl {
+  font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 9.5px; font-weight: 800;
+  fill: #f5efe3; paint-order: stroke; stroke: #09101f; stroke-width: 3px; stroke-linejoin: round;
+  pointer-events: none;
+}
+.tmap-pin-lbl.locked { fill: #8f9bb3; }
+.tmap-here-ring {
+  fill: none; stroke: #4cc9f0; stroke-width: 2.2;
+  animation: mapHerePulse 1.5s infinite ease-out;
+  transform-box: fill-box; transform-origin: center;
+}
+@keyframes mapHerePulse {
+  0%   { transform: scale(0.95); opacity: 0.95; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+.tmap-legend {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  font-size: 10px; font-weight: 700; color: var(--muted);
+}
+.tmap-detail {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(240,184,84,0.34);
+  border-radius: 15px; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;
+}
+.tmap-detail-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.tmap-detail-name { font-size: 13.5px; font-weight: 900; color: var(--gold); }
+.tmap-detail-meta { font-size: 11px; color: #d5deef; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  #dock-fab { width: 48px !important; height: 52px !important; }
+  #box.phone.call-screen { min-height: 430px; }
+}
+
 </style>
 </head>
 <body>
@@ -1224,11 +1483,12 @@ body.cinematic #btn-inv-fab, body.pop-open #btn-inv-fab { opacity: 0 !important;
 
   <div id="obj-wrap">
     <div id="obj-pill" title="دفترچه داستان اسمال آقا">
-      <span id="obj-chap">فصل ۱</span>
+      <span id="obj-chap">فصل 1</span>
       <span id="obj-text">بساطت رو پهن کن</span>
     </div>
     <div id="conquest-bar"></div>
     <div id="nowruz-bar" title="پیشرفت هدف فعلی (بروز با تورم دلار)"><div id="nowruz-fill"></div></div>
+    <div id="police-warn" role="alert" aria-live="assertive">👮 مأمور نزدیکه! بساط رو جمع کن</div>
   </div>
 
   <div class="hud-col" id="radar-col">
@@ -1242,20 +1502,19 @@ body.cinematic #btn-inv-fab, body.pop-open #btn-inv-fab { opacity: 0 !important;
       <button class="icon-btn" id="btn-menu" aria-label="منوی بازی" title="منو (Esc)">☰</button>
     </div>
   </div>
+
+  <div id="side-fabs-row">
+    <button id="btn-phone-fab" aria-label="گوشی اسمال آقا" title="گوشی (C)"><i>📱</i><span>گوشی</span></button>
+    <button id="dock-fab" aria-label="بازار مولوی" title="بازار مولوی (M)"><i>🛒</i><span class="fab-lbl">مولوی</span></button>
+  </div>
 </div>
 
 <div id="dock"></div>
-<button id="dock-fab" aria-label="ابزارها" aria-expanded="false" title="ابزارها">🧰</button>
-<div id="dock-pop-backdrop"></div>
-<div id="dock-pop" role="menu" aria-label="ابزار سریع"></div>
-<button id="btn-phone-fab" aria-label="گوشی اسمال آقا" title="گوشی (C)"><i>📱</i><span>گوشی</span></button>
 <button id="btn-inv-fab" aria-label="انبار" title="انبار (I)"><i>🎒</i><span>انبار</span></button>
-<div id="quick-corner">
-  <button class="qc-btn" id="btn-go-stall" title="برگشت اتومات پشت بساط (O)"><i>📦</i><span>پشت بساط</span></button>
-  <button class="qc-btn" id="btn-shout" title="داد بزن مشتری بیاد (F)"><i>📣</i><span>داد بزن</span></button>
-</div>
 <div id="stock-strip" title="مشاهده انبار کامل (I)"></div>
 <div id="bar"></div>
+<div id="bar-ctx"></div>
+<div id="bar-fixed"></div>
 
 <div id="minigame-bar" role="dialog" aria-label="چالش سریع">
   <div id="mg-title">چالش سریع</div>
@@ -1264,7 +1523,6 @@ body.cinematic #btn-inv-fab, body.pop-open #btn-inv-fab { opacity: 0 !important;
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="danger-edge"></div>
-<div id="police-warn" role="alert" aria-live="assertive">👮 مأمور نزدیکه! بساط رو جمع کن</div>
 <div id="eco-flash" role="status" aria-live="polite"></div>
 <div id="onboard-tip" role="status" aria-live="polite" title="برای رد کردن لمس کن"></div>
 <div id="kiosk-hud"></div>
@@ -2677,7 +2935,7 @@ const Director = {
    ═══════════════════════════════════════════════════════════════════════ */
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(58, 1, 0.1, 440);
-const isTouch = matchMedia("(pointer:coarse)").matches;
+const isTouch = matchMedia("(pointer:coarse)").matches || (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
 const ren = new THREE.WebGLRenderer({ antialias: !isTouch, alpha: true, powerPreference: "high-performance" });
 ren.domElement.id = "game-canvas";
 document.body.prepend(ren.domElement);
@@ -4084,7 +4342,8 @@ const Crowd = {
   },
   /* Fixed Shout Button + F-Key: Never recalls the person who just bought! */
   callOut() {
-    if (!State.stallOut) { UI.toast(isTouch ? "اول دکمه بساط رو بزن تا پهن شه!" : "اول با E بساطت رو پهن کن!"); return; }
+    if (State.up.parrot) { UI.toast("🦜 طوطی خودش مشتری‌ها رو صدا می‌زنه!"); return; }
+    if (!State.stallOut) { UI.toast(isTouch ? "اول «پهن بساط» رو بزن!" : "اول با E بساطت رو پهن کن!"); return; }
     AudioFX.tone(215, 0.22, 0.08, "triangle", 0, 0, 260);
     const cries = ["📣 بفرما پیش اسمال آقا!", "📣 سیگار و کبریت و چای تازه!", "📣 بیاید از اسمال آقا خرید کنید!"];
     UI.floatAt(me.position, pick(cries), "#f0b854", 0.25);
@@ -4407,10 +4666,10 @@ const Crowd = {
     if (State.up.parrot && State.stallOut) {
       parrotSpeakTimer -= d;
       if (parrotSpeakTimer <= 0) {
-        parrotSpeakTimer = (9.5 + R() * 5.5) / goldTraffic;
+        parrotSpeakTimer = (6.2 + R() * 3.8) / goldTraffic;
         const maxQ = State.cartGold ? 6 : 4;
         const c = this.list
-          .filter(x => x !== this.waiting && !this.queue.includes(x) && totalTime > (x.boughtUntil || 0) && x.m.position.distanceTo(sPos) < 26)
+          .filter(x => x !== this.waiting && x !== this.lastBuyer && !this.queue.includes(x) && totalTime > (x.boughtUntil || 0) && x.m.position.distanceTo(sPos) < 30)
           .sort((a, b) => a.m.position.distanceTo(sPos) - b.m.position.distanceTo(sPos))[0];
         if (c && (!this.waiting || this.queue.length < maxQ)) {
           if (!this.waiting) this.assignWaiting(c);
@@ -6092,55 +6351,177 @@ function goToZone(idx) {
   if (idx === 5) triggerTut("tut_park_kiosk");
 }
 
-function openTerritoryMenu() {
+function openTerritoryMenu(selectedKey = null) {
   AudioFX.paper();
-  const opts = ZONES.map((z, i) => {
-    let locked = false, tag = "";
+  const curKey = inMolavi ? "molavi" : (inKiosk ? "kiosk" : String(State.at));
+  let activeKey = selectedKey !== null ? String(selectedKey) : curKey;
+  const kioskPriceNow = currentKioskCost();
+
+  const zoneInfo = (i) => {
+    const z = ZONES[i];
     const bp = zoneBribeProgress(i);
     const kn = knownCountInZone(i);
     const hasBr = State.branches.some(b => b.side === i);
+    let locked = false, lockMsg = "", progTxt = "";
     if (i < 4) {
       locked = !State.open[i];
-      tag = locked
-        ? `🔒 اول ${ZONES[i - 1].name} رو فتح کن`
-        : (State.conquered[i] ? (hasBr ? "🏴 فتح + 🧑‍🔧 شاگرد فعال" : "🏴 فتح شد! (شاگرد بذار)") : `👮${bp.done}/${bp.goal} · 👥${kn}/${SIDE_KNOWN_GOAL}`);
+      lockMsg = locked ? `برای باز شدن ${z.name}، اول ${ZONES[i - 1].name} رو فتح کن (۳ رشوه + ۶ آشنا)` : "";
+      progTxt = State.conquered[i]
+        ? (hasBr ? "🏴 فتح‌شده · 🧑‍🔧 شاگرد فعال داره" : "🏴 فتح‌شده! می‌تونی حضوری شاگرد بذاری")
+        : `👮 رشوه: ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 آشنا: ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}`;
     } else if (i === 4) {
       locked = Story.claimedAzadi() < 4 && !State.open[4];
-      tag = locked
-        ? "🔒 ۴ ضلع آزادی"
-        : (State.conquered[i] ? (hasBr ? "🏴 فتح + 🧑‍🔧 شاگرد فعال" : "🏴 فتح شد! (شاگرد بذار)") : `👮${bp.done}/${bp.goal} (۲ پلیس) · 👥${kn}/${SIDE_KNOWN_GOAL}`);
+      lockMsg = locked ? "اول هر ۴ ضلع میدان آزادی رو فتح کن تا مسیر تجریش باز شه!" : "";
+      progTxt = State.conquered[i]
+        ? (hasBr ? "🏴 فتح‌شده · 🧑‍🔧 شاگرد فعال داره" : "🏴 فتح‌شده! می‌تونی شاگرد بذاری")
+        : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} (۲ پلیس) · 👥 ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}`;
     } else {
       locked = State.sales < 10 && !State.open[5];
-      tag = locked
-        ? "🔒 ۱۰ فروش"
-        : (State.conquered[i] ? (hasBr ? "🏴 فتح + 🧑‍🔧 شاگرد فعال" : "🏴 فتح شد! (شاگرد بذار)") : `👮${bp.done}/${bp.goal} (۲ پلیس) · 👥${kn}/${SIDE_KNOWN_GOAL}`);
+      lockMsg = locked ? "اول ۱۰ فروش داشته باش تا مسیر پارک هنرمندان باز شه!" : "";
+      progTxt = State.conquered[i]
+        ? (hasBr ? "🏴 فتح‌شده · 🧑‍🔧 شاگرد فعال داره" : "🏴 فتح‌شده! می‌تونی شاگرد بذاری")
+        : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} (۲ پلیس) · 👥 ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}`;
     }
     return {
-      label: z.name + "\n" + tag, primary: State.at === i,
-      fn: () => {
-        if (i === 4 && locked) { UI.toast("اول هر چهار ضلع میدان آزادی رو فتح کن!"); return; }
-        if (i === 5 && locked) { UI.toast("اول ۱۰ فروش داشته باش تا راه پارک باز شه"); return; }
-        if (i < 4 && locked) { UI.toast(`برای باز شدن ${z.name}، اول ${ZONES[i - 1].name} رو فتح کن (۳ رشوه + ۶ آشنا)`); return; }
-        State.open[i] = 1; goToZone(i);
+      key: String(i), name: z.zoneLabel, shortName: z.name, locked, lockMsg,
+      conquered: !!State.conquered[i], hasBr, isHere: curKey === String(i), progTxt,
+      go: () => {
+        if (locked) { UI.toast(lockMsg); return; }
+        State.open[i] = 1; UI.closePop(); goToZone(i);
       }
     };
-  });
-  const kioskPriceNow = currentKioskCost();
-  opts.push({
-    label: State.kioskOwned ? "🏪 دکه ایرانشهر · ورود" : "🏪 خرید دکه ایرانشهر\n" + Eco.fmt(kioskPriceNow),
-    fn: () => {
-      if (State.kioskOwned) { Kiosk.enter(5); return; }
-      if (!State.cartGold && State.sales < 18) { UI.toast("اول به ۱۸ فروش برس یا گاری طلایی رو بخر"); return; }
-      if (Eco.pay(kioskPriceNow)) { State.kioskOwned = true; Story.checkProgress(); Kiosk.enter(5); }
+  };
+
+  const nodes = [
+    { ...zoneInfo(4), x: 170, y: 46,  ico: "⛰️", lblY: -18 },
+    { ...zoneInfo(5), x: 244, y: 122, ico: "🌳", lblY: -18 },
+    { ...zoneInfo(2), x: 96,  y: 92,  ico: "⬆️", lblY: -16 },
+    { ...zoneInfo(1), x: 140, y: 134, ico: "➡️", lblY: 22  },
+    { ...zoneInfo(0), x: 96,  y: 176, ico: "⬇️", lblY: 22  },
+    { ...zoneInfo(3), x: 52,  y: 134, ico: "⬅️", lblY: 22  },
+    {
+      key: "kiosk", name: "دکه ایرانشهر", shortName: "دکه ایرانشهر",
+      x: 294, y: 158, ico: "🏪", lblY: 22,
+      locked: !State.kioskOwned && !State.cartGold && State.sales < 18,
+      lockMsg: "برای خرید دکه اول به ۱۸ فروش برس یا گاری طلایی بخر!",
+      conquered: !!State.kioskOwned, hasBr: !!State.kioskStaff, isHere: curKey === "kiosk",
+      progTxt: State.kioskOwned
+        ? (State.kioskStaff ? "🏪 دکه فعال با فروشنده" : "🏪 مالک دکه هستی — بزن وارد شی")
+        : `قیمت خرید دکه: ${Eco.fmt(kioskPriceNow)} (فروش بدون پلیس!)`,
+      go: () => {
+        if (State.kioskOwned) { UI.closePop(); Kiosk.enter(5); return; }
+        if (!State.cartGold && State.sales < 18) { UI.toast("اول به ۱۸ فروش برس یا گاری طلایی رو بخر"); return; }
+        if (Eco.pay(kioskPriceNow)) { State.kioskOwned = true; Story.checkProgress(); UI.closePop(); Kiosk.enter(5); }
+      }
+    },
+    {
+      key: "molavi", name: "بازار عمده‌فروشی مولوی", shortName: "بازار مولوی",
+      x: 204, y: 214, ico: "🛒", lblY: 21,
+      locked: false, lockMsg: "", conquered: false, hasBr: false, isHere: curKey === "molavi",
+      progTxt: "خرید عمده سیگار، خوراکی، سماور، طوطی و گاری طلایی",
+      go: () => {
+        if (inMolavi) { UI.closePop(); return; }
+        UI.closePop(); enterMolavi();
+      }
     }
-  });
-  opts.push({ label: "بستن", span2: true, fn: () => {} });
-  UI.showPop({
-    title: "🗺️ نقشه تهران",
-    badge: `فتح‌شده ${Story.claimedTotal()}/6`,
-    text: "آزادی: ۱ پلیس (۳ رشوه) + ۶ آشنا | تجریش و ایرانشهر: ۲ پلیس (۶ رشوه) + ۶ آشنا!\nبعد از فتح هر منطقه می‌تونی حضوری شاگرد بذاری اونجا (تا ۶ شاگرد هم‌زمان!).",
-    opts
-  });
+  ];
+
+  const renderMap = (box) => {
+    box.className = "phone map-mode";
+    const sel = nodes.find(n => n.key === activeKey) || nodes[4];
+    const pinsSVG = nodes.map(n => {
+      const isSel = n.key === activeKey;
+      const fill = n.locked ? "#252e45" : (n.conquered ? "#1e7a48" : (n.key === "molavi" ? "#9c5618" : "#244d8f"));
+      const stroke = isSel ? "#ffd166" : (n.isHere ? "#4cc9f0" : (n.conquered ? "#6ef2a8" : "rgba(255,255,255,0.45)"));
+      const r = isSel ? 15 : 13;
+      return `
+        <g class="tmap-pin" data-key="${n.key}" transform="translate(${n.x},${n.y})">
+          ${n.isHere ? `<circle class="tmap-here-ring" r="16"></circle>` : ""}
+          ${isSel ? `<circle r="19" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-dasharray="3 2"></circle>` : ""}
+          <circle class="pin-core" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.6 : 1.8}"></circle>
+          <text y="4" text-anchor="middle" font-size="${n.locked ? 11 : 12.5}">${n.locked ? "🔒" : (n.conquered && n.key !== "kiosk" ? "🏴" : n.ico)}</text>
+          ${n.hasBr ? `<circle cx="10" cy="-10" r="5" fill="#2ea866" stroke="#09101f" stroke-width="1.5"></circle>` : ""}
+          <text y="${n.lblY}" text-anchor="middle" class="tmap-pin-lbl${n.locked ? " locked" : ""}">${n.shortName}</text>
+        </g>`;
+    }).join("");
+
+    const badgeTxt = sel.isHere ? "📍 موقعیت فعلی" : (sel.locked ? "🔒 قفل" : (sel.conquered ? "🏴 فتح‌شده" : "🟢 باز"));
+    const ctaTxt = sel.isHere
+      ? "📍 همین‌جا هستی"
+      : (sel.locked
+          ? "🔒 هنوز باز نشده"
+          : (sel.key === "kiosk"
+              ? (State.kioskOwned ? "🏪 ورود به دکه ایرانشهر" : `🏪 خرید دکه (${Eco.fmtShort(kioskPriceNow)})`)
+              : (sel.key === "molavi" ? "🛒 رفتن به بازار مولوی" : `🚗 حرکت به ${sel.name}`)));
+
+    box.innerHTML = phoneStatusHTML() + `
+      <div class="pop-hdr">
+        <h3 class="pop-title">🗺️ نقشه تهران</h3>
+        <span class="pop-badge">فتح ${toFa(Story.claimedTotal())}/۶</span>
+        <button class="ph-chip-btn" style="flex:0;min-width:56px" id="tm-back">↩ گوشی</button>
+      </div>
+      <div class="tmap-wrap">
+        <svg class="tmap-svg" viewBox="0 0 340 246" aria-label="نقشه تعاملی تهران">
+          <defs>
+            <linearGradient id="alborzGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#354b78" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#14203b" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="gpsGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="340" height="246" fill="url(#gpsGrid)"/>
+          <!-- رشته‌کوه البرز در شمال تهران -->
+          <path d="M0,36 L34,14 L68,28 L112,8 L156,26 L196,6 L244,24 L288,10 L340,32 L340,0 L0,0 Z" fill="url(#alborzGrad)"/>
+          <text x="170" y="16" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(195,214,248,0.55)" font-family="Vazirmatn,sans-serif">⛰️ رشته‌کوه البرز (شمال تهران)</text>
+          <!-- بزرگراه‌ها و خیابان‌های اصلی تهران -->
+          <path d="M96,134 L170,46" stroke="rgba(76,201,240,0.34)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M170,46 Q208,82 244,122" stroke="rgba(240,184,84,0.34)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M96,134 L244,122 L294,158" stroke="rgba(240,184,84,0.38)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+          <path d="M96,176 Q142,208 204,214 Q236,184 244,122" stroke="rgba(255,255,255,0.22)" stroke-width="2.6" stroke-dasharray="5 4" fill="none"/>
+          <!-- میدان آزادی (مرکز ۴ ضلع) -->
+          <circle cx="96" cy="134" r="42" fill="rgba(240,184,84,0.06)" stroke="rgba(240,184,84,0.30)" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="96" cy="134" r="14" fill="#121d36" stroke="rgba(240,184,84,0.55)" stroke-width="1.5"/>
+          <text x="96" y="137" text-anchor="middle" font-size="8" font-weight="900" fill="#f0b854" font-family="Vazirmatn,sans-serif">آزادی</text>
+          <!-- پین‌های تعاملی مناطق -->
+          ${pinsSVG}
+        </svg>
+      </div>
+      <div class="tmap-legend">
+        <span>🔵 موقعیت فعلی</span>
+        <span>🏴 فتح‌شده</span>
+        <span>🔒 قفل</span>
+        <span>🟢 شاگرد فعال</span>
+      </div>
+      <div class="tmap-detail">
+        <div class="tmap-detail-top">
+          <span class="tmap-detail-name">${sel.ico} ${sel.name}</span>
+          <span class="pop-badge">${badgeTxt}</span>
+        </div>
+        <div class="tmap-detail-meta">${sel.locked ? sel.lockMsg : sel.progTxt}</div>
+        <button class="opt-btn${sel.isHere || sel.locked ? "" : " primary"}" id="tm-go" ${sel.isHere ? "disabled" : ""}>${ctaTxt}</button>
+      </div>
+      <div class="ph-home-bar"></div>`;
+
+    box.querySelector("#tm-back").onclick = () => { AudioFX.click(); openPhone(); };
+    box.querySelector("#tm-go").onclick = () => { AudioFX.click(); Haptic.tap(); sel.go(); };
+    box.querySelectorAll(".tmap-pin").forEach(el => {
+      el.onclick = () => {
+        AudioFX.click(); Haptic.tap();
+        const k = el.getAttribute("data-key");
+        if (k === activeKey) {
+          const target = nodes.find(n => n.key === k);
+          if (target && !target.isHere && !target.locked) { target.go(); return; }
+        }
+        activeKey = k;
+        renderMap(box);
+        UI.injectTopClose(box);
+      };
+    });
+  };
+
+  UI.showCustomPhone(box => renderMap(box));
 }
 
 /* ── INTERACTIVE TAJRISH BAZAAR SHOPS ── */
@@ -6755,17 +7136,144 @@ function openFamilyChatApp(tab = "maryam") {
   });
 }
 
+let activeCallInterval = null;
+function stopCallTimer() {
+  if (activeCallInterval) { clearInterval(activeCallInterval); activeCallInterval = null; }
+}
+
+function openIncomingMaryamCall() {
+  stopCallTimer();
+  const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
+  const line = pick(WIFE_CALLS[tone]);
+  const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
+
+  UI.showCustomPhone(box => {
+    box.className = "phone call-screen";
+    const renderRinging = () => {
+      box.innerHTML = `
+        <div class="ph-notch">
+          <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
+          <span style="color:#7ff0b0">تماس ورودی</span>
+          <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
+        </div>
+        <div class="call-hero">
+          <div class="call-avatar-wrap">
+            <div class="call-sonar"></div>
+            <div class="call-sonar s2"></div>
+            <div class="call-avatar">👩</div>
+          </div>
+          <h3 class="call-name">مریم (همسر)</h3>
+          <div class="call-sub ringing">📱 در حال زنگ خوردن...</div>
+        </div>
+        <div class="call-slider-wrap">
+          <div class="call-slide-track" id="call-track" dir="ltr">
+            <span class="call-slide-hint decline" id="hint-dec">‹‹ رد تماس</span>
+            <div class="call-slide-thumb" id="call-thumb" title="بکش راست برای پاسخ، چپ برای رد">📞</div>
+            <span class="call-slide-hint answer" id="hint-ans">پاسخ ››</span>
+          </div>
+          <div class="call-btn-row">
+            <button class="call-circle-btn reject" id="btn-call-reject"><i>📵</i><span>رد تماس</span></button>
+            <button class="call-circle-btn accept" id="btn-call-accept"><i>📞</i><span>پاسخ</span></button>
+          </div>
+        </div>
+        <div class="ph-home-bar"></div>`;
+
+      const doAnswer = () => {
+        AudioFX.chime(); Haptic.tap();
+        Director.phoneRing = 0;
+        UI.refreshActions();
+        renderActiveCall();
+      };
+      const doDecline = () => {
+        Haptic.warn(); AudioFX.click();
+        Director.phoneRing = 0;
+        addFamily(-8, "تماس مریم رو رد کردی");
+        Director.lock(25);
+        UI.closePop();
+      };
+
+      box.querySelector("#btn-call-accept").onclick = doAnswer;
+      box.querySelector("#btn-call-reject").onclick = doDecline;
+
+      const track = box.querySelector("#call-track");
+      const thumb = box.querySelector("#call-thumb");
+      const hintAns = box.querySelector("#hint-ans");
+      const hintDec = box.querySelector("#hint-dec");
+      let slidePid = null, startX = 0, curOffset = 0, maxOffset = 95;
+
+      const updateThumb = (dx) => {
+        curOffset = clamp(dx, -maxOffset, maxOffset);
+        thumb.style.transform = `translate(calc(-50% + ${curOffset}px), -50%)`;
+        thumb.classList.toggle("answering", curOffset > maxOffset * 0.35);
+        thumb.classList.toggle("declining", curOffset < -maxOffset * 0.35);
+        hintAns.style.opacity = curOffset < -12 ? "0.25" : "1";
+        hintDec.style.opacity = curOffset > 12 ? "0.25" : "1";
+      };
+
+      thumb.onpointerdown = e => {
+        e.stopPropagation(); AudioFX.init();
+        slidePid = e.pointerId;
+        startX = e.clientX;
+        maxOffset = Math.max(64, (track.clientWidth - thumb.clientWidth) / 2 - 6);
+        thumb.classList.add("dragging");
+        thumb.setPointerCapture(e.pointerId);
+      };
+      thumb.onpointermove = e => {
+        if (e.pointerId !== slidePid) return;
+        e.stopPropagation();
+        updateThumb(e.clientX - startX);
+      };
+      const finishSlide = e => {
+        if (e.pointerId !== slidePid) return;
+        slidePid = null;
+        thumb.classList.remove("dragging");
+        if (curOffset >= maxOffset * 0.56) { doAnswer(); return; }
+        if (curOffset <= -maxOffset * 0.56) { doDecline(); return; }
+        updateThumb(0);
+      };
+      thumb.onpointerup = finishSlide;
+      thumb.onpointercancel = finishSlide;
+    };
+
+    const renderActiveCall = () => {
+      let secs = 1;
+      box.innerHTML = `
+        <div class="ph-notch">
+          <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
+          <span style="color:#6ef2a8" id="call-dur">🟢 00:01</span>
+          <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
+        </div>
+        <div class="call-hero">
+          <div class="call-avatar" style="width:68px;height:68px;font-size:32px">👩</div>
+          <h3 class="call-name" style="font-size:18px">مریم (همسر)</h3>
+          <div class="call-sub">در حال مکالمه...</div>
+        </div>
+        <div class="call-msg-card">«${line}»</div>
+        <div class="call-btn-row" style="margin-top:6px">
+          <button class="opt-btn primary" style="width:100%;padding:12px" id="btn-call-end">❤️ دلداریش بده و خداحافظی کن (+۷ خانه · +۲ آبرو)</button>
+        </div>
+        <div class="ph-home-bar"></div>`;
+      stopCallTimer();
+      activeCallInterval = setInterval(() => {
+        secs++;
+        const el = box.querySelector("#call-dur");
+        if (el) el.textContent = "🟢 00:" + String(secs).padStart(2, "0");
+      }, 1000);
+      box.querySelector("#btn-call-end").onclick = () => {
+        stopCallTimer(); AudioFX.click(); Haptic.tap();
+        addFamily(7, "صحبت گرم با مریم"); addRep(2);
+        Director.lock(35);
+        UI.closePop();
+      };
+    };
+
+    renderRinging();
+  }, true);
+}
+
 function openPhone() {
   if (Director.phoneRing > 0) {
-    const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
-    UI.showPop({
-      phone: true, title: "📞 تماس ورودی · مریم", moral: true,
-      text: "«" + pick(WIFE_CALLS[tone]) + "»",
-      opts: [
-        { label: "✅ جواب بده و دلداریش بده", fn: () => { Director.phoneRing = 0; addFamily(7, "صحبت گرم با مریم"); addRep(2); Director.lock(35); UI.refreshActions(); } },
-        { label: "❌ الان مشتری دارم (قطع)", danger: true, fn: () => { Director.phoneRing = 0; addFamily(-8, "تلفن رو قطع کردی"); Director.lock(25); UI.refreshActions(); } }
-      ]
-    });
+    openIncomingMaryamCall();
     return;
   }
   const claimableT = countClaimableTasks();
@@ -7350,11 +7858,13 @@ function openMainMenu() {
    ═══════════════════════════════════════════════════════════════════════ */
 let toastTimer = 0, flashTimer = 0, lastActionSig = "", lastStockSig = "";
 function toggleStall() {
-  if (State.stallOut && me.position.distanceTo(stall.position) < 3.8) {
+  if (MiniGame.active) return;
+  if (State.stallOut) {
+    // Always pack up when stall is out (never accidentally re-spread if player walked away!)
     const closeCop = (typeof Police !== "undefined" && Police.list)
-      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && p.m.position.distanceTo(stall.position) < 12.0)
+      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 12.0 || p.m.position.distanceTo(me.position) < 12.0))
       : null;
-    if (closeCop && !MiniGame.active && zoneGraceT <= 0) {
+    if (closeCop && zoneGraceT <= 0) {
       slowMoT = 3.2;
       MiniGame.startTiming("⚡ پلیس نزدیکه! وسط سبز بزن تا چیزی نریزه", "جمع کن!", 3.0, 0.34, 0.32, (ok) => {
         slowMoT = 0;
@@ -7367,11 +7877,17 @@ function toggleStall() {
           UI.toast("😅 هول شدی، یه بسته از بارت افتاد!");
         }
         UI.refreshActions();
+        UI.updateStockStrip();
       });
       return;
     }
-    State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
-    UI.toast("📦 بساط جمع شد"); UI.refreshActions(); return;
+    State.stallOut = stall.visible = false;
+    Crowd.clearQueue();
+    AudioFX.stallToggle(false);
+    UI.toast("📦 بساط جمع شد");
+    UI.refreshActions();
+    UI.updateStockStrip();
+    return;
   }
   const q = State.at >= 4 ? State.at : sideOf(me.position);
   if (!State.open[q]) { UI.toast("اول ضلع قبلی رو فتح کن!"); return; }
@@ -7384,31 +7900,43 @@ function toggleStall() {
   stall.position.set(sx, 0, sz);
   stall.rotation.y = face + Math.PI;
   AudioFX.stallToggle(true);
-  Crowd.clearQueue(); UI.toast("📦 بساط روبه‌روت پهن شد!"); UI.refreshActions();
+  Crowd.clearQueue();
+  UI.toast("📦 بساط روبه‌روت پهن شد!");
+  UI.refreshActions();
+  UI.updateStockStrip();
 }
 
+// Permanent Fixed Bottom Bar (NEVER shifts position!)
+const FIXED_ACTIONS = [
+  { id: "stall",  icon: "📦", label: () => State.stallOut ? "جمع کردن بساط" : "پهن بساط", key: "KeyE", hint: "E", prio: 0, fn: toggleStall, when: () => !inMolavi && !inHome && !inKiosk },
+  { id: "shout",  icon: "📣", label: "داد بزن", key: "KeyF", hint: "F", prio: 0, dimmed: () => !State.stallOut, fn: () => Crowd.callOut(), when: () => !inMolavi && !inHome && !inKiosk && !State.up.parrot },
+  { id: "self",   icon: "☕", label: "خودم",     key: "KeyQ", hint: "Q", prio: 0, fn: openSelfCare, when: () => !inMolavi && !inHome && !inKiosk },
+  // Molavi fixed bottom controls
+  { id: "buy",    icon: "🛍️", label: "خرید عمده", key: "KeyB", hint: "B", prio: 2, fn: () => openMolaviShop(nearMolaviSec() || MOLAVI_SECS[0]), when: () => inMolavi && !inHome },
+  { id: "leaveM", icon: "↩️", label: "برگشت",     key: "KeyX", hint: "X", prio: 0, fn: leaveMolavi, when: () => inMolavi && !inHome },
+  // Home fixed bottom controls
+  { id: "maryam", icon: "❤️", label: "احوالپرسی", key: "KeyT", hint: "T", prio: 2, fn: talkMaryamHome, when: nearMaryamHome },
+  { id: "sleep",  icon: "😴", label: "بخواب",     key: "KeyZ", hint: "Z", prio: 1, fn: sleepNight, when: () => inHome },
+  { id: "leaveH", icon: "🚪", label: "خروج",      key: "KeyX", hint: "X", prio: 0, fn: () => { AudioFX.door(); inHome = false; inMolavi = false; goToZone(State.at); }, when: () => inHome },
+  // Kiosk fixed bottom controls
+  { id: "korder", icon: "📦", label: "سفارش پیک", key: "KeyB", hint: "B", prio: 1, fn: openKioskOrderPhone, when: () => inKiosk },
+  { id: "kexit",  icon: "↩️", label: "خروج",      key: "KeyX", hint: "X", prio: 0, fn: () => Kiosk.leave(), when: () => inKiosk }
+];
+
+// Contextual Interaction Row (Dedicated row above Fixed Bar so permanent buttons NEVER move!)
 const CONTEXT_ACTIONS = [
   { id: "serve",  icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Crowd.serve(),              when: () => Crowd.ready() },
   { id: "kserve", icon: "🤝", label: "تحویل",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.serveBuyer(),         when: () => inKiosk && !!Kiosk.buyer && Kiosk.buyer.wait > 0 },
   { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !!Kiosk.buyer && Kiosk.buyer.wait > 0 },
-  { id: "korder", icon: "📦", label: "سفارش پیک",    key: "KeyB",  hint: "B",     prio: 1, fn: openKioskOrderPhone,              when: () => inKiosk },
   { id: "kstaff", icon: "🧑‍🔧", label: "استخدام فروشنده", key: "KeyG", hint: "G", prio: 2, fn: openKioskStaffPicker, when: () => inKiosk && !State.kioskStaff },
-  { id: "kexit",  icon: "↩️", label: "خروج",         key: "KeyX",  hint: "X",     prio: 0, fn: () => Kiosk.leave(),              when: () => inKiosk },
   { id: "injas",  icon: "🎭", label: "ناشناس",       key: "KeyV",  hint: "V",     prio: 4, fn: () => InjasStranger.talk(),       when: () => InjasStranger.active && !inMolavi && !inHome && !inKiosk },
   { id: "enc",    icon: "❗", label: "گوش کن",       key: "KeyV",  hint: "V",     prio: 3, fn: openActiveEncounter,              when: () => !!Director.activeEnc && !inMolavi && !inHome && !inKiosk },
   { id: "quest",  icon: "💬", label: "پدر مسن",      key: "KeyT",  hint: "T",     prio: 3, fn: () => Quest.talk(),               when: () => Quest.visible && !inMolavi && !inHome && !inKiosk },
   { id: "kid",    icon: "🧒", label: "پسرک",         key: "KeyY",  hint: "Y",     prio: 3, fn: talkKidBeat,                      when: () => !!kidMesh && !inMolavi && !inHome && !inKiosk && kidMesh.position.distanceTo(me.position) < 6 },
-  { id: "buy",    icon: "🛍️", label: "خرید عمده",    key: "KeyB",  hint: "B",     prio: 2, fn: openMolaviShop,                   when: () => inMolavi && !inHome && !!nearMolaviSec() },
   { id: "tjshop", icon: "🛍️", label: "مغازه تجریش",  key: "KeyB",  hint: "B",     prio: 2, fn: openTajrishShop,                  when: () => !!nearTajrishShop() },
-  { id: "leaveM", icon: "↩️", label: "برگشت",        key: "KeyX",  hint: "X",     prio: 0, fn: leaveMolavi,                      when: () => inMolavi && !inHome },
-  { id: "maryam", icon: "❤️", label: "احوالپرسی",    key: "KeyT",  hint: "T",     prio: 2, fn: talkMaryamHome,                   when: nearMaryamHome },
-  { id: "sleep",  icon: "😴", label: "بخواب",        key: "KeyZ",  hint: "Z",     prio: 1, fn: sleepNight,                       when: () => inHome && me.position.x < HX + 0.5 },
-  { id: "leaveH", icon: "🚪", label: "خروج",         key: "KeyX",  hint: "X",     prio: 0, fn: () => { AudioFX.door(); inHome = false; inMolavi = false; goToZone(State.at); }, when: () => inHome },
   { id: "kenter", icon: "🏪", label: "ورود دکه",     key: "KeyB",  hint: "B",     prio: 2, fn: () => Kiosk.enter(5),             when: () => !inKiosk && !inMolavi && State.kioskOwned && me.position.distanceTo(new THREE.Vector3(PX - 38.3, 0, 0)) < 6.0 },
   { id: "cop",    icon: "👮", label: "راه بیا",      key: "KeyP",  hint: "P",     prio: 2, fn: () => Police.approachOfficer(),   when: () => !!Police.nearOfficer() },
   { id: "greet",  icon: "👋", label: "سلام",         key: "KeyG",  hint: "G",     prio: 1, fn: () => greetOrHireCitizen(nearCitizen() || nearJobSeeker()), when: () => !inMolavi && !inHome && !inKiosk && !!(nearCitizen() || nearJobSeeker()) },
-  // Shout (KeyF) & Behind Stall (KeyO) are permanently in the fixed right-side #quick-corner!
-  { id: "stall",  icon: "📦", label: "بساط",         key: "KeyE",  hint: "E",     prio: 0, fn: toggleStall,                      when: () => !inMolavi && !inHome && !inKiosk },
   { id: "kids",   icon: "⚽", label: "بچه‌ها",        key: "KeyK",  hint: "K",     prio: 0, fn: () => Kids.talk(),                when: () => Kids.near() },
   { id: "teaSw",  icon: "☕", label: "چای رفتگر",    key: "KeyU",  hint: "U",     prio: 2, fn: () => {
       const sw = askingSweeper(); if (sw) openSweeperTeaModal(sw);
@@ -7416,11 +7944,10 @@ const CONTEXT_ACTIONS = [
   { id: "home",   icon: "🏠", label: "خونه",         key: "KeyH",  hint: "H",     prio: 1, fn: goHome,                           when: () => !inMolavi && !inHome && (State.clock >= 21 || State.clock < 6.5) }
 ];
 
+// Compact Left Popup Tools (Closed by default; only quick field utilities!)
 const DOCK_TOOLS = [
-  { id: "molavi",  icon: "🛒", label: "مولوی",   key: "KeyM", fn: enterMolavi,          when: () => !inMolavi && !inHome && !inKiosk },
-  { id: "self",    icon: "☕", label: "خودم",    key: "KeyQ", fn: openSelfCare,         when: () => !inMolavi && !inHome && !inKiosk },
-  { id: "shout",   icon: "📣", label: "داد",     key: "KeyF", fn: () => Crowd.callOut(), when: () => !inMolavi && !inHome && !inKiosk && State.stallOut },
-  { id: "behind",  icon: "📦", label: "بساط",    key: "KeyO", fn: goBehindStall,        when: () => !inMolavi && !inHome && !inKiosk && State.stallOut }
+  { id: "molavi",  icon: "🛒", label: "مولوی",  key: "KeyM", fn: enterMolavi,   when: () => !inMolavi && !inHome && !inKiosk },
+  { id: "behind",  icon: "📦", label: "بساط",   key: "KeyO", fn: goBehindStall, when: () => !inMolavi && !inHome && !inKiosk && State.stallOut }
 ];
 
 let lastGuidePingKey = "";
@@ -7473,15 +8000,15 @@ const UI = {
     renderFn(box);
     this.injectTopClose(box);
     $("pop").classList.add("open");
-    closeDockPopup(); $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
+    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
   },
-  showCustomPhone(renderFn) {
-    this.popOpen = true; this.modalLocked = false; hideAllFloatingTags();
+  showCustomPhone(renderFn, locked = false) {
+    this.popOpen = true; this.modalLocked = !!locked; hideAllFloatingTags();
     const box = $("box"); box.className = "phone"; box.innerHTML = "";
     renderFn(box);
-    this.injectTopClose(box);
+    if (!locked) this.injectTopClose(box);
     $("pop").classList.add("open");
-    closeDockPopup(); $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
+    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
   },
   _typeTimer: null,
   _advanceDialogue: null,
@@ -7503,7 +8030,6 @@ const UI = {
   },
   showPop({ title, badge = "", text = "", pages = null, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
-    closeDockPopup();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
     const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : ""); box.innerHTML = phone ? phoneStatusHTML() : "";
     const hdr = document.createElement("div"); hdr.className = "pop-hdr";
@@ -7591,6 +8117,7 @@ const UI = {
   },
   closePop() {
     this._stopType();
+    stopCallTimer();
     this.popOpen = false; this.modalLocked = false; popClosedAt = performance.now();
     joyX = 0; joyY = 0; dragState = null;
     $("pop").classList.remove("open");
@@ -7600,7 +8127,8 @@ const UI = {
     this.refreshActions();
   },
   refreshActions() {
-    const acts = CONTEXT_ACTIONS.filter(a => a.when());
+    const fixed = FIXED_ACTIONS.filter(a => a.when());
+    const ctxActs = CONTEXT_ACTIONS.filter(a => a.when());
     const docks = DOCK_TOOLS.filter(a => a.when());
     const ringing = Director.phoneRing > 0;
     const openSide = openSideWithoutBranch();
@@ -7609,13 +8137,10 @@ const UI = {
     const lowStock = totalQtyNow <= 4;
     const idleGuide = idleTime > 9 && !inMolavi && !inHome && !inKiosk && !Crowd.ready();
     const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(me.position) < 14.0);
-    const qcEl = $("quick-corner");
-    if (qcEl) qcEl.style.display = (!inMolavi && !inHome && !inKiosk) ? "flex" : "none";
-    const sig = acts.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0);
+    const sig = fixed.map(a => a.id).join(",") + "|" + ctxActs.map(a => a.id).join(",") + "|" + docks.map(a => a.id).join(",") + "|" + (State.stallOut ? 1 : 0) + "|" + (State.up.parrot ? 1 : 0) + "|" + (ringing ? 1 : 0) + "|" + openSide + "|" + (lowStock ? 1 : 0) + "|" + claimableT + "|" + (idleGuide ? 1 : 0) + "|" + (copThreatNow ? 1 : 0);
     if (sig === lastActionSig) return;
     lastActionSig = sig;
 
-    // Gentle sound cue when an important guidance alert triggers!
     const pingKey = (claimableT > 0 ? "T" + claimableT : "") + (lowStock && !inMolavi ? "L" : "");
     if (pingKey && pingKey !== lastGuidePingKey && gameStarted && !Cutscene.active) {
       lastGuidePingKey = pingKey;
@@ -7625,27 +8150,17 @@ const UI = {
     let pulseId = null;
     if (ringing) pulseId = "phone";
     else {
-      const top = acts.filter(a => a.prio > 0).sort((a, b) => b.prio - a.prio)[0];
+      const top = [...ctxActs, ...fixed].filter(a => a.prio > 0).sort((a, b) => b.prio - a.prio)[0];
       if (top) pulseId = top.id;
     }
 
-    // Update Left Tools Popup FAB & Popup Grid (Closed by default!)
-    const dockFab = $("dock-fab"), dockPop = $("dock-pop");
+    // Update Left Standalone Molavi Button (Direct travel — NO popup!)
+    const dockFab = $("dock-fab");
     if (dockFab) {
-      dockFab.style.display = docks.length ? "grid" : "none";
-      dockFab.classList.toggle("guide-alert", lowStock && !inMolavi);
-      dockFab.innerHTML = `🧰${lowStock && !inMolavi ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}`;
-    }
-    if (dockPop) {
-      dockPop.replaceChildren(...docks.map(d => {
-        const b = document.createElement("button");
-        const isMolAlert = (d.id === "molavi" && lowStock);
-        b.className = "dp-tile" + (isMolAlert ? " guide-alert" : "");
-        b.setAttribute("aria-label", d.label);
-        b.innerHTML = `${isMolAlert ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}<i>${d.icon}</i><span>${d.label}</span>`;
-        b.onclick = () => { AudioFX.init(); Haptic.tap(); resetIdle(); closeDockPopup(); if (!this.popOpen) d.fn(); this.refreshActions(); };
-        return b;
-      }));
+      const showMol = !inMolavi && !inHome && !inKiosk;
+      dockFab.style.display = showMol ? "flex" : "none";
+      dockFab.classList.toggle("guide-alert", lowStock && showMol);
+      dockFab.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}<i>🛒</i><span class="fab-lbl">مولوی</span>`;
     }
     // Update Right Standalone Smartphone FAB
     const phFab = $("btn-phone-fab");
@@ -7658,16 +8173,22 @@ const UI = {
       phFab.innerHTML = `${phBadge}<i>📱</i><span>${ringing ? "زنگ!" : "گوشی"}</span>`;
     }
 
-    $("bar").replaceChildren(...acts.map(a => {
+    const makeActBtn = (a) => {
       const b = document.createElement("button");
       const isCopStall = (a.id === "stall" && copThreatNow);
-      b.className = "act-btn" + (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : ""));
-      const lbl = isCopStall ? "جمع کن!" : a.label;
+      const isDim = (typeof a.dimmed === "function" && a.dimmed());
+      b.className = "act-btn" + (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : "")) + (isDim ? " dimmed" : "");
+      const rawLbl = typeof a.label === "function" ? a.label() : a.label;
+      const lbl = isCopStall ? "جمع کردن بساط!" : rawLbl;
       b.setAttribute("aria-label", lbl);
       b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span>${isTouch ? "" : `<span class="k-hint"><bdi>${a.hint}</bdi></span>`}`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
       return b;
-    }));
+    };
+
+    const bfEl = $("bar-fixed"), bcEl = $("bar-ctx");
+    if (bfEl) bfEl.replaceChildren(...fixed.map(makeActBtn));
+    if (bcEl) bcEl.replaceChildren(...ctxActs.map(makeActBtn));
   },
   updateStockStrip() {
     const invBtn = $("btn-inv-fab");
@@ -7774,33 +8295,17 @@ $("btn-help").onclick = () => { AudioFX.init(); if (!Cutscene.active) openHelpCe
 $("dollar-pill").onclick = () => { AudioFX.init(); if (!Cutscene.active) openMarketPulse(); };
 $("btn-mute").onclick = () => { AudioFX.init(); Haptic.tap(); AudioFX.setMute(!State.muted); };
 $("btn-menu").onclick = () => { AudioFX.init(); Haptic.tap(); if (!Cutscene.active) openMainMenu(); };
-$("btn-go-stall").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) goBehindStall(); };
-$("btn-shout").onclick = () => { AudioFX.init(); Haptic.tap(); if (!UI.popOpen && !Cutscene.active) Crowd.callOut(); };
+// #quick-corner removed in v15; Shout & Self-Care now permanently in #bar-fixed!
 $("pop").onclick = e => { if (e.target === $("pop") && UI.popOpen && !UI.modalLocked) { AudioFX.click(); Haptic.tap(); UI.closePop(); } };
 
-let dockPopupOpen = false;
-function openDockPopup() {
-  dockPopupOpen = true;
-  $("dock-pop").classList.add("open");
-  $("dock-pop-backdrop").classList.add("open");
-  $("dock-fab").setAttribute("aria-expanded", "true");
-}
-function closeDockPopup() {
-  dockPopupOpen = false;
-  if ($("dock-pop")) $("dock-pop").classList.remove("open");
-  if ($("dock-pop-backdrop")) $("dock-pop-backdrop").classList.remove("open");
-  if ($("dock-fab")) $("dock-fab").setAttribute("aria-expanded", "false");
-}
 $("dock-fab").onclick = e => {
-  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap();
-  if (dockPopupOpen) closeDockPopup(); else openDockPopup();
+  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  if (!UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk) enterMolavi();
 };
-$("dock-pop-backdrop").onclick = () => { AudioFX.click(); closeDockPopup(); };
 $("cash-val").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); $("status-card").classList.toggle("meters-open"); };
-$("btn-inv-fab").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle(); closeDockPopup(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
+$("btn-inv-fab").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
 $("btn-phone-fab").onclick = () => {
   AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
-  closeDockPopup();
   if (!UI.popOpen && !Cutscene.active) openPhone();
 };
 $("injas-tag").onclick = () => { AudioFX.init(); if (InjasStranger.active) InjasStranger.talk(); };
@@ -7810,12 +8315,11 @@ const SpotlightTour = {
   active: false, idx: 0, steps: [],
   start(force = false) {
     if (!force && State.spotTourDone) return;
-    closeDockPopup();
     this.steps = [
       { sel: "#status-card", txt: "روز، ساعت و پولت اینجاست. هر وقت روی پولت بزنی، وضعیت آبرو، شهرت و خونه‌ت زیرش باز می‌شه." },
       { sel: "#btn-phone-fab", txt: "گوشیت اینجاست! نقشه تهران، تسک‌ها، شاگردها، پیام به مریم و سارا، انبار و نرخ دلار همه تو گوشین." },
-      { sel: "#dock-fab", txt: "ابزار سریع؛ هر وقت خواستی بزن باز شه تا سریع بری بازار مولوی، نفس تازه کنی یا داد بزنی مشتری بیاد." },
-      { sel: "#bar", txt: "کارهای اصلیت اینجا میاد: پهن کردن بساط، فروش به مشتری، سلام به مردم و راه اومدن با پلیس." },
+      { sel: "#dock-fab", txt: "دکمه‌ی مستقیم بازار مولوی اینجاست؛ هر وقت بارت کم شد بزن مستقیم بری عمده‌فروشی مولوی." },
+      { sel: "#bar-fixed", txt: "دکمه‌های ثابتت این پایینن: پهن و جمع کردن بساط، داد بزن (تا قبل خرید طوطی) و استراحت خودم." },
       { sel: "#btn-menu", txt: "منوی مکث، ذخیره و تنظیمات صدا هم اینجاست." }
     ].filter(s => { const el = document.querySelector(s.sel); return el && el.getBoundingClientRect().width > 0; });
     if (!this.steps.length) { State.spotTourDone = true; return; }
@@ -7895,7 +8399,7 @@ addEventListener("keydown", e => {
     if (e.code === "Escape") SpotlightTour.finish();
     return;
   }
-  if (e.code === "Escape") { if (dockPopupOpen) closeDockPopup(); else if (UI.popOpen) UI.closePop(); else openMainMenu(); return; }
+  if (e.code === "Escape") { if (UI.popOpen && !UI.modalLocked) UI.closePop(); else if (!UI.popOpen) openMainMenu(); return; }
   if (e.code === "Space") e.preventDefault();
   if (e.repeat) return;
   AudioFX.init(); resetIdle(); keys[e.code] = true;
@@ -7908,7 +8412,8 @@ addEventListener("keydown", e => {
   if (e.code === "KeyR" && !inMolavi && !inHome && !inKiosk) { openTerritoryMenu(); return; }
   if (e.code === "KeyO" && !inMolavi && !inHome && !inKiosk) { goBehindStall(); return; }
   if (e.code === "KeyF" && !inMolavi && !inHome && !inKiosk) { Crowd.callOut(); return; }
-  const act = CONTEXT_ACTIONS.find(a => a.key === e.code && a.when()) || DOCK_TOOLS.find(a => a.key === e.code && a.when());
+  if (e.code === "KeyI") { openInventory(); return; }
+  const act = CONTEXT_ACTIONS.find(a => a.key === e.code && a.when()) || FIXED_ACTIONS.find(a => a.key === e.code && a.when()) || DOCK_TOOLS.find(a => a.key === e.code && a.when());
   if (act) { act.fn(); UI.refreshActions(); }
 });
 addEventListener("keyup", e => { keys[e.code] = false; });
@@ -7948,10 +8453,29 @@ function tapTargets() {
   return list;
 }
 
-cv.onpointerdown = e => { if (Cutscene.active) return; AudioFX.init(); resetIdle(); dragState = { x: e.clientX, moved: 0 }; cv.setPointerCapture(e.pointerId); };
+cv.onpointerdown = e => {
+  if (Cutscene.active || UI.popOpen) return;
+  if (dragState) return;
+  AudioFX.init(); resetIdle();
+  dragState = { id: e.pointerId, x: e.clientX, moved: 0 };
+  try { cv.setPointerCapture(e.pointerId); } catch {}
+};
 let camManualTimer = 0;
-cv.onpointermove = e => { if (!dragState) return; const dx = e.clientX - dragState.x; dragState.x = e.clientX; dragState.moved += Math.abs(dx); if (Math.abs(dx) > 0.6) camManualTimer = 2.4; targetYaw -= dx * 0.0062; };
+cv.onpointermove = e => {
+  if (!dragState || e.pointerId !== dragState.id) return;
+  const dx = e.clientX - dragState.x;
+  dragState.x = e.clientX;
+  dragState.moved += Math.abs(dx);
+  if (dragState.moved > 10) {
+    camManualTimer = 1.25;
+    targetYaw -= dx * 0.0062;
+  }
+};
+cv.onpointercancel = cv.onlostpointercapture = e => {
+  if (dragState && e.pointerId === dragState.id) dragState = null;
+};
 cv.onpointerup = e => {
+  if (dragState && e.pointerId !== dragState.id) return;
   if (dragState && dragState.moved < 8 && !UI.popOpen && !Cutscene.active && (performance.now() - popClosedAt > 280)) {
     const rect = cv.getBoundingClientRect();
     if (inMolavi && !inHome) {
@@ -7993,17 +8517,30 @@ $("seeker-tag").onclick = () => { AudioFX.init(); const sk = nearJobSeeker(); if
 
 if (isTouch) {
   const joy = $("joy"); joy.style.display = "block"; const maxR = 34;
+  let joyPid = null;
   const setJoy = e => {
-    if (!e) { joyX = 0; joyY = 0; joy.firstChild.style.transform = "translate(0px,0px)"; return; }
+    if (!e) { joyPid = null; joyX = 0; joyY = 0; joy.firstChild.style.transform = "translate(0px,0px)"; return; }
     const r = joy.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     const dist = Math.hypot(dx, dy), cl = Math.min(dist, maxR), ang = Math.atan2(dy, dx);
     const cx = Math.cos(ang) * cl, cy = Math.sin(ang) * cl;
     joy.firstChild.style.transform = `translate(${cx}px,${cy}px)`;
     joyX = dist > 6 ? cx / maxR : 0; joyY = dist > 6 ? -cy / maxR : 0;
   };
-  joy.onpointerdown = e => { if (UI.popOpen || performance.now() - popClosedAt < 280) return; e.stopPropagation(); AudioFX.init(); joy.setPointerCapture(e.pointerId); setJoy(e); };
-  joy.onpointermove = e => { if (e.buttons) { e.stopPropagation(); setJoy(e); } };
-  joy.onpointerup = joy.onpointercancel = () => setJoy(null);
+  joy.onpointerdown = e => {
+    if (UI.popOpen || performance.now() - popClosedAt < 280) return;
+    e.stopPropagation(); AudioFX.init(); resetIdle();
+    joyPid = e.pointerId;
+    try { joy.setPointerCapture(e.pointerId); } catch {}
+    setJoy(e);
+  };
+  joy.onpointermove = e => {
+    if (e.pointerId !== joyPid) return;
+    e.stopPropagation(); setJoy(e);
+  };
+  joy.onpointerup = joy.onpointercancel = joy.onlostpointercapture = e => {
+    if (e.pointerId !== joyPid) return;
+    setJoy(null);
+  };
 }
 
 const chatBubbles = [0, 1].map(() => {
@@ -8151,11 +8688,18 @@ function loop(now) {
       const targetRot = Math.atan2(moveVx, moveVz);
       const diff = Math.atan2(Math.sin(targetRot - me.rotation.y), Math.cos(targetRot - me.rotation.y));
       me.rotation.y += diff * Math.min(1, d * 12);
-      // Auto-align camera smoothly behind player when moving (unless user is manually orbiting!)
-      if (!dragState && camManualTimer <= 0 && speed > 0.4 && !inHome) {
+      // Auto-lock camera smoothly behind player's back while moving (especially responsive on mobile!)
+      const joyMoving = Math.hypot(joyX, joyY) > 0.14;
+      if (!dragState && (joyMoving || walkGoal) && camManualTimer > 0) {
+        camManualTimer = Math.max(0, camManualTimer - realDt * 3.8);
+      }
+      if (!dragState && camManualTimer <= 0 && speed > 0.22 && !inHome) {
         const behindYaw = me.rotation.y + Math.PI;
         const yDiff = Math.atan2(Math.sin(behindYaw - targetYaw), Math.cos(behindYaw - targetYaw));
-        const followRate = walkGoal ? 3.2 : (fwd > 0.12 ? 2.6 : (Math.abs(side) > 0.25 && fwd >= -0.1 ? 1.4 : 0));
+        let followRate = 0;
+        if (walkGoal) followRate = 5.2;
+        else if (isTouch || joyMoving) followRate = fwd > -0.25 ? 4.4 : 2.2;
+        else followRate = fwd > 0.12 ? 3.2 : (Math.abs(side) > 0.25 && fwd >= -0.1 ? 1.9 : 0);
         if (followRate > 0) targetYaw += yDiff * Math.min(1, realDt * followRate);
       }
       walkAnim(me, d * speed * 0.72);
