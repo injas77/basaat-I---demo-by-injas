@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بساط ۱ — داستان اسمال آقا</title>
 <meta name="description" content="بازی سه‌بعدی داستان اسمال آقا زیر برج آزادی تهران تا بازار مولوی، میدان تجریش و دکه‌ی پارک هنرمندان.">
 <meta name="theme-color" content="#0c101b">
@@ -742,6 +742,443 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 @media (prefers-reduced-motion: reduce) {
   .pulse-primary, #rush-badge, #danger-edge.warn, #dollar-pill.surge { animation: none !important; }
 }
+
+/* ── v11 Mini-Games, Slow-Mo Police Pack Bar & Minimal Mobile Polish ── */
+#minigame-bar {
+  position: fixed; left: 50%; bottom: calc(106px + var(--safe-b)); transform: translateX(-50%);
+  z-index: 22; display: none; flex-direction: column; align-items: center; gap: 7px;
+  background: rgba(10, 15, 28, 0.94); border: 1.5px solid var(--gold);
+  border-radius: 18px; padding: 10px 14px; width: min(330px, 90vw);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.65); text-align: center;
+}
+#minigame-bar.show { display: flex; }
+#mg-title { font-size: 12.5px; font-weight: 800; color: #ffe5a3; }
+#mg-track {
+  position: relative; width: 100%; height: 18px; border-radius: 99px;
+  background: rgba(255,255,255,0.12); overflow: hidden; border: 1px solid rgba(255,255,255,0.18);
+}
+#mg-zone {
+  position: absolute; top: 0; bottom: 0; left: 36%; width: 28%;
+  background: linear-gradient(90deg, rgba(78,201,134,0.45), rgba(78,201,134,0.92), rgba(78,201,134,0.45));
+  border-left: 2px solid #b9ffd6; border-right: 2px solid #b9ffd6;
+}
+#mg-needle {
+  position: absolute; top: -2px; bottom: -2px; width: 6px; border-radius: 3px;
+  background: #fff; box-shadow: 0 0 10px #ffd166; left: 0%;
+}
+#mg-btns { display: flex; gap: 8px; width: 100%; justify-content: center; flex-wrap: wrap; }
+.mg-btn {
+  flex: 1; min-width: 96px; padding: 8px 12px; border-radius: 12px;
+  border: 1.5px solid var(--gold); background: rgba(240,184,84,0.22);
+  color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.mg-btn:active { transform: scale(0.95); }
+.mg-btn.good { border-color: var(--good); background: rgba(78,201,134,0.28); }
+body.slowmo #danger-edge { box-shadow: inset 0 0 110px rgba(76,201,240,0.42); }
+body.pop-open .say, body.pop-open #parrot-say, body.pop-open #cop-tag, body.pop-open #cop-tag-2 {
+  opacity: 0 !important; pointer-events: none !important;
+}
+body.pop-open #pop::before {
+  content: "مکث"; position: fixed; top: calc(12px + var(--safe-t)); left: 50%; transform: translateX(-50%);
+  font-size: 10.5px; font-weight: 800; color: rgba(245,239,227,0.75);
+  background: rgba(10,14,24,0.68); border: 1px solid rgba(255,255,255,0.16);
+  padding: 2px 10px; border-radius: 99px; letter-spacing: 0.4px; pointer-events: none;
+}
+@media (max-width: 640px) {
+  .hud-card, #obj-pill, .icon-btn, .dock-btn, .qc-btn, .act-btn, #stock-strip, #toast, #onboard-tip, #police-warn, #eco-flash {
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  #toast {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    top: calc(126px + var(--safe-t)); font-size: 12px; padding: 6px 12px; max-width: 88vw;
+  }
+}
+
+
+/* ── v12 Minimal UI, Unified Banner Queue, Collapsible Dock & Accessibility ── */
+#day-txt, #time-txt { white-space: nowrap; }
+#clock-pill { flex-wrap: nowrap; white-space: nowrap; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Unified collapsible side rail (merges quick actions cleanly, zero clutter!) */
+#dock {
+  left: calc(10px + var(--safe-l)); top: calc(168px + var(--safe-t));
+  gap: 5px; align-items: flex-start;
+}
+#dock.collapsed .dock-item-hide { display: none !important; }
+.dock-toggle-btn {
+  width: 44px; height: 34px; border-radius: 12px;
+  background: rgba(14, 20, 36, 0.84); border: 1px solid var(--border-warm);
+  color: var(--gold); font-family: inherit; font-size: 13px; font-weight: 800;
+  display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow);
+}
+.dock-btn {
+  min-width: 48px; min-height: 44px; width: 52px; padding: 5px 2px;
+  border-radius: 13px; font-size: 10.5px;
+}
+.dock-btn.qc-inline {
+  border-color: rgba(240, 184, 84, 0.44);
+  background: rgba(22, 30, 50, 0.86);
+}
+#quick-corner { display: none !important; }
+
+/* Unified top banner slot — ONLY ONE active banner at a time! */
+#police-warn, #eco-flash, #toast, #onboard-tip {
+  top: calc(106px + var(--safe-t)) !important;
+  max-width: min(430px, 88vw);
+  line-height: 1.48;
+}
+#onboard-tip {
+  padding-left: 26px; position: fixed;
+}
+#onboard-tip::after {
+  content: "✕"; position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+  font-size: 11px; opacity: 0.72; color: #ffe5a3;
+}
+.icon-btn { min-width: 44px; min-height: 44px; width: 44px; height: 44px; font-size: 16px; }
+
+/* Context loss recovery overlay */
+#webgl-lost {
+  position: fixed; inset: 0; z-index: 90; display: none;
+  place-items: center; background: rgba(8, 12, 22, 0.94); padding: 24px; text-align: center;
+}
+#webgl-lost.show { display: grid; }
+#webgl-lost-card {
+  background: #121a2f; border: 1.5px solid var(--gold); border-radius: 20px;
+  padding: 20px; max-width: 360px; display: flex; flex-direction: column; gap: 12px;
+}
+
+@media (max-width: 640px) {
+  #hud { padding: calc(6px + var(--safe-t)) 8px 0; gap: 4px; }
+  #status-card { max-width: 60vw; padding: 6px 8px; }
+  #clock-pill { font-size: 10.5px; gap: 4px; }
+  #dollar-pill { font-size: 10px; padding: 2px 6px; }
+  #cash-val { font-size: 13.5px; }
+  .meter-lbl { font-size: 10px; }
+  #obj-text { font-size: 11px; }
+  #conquest-bar { font-size: 10.5px; padding: 2px 9px; }
+  #radar-wrap, #map { width: 58px; height: 58px; }
+  .mini-tools { gap: 4px; }
+  .icon-btn { min-width: 44px; min-height: 44px; width: 44px; height: 44px; font-size: 15px; border-radius: 11px; }
+  #dock { top: calc(150px + var(--safe-t)); left: calc(6px + var(--safe-l)); gap: 4px; }
+  .dock-btn { min-width: 46px; min-height: 44px; width: 48px; font-size: 10px; padding: 4px 2px; background: rgba(12, 18, 32, 0.84); }
+  .act-btn { min-height: 42px; padding: 6px 12px; font-size: 11.5px; background: rgba(12, 18, 32, 0.84); }
+  #police-warn, #eco-flash, #toast, #onboard-tip {
+    top: calc(128px + var(--safe-t)) !important;
+    font-size: 11.8px !important; padding: 6px 12px !important;
+    border-radius: 14px !important; max-width: 86vw !important;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #police-warn[style*="display: none"], #onboard-tip[style*="display: none"] { display: none !important; }
+  #stock-strip { bottom: calc(58px + var(--safe-b)); background: rgba(12, 18, 32, 0.82); }
+  #joy { width: 92px; height: 92px; bottom: calc(96px + var(--safe-b)); right: calc(10px + var(--safe-r)); }
+}
+
+
+/* ── v13 Ultra-Clean HUD, No-Overlap Toast, Left Tools Popup, Right Phone FAB, Touch OS & Spotlight Tour ── */
+#status-card { min-width: 170px; padding: 7px 11px; gap: 3px; }
+#status-card .meters, #dollar-pill, #fame-title, #mood-ico, #btn-help { display: none !important; }
+#injas-coin-pill {
+  display: none; align-items: center; gap: 3px;
+  font-size: 10.5px; font-weight: 900; color: #ffd4dc;
+  background: rgba(160, 0, 40, 0.36); border: 1px solid rgba(229, 9, 20, 0.65);
+  padding: 2px 7px; border-radius: 99px;
+}
+#injas-coin-pill img { width: 13px; height: 13px; object-fit: contain; display: block; }
+
+/* Hide old column dock; replace with closed-by-default Left FAB + sleek Popup Grid */
+#dock { display: none !important; }
+#dock-fab {
+  position: fixed; left: calc(12px + var(--safe-l)); top: calc(158px + var(--safe-t));
+  z-index: 13; width: 48px; height: 48px; border-radius: 16px;
+  background: rgba(14, 20, 36, 0.86); border: 1.5px solid var(--border-warm);
+  color: var(--gold); font-family: inherit; font-size: 20px;
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.48); transition: transform .15s ease, border-color .15s ease;
+}
+#dock-fab:active { transform: scale(0.93); }
+#dock-fab .dock-badge { top: -5px; right: -5px; }
+
+#dock-pop-backdrop {
+  position: fixed; inset: 0; z-index: 19; display: none; background: rgba(4,8,16,0.28);
+}
+#dock-pop-backdrop.open { display: block; }
+#dock-pop {
+  position: fixed; left: calc(12px + var(--safe-l)); top: calc(214px + var(--safe-t));
+  z-index: 20; display: none; grid-template-columns: repeat(3, 66px); gap: 8px;
+  background: rgba(11, 16, 30, 0.94); border: 1.5px solid var(--border-warm);
+  border-radius: 20px; padding: 10px; box-shadow: 0 18px 44px rgba(0,0,0,0.68);
+  animation: sheetUp .16s ease;
+}
+#dock-pop.open { display: grid; }
+.dp-tile {
+  width: 66px; height: 64px; border-radius: 15px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+  color: var(--text); font-family: inherit; cursor: pointer; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  transition: transform .13s ease, border-color .13s ease, background .13s ease;
+}
+.dp-tile i { font-style: normal; font-size: 23px; line-height: 1; }
+.dp-tile span { font-size: 10.5px; font-weight: 800; line-height: 1; }
+.dp-tile:hover, .dp-tile:active { border-color: var(--gold); background: rgba(240,184,84,0.18); transform: scale(0.96); }
+
+/* Dedicated Standalone Right-Side Smartphone Button */
+#btn-phone-fab {
+  position: fixed; right: calc(12px + var(--safe-r)); top: calc(158px + var(--safe-t));
+  z-index: 13; width: 52px; height: 58px; border-radius: 16px;
+  background: linear-gradient(160deg, #1b2848 0%, #0d1428 100%);
+  border: 2px solid rgba(240, 184, 84, 0.65); color: #fff;
+  font-family: inherit; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+#btn-phone-fab::before {
+  content: ""; width: 16px; height: 3px; border-radius: 99px;
+  background: rgba(255,255,255,0.35); margin-bottom: 1px;
+}
+#btn-phone-fab i { font-style: normal; font-size: 20px; line-height: 1; }
+#btn-phone-fab span { font-size: 9.5px; font-weight: 800; color: var(--gold); line-height: 1; }
+#btn-phone-fab:active { transform: scale(0.93); }
+#btn-phone-fab.ringing { animation: guideBeacon 0.55s infinite alternate ease-in-out !important; border-color: #6ef2a8 !important; }
+body.cinematic #dock-fab, body.cinematic #dock-pop, body.cinematic #btn-phone-fab { opacity: 0 !important; pointer-events: none !important; }
+
+/* ZERO-OVERLAP Notification Lanes!
+   - Police warn stays cleanly below top HUD
+   - Toast, News Flash & Tips sit in dedicated bottom-above-bar lane (NEVER touches Objective or Conquest bar!) */
+#police-warn {
+  top: calc(122px + var(--safe-t)) !important;
+  bottom: auto !important;
+}
+#toast, #eco-flash, #onboard-tip {
+  top: auto !important;
+  bottom: calc(104px + var(--safe-b)) !important;
+  transform: translateX(-50%) translateY(8px);
+  max-width: min(360px, 84vw) !important;
+  padding: 6px 14px !important;
+  font-size: 11.8px !important;
+  border-radius: 99px !important;
+  line-height: 1.4 !important;
+}
+#toast.show, #eco-flash.show {
+  transform: translateX(-50%) translateY(0) !important;
+}
+#onboard-tip {
+  transform: translateX(-50%) !important;
+  padding-left: 28px !important;
+  border-radius: 14px !important;
+}
+body.mg-open #toast, body.mg-open #eco-flash, body.mg-open #onboard-tip { opacity: 0 !important; pointer-events: none !important; }
+
+/* Modern Touch Smartphone OS Home Grid */
+#box.phone {
+  width: min(352px, 94vw); min-height: 460px; max-height: 84vh;
+  border: 5px solid #080b13; border-top-width: 16px; border-radius: 34px;
+  background: radial-gradient(circle at 20% 10%, #1d2d52 0%, #0d1426 58%, #090d1a 100%);
+  padding: 12px 14px 14px; margin: 0 auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.ph-notch {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; font-weight: 700; color: #c7d2e8; padding: 0 4px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.ph-app-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px 9px;
+  padding: 6px 2px;
+}
+.ph-app {
+  border: 0; background: transparent; color: var(--text); font-family: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  cursor: pointer; padding: 2px; position: relative; transition: transform .13s ease;
+}
+.ph-app:active { transform: scale(0.92); }
+.ph-app-ico {
+  width: 58px; height: 58px; border-radius: 17px; font-size: 26px;
+  display: grid; place-items: center; position: relative;
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.ph-app-lbl { font-size: 11px; font-weight: 800; color: #eef3ff; white-space: nowrap; }
+.ph-app-dot {
+  position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px;
+  padding: 0 5px; border-radius: 99px; background: #e35d5b; color: #fff;
+  font-size: 10px; font-weight: 900; display: grid; place-items: center;
+  border: 2px solid #0d1426;
+}
+.ph-home-bar {
+  width: 96px; height: 4px; border-radius: 99px;
+  background: rgba(255,255,255,0.28); margin: 4px auto 0;
+}
+
+/* Fast Typewriter Paged Dialogue UI */
+.pop-body.typing-body { min-height: 2.8em; cursor: pointer; }
+.type-caret { display: inline-block; width: 2px; height: 1em; background: var(--gold); margin-right: 3px; vertical-align: -2px; animation: caretBlink .55s infinite; }
+@keyframes caretBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.pop-pager {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 2px;
+}
+.pop-page-dots { font-size: 11px; font-weight: 700; color: var(--muted); }
+.pop-next-btn {
+  flex: 1; max-width: 170px; border: 1px solid rgba(255,235,180,0.55); border-radius: 12px;
+  background: linear-gradient(135deg, #f0b854, #d28d26); color: #191104;
+  font-family: inherit; font-size: 12.5px; font-weight: 900; padding: 8px 14px;
+  cursor: pointer;
+}
+
+/* Spotlight Interactive UI Tutorial Overlay */
+#spot-overlay {
+  position: fixed; inset: 0; z-index: 60; display: none; pointer-events: auto;
+}
+#spot-overlay.active { display: block; }
+#spot-ring {
+  position: fixed; border-radius: 18px;
+  border: 2.5px solid #ffd166;
+  box-shadow: 0 0 0 9999px rgba(4, 8, 18, 0.80), 0 0 26px 4px rgba(255, 209, 102, 0.72);
+  pointer-events: none; transition: all .28s cubic-bezier(.2,.8,.2,1);
+  animation: spotPulse 1.1s infinite alternate ease-in-out;
+}
+@keyframes spotPulse {
+  from { border-color: #ffd166; }
+  to   { border-color: #fff5cc; }
+}
+#spot-card {
+  position: fixed; width: min(300px, 86vw); z-index: 62;
+  background: #10182c; border: 1.5px solid var(--gold); border-radius: 18px;
+  padding: 12px 14px; box-shadow: 0 18px 44px rgba(0,0,0,0.72);
+  display: flex; flex-direction: column; gap: 8px;
+}
+#spot-step { font-size: 10.5px; font-weight: 800; color: var(--gold); }
+#spot-txt { font-size: 13px; font-weight: 700; line-height: 1.65; color: #faf6ee; margin: 0; }
+#spot-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#spot-skip {
+  border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+  color: #cfd7ea; font-family: inherit; font-size: 11.5px; font-weight: 700;
+  padding: 6px 12px; border-radius: 10px; cursor: pointer;
+}
+#spot-next {
+  flex: 1; border: 0; background: linear-gradient(135deg, #f0b854, #d28d26);
+  color: #191104; font-family: inherit; font-size: 12.5px; font-weight: 900;
+  padding: 7px 14px; border-radius: 10px; cursor: pointer;
+}
+
+/* Injas Tag floating badge */
+#injas-tag {
+  z-index: 8; background: rgba(14, 14, 18, 0.94); border: 1.5px solid #e50914;
+  color: #fff; font-weight: 800; font-size: 11.5px; padding: 3px 9px;
+  display: inline-flex; align-items: center; gap: 5px; pointer-events: auto; cursor: pointer;
+}
+#injas-tag img { width: 15px; height: 15px; object-fit: contain; }
+
+@media (max-width: 640px) {
+  #status-card { max-width: 58vw; padding: 6px 10px; }
+  #dock-fab { top: calc(134px + var(--safe-t)); left: calc(8px + var(--safe-l)); }
+  #dock-pop { top: calc(190px + var(--safe-t)); left: calc(8px + var(--safe-l)); }
+  #btn-phone-fab { top: calc(134px + var(--safe-t)); right: calc(8px + var(--safe-r)); width: 48px; height: 54px; }
+  #police-warn { top: calc(114px + var(--safe-t)) !important; }
+  #toast, #eco-flash, #onboard-tip { bottom: calc(106px + var(--safe-b)) !important; }
+}
+
+
+/* ── v14 Final Polish: Clickable Cash Dropdown, Bottom-Left Inv FAB, Zero-Overlap Lanes, Molavi Tabs & Family Messenger ── */
+#stock-strip { display: none !important; }
+
+/* Cash clickable toggle for Rep / Fame / Family dropdown */
+#cash-val {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 4px; border-radius: 8px; transition: background .15s ease, transform .2s ease;
+}
+#cash-val:hover, #cash-val:active { background: rgba(240, 184, 84, 0.16); }
+#cash-val::after {
+  content: "▾"; font-size: 11px; color: var(--muted); transition: transform .2s ease;
+}
+#status-card.meters-open #cash-val::after { transform: rotate(180deg); color: var(--gold); }
+#status-card.meters-open .meters { display: grid !important; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.10); }
+
+/* Dedicated Bottom-Left Inventory Button (Shown ONLY when Stall Out or in Molavi!) */
+#btn-inv-fab {
+  position: fixed; left: calc(12px + var(--safe-l)); bottom: calc(118px + var(--safe-b));
+  z-index: 13; width: 52px; height: 54px; border-radius: 16px;
+  background: rgba(14, 20, 36, 0.88); border: 1.5px solid var(--border-warm);
+  color: var(--text); font-family: inherit; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.52);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: transform .15s ease, opacity .2s ease, border-color .15s ease;
+}
+#btn-inv-fab i { font-style: normal; font-size: 20px; line-height: 1; }
+#btn-inv-fab span { font-size: 9.5px; font-weight: 800; color: var(--gold); line-height: 1; }
+#btn-inv-fab:active { transform: scale(0.93); }
+body.cinematic #btn-inv-fab, body.pop-open #btn-inv-fab { opacity: 0 !important; pointer-events: none !important; }
+
+/* Strict Zero-Overlap Bottom Architecture:
+   - #bar: bottom 10px..52px
+   - #toast / #eco-flash / #onboard-tip: bottom 60px..102px (dedicated clear horizontal lane!)
+   - #btn-inv-fab (left) & #joy (right): bottom 118px+ */
+#toast, #eco-flash, #onboard-tip {
+  bottom: calc(60px + var(--safe-b)) !important;
+  max-width: min(370px, 88vw) !important;
+}
+#joy { bottom: calc(118px + var(--safe-b)) !important; right: calc(12px + var(--safe-r)) !important; }
+
+/* Molavi Shop Switcher Icon Tabs */
+.mol-tabs {
+  display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 4px;
+  scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.mol-tabs::-webkit-scrollbar { display: none; }
+.mol-tab {
+  flex-shrink: 0; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
+  background: rgba(255,255,255,0.06); color: #d8e0f0;
+  font-family: inherit; font-size: 10.5px; font-weight: 700;
+  padding: 5px 8px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; transition: all .14s ease;
+}
+.mol-tab i { font-style: normal; font-size: 15px; line-height: 1; }
+.mol-tab.active {
+  background: linear-gradient(135deg, #f0b854, #c98627);
+  color: #191104; border-color: #ffe3a3; font-weight: 900;
+}
+
+/* Family Preset Messenger inside Smartphone */
+.chat-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.chat-tab {
+  border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
+  background: rgba(255,255,255,0.07); color: #dfe6f5;
+  font-family: inherit; font-size: 12px; font-weight: 800; padding: 7px 8px; cursor: pointer;
+}
+.chat-tab.active {
+  background: linear-gradient(135deg, #e85687, #a62452); color: #fff; border-color: #ff9bbd;
+}
+.chat-bubble {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px; padding: 9px 11px; font-size: 12px; line-height: 1.65; color: #f6efe4;
+}
+.chat-bubble b { color: #ff9bbd; }
+.msg-preset {
+  width: 100%; text-align: right; border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 13px; background: rgba(30, 42, 68, 0.90); color: #f8f3e9;
+  font-family: inherit; font-size: 11.8px; font-weight: 700; padding: 8px 10px;
+  cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: all .14s ease;
+}
+.msg-preset:hover:not(:disabled) { border-color: var(--gold); background: rgba(45, 62, 100, 0.96); }
+.msg-preset.danger { border-color: rgba(227,93,91,0.45); background: rgba(125,30,36,0.34); }
+.msg-preset small { font-size: 10px; font-weight: 600; color: var(--muted); }
+.msg-preset:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Smartphone Grid: cleanly fits 10 app icons with compact padding */
+.ph-app-grid { gap: 9px 7px; padding: 4px 2px; }
+.ph-app-ico { width: 52px; height: 52px; border-radius: 15px; font-size: 23px; }
+.ph-app-lbl { font-size: 10.5px; }
+
+@media (max-width: 640px) {
+  #dock-fab { top: calc(144px + var(--safe-t)); left: calc(8px + var(--safe-l)); width: 46px; height: 46px; }
+  #dock-pop { top: calc(198px + var(--safe-t)); left: calc(8px + var(--safe-l)); }
+  #btn-phone-fab { top: calc(144px + var(--safe-t)); right: calc(8px + var(--safe-r)); width: 48px; height: 52px; }
+  #btn-inv-fab { bottom: calc(114px + var(--safe-b)); left: calc(8px + var(--safe-l)); width: 48px; height: 50px; }
+  #joy { width: 88px !important; height: 88px !important; bottom: calc(114px + var(--safe-b)) !important; right: calc(8px + var(--safe-r)) !important; }
+  #toast, #eco-flash, #onboard-tip { bottom: calc(58px + var(--safe-b)) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -751,19 +1188,20 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
     <div id="status-card" class="hud-card">
       <div class="stat-row">
         <div id="clock-pill">
-          <span id="day-txt">روز ۱</span>
+          <span id="day-txt">روز 1</span>
           <span>•</span>
-          <span id="time-txt">۱۷:۳۰</span>
+          <span id="time-txt">17:30</span>
           <span id="rush-badge">🔥 شلوغی</span>
         </div>
-        <button id="dollar-pill" title="نبض بازار و نرخ لحظه‌ای دلار آزاد">دلار: ۲۸۹.۵هـ ▾</button>
+        <button id="dollar-pill" aria-label="نبض بازار و نرخ دلار بازار بازی" title="دلار بازار بازی">دلار بازی: ۲۸۹.۵هـ ▾</button>
       </div>
       <div class="stat-row">
-        <span id="cash-val">150,000 T</span>
+        <span id="cash-val" title="نمایش/مخفی‌سازی آبرو، شهرت و خانه">150,000 T</span>
         <div style="display:flex;gap:4px;align-items:center">
           <span id="fame-title">اسمال آقا</span>
           <span id="streak-pill">🔥 ×۲</span>
-          <span id="coins-val">🪙 ۰</span>
+          <span id="coins-val">🪙 0</span>
+          <span id="injas-coin-pill" title="سکه ویژه اینجاس (۲ برابر قیمت!)"><img src="data:image/png;base64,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" alt="اینجاس"><span id="injas-coins-num">0</span></span>
           <span id="mood-ico" title="حال‌وهوای اسمال آقا" style="font-size:15px">😐</span>
         </div>
       </div>
@@ -799,29 +1237,41 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
       <div id="zone-tag">میدان آزادی</div>
     </div>
     <div class="mini-tools">
-      <button class="icon-btn" id="btn-help" title="آموزش و کات‌سین‌ها">❓</button>
-      <button class="icon-btn" id="btn-mute" title="قطع/وصل صدا">🔊</button>
-      <button class="icon-btn" id="btn-menu" title="منو (Esc)">☰</button>
+      <button class="icon-btn" id="btn-help" aria-label="آموزش و کات‌سین‌ها" title="آموزش و کات‌سین‌ها">❓</button>
+      <button class="icon-btn" id="btn-mute" aria-label="قطع یا وصل صدا" title="قطع/وصل صدا">🔊</button>
+      <button class="icon-btn" id="btn-menu" aria-label="منوی بازی" title="منو (Esc)">☰</button>
     </div>
   </div>
 </div>
 
 <div id="dock"></div>
+<button id="dock-fab" aria-label="ابزارها" aria-expanded="false" title="ابزارها">🧰</button>
+<div id="dock-pop-backdrop"></div>
+<div id="dock-pop" role="menu" aria-label="ابزار سریع"></div>
+<button id="btn-phone-fab" aria-label="گوشی اسمال آقا" title="گوشی (C)"><i>📱</i><span>گوشی</span></button>
+<button id="btn-inv-fab" aria-label="انبار" title="انبار (I)"><i>🎒</i><span>انبار</span></button>
 <div id="quick-corner">
   <button class="qc-btn" id="btn-go-stall" title="برگشت اتومات پشت بساط (O)"><i>📦</i><span>پشت بساط</span></button>
   <button class="qc-btn" id="btn-shout" title="داد بزن مشتری بیاد (F)"><i>📣</i><span>داد بزن</span></button>
 </div>
 <div id="stock-strip" title="مشاهده انبار کامل (I)"></div>
 <div id="bar"></div>
-<div id="toast"></div>
+
+<div id="minigame-bar" role="dialog" aria-label="چالش سریع">
+  <div id="mg-title">چالش سریع</div>
+  <div id="mg-track"><div id="mg-zone"></div><div id="mg-needle"></div></div>
+  <div id="mg-btns"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="danger-edge"></div>
-<div id="police-warn">👮 مأمور نزدیکه! با E بساط جمع کن یا نزدیکش برو راه بیا</div>
-<div id="eco-flash"></div>
-<div id="onboard-tip"></div>
+<div id="police-warn" role="alert" aria-live="assertive">👮 مأمور نزدیکه! بساط رو جمع کن</div>
+<div id="eco-flash" role="status" aria-live="polite"></div>
+<div id="onboard-tip" role="status" aria-live="polite" title="برای رد کردن لمس کن"></div>
 <div id="kiosk-hud"></div>
 <div id="cop-tag" class="say" hidden>👮 ○○○</div>
 <div id="cop-tag-2" class="say" hidden>👮 ○○○</div>
 <div id="seeker-tag" class="say" hidden>🙋 جویای کار</div>
+<div id="injas-tag" class="say" hidden><img src="data:image/png;base64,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" alt="اینجاس"><span>شخص ناشناس</span></div>
 <div id="parrot-say" class="say" hidden>🦜 بیاید از اسمال آقا خرید کنید!</div>
 <div id="mark" class="say" hidden>
   <span id="mark-lbl">🚬 مشتری</span>
@@ -829,7 +1279,9 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 </div>
 <div id="joy"><i></i></div>
 
-<div id="pop"><div id="box"></div></div>
+<div id="pop" role="dialog" aria-modal="true"><div id="box"></div></div>
+<div id="spot-overlay"><div id="spot-ring"></div><div id="spot-card"><div id="spot-step">۱ / ۵</div><p id="spot-txt"></p><div id="spot-actions"><button id="spot-skip">رد کردن</button><button id="spot-next">بعدی ◀</button></div></div></div>
+<div id="webgl-lost"><div id="webgl-lost-card"><h3 style="margin:0;color:var(--gold)">ارتباط گرافیک موقتاً قطع شد</h3><p style="margin:0;font-size:13px;line-height:1.7">پیشرفتت ذخیره شده. برای ادامه بازی صفحه رو دوباره بارگذاری کن.</p><button class="opt-btn primary" onclick="location.reload()">🔄 بارگذاری مجدد</button></div></div>
 
 <div id="cutscene">
   <div id="cine-top" class="cine-bar"></div>
@@ -901,15 +1353,21 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 const SAVE_KEY = "bassat1_final_v4";
-const INITIAL_DOLLAR = 289500; // نرخ واقعی دلار آزاد (۲۸۹,۵۰۰ تومان)
-const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-const toFa = s => String(s).replace(/\d/g, d => FA_DIGITS[+d]);
+const INJAS_LOGO_URI = "data:image/png;base64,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";
+const DEALER_ZONES = [
+  { id: 0, name: "آزادی", zIdx: 0 },
+  { id: 1, name: "تجریش", zIdx: 4 },
+  { id: 2, name: "ایرانشهر", zIdx: 5 }
+];
+const INITIAL_DOLLAR = 289500; // نرخ دلار بازار بازی (با تورم ۵٪ روزانه)
+const keyHint = (k, touchTxt = "") => (typeof isTouch !== "undefined" && isTouch) ? touchTxt : ` <bdi>(${k})</bdi>`;
+const toFa = s => String(s); // English digits across all prices, stock & HUD stats!
 function formatDollarShort(d) {
   const k = d / 1000;
-  return toFa(k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)) + "هـ";
+  return (k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)) + "K";
 }
 function formatDollarFull(d) {
-  return toFa(Math.round(d).toLocaleString("en-US")) + " تومان";
+  return Math.round(d).toLocaleString("en-US") + " T";
 }
 const Haptic = {
   fire(pat) {
@@ -1105,42 +1563,44 @@ const ENCOUNTERS = [
   }
 ];
 
-function getDynamicChatLine(known) {
+function getDynamicChatLine(known, shortMode = false) {
   const inf = State.inflation;
-  const dol = formatDollarFull(State.dollar);
-  const complaints = [
-    "خدایا این چه زندگی‌ایه... هر روز از دیروز سخت‌تره!",
-    "از صبح تا شب جون می‌کنیم، آخر ماه جیبمون خالیه...",
-    "اجاره‌خونه کمر آدمو می‌شکنه، صاحبخونه هم رحم نداره",
-    "رفتم سوپرمارکت یه نون و پنیر گرفتم، نصف حقوقم پرید!",
-    "دیگه اعصابی برای آدم نمونده با این قیمت‌ها و ترافیک",
-    "قبض برق و گاز اومده، آدم می‌مونه بخنده یا گریه کنه",
-    "پارسال با این پول می‌شد زندگی کرد، الان پول خردم حساب نمی‌شه",
-    "ترافیک و دود و گرونی... نفس آدم می‌گیره تو این شهر",
-    "دو شیفت کار می‌کنم بازم به آخر برج نمی‌رسه...",
-    "خدایا خودت یه فرجی برسون، دیگه واقعاً بریدیم",
-    "کرایه تاکسی دوباره گرون شد، مجبورم پیاده برم",
-    "آدم دیگه جرات نمی‌کنه قیمت هیچی رو بپرسه!"
-  ];
-  const infLines = inf > 1.04 ? [
-    `دلار شده ${dol}، کی دیگه می‌رسونه به این تورم...`,
-    "همین پریروز سیگار ارزون‌تر بود، این تورم دیوونه‌مون کرده!",
-    "هر صبح چشم باز می‌کنیم همه چیز گرون‌تر شده!",
-    "با این قیمت‌ها باید برگردیم به نخ‌فروشی...",
-    "حقوق ده روز اول ماه تموم می‌شه با این وضعیت",
-    "طلا و دلار می‌ره بالا، فقط حقوق ما تکون نمی‌خوره!"
-  ] : [
-    `دلار امروز روی ${dol} وایساده، معلوم نیست فردا چی شه...`,
-    "می‌گن از فردا باز همه‌چیز می‌کشه بالا...",
-    "زندگی شده دویدنِ مدام که فقط عقب نمونی"
-  ];
-  const knownLines = known ? [
-    "مخلصیم اسمال آقا! تو این گرونی خدا بهت برکت بده",
-    "چطوری اسمال آقا؟ بازار چطوره؟ مردم دیگه پولی ندارن...",
-    "اسمال آقا دمت گرم، تو این اوضاع حداقل تو با انصافی!",
-    "خسته نباشی اسمال آقا، خدا قوت تو این سختی‌ها!"
-  ] : [];
-  const pool = [...complaints, ...infLines, ...knownLines];
+  const busy = shortMode || (typeof isRushHour === "function" && isRushHour()) || (typeof Crowd !== "undefined" && Crowd.queue.length >= 2);
+  if (busy) {
+    if (typeof weatherWet !== "undefined" && weatherWet) {
+      return pick(weatherSnow ? ["چه برفیه، یخ زدیم!", "یه چای داغ می‌چسبه!", "سیگار داری عمو؟"] : ["بارون گرفت، بدو!", "خیس شدیم اسمال آقا!", "سریع بده بریم!"]);
+    }
+    if (known) return pick(["مخلصیم اسمال آقا!", "دمت گرم عمو!", "خدا قوت اسمال آقا!"]);
+    return pick(inf > 1.06 ? ["قیمت‌ها باز رفت بالا!", "چه گرونیه داداش!", "عجب ترافیکیه!"] : ["خسته نباشی عمو!", "عجب شلوغیه!", "روزت بخیر!"]);
+  }
+  const pool = [];
+  if (typeof weatherWet !== "undefined" && weatherWet) {
+    pool.push(...(weatherSnow
+      ? ["توی این برف فقط چای و سیگار می‌چسبه!", "هوا استخون‌سوزه، خدا قوت عمو!"]
+      : ["بارون گرفت، همه دارن می‌دون!", "توی این بارون فقط بساط تو بازه عمو!"]));
+  }
+  const totalQty = State.items.reduce((a, x) => a + Math.floor(x.qty), 0);
+  if (totalQty <= 4) pool.push("بارت ته کشیده عمو، برو مولوی!", "این قفسه خالی شده اسمال آقا!");
+  if (known) {
+    pool.push(
+      "مخلصیم اسمال آقا! خدا به کارت برکت بده",
+      "حداقل تو هنوز باانصافی عمو!",
+      "اوضاع سخته ولی دمت گرم که سرپایی"
+    );
+  }
+  if (inf > 1.06) {
+    pool.push(
+      `دلار بازی شده ${formatDollarShort(State.dollar)}، نفس آدم می‌گیره!`,
+      "دیروز ارزون‌تر بود، هر روز یه قیمت جدیده!",
+      "با این تورم باید برگشت به نخ‌فروشی..."
+    );
+  } else {
+    pool.push(
+      "اجاره و خرج خونه کمر آدمو می‌شکنه...",
+      "دود و ترافیک و گرونی، دیگه جونی نمونده",
+      "دو شیفت کار می‌کنیم باز ته ماه خالیه"
+    );
+  }
   return pick(pool);
 }
 
@@ -1482,7 +1942,8 @@ function buildTutorialCutscene(id, ctx = {}) {
 function createFreshState() {
   return {
     day: 1, clock: 17.5, cash: 150, dayEarned: 0, daySpent: 0,
-    coins: 0, sales: 0, rep: 0, fame: 4, family: 65, mood: 0,
+    coins: 0, sales: 0, rep: 0, fame: 2, family: 50, mood: 0,
+    _repFrac: 0, _fameFrac: 0, _famFrac: 0, msgMaryamDay: 0, msgSaraDay: 0, lastMaryamReply: "", lastSaraReply: "",
     dollar: INITIAL_DOLLAR, dollarHistory: [110000, 142000, 165000, 188000, 232000, 265000, INITIAL_DOLLAR],
     inflation: 1.0, inflationStage: 0,
     seenTut: {}, tutEnabled: true, haptics: true,
@@ -1501,7 +1962,10 @@ function createFreshState() {
     kioskOwned: false, kioskWelcomed: false, kioskStock: {}, kioskEq: 0, kioskStaff: null, kioskAuto: true, kioskTill: 0,
     wifeBlocked: false, loveDay: 0, homeChatDay: 0, saraDay: 0, molaviTrips: 0,
     itemSales: INITIAL_ITEMS.map(() => 0),
-    claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
+    schemaVersion: 12, claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
+    cop0IntroDone: false, cop0FreeTreats: 0, molaviDiscUntil: 0, dockCollapsed: true,
+    injasCoins: 0, injasGiftReceived: false, spotTourDone: false,
+    dealers: [null, null, null],
     kidStage: 0, kidDay: 0, dadState: "idle", dadNextDay: 5, teaSweeperDay: {},
     dq: { day: 0, round: 0, type: "", target: 0, count: 0, base: 0, done: false, story: "" },
     ppl: {}, policeBribes: [0, 0, 0, 0, 0, 0, 0, 0] // 0..3 Azadi, 4..5 Tajrish (2 cops), 6..7 Iranshahr (2 cops)
@@ -1510,43 +1974,89 @@ function createFreshState() {
 let State = createFreshState();
 
 const Save = {
+  lastErr: "",
   exists() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } },
-  write() {
+  backupCurrent() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) localStorage.setItem(SAVE_KEY + "_bak", raw);
+    } catch {}
+  },
+  write(notifyOnFail = false) {
     try {
       Crowd.list.forEach(c => { State.ppl[c.id] = [c.visits, c.loyal, c.known ? 1 : 0]; });
-      State.policeBribes = Police.list.map(p => p.bribes);
+      if (typeof Police !== "undefined" && Array.isArray(Police.list) && Police.list.length === 8) {
+        State.policeBribes = Police.list.map(p => p.bribes);
+      }
+      State.schemaVersion = 12;
       localStorage.setItem(SAVE_KEY, JSON.stringify(State));
-    } catch {}
+      this.lastErr = "";
+      return true;
+    } catch (e) {
+      this.lastErr = String(e || "write error");
+      if (notifyOnFail && typeof UI !== "undefined") UI.toast("⚠️ ذخیره انجام نشد (حافظه مرورگر پره)");
+      return false;
+    }
+  },
+  _hydrate(d) {
+    if (!d || typeof d !== "object") return false;
+    const fresh = createFreshState();
+    State = Object.assign(fresh, d);
+    if (!Array.isArray(State.items) || State.items.length !== INITIAL_ITEMS.length) State.items = fresh.items;
+    if (!Array.isArray(State.knownIdsByZone) || State.knownIdsByZone.length !== 6) State.knownIdsByZone = fresh.knownIdsByZone;
+    if (!Array.isArray(State.conquered) || State.conquered.length !== 6) {
+      const oldC = Array.isArray(State.conquered) ? State.conquered : [];
+      State.conquered = [0,1,2,3,4,5].map(i => !!oldC[i]);
+    }
+    if (!Array.isArray(State.policeBribes) || State.policeBribes.length !== 8) {
+      const oldB = Array.isArray(State.policeBribes) ? State.policeBribes : [];
+      State.policeBribes = [0,1,2,3,4,5,6,7].map(i => oldB[i] || 0);
+    }
+    if (typeof State.kioskTill !== "number") State.kioskTill = 0;
+    if (!Array.isArray(State.itemSales) || State.itemSales.length !== INITIAL_ITEMS.length) State.itemSales = fresh.itemSales;
+    if (!State.claimedTasks || typeof State.claimedTasks !== "object") State.claimedTasks = {};
+    if (!State.dollar || State.dollar < 1000) State.dollar = Math.round(INITIAL_DOLLAR * (State.inflation || 1));
+    if (!Array.isArray(State.dollarHistory) || State.dollarHistory.length < 2) State.dollarHistory = fresh.dollarHistory.slice();
+    if (!State.seenTut || typeof State.seenTut !== "object") State.seenTut = {};
+    if (typeof State.tutEnabled !== "boolean") State.tutEnabled = true;
+    if (typeof State.haptics !== "boolean") State.haptics = true;
+    if (typeof State.cop0FreeTreats !== "number") State.cop0FreeTreats = 0;
+    if (typeof State.molaviDiscUntil !== "number") State.molaviDiscUntil = 0;
+    if (typeof State.injasCoins !== "number") State.injasCoins = 0;
+    if (typeof State.injasGiftReceived !== "boolean") State.injasGiftReceived = false;
+    if (!Array.isArray(State.dealers) || State.dealers.length !== 3) State.dealers = [null, null, null];
+    if (typeof State._repFrac !== "number") State._repFrac = 0;
+    if (typeof State._fameFrac !== "number") State._fameFrac = 0;
+    if (typeof State._famFrac !== "number") State._famFrac = 0;
+    if (typeof State.msgMaryamDay !== "number") State.msgMaryamDay = 0;
+    if (typeof State.msgSaraDay !== "number") State.msgSaraDay = 0;
+    return true;
   },
   read() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return false;
       const d = JSON.parse(raw);
-      const fresh = createFreshState();
-      State = Object.assign(fresh, d);
-      if (!Array.isArray(State.items) || State.items.length !== INITIAL_ITEMS.length) State.items = fresh.items;
-      if (!Array.isArray(State.knownIdsByZone) || State.knownIdsByZone.length !== 6) State.knownIdsByZone = fresh.knownIdsByZone;
-      if (!Array.isArray(State.conquered) || State.conquered.length !== 6) {
-        const oldC = Array.isArray(State.conquered) ? State.conquered : [];
-        State.conquered = [0,1,2,3,4,5].map(i => !!oldC[i]);
-      }
-      if (!Array.isArray(State.policeBribes) || State.policeBribes.length !== 8) {
-        const oldB = Array.isArray(State.policeBribes) ? State.policeBribes : [];
-        State.policeBribes = [0,1,2,3,4,5,6,7].map(i => oldB[i] || 0);
-      }
-      if (typeof State.kioskTill !== "number") State.kioskTill = 0;
-      if (!Array.isArray(State.itemSales) || State.itemSales.length !== INITIAL_ITEMS.length) State.itemSales = fresh.itemSales;
-      if (!State.claimedTasks || typeof State.claimedTasks !== "object") State.claimedTasks = {};
-      if (!State.dollar || State.dollar < 1000) State.dollar = Math.round(INITIAL_DOLLAR * (State.inflation || 1));
-      if (!Array.isArray(State.dollarHistory) || State.dollarHistory.length < 2) State.dollarHistory = fresh.dollarHistory.slice();
-      if (!State.seenTut || typeof State.seenTut !== "object") State.seenTut = {};
-      if (typeof State.tutEnabled !== "boolean") State.tutEnabled = true;
-      if (typeof State.haptics !== "boolean") State.haptics = true;
+      return this._hydrate(d);
+    } catch {
+      this.backupCurrent();
+      return false;
+    }
+  },
+  exportCode() {
+    this.write();
+    try { return btoa(unescape(encodeURIComponent(JSON.stringify(State)))); } catch { return ""; }
+  },
+  importCode(str) {
+    try {
+      const raw = decodeURIComponent(escape(atob(str.trim())));
+      const d = JSON.parse(raw);
+      if (!this._hydrate(d)) return false;
+      this.write();
       return true;
     } catch { return false; }
   },
-  clear() { try { localStorage.removeItem(SAVE_KEY); } catch {} }
+  clear() { this.backupCurrent(); try { localStorage.removeItem(SAVE_KEY); } catch {} }
 };
 
 /* ── Fame & Zone Conquest Helpers ── */
@@ -1561,8 +2071,16 @@ function fameRank() {
 function fameTrafficMult() { return 1 + clamp(State.fame, 0, 100) / 115; }
 function addFame(n, why = "", pos = null) {
   if (!n) return;
-  const mult = State.up.suit ? 1.15 : (State.up.coat ? 0.72 : 0.55);
-  const delta = n > 0 ? Math.max(1, Math.round(n * mult)) : Math.round(n * 0.75);
+  let delta = 0;
+  if (n > 0) {
+    const mult = State.up.suit ? 0.36 : (State.up.coat ? 0.27 : 0.20);
+    const raw = n * mult + (State._fameFrac || 0);
+    delta = Math.floor(raw);
+    State._fameFrac = raw - delta;
+  } else {
+    delta = Math.min(-1, Math.round(n * 1.15));
+  }
+  if (!delta) return;
   State.fame = clamp(State.fame + delta, 0, 100);
   if (why) UI.toast((delta > 0 ? "⭐ +" : "⬇️ ") + delta + " شهرت · " + why);
   UI.floatAt(pos || me.position, (delta > 0 ? "⭐ +" : "⭐ ") + delta, "#c9a7ff", 0.6);
@@ -1921,20 +2439,141 @@ const Eco = {
 
 function addRep(n, why = "", pos = null) {
   if (!n) return;
-  const scaled = n > 0 ? Math.max(1, Math.round(n * 0.55)) : n;
-  State.rep = clamp(State.rep + scaled, -100, 100);
-  if (why) UI.toast((n > 0 ? "😇 +" : "😠 ") + n + " آبرو · " + why);
-  UI.floatAt(pos || me.position, (n > 0 ? "😇 +" : "😠 ") + n, n > 0 ? "#6ef2a8" : "#ff7b7b", 0.35);
+  let delta = 0;
+  if (n > 0) {
+    const raw = n * 0.26 + (State._repFrac || 0);
+    delta = Math.floor(raw);
+    State._repFrac = raw - delta;
+  } else {
+    delta = Math.min(-1, Math.round(n * 1.25));
+  }
+  if (!delta) return;
+  State.rep = clamp(State.rep + delta, -100, 100);
+  if (why) UI.toast((delta > 0 ? "😇 +" : "😠 ") + delta + " آبرو · " + why);
+  UI.floatAt(pos || me.position, (delta > 0 ? "😇 +" : "😠 ") + delta, delta > 0 ? "#6ef2a8" : "#ff7b7b", 0.35);
 }
 function addFamily(n, why = "") {
   if (!n) return;
-  State.family = clamp(State.family + n, 0, 100);
-  if (why) UI.toast((n > 0 ? "❤️ +" : "💔 ") + n + " خانواده · " + why);
+  let delta = 0;
+  if (n > 0) {
+    const raw = n * 0.30 + (State._famFrac || 0);
+    delta = Math.floor(raw);
+    State._famFrac = raw - delta;
+  } else {
+    delta = Math.min(-1, Math.round(n * 1.25));
+  }
+  if (!delta) return;
+  State.family = clamp(State.family + delta, 0, 100);
+  if (why) UI.toast((delta > 0 ? "❤️ +" : "💔 ") + delta + " خانه · " + why);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
    7. DYNAMIC STREET DIRECTOR (BRT Waves, Hot Demand, Encounters, Calls)
    ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Injas Mystery Stranger (Gifts Official 2x Value Injas Coin at Start!) ── */
+const InjasStranger = {
+  active: false, mesh: null, timer: 8.5,
+  buildMesh() {
+    if (this.mesh) return this.mesh;
+    const g = createPerson(0x09090b, 0x0d0e14, 0x111111, false, { id: 999 });
+    // Sleek dark glasses
+    box(0.24, 0.055, 0.04, 0x050507, 0, 1.77, 0.20, g, false);
+    // Crimson scarf/trim accent (#A60028)
+    cyl(0.18, 0.19, 0.07, 0xa60028, 0, 1.54, 0, g, false);
+    // Official Injas crimson emblem painted on chest & floating above head!
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+      const q = c.getContext("2d");
+      q.fillStyle = "rgba(9,9,11,0.92)"; q.beginPath(); q.arc(64, 64, 60, 0, Math.PI * 2); q.fill();
+      q.strokeStyle = "#e50914"; q.lineWidth = 6; q.stroke();
+      q.drawImage(img, 18, 18, 92, 92);
+      const tex = new THREE.CanvasTexture(c);
+      const chestBadge = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+      chestBadge.position.set(0, 1.24, 0.215);
+      g.add(chestBadge);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sp.position.set(0, 2.55, 0); sp.scale.set(0.55, 0.55, 1);
+      g.add(sp);
+    };
+    img.src = INJAS_LOGO_URI;
+    g.visible = false;
+    this.mesh = g;
+    return g;
+  },
+  spawn() {
+    const m = this.buildMesh();
+    m.position.copy(me.position).add(new THREE.Vector3(6.5, 0, 2.2));
+    m.visible = true;
+    this.active = true;
+    AudioFX.chime();
+    UI.toast("شخص ناشناسی با نشان «اینجاس» داره میاد سمتت!");
+    UI.refreshActions();
+  },
+  talk() {
+    if (!this.active) return;
+    focusTarget = this.mesh;
+    const valNow = currentCoinSellPrice() * 2;
+    UI.showPop({
+      title: "شخص ناشناس · اینجاس",
+      badge: "هدیه ویژه ۲×",
+      logo: INJAS_LOGO_URI,
+      moral: true,
+      pages: [
+        "«سلام اسمال آقا... منو نمی‌شناسی، ولی از طرف «اینجاس» اومدم پیشت.»",
+        `«این سکه‌ی مخصوصِ «اینجاس» هدیه‌ی شروع کارته؛ هر وقت توی مولوی بفروشیش، ۲ برابر سکه‌های معمولی (${Eco.fmtShort(valNow)}) می‌ارزه!»`
+      ],
+      opts: [
+        {
+          label: "🤝 ممنون! سکه اینجاس رو بگیر (۲× ارزش)",
+          primary: true, span2: true,
+          fn: () => {
+            State.injasCoins = (State.injasCoins || 0) + 1;
+            State.injasGiftReceived = true;
+            this.active = false;
+            if (this.mesh) this.mesh.visible = false;
+            const tg = $("injas-tag"); if (tg) tg.hidden = true;
+            AudioFX.chime(); Haptic.success();
+            UI.floatAt(me.position, "سکه اینجاس +۱ (۲×)!", "#ff4d6d", 0.9);
+            UI.toast("سکه ویژه «اینجاس» رو گرفتی! (۲ برابر قیمت سکه معمولی)");
+            Save.write(); UI.refreshActions();
+          }
+        }
+      ]
+    });
+  },
+  tick(d) {
+    if (State.injasGiftReceived) return;
+    if (!this.active) {
+      if (gameStarted && State.day >= 2 && !inMolavi && !inHome && !inKiosk && !UI.popOpen && !Cutscene.active && !SpotlightTour.active) {
+        this.timer -= d;
+        if (this.timer <= 0) this.spawn();
+      }
+      return;
+    }
+    if (!this.mesh) return;
+    const vis = !inMolavi && !inHome && !inKiosk;
+    this.mesh.visible = vis;
+    const tagEl = $("injas-tag");
+    if (!vis || UI.popOpen || Cutscene.active) { if (tagEl) tagEl.hidden = true; return; }
+    const v = me.position.clone().sub(this.mesh.position);
+    if (v.length() > 2.3) {
+      this.mesh.position.addScaledVector(v.normalize(), d * 2.15);
+      walkAnim(this.mesh, d * 2.2);
+    } else {
+      idleAnim(this.mesh, d);
+    }
+    this.mesh.rotation.y = Math.atan2(v.x, v.z);
+    if (tagEl) {
+      const sv = this.mesh.position.clone().setY(2.88).project(cam);
+      tagEl.hidden = sv.z > 1;
+      tagEl.style.left = ((sv.x + 1) / 2) * cv.clientWidth + "px";
+      tagEl.style.top = ((1 - sv.y) / 2) * cv.clientHeight + "px";
+    }
+  }
+};
+
 const Director = {
   cooldown: 20, phoneTimer: 52, phoneRing: 0, phoneLastBeep: -1,
   encTimer: 34, activeEnc: null, kidTimer: 110,
@@ -2045,6 +2684,24 @@ document.body.prepend(ren.domElement);
 ren.setPixelRatio(Math.min(devicePixelRatio || 1, isTouch ? 1.5 : 2));
 ren.shadowMap.enabled = true;
 ren.shadowMap.type = THREE.PCFSoftShadowMap;
+if (isTouch) { ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true; }
+function disposeObject3D(obj) {
+  if (!obj) return;
+  obj.traverse(ch => {
+    if (ch.isMesh) {
+      if (ch.geometry && !Object.values(GEO).includes(ch.geometry)) { try { ch.geometry.dispose(); } catch {} }
+    }
+  });
+}
+ren.domElement.addEventListener("webglcontextlost", e => {
+  e.preventDefault();
+  if (gameStarted) Save.write();
+  const wl = $("webgl-lost"); if (wl) wl.classList.add("show");
+}, false);
+ren.domElement.addEventListener("webglcontextrestored", () => {
+  const wl = $("webgl-lost"); if (wl) wl.classList.remove("show");
+  if (isTouch) ren.shadowMap.needsUpdate = true;
+}, false);
 ren.toneMapping = THREE.ACESFilmicToneMapping;
 ren.toneMappingExposure = 1.08;
 ren.outputEncoding = THREE.sRGBEncoding;
@@ -2120,7 +2777,7 @@ function makePBR({ size = 128, repeat = [1, 1], draw, roughBase = 0.72, metal = 
 }
 
 const MAT_PLAZA = makePBR({
-  size: 128, repeat: [105, 105], roughBase: 0.76, metal: 0.05, normalScale: 0.9, strength: 2.6,
+  size: 128, repeat: [105, 105], roughBase: 0.80, metal: 0.04, normalScale: 0.34, strength: 1.15,
   draw(q, w, h, mode) {
     q.fillStyle = mode === "alb" ? "#5d5a58" : mode === "hgt" ? "#282828" : "#f0f0f0";
     q.fillRect(0, 0, w, h);
@@ -2546,10 +3203,19 @@ function buildAzadiSquare() {
     for (const wx of [-2.2, 0, 2.2]) for (let wy = 2; wy < h - 0.8; wy += 1.9) box(1.0, 1.1, 0.1, 0xffffff, wx, wy, 2.3, g, false).material = WIN_MAT;
     g.position.set(Math.cos(a) * 57, 0, Math.sin(a) * 57); g.lookAt(0, 0, 0); scene.add(g);
   }
-  for (let i = 0; i < 12; i++) {
-    const a = 3.55 + i * 0.18, h = 32 + (i % 4) * 9;
-    const m = addMesh(new THREE.ConeGeometry(34, h, 5), 0x677792, Math.cos(a) * 175, h / 2 - 4, Math.sin(a) * 175, scene, false);
-    addMesh(new THREE.ConeGeometry(11, 10, 5), 0xf2f5fa, m.position.x, m.position.y + h / 2 - 4.5, m.position.z, scene, false);
+  const mtMat = mat(0x5d6e8a, 0.96, 0.0);
+  const snowMat = mat(0xe8eef7, 0.92, 0.0);
+  for (let i = 0; i < 10; i++) {
+    const a = 3.45 + i * 0.22 + Math.sin(i * 1.9) * 0.05;
+    const h = 24 + ((i * 13) % 19) + (i % 3 === 1 ? 14 : 0);
+    const rad = 36 + ((i * 17) % 24);
+    const dist = 185 + (i % 2) * 28;
+    const m = addMesh(new THREE.ConeGeometry(rad, h, 7), mtMat, Math.cos(a) * dist, h / 2 - 6, Math.sin(a) * dist, scene, false);
+    m.rotation.y = i * 0.9; m.scale.set(1.25, 0.85, 0.92);
+    if (h > 34) {
+      const cap = addMesh(new THREE.ConeGeometry(rad * 0.34, h * 0.28, 7), snowMat, m.position.x, m.position.y + h * 0.32, m.position.z, scene, false);
+      cap.rotation.y = m.rotation.y; cap.scale.set(1.18, 0.82, 0.90);
+    }
   }
   // Detailed Grounded Coffee Van (wheels on y=0, serving awning, headlights & barista!)
   const vanGrp = new THREE.Group(); vanGrp.position.set(-14, 0, -14);
@@ -2863,27 +3529,28 @@ function paintGoldCart() {
 /* ── 3) MOLAVI BAZAAR — ARCHITECTURAL STOREFRONTS & SHOWCASES ── */
 const MOLAVI_SECS = [
   { icon: "🚬", name: "دخانیات اصغر آقا", x: MX,       z: -4.6, items: [1,2,3,6,7,8],   ups: [],             col: "#a8242b" },
-  { icon: "🔥", name: "کبریت و پیپر",      x: MX - 4.3, z: 3,    items: [0,4],           ups: [],             col: "#d9922b" },
-  { icon: "🥔", name: "خواربار",           x: MX + 4.3, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
-  { icon: "🦜", name: "پرنده‌فروشی",       x: MX - 4.3, z: 10.5, items: [],              ups: ["parrot"],     col: "#24a85e" },
-  { icon: "🧥", name: "پوشاک",             x: MX + 4.3, z: 10.5, items: [],              ups: ["coat"],       col: "#3b6e8c" },
-  { icon: "🫖", name: "سماور و ویترین",    x: MX - 4.3, z: -2.8, items: [],              ups: ["tea","case"], col: "#c29424" },
-  { icon: "🕶️", name: "دالانِ پشتی",       x: MX + 4.3, z: -2.8, items: [9],             ups: [],             col: "#643a96" },
-  { icon: "🏠", name: "لوازم خانه و گاری", x: MX - 4.3, z: 15.2, items: [],              ups: ["home"],       col: "#1d4e89" }
+  { icon: "🔥", name: "کبریت و پیپر",      x: MX - 5.4, z: 3,    items: [0,4],           ups: [],             col: "#d9922b" },
+  { icon: "🥔", name: "خواربار",           x: MX + 5.4, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
+  { icon: "🦜", name: "پرنده‌فروشی",       x: MX - 5.4, z: 10.5, items: [],              ups: ["parrot"],     col: "#24a85e" },
+  { icon: "🧥", name: "پوشاک",             x: MX + 5.4, z: 10.5, items: [],              ups: ["coat"],       col: "#3b6e8c" },
+  { icon: "🫖", name: "سماور و ویترین",    x: MX - 5.4, z: -2.8, items: [],              ups: ["tea","case"], col: "#c29424" },
+  { icon: "🕶️", name: "دالانِ پشتی",       x: MX + 5.4, z: -2.8, items: [9],             ups: [],             col: "#643a96" },
+  { icon: "🏠", name: "لوازم خانه و گاری", x: MX - 5.4, z: 15.2, items: [],              ups: ["home"],       col: "#1d4e89" }
 ];
 const molaviShoppers = [];
 const molaviParrots = [];
+const molaviHitBoxes = [];
 function buildMolaviBazaar() {
-  for (const k of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8.2, 32), MAT_BRICK); w.position.set(MX + k * 7.8, 4.1, 5.5); w.receiveShadow = true; scene.add(w); }
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(16.2, 8.2, 0.6), MAT_BRICK); backW.position.set(MX, 4.1, -9.2); backW.receiveShadow = true; scene.add(backW);
+  for (const k of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8.4, 32), MAT_BRICK); w.position.set(MX + k * 9.1, 4.2, 5.5); w.receiveShadow = true; scene.add(w); }
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(18.8, 8.4, 0.6), MAT_BRICK); backW.position.set(MX, 4.2, -9.2); backW.receiveShadow = true; scene.add(backW);
   for (let z = -6; z <= 18; z += 6) {
-    addMesh(new THREE.TorusGeometry(7.4, 0.36, 8, 24, Math.PI), MAT_BRICK, MX, 4.3, z, scene, false);
-    for (const k of [-1, 1]) box(0.65, 4.4, 0.65, MAT_BRICK, MX + k * 7.4, 2.2, z, scene, false);
+    addMesh(new THREE.TorusGeometry(8.7, 0.36, 8, 24, Math.PI), MAT_BRICK, MX, 4.3, z, scene, false);
+    for (const k of [-1, 1]) box(0.65, 4.4, 0.65, MAT_BRICK, MX + k * 8.7, 2.2, z, scene, false);
     cyl(0.03, 0.03, 1.4, MAT_BRASS, MX, 6.2, z + 2.5, scene, false);
     cyl(0.22, 0.30, 0.45, MAT_BRASS, MX, 5.4, z + 2.5, scene, false);
     ball(0.18, 0xffe9a8, MX, 5.2, z + 2.5, scene, false); addGlow(MX, 5.2, z + 2.5, 3.0);
   }
-  box(5.6, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
+  box(7.2, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
   for (const lz of [-4, 4, 13]) { const ml = new THREE.PointLight(0xffd291, 1.1, 16); ml.position.set(MX, 4.1, lz); scene.add(ml); }
 
   // Shop 0: Asghar Agha Tobacco Showcase
@@ -2900,9 +3567,12 @@ function buildMolaviBazaar() {
   makeSign("دخانیات اصغر آقا", "#123f36", MX, 4.2, -8.65, 0, 5.8, "عمده‌فروشی سیگار و خرید سکه");
   const pad0 = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.86, 20), new THREE.MeshBasicMaterial({ color: 0xf0b854, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
   pad0.rotation.x = -Math.PI / 2; pad0.position.set(MX, 0.05, -4.6); scene.add(pad0);
+  const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+  const hb0 = new THREE.Mesh(new THREE.BoxGeometry(6.4, 5.2, 5.6), hitMat);
+  hb0.position.set(MX, 2.5, -6.5); hb0.userData.molaviSec = MOLAVI_SECS[0]; scene.add(hb0); molaviHitBoxes.push(hb0);
 
   MOLAVI_SECS.slice(1).forEach((s, si) => {
-    const dir = s.x < MX ? 1 : -1, wx = MX - dir * 7.35, cx = MX - dir * 5.65, ry = dir * Math.PI / 2;
+    const dir = s.x < MX ? 1 : -1, wx = MX - dir * 8.65, cx = MX - dir * 6.85, ry = dir * Math.PI / 2;
     makeSign(s.icon + " " + s.name, s.col, wx + dir * 0.18, 3.65, s.z, ry, 3.4);
     box(1.75, 0.12, 3.6, parseInt(s.col.slice(1), 16), wx + dir * 0.95, 2.95, s.z).rotation.z = -dir * 0.22;
     box(0.85, 0.95, 3.1, MAT_WOOD, cx, 0.48, s.z);
@@ -2912,6 +3582,8 @@ function buildMolaviBazaar() {
     keeper.position.set(cx - dir * 0.92, 0, s.z + 0.15); keeper.rotation.y = dir * Math.PI / 2;
     const pad = new THREE.Mesh(new THREE.RingGeometry(0.58, 0.78, 22), new THREE.MeshBasicMaterial({ color: 0xf0b854, transparent: true, opacity: 0.56, side: THREE.DoubleSide }));
     pad.rotation.x = -Math.PI / 2; pad.position.set(s.x, 0.05, s.z); scene.add(pad);
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(3.8, 4.6, 4.1), hitMat);
+    hb.position.set(cx - dir * 0.6, 2.2, s.z); hb.userData.molaviSec = s; scene.add(hb); molaviHitBoxes.push(hb);
 
     if (s.icon === "🔥") { box(0.75, 0.44, 2.8, MAT_GLASS, cx, 1.18, s.z); for (let i = -3; i <= 3; i++) box(0.32, 0.18, 0.28, i % 2 ? 0xd9922b : 0xc1121f, cx, 1.06, s.z + i * 0.36); }
     else if (s.icon === "🥔") { for (let i = -1; i <= 1; i++) { cyl(0.34, 0.40, 0.72, mat(0xb58d5a, 0.95), cx + dir * 0.65, 0.36, s.z + i * 0.95); for (let k = 0; k < 4; k++) ball(0.11, 0xd4a448, cx + dir * 0.65 + (k % 2 - 0.5) * 0.18, 0.75, s.z + i * 0.95 + ((k > 1 ? 1 : -1) * 0.12)); } }
@@ -3152,7 +3824,7 @@ function buildKioskInterior() {
 buildKioskInterior();
 
 function rebuildKioskStock() {
-  scene.remove(kioskStockGroup); kioskStockGroup = new THREE.Group(); scene.add(kioskStockGroup);
+  disposeObject3D(kioskStockGroup); scene.remove(kioskStockGroup); kioskStockGroup = new THREE.Group(); scene.add(kioskStockGroup);
   const row = (k, n, fn) => { const cnt = Math.min(n, Math.ceil((State.kioskStock[k] || 0) / 3)); for (let i = 0; i < cnt; i++) fn(i); };
   // Pastry Dome + Cakes
   cyl(0.38, 0.38, 0.04, MAT_BRASS, KX + 1.15, 1.07, 0.32, kioskStockGroup);
@@ -3289,7 +3961,7 @@ let autoStandBehindStall = false;
 function goBehindStall() {
   if (inMolavi || inHome || inKiosk) { UI.toast("الان بیرون پیش بساطت نیستی!"); return; }
   if (!State.stallOut) {
-    UI.toast("📦 بساط الان جمع شده! اول با E بساطت رو پهن کن");
+    UI.toast(isTouch ? "📦 بساط جمعه! اول «بساط» رو بزن" : "📦 بساط جمعه! اول با E پهنش کن");
     return;
   }
   const tgt = behindStall(1.38);
@@ -3312,6 +3984,7 @@ const RESIDENTS = [
 ].map((p, i) => ({
   ...p, id: i,
   seeker: !p.tour && (i % 7 === 1), // Distinct job seekers walking around Tehran!
+  role: p.tour ? "tour" : (i % 8 === 2 ? "ally" : (i % 9 === 5 ? "snitch" : "normal")),
   arch: p.tour ? { key: "tour", label: "🌍 توریست", tip: 1.22, haggleChance: 0.08, patience: 28 } : ARCHETYPES[i % 3]
 }));
 
@@ -3339,7 +4012,7 @@ const Crowd = {
 
     const saved = State.ppl[i] || [0, 0, 0];
     const c = {
-      id: i, m, name: p.name, f: p.f, coat, pants, hair, tour: p.tour, seeker: p.seeker, arch: p.arch,
+      id: i, m, name: p.name, f: p.f, coat, pants, hair, tour: p.tour, seeker: p.seeker, role: p.role || "normal", arch: p.arch, nodT: 0,
       visits: saved[0], loyal: Math.max(loyalSeed, saved[1]), known: !!saved[2] || saved[0] > 0,
       v: p.age > 58 ? 1.08 : 1.38 + (i % 4) * 0.18,
       baseV: 1.38 + (i % 4) * 0.18,
@@ -3411,7 +4084,7 @@ const Crowd = {
   },
   /* Fixed Shout Button + F-Key: Never recalls the person who just bought! */
   callOut() {
-    if (!State.stallOut) { UI.toast("اول با E بساطت رو پهن کن بعد داد بزن!"); return; }
+    if (!State.stallOut) { UI.toast(isTouch ? "اول دکمه بساط رو بزن تا پهن شه!" : "اول با E بساطت رو پهن کن!"); return; }
     AudioFX.tone(215, 0.22, 0.08, "triangle", 0, 0, 260);
     const cries = ["📣 بفرما پیش اسمال آقا!", "📣 سیگار و کبریت و چای تازه!", "📣 بیاید از اسمال آقا خرید کنید!"];
     UI.floatAt(me.position, pick(cries), "#f0b854", 0.25);
@@ -3464,16 +4137,25 @@ const Crowd = {
     };
     if (!available.length) { leave("جنس نداری! از دکمه 🛒 مولوی (M) برو خرید کن"); return; }
 
-    // Prefer hot-demand item or top stocked items
+    // Honarmandan Park (State.at === 5) actively craves Underground Goods (+25% premium)!
+    const parkUnderground = (State.at === 5) ? available.find(i => i.hot) : null;
     const hotAv = available.find(i => State.items.indexOf(i) === State.hotItemIdx);
-    const want = (hotAv && R() < 0.45) ? hotAv : pick(available.slice(-6));
+    const weatherAv = weatherWet ? available.filter(i => i.isCig || i.baseBuy >= 42) : [];
+    const want = (parkUnderground && R() < 0.65)
+      ? parkUnderground
+      : ((hotAv && R() < 0.45) ? hotAv : pick((weatherAv.length && R() < 0.65) ? weatherAv : available.slice(-6)));
+    const isParkHot = (State.at === 5 && want.hot);
     const isHotItem = (State.items.indexOf(want) === State.hotItemIdx);
-    const listPrice = isHotItem ? Math.round(want.sell * 1.25) : want.sell;
+    const weatherPremium = weatherWet && (want.baseBuy >= 70 || want.hot);
+    const listPrice = Math.round(want.sell * (isHotItem ? 1.25 : 1) * (isParkHot ? 1.25 : 1) * (weatherPremium ? 1.18 : 1));
     const quickBonus = (c.arch.key === "rush" && c.patUsed < 7);
-    const archTag = c.known ? "⭐ آشنا" : c.arch.label;
-    const infLine = State.inflation >= 1.08
-      ? pick(["«اسمال آقا با این تورم قیمت‌ها چه خبره؟»", "«دلار باز رفته بالا، یه کم راه بیا عمو!»", "«همه چی گرون شده...»"]) + "\n"
-      : "";
+    const isAlly = c.role === "ally";
+    const isSnitch = c.role === "snitch";
+    const archTag = isSnitch ? "👀 کنجکاو" : (isAlly ? "🚕 آشنای کاسب" : (c.known ? "⭐ آشنا" : c.arch.label));
+    const infLine = isParkHot ? "«اینجا پارک هنرمندانه، جنس زیرزمینی اصل می‌خوام — بیشتر می‌دم!»\n" : weatherPremium
+      ? (weatherSnow ? "«توی این برف جایی گیر نمیاد، بیشتر می‌دم عمو!»\n" : "«زیر این بارون کارمو راه بنداز، بیشتر می‌دم!»\n")
+      : (isSnitch ? "«قیمتت رو منصفانه بگو عمو، همه چی رو حواسم هست...»\n"
+        : (State.inflation >= 1.08 ? pick(["«با این تورم یه کم راه بیا عمو!»", "«دلار باز رفت بالا...»"]) + "\n" : ""));
 
     const completeSale = (finalPrice, isStick = false, packCount = 1) => {
       if (isStick) {
@@ -3524,8 +4206,27 @@ const Crowd = {
         this.spawn(1);
         UI.toast("👥 " + c.name + " رفیقش رو هم فرستاد پیش اسمال آقا!");
       }
-      if (want.hot || finalPrice > listPrice) Police.witness(want.hot ? 0.85 : 0.45, want.hot ? "جنس زیرزمینی" : "گران‌فروشی");
-      else Police.witness(0.24, "بساط بدون مجوز");
+      c.nodT = 1.4;
+      if (isAlly && c.patUsed < 9) {
+        if (R() < 0.55) {
+          State.molaviDiscUntil = totalTime + 95;
+          UI.toast("🚕 آشنای کاسب: «برات تو مولوی ۱۵٪ تخفیف جور کردم!»");
+        } else {
+          const candIdx = State.items.findIndex(x => x.qty >= 2 && !x.hot);
+          if (candIdx >= 0) {
+            State.hotItemIdx = candIdx; State.hotUntilDay = State.day + 1;
+            UI.toast("🚕 سرنخ بازار داغ: «امروز " + State.items[candIdx].name + " خیلی مشتری داره!»");
+          }
+        }
+      }
+      if (isSnitch && (finalPrice > listPrice || want.hot)) {
+        UI.toast("👀 خبرچین اخم کرد و گوشیشو درآورد!");
+        Police.witness(0.88, "گزارش خبرچین از گران‌فروشی");
+      } else if (want.hot || finalPrice > listPrice) {
+        Police.witness(want.hot ? 0.85 : 0.45, want.hot ? "جنس زیرزمینی" : "گران‌فروشی");
+      } else {
+        Police.witness(0.22, "بساط بدون مجوز");
+      }
 
       DailyQuest.onSale();
       Story.checkProgress();
@@ -3564,11 +4265,49 @@ const Crowd = {
       c.arch.haggleChance + infHaggle + (State.rep < -15 ? 0.15 : 0) - c.loyal * 0.08 - (State.mood > 0 ? 0.12 : 0) - (State.up.coat ? 0.08 : 0),
       0.04, 0.86
     );
+    const sideItem = want.isCig
+      ? (State.items[0].qty >= 1 ? State.items[0] : (State.items[4].qty >= 1 ? State.items[4] : null))
+      : (want !== State.items[0] && State.items[0].qty >= 1 ? State.items[0] : null);
+
     const opts = [
       { label: "🤝 به قیمت (" + Eco.fmt(listPrice) + ")", primary: true, fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice) },
       { label: "🔻 ۸٪ تخفیف (آبرو +۱)", fn: () => { addRep(1); completeSale(Math.round(listPrice * 0.92)); } },
-      { label: "🔺 ۱۲٪ گرون‌تر (ریسک)", fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
+      {
+        label: "⚡ چانه‌زنی لبِ تیغ (+۱۸٪)",
+        fn: () => {
+          MiniGame.startTiming("⚡ وسط سبز بزن تا با انعام بخره!", "ببند معامله رو!", 3.2, 0.35, 0.28, ok => {
+            if (ok) {
+              addRep(1); addFame(1);
+              completeSale(Math.round(listPrice * 1.18));
+            } else {
+              if (Crowd.queue[0]) Crowd.queue[0].qTime += 5;
+              leave("😠 زیادی کشش دادی! مشتری شاکی شد رفت");
+            }
+          });
+        }
+      },
+      { label: "🔺 ۱۲٪ گرون‌تر (" + (isSnitch ? "⚠️ خبرچین!" : "ریسک") + ")", fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
     ];
+    if (sideItem) {
+      const comboTotal = Math.round((listPrice + sideItem.sell) * 1.85);
+      opts.push({
+        label: `🔥 کُمبو دقیقه ۹۰ (${want.icon}+${sideItem.icon} · ${Eco.fmtShort(comboTotal)})`,
+        span2: true,
+        fn: () => {
+          MiniGame.startCombo(`🔥 به ترتیب بزن: ۱) ${want.icon} ${want.name.split(" ")[0]} ← ۲) ${sideItem.icon} ${sideItem.name.split(" ")[0]}`, [want.icon + " " + want.name.split(" ")[0], sideItem.icon + " " + sideItem.name.split(" ")[0]], ok => {
+            if (ok) {
+              sideItem.qty = Math.max(0, sideItem.qty - 1);
+              saleStreak = Math.min(10, saleStreak + 2); streakTimer = 28;
+              Haptic.combo();
+              UI.floatAt(stall.position, "🔥 کُمبو دقیقه ۹۰!", "#ffd200", 1.1);
+              completeSale(comboTotal);
+            } else {
+              leave("😅 قاطی شد! مشتری فقط گفت باشه بعداً");
+            }
+          });
+        }
+      });
+    }
     if (Math.floor(want.qty) >= 5 && (State.cartGold || State.fame >= 15 || c.loyal >= 1)) {
       const boxPrice = Math.round(listPrice * 5 * 0.96);
       opts.push({ label: "📦 باکس ۵تایی (" + Eco.fmtShort(boxPrice) + ")", fn: () => completeSale(boxPrice, false, 5) });
@@ -3654,8 +4393,9 @@ const Crowd = {
     const goldTraffic = State.cartGold ? 1.65 : 1.0;
     if (this.qTimer <= 0 && State.stallOut) {
       const rushFactor = isRushHour() ? 0.52 : 1;
+      const weatherSpeed = weatherWet ? 0.68 : 1;
       const musicBonus = (State.musicianUntil > totalTime) ? 0.65 : 1;
-      this.qTimer = (3.4 + R() * 4.2) * rushFactor * musicBonus / (fameTrafficMult() * goldTraffic);
+      this.qTimer = (3.4 + R() * 4.2) * rushFactor * weatherSpeed * musicBonus / (fameTrafficMult() * goldTraffic);
       const maxQ = State.cartGold ? 6 : (isRushHour() || State.fame >= 40 ? 4 : 2);
       if (this.waiting && this.queue.length < maxQ) {
         const cand = this.list
@@ -3721,7 +4461,7 @@ const Crowd = {
             this.waiting = null; c.wait = 18; c.approachT = 0; UI.refreshActions();
           }
         } else {
-          c.patUsed += d;
+          c.patUsed += d * (weatherWet ? 1.22 : 1.0);
           if (c.patUsed >= c.arch.patience) {
             this.waiting = null; c.arrived = false; c.patUsed = 0; c.wait = 24; saleStreak = 0; streakTimer = 0;
             UI.toast(c.name + " منتظر موند و رفت"); UI.refreshActions();
@@ -3739,7 +4479,7 @@ const Crowd = {
         p.x += (dx / dist) * spd * d; p.z += (dz / dist) * spd * d;
         c.m.rotation.y = Math.atan2(dx, dz); walkAnim(c.m, d * spd);
       } else {
-        if (fix.has(c)) { idleAnim(c.m, d); turnToward(c.m, stall.position, 0.18); }
+        if (fix.has(c)) { idleAnim(c.m, d); turnToward(c.m, stall.position, 0.18); if (c.nodT > 0) { c.nodT = Math.max(0, c.nodT - d); c.m.position.y = Math.abs(Math.sin(c.nodT * 9)) * 0.05; } else c.m.position.y = 0; }
         else this.aim(c);
       }
 
@@ -3903,7 +4643,7 @@ const Police = {
   init() {
     this.list.forEach(p => scene.remove(p.m));
     const specs = [
-      { id: 0, zone: 0, sub: 0, tag: "مأمور ضلع جنوب" },
+      { id: 0, zone: 0, sub: 0, tag: "سرگرد رضا (آشنای جنوب)" },
       { id: 1, zone: 1, sub: 0, tag: "مأمور ضلع شرق" },
       { id: 2, zone: 2, sub: 0, tag: "مأمور ضلع شمال" },
       { id: 3, zone: 3, sub: 0, tag: "مأمور ضلع غرب" },
@@ -3918,7 +4658,7 @@ const Police = {
       cyl(0.24, 0.21, 0.14, 0x10281a, 0, 2.04, 0, m);
       cyl(0.242, 0.242, 0.08, 0xc8e838, 0, 1.14, 0, m);
       box(0.09, 0.09, 0.04, 0xffd23f, 0.12, 1.34, 0.19, m);
-      ball(0.11, sp.sub === 1 ? 0xff9f1c : 0x3b8cff, 0, 2.5, 0, m, false);
+      ball(0.055, sp.id === 0 ? 0x4ec986 : (sp.sub === 1 ? 0xff9f1c : 0x3b8cff), 0, 2.18, 0, m, false);
       return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.sub * Math.PI + R() * 2.5, cool: 0 };
     });
   },
@@ -4009,35 +4749,97 @@ const Police = {
     const left = SIDE_BRIBE_GOAL - p.bribes;
     const bp = zoneBribeProgress(p.zone);
     const canAfford = State.cash >= fee;
-    UI.showPop({
-      title: "👮 " + p.tag + " · " + ZONES[p.zone].name,
-      badge: "امنیت این مأمور: " + this.pips(p.bribes),
-      moral: true,
-      text: (isBust ? "«وایسا ببینم اسمال آقا! بساطت مجوز داره؟» (" + reason + ")\n" : "آروم نزدیک مأمور شدی تا راه بیای...\n") +
-            `📌 برای امن شدن این مأمور باید ${left} بار دیگه شیرینی بدی (قیمت این مرحله: ${Eco.fmt(fee)}).\n` +
-            (!canAfford ? "💡 پول شیرینی نداری! اوایل بازی وقتی مأمور نزدیک می‌شه سریع با E بساط جمع کن و گوشه‌ی دیگه‌ای پهن کن!\n" : "") +
-            `🏴 وضعیت کل امنیت ${ZONES[p.zone].name}: ${bp.done}/${bp.goal} (${p.zone >= 4 ? "هر دو مأمور" : "۳ بار شیرینی"} + ۶ نفر آشنا).`,
-      opts: [
-        {
-          label: `💵 شیرینی بده (${Eco.fmt(fee)} · آبرو -۲)`,
-          disabled: !canAfford && !isBust,
-          fn: () => {
-            if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
-            addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.cool = 20;
-            if (p.bribes >= SIDE_BRIBE_GOAL) {
-              AudioFX.chime();
-              UI.toast(`🤝 ${p.tag} امن شد! دیگه هیچ‌وقت کاریت نداره!`);
-              checkSideConquest(p.zone);
-            } else {
-              UI.toast(`مأمور رد شد · ${p.tag}: ${this.pips(p.bribes)}`);
-            }
-            Save.write();
+    const isFamiliarCop = (p.i === 0);
+    const freeSmokeItem = State.items.find(it => it.isCig && it.qty >= 1) || (State.items[0].qty >= 1 ? State.items[0] : null);
+    const azadiSecured = [0, 1, 2, 3].every(idx => (State.policeBribes[idx] || 0) >= SIDE_BRIBE_GOAL);
+    const packTip = isTouch ? "دکمه‌ی «جمع کن» رو بزن" : "با E بساط جمع کن";
+
+    let bodyText = "";
+    if (isFamiliarCop) {
+      State.cop0IntroDone = true;
+      bodyText =
+        "«به به اسمال آقا! خودمم سیگاریم، قدیمیه محلتیم... یه پاکت رایگان به من بدی کاریت ندارم!\n" +
+        "ولی حواست باشه، بقیه‌ی پلیس‌های میدون و تجریش سخت‌گیرن — باید بخریشون.\n" +
+        "یا اگه ۲ تا سکه طلا بدی، هماهنگ می‌کنم کل پلیس‌های میدان آزادی یک‌جا برات امن شن!»\n" +
+        `وضعیت امنیت ${ZONES[p.zone].name}: ${toFa(bp.done)}/${toFa(bp.goal)} · آشنا: ${toFa(knownCountInZone(p.zone))}/${toFa(SIDE_KNOWN_GOAL)}`;
+    } else {
+      bodyText =
+        (isBust ? `«وایسا اسمال آقا! مجوز بساط؟» (${reason})\n` : "نزدیک مأمور شدی تا راه بیای...\n") +
+        `برای امن شدن این مأمور ${toFa(left)} مرحله دیگه مونده (${Eco.fmt(fee)}).\n` +
+        (!canAfford ? `پولت نمی‌رسه؟ قبل از نزدیک شدنش ${packTip}!\n` : "") +
+        `وضعیت ${ZONES[p.zone].name}: امنیت ${toFa(bp.done)}/${toFa(bp.goal)} · آشنا ${toFa(knownCountInZone(p.zone))}/${toFa(SIDE_KNOWN_GOAL)}`;
+    }
+
+    const opts = [];
+    if (isFamiliarCop && freeSmokeItem) {
+      opts.push({
+        label: `🚬 تعارف رایگان (${freeSmokeItem.name}) · کاریت نداره!`,
+        primary: true,
+        span2: true,
+        fn: () => {
+          freeSmokeItem.qty = Math.max(0, freeSmokeItem.qty - 1);
+          State.cop0FreeTreats = (State.cop0FreeTreats || 0) + 1;
+          p.cool = 65;
+          if (p.bribes < SIDE_BRIBE_GOAL - 1 && State.cop0FreeTreats % 2 === 1) {
+            p.bribes++; State.policeBribes[0] = p.bribes;
           }
-        },
-        isBust
-          ? { label: "🏃 سریع بساط جمع کن فرار کن (ضبط نصف بار)", danger: true, fn: () => { addRep(3, "زیر بار رشوه نرفتی"); this.seize(); State.stallOut = stall.visible = false; Crowd.clearQueue(); UI.toast("📦 بساط رو جمع کردی — یه جای خلوت‌تر پهنش کن!"); } }
-          : { label: "فعلاً بیخیال (با E بساط رو جابه‌جا می‌کنم)", fn: () => {} }
-      ]
+          AudioFX.greet();
+          UI.toast(`🚬 سرگرد رضا: «دمت گرم اسمال آقا! فعلاً راحت بفروش (${this.pips(p.bribes)})»`);
+          Save.write();
+        }
+      });
+    }
+    if (isFamiliarCop && !azadiSecured) {
+      const has2Coins = State.coins >= 2;
+      opts.push({
+        label: has2Coins ? "🪙 ۲ سکه بده ← امن کردن کل میدان آزادی (۴ پلیس!)" : `🪙 امن کردن کل آزادی (نیاز به ۲ سکه · داری: ${toFa(State.coins)})`,
+        disabled: !has2Coins,
+        span2: true,
+        fn: () => {
+          if (State.coins < 2) return;
+          State.coins -= 2;
+          [0, 1, 2, 3].forEach(idx => {
+            State.policeBribes[idx] = SIDE_BRIBE_GOAL;
+            if (Police.list[idx]) { Police.list[idx].bribes = SIDE_BRIBE_GOAL; Police.list[idx].cool = 30; }
+            checkSideConquest(idx);
+          });
+          AudioFX.chime(); Haptic.success();
+          UI.flashNews("🤝 با ۲ سکه، کل پلیس‌های ۴ ضلع میدان آزادی برای اسمال آقا امن شدن!");
+          Save.write(); UI.refreshActions();
+        }
+      });
+    }
+    opts.push({
+      label: `💵 شیرینی بده (${Eco.fmt(fee)} · آبرو -۲)`,
+      disabled: !canAfford && !isBust,
+      fn: () => {
+        if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
+        addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.cool = 24;
+        if (p.bribes >= SIDE_BRIBE_GOAL) {
+          AudioFX.chime();
+          UI.toast(`🤝 ${p.tag} امن شد! دیگه کاریت نداره`);
+          checkSideConquest(p.zone);
+        } else {
+          UI.toast(`مأمور رد شد · ${this.pips(p.bribes)}`);
+        }
+        Save.write();
+      }
+    });
+    if (isBust && !isFamiliarCop) {
+      opts.push({
+        label: "🏃 جمع کن فرار کن (ضبط نصف بار)", danger: true,
+        fn: () => { addRep(3, "زیر بار رشوه نرفتی"); this.seize(); State.stallOut = stall.visible = false; Crowd.clearQueue(); UI.toast("📦 بساط رو جمع کردی — جای خلوت‌تر پهن کن"); }
+      });
+    } else {
+      opts.push({ label: isFamiliarCop ? "👋 فعلاً مخلصیم سرگرد" : "فعلاً بیخیال", fn: () => { if (isFamiliarCop) p.cool = Math.max(p.cool, 16); } });
+    }
+
+    UI.showPop({
+      title: "👮 " + p.tag,
+      badge: "امنیت: " + this.pips(p.bribes),
+      moral: isBust && !isFamiliarCop,
+      text: bodyText,
+      opts
     });
   },
   seize() {
@@ -4466,7 +5268,7 @@ function openSecretBenefactor() {
 /* ── Branches & AUTONOMOUS RESTOCKING Apprentices! ── */
 let branchMeshes = [];
 function rebuildBranches() {
-  branchMeshes.forEach(o => { scene.remove(o.s); if (o.p) scene.remove(o.p); });
+  branchMeshes.forEach(o => { disposeObject3D(o.s); scene.remove(o.s); if (o.p) { disposeObject3D(o.p); scene.remove(o.p); } });
   branchMeshes = State.branches.map(b => {
     const s = stall.clone(); s.visible = true; s.position.set(b.x, 0, b.z); s.rotation.y = b.r; scene.add(s);
     let p = null;
@@ -4514,7 +5316,149 @@ function smartStaffRestock(staff, budget) {
   return { spent, boughtCount };
 }
 
+
+/* ── Underground Illegal Dealers (3 City Slots: Azadi, Tajrish, Iranshahr) ── */
+const dealerTimers = [14, 16, 12];
+function dealerBustChance(dl, slotIdx) {
+  const zIdx = DEALER_ZONES[slotIdx].zIdx;
+  const exp = (dl.visits || 0) + Math.floor((dl.xp || 0) / 4);
+  let base = exp >= 3 ? 0.04 : (exp >= 1 ? 0.14 : 0.30);
+  if (State.conquered[zIdx]) base *= 0.45; // Conquered zone = safer!
+  return clamp(base, 0.02, 0.35);
+}
+function tickDealers(d) {
+  if (!Array.isArray(State.dealers)) return;
+  const ug = State.items[9]; // جنس زیرزمینی
+  if (!ug) return;
+  State.dealers.forEach((dl, idx) => {
+    if (!dl) return;
+    dealerTimers[idx] -= d;
+    if (dealerTimers[idx] > 0) return;
+    const zInfo = DEALER_ZONES[idx];
+    const parkBoost = (idx === 2) ? 1.25 : 1.0; // Iranshahr/Honarmandan high underground demand!
+    dealerTimers[idx] = Math.max(9.5, 16.5 - Math.min(dl.xp || 0, 20) * 0.25);
+
+    if (typeof dl.till !== "number") dl.till = 0;
+    // Auto-restock underground goods using dealer's till (or emergency cash)
+    if (ug.qty < 1 && dl.autoRestock !== false) {
+      const budget = dl.till >= ug.buy ? dl.till : (State.cash >= ug.buy * 2 ? ug.buy * 2 : 0);
+      if (budget >= ug.buy) {
+        const useTill = dl.till >= ug.buy;
+        const canBuy = Math.min(5, Math.max(0, Eco.cap() - Math.floor(ug.qty)), Math.floor(budget / ug.buy));
+        if (canBuy > 0) {
+          const spent = canBuy * ug.buy;
+          if (useTill) dl.till -= spent;
+          else Eco.pay(spent, true);
+          ug.qty += canBuy;
+          dl.restocks = (dl.restocks || 0) + 1;
+        }
+      }
+    }
+    if (ug.qty < 1) return;
+
+    // Police arrest risk check (inexperienced dealers get busted!)
+    if (R() < dealerBustChance(dl, idx)) {
+      const lostTill = dl.till || 0;
+      const caughtName = dl.name;
+      State.dealers[idx] = null;
+      AudioFX.whistle(); Haptic.warn();
+      UI.toast(`🚨 پلیس ${caughtName} رو تو ${zInfo.name} گرفت! از آشناهای باتجربه‌تر استخدام کن`);
+      Save.write();
+      return;
+    }
+
+    const soldQty = Math.min(Math.floor(ug.qty), 1 + (R() < 0.35 ? 1 : 0));
+    ug.qty -= soldQty;
+    const got = Math.round(ug.sell * parkBoost * soldQty * 0.88);
+    State.sales += soldQty;
+    dl.xp = (dl.xp || 0) + 1;
+    dl.today = (dl.today || 0) + got;
+    dl.total = (dl.total || 0) + got;
+
+    if (dl.autoRestock !== false) {
+      dl.till += got;
+      if (dl.till >= STAFF_TILL_TRIGGER) {
+        const room = Math.max(0, Eco.cap() - Math.floor(ug.qty));
+        const buyN = Math.min(room, Math.floor(STAFF_RESTOCK_SPEND / ug.buy));
+        const spent = buyN * ug.buy;
+        if (buyN > 0) ug.qty += buyN;
+        const surplus = Math.max(0, dl.till - spent);
+        dl.till = 0;
+        if (surplus > 0) Eco.addCash(surplus);
+        dl.restocks = (dl.restocks || 0) + 1;
+        UI.toast(`🕶️ ${dl.name} (${zInfo.name}): ${toFa(buyN)} جنس زیرزمینی خرید + ${Eco.fmtShort(surplus)} واریز کرد`);
+      }
+    } else {
+      Eco.addCash(got);
+    }
+  });
+}
+
+function openDealerPicker(slotIdx) {
+  AudioFX.paper();
+  const zInfo = DEALER_ZONES[slotIdx];
+  const busyIds = new Set([
+    ...State.branches.map(b => b.staff && b.staff.id),
+    State.kioskStaff && State.kioskStaff.id,
+    ...(State.dealers || []).map(x => x && x.id)
+  ].filter(x => x != null));
+  const knownSet = new Set();
+  (State.knownIdsByZone || []).forEach(arr => (arr || []).forEach(id => knownSet.add(id)));
+  Object.keys(State.ppl || {}).forEach(k => {
+    const rec = State.ppl[k];
+    if (rec && (rec[0] > 0 || rec[2])) knownSet.add(+k);
+  });
+  const cands = RESIDENTS
+    .filter(r => !r.tour && !busyIds.has(r.id) && knownSet.has(r.id))
+    .map(r => {
+      const rec = State.ppl[r.id] || [0, 0, 1];
+      return { id: r.id, name: r.name, f: !!r.f, visits: rec[0] || 0, loyal: rec[1] || 0 };
+    })
+    .sort((a, b) => (b.visits + b.loyal) - (a.visits + a.loyal));
+
+  UI.showCustomPhone(box => {
+    let listHtml = "";
+    if (!cands.length) {
+      listHtml = `<div class="ph-tip">👋 هنوز آشنایی برای فروش زیرزمینی نداری! اول با مشتری‌ها آشنا شو تا بتونی باتجربه‌هاشون رو اینجا بذاری.</div>`;
+    } else {
+      listHtml = cands.slice(0, 10).map((c, ci) => {
+        const exp = c.visits;
+        const risk = exp >= 3 ? "کم (۴٪) ✅" : (exp >= 1 ? "متوسط (۱۴٪) ⚠️" : "بالا (۳۰٪) 🚨");
+        const expLbl = exp >= 3 ? "باتجربه" : (exp >= 1 ? "آشنا" : "تازه‌کار");
+        return `
+          <div class="ph-card">
+            <div class="ph-card-top">
+              <span class="ph-card-title">🕶️ ${c.name} (${expLbl})</span>
+              <span class="pop-badge">ریسک پلیس: ${risk}</span>
+            </div>
+            <div class="ph-actions">
+              <button class="ph-chip-btn gold" data-dhire="${ci}">🤝 استخدام برای ${zInfo.name}</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    box.innerHTML = phoneStatusHTML() + `
+      <div class="pop-hdr">
+        <h3 class="pop-title">🕶️ فروشنده زیرزمینی · ${zInfo.name}</h3>
+        <button class="ph-chip-btn" style="flex:0;min-width:60px" id="dp-back">↩ برگشت</button>
+      </div>
+      <div class="ph-tip">⚠️ فروشنده‌ی بی‌تجربه ممکنه دستگیر شه! از مشتری‌های <b>آشنا و باتجربه</b> (خرید بیشتر) انتخاب کن تا ریسک پلیس کم بشه.</div>
+      <div style="display:flex;flex-direction:column;gap:7px">${listHtml}</div>`;
+    box.querySelector("#dp-back").onclick = () => { AudioFX.click(); openBranchesApp(); };
+    box.querySelectorAll("[data-dhire]").forEach(btn => {
+      btn.onclick = () => {
+        const c = cands[+btn.dataset.dhire]; if (!c) return;
+        State.dealers[slotIdx] = { id: c.id, name: c.name, f: c.f, visits: c.visits, xp: c.visits * 2, till: 0, today: 0, total: 0, restocks: 0, autoRestock: true };
+        AudioFX.chime(); Haptic.success();
+        UI.toast(`🕶️ ${c.name} شد فروشنده زیرزمینی ${zInfo.name}!`);
+        Save.write(); openBranchesApp();
+      };
+    });
+  });
+}
+
 function tickBranches(d) {
+  tickDealers(d);
   // Asghar Agha's Molavi Tobacco Shop owned -> Automatic Cigarette Recharge + Wholesale Passive Income!
   if (State.asgharOwned) {
     asgharRefillT -= d;
@@ -4633,7 +5577,7 @@ const Kiosk = {
       State.kioskStock.cig_prem = Math.max(State.kioskStock.cig_prem || 0, 5);
       State.kioskStock.cake = Math.max(State.kioskStock.cake || 0, 8);
       State.kioskStock.chips = Math.max(State.kioskStock.chips || 0, 6);
-      UI.toast("🏪 خوش اومدی به دکه‌ی پارک اسمال آقا! چای، کیک و سیگار برات چیدیم");
+      UI.toast("🏪 خوش اومدی به دکه! می‌تونی از «🧑‍🔧 استخدام فروشنده» یکی از آشناهاتو بذاری اینجا");
     } else if (!this.openGoods().some(g => (State.kioskStock[g.key] || 0) > 0)) {
       UI.toast("📦 قفسه‌ها خالیه! دکمه‌ی «سفارش پیک» (B) رو بزن");
     }
@@ -4780,7 +5724,7 @@ const Kiosk = {
     }
     this.bub.hidden = !this.buyer || this.buyer.wait <= 0;
     if (!this.bub.hidden) {
-      this.bub.textContent = this.buyer.p.name + ": «" + this.buyer.line + "» ← " + this.buyer.want.name + " (" + Eco.fmt(kioskSellPrice(this.buyer.want)) + ")";
+      this.bub.textContent = this.buyer.p.name + ": «" + (weatherWet ? "تو این هوا فقط دکه‌ی تو می‌چسبه عمو!" : this.buyer.line) + "» ← " + this.buyer.want.name + " (" + Eco.fmtShort(kioskSellPrice(this.buyer.want)) + ")";
       const v = this.buyer.m.position.clone().setY(2.38).project(cam);
       this.bub.hidden = v.z > 1;
       this.bub.style.left = clamp((v.x + 1) / 2, 0.22, 0.78) * cv.clientWidth + "px";
@@ -5030,12 +5974,12 @@ const Story = {
       box.innerHTML = `
         <div class="pop-hdr">
           <h3 class="pop-title">📖 اهداف و دفترچه اسمال آقا</h3>
-          <span class="pop-badge">روز ${toFa(State.day)} / ۳۰ (${toFa(daysLeft)} روز مانده)</span>
+          <span class="pop-badge">روز ${State.day} / 30 (${toFa(daysLeft)} روز مانده)</span>
         </div>
         <div class="ph-kpi-row">
           <div class="ph-kpi"><b>${Eco.fmtShort(State.cash)}</b><span>موجودی نقد</span></div>
           <div class="ph-kpi"><b>${toFa(State.coins)} 🪙</b><span>ارزش: ${Eco.fmtShort(State.coins * currentCoinSellPrice())}</span></div>
-          <div class="ph-kpi"><b>${this.claimedTotal()}/۶</b><span>مناطق فتح‌شده</span></div>
+          <div class="ph-kpi"><b>${this.claimedTotal()}/6</b><span>مناطق فتح‌شده</span></div>
         </div>
         <div class="ph-tip">⏳ <b>مهلت یک‌ماهه (۳۰ روز):</b> برای بُرد باید تا پایان روز ۳۰ هم <b>پول پیش ۵۰ میلیونی (ثابت)</b> و هم <b>شهریه دانشگاه سارا در آمریکا (بروز با تورم)</b> رو پرداخت کنی!</div>
         <div class="shop-list">
@@ -5100,7 +6044,7 @@ const Story = {
    11. TRAVEL (PARK FOUNTAIN SPAWN!), VISUAL MOLAVI, TAJRISH SHOPS, HOME & PHONE
    ═══════════════════════════════════════════════════════════════════════ */
 function hideAllFloatingTags() {
-  ["mark", "seeker-tag", "cop-tag", "cop-tag-2", "parrot-say"].forEach(id => {
+  ["mark", "seeker-tag", "injas-tag", "cop-tag", "cop-tag-2", "parrot-say"].forEach(id => {
     const el = $(id); if (el) el.hidden = true;
   });
   const pw = $("police-warn"); if (pw) pw.style.display = "none";
@@ -5114,6 +6058,14 @@ function goToZone(idx) {
   inMolavi = false; inHome = false; inKiosk = false;
   State.at = idx; walkGoal = null; walkRing.visible = false;
   zoneGraceT = 12.0;
+  if (typeof Police !== "undefined" && Array.isArray(Police.list)) {
+    Police.list.forEach((p, pi) => {
+      if (p.zone === idx && p.m) {
+        p.t = (pi === 0 ? 0.52 : 0.85);
+        p.cool = Math.max(p.cool || 0, 8);
+      }
+    });
+  }
   Crowd.clearQueue(); hideAllFloatingTags();
   const z = ZONES[idx];
   if (idx === 5) {
@@ -5135,7 +6087,7 @@ function goToZone(idx) {
   azadiTower.visible = idx < 4;
   Crowd.list.forEach(c => Crowd.placeInCurrentZone(c));
   UI.toast(idx === 5 ? "⛲ پارک هنرمندان · کنار حوض (دکه‌ی ایرانشهر سمت غربه)" : "📍 " + z.zoneLabel);
-  UI.refreshActions();
+  snapCamera(); UI.refreshActions();
   if (idx === 4) triggerTut("tut_tajrish");
   if (idx === 5) triggerTut("tut_park_kiosk");
 }
@@ -5184,8 +6136,8 @@ function openTerritoryMenu() {
   });
   opts.push({ label: "بستن", span2: true, fn: () => {} });
   UI.showPop({
-    title: "🗺️ نقشه‌ی تهران · قلمرو اسمال آقا",
-    badge: `فتح‌شده ${Story.claimedTotal()}/۶`,
+    title: "🗺️ نقشه تهران",
+    badge: `فتح‌شده ${Story.claimedTotal()}/6`,
     text: "آزادی: ۱ پلیس (۳ رشوه) + ۶ آشنا | تجریش و ایرانشهر: ۲ پلیس (۶ رشوه) + ۶ آشنا!\nبعد از فتح هر منطقه می‌تونی حضوری شاگرد بذاری اونجا (تا ۶ شاگرد هم‌زمان!).",
     opts
   });
@@ -5307,12 +6259,25 @@ function leaveMolavi() {
   if (hotContraband) { hotContraband = false; Police.witness(0.55, "حمل جنس زیرزمینی"); }
 }
 function nearMolaviSec() {
-  let best = null, bestD = 4.2;
+  let best = null, bestD = 5.2;
   for (const s of MOLAVI_SECS) {
     const dist = Math.hypot(me.position.x - s.x, me.position.z - s.z);
     if (dist < bestD) { bestD = dist; best = s; }
   }
   return best;
+}
+
+
+function molaviTabsHTML(activeSec) {
+  return `<div class="mol-tabs">${MOLAVI_SECS.map((m, idx) => {
+    const shortName = m.name.split(" ")[0];
+    return `<button class="mol-tab${m === activeSec ? " active" : ""}" data-moltab="${idx}"><i>${m.icon}</i><span>${shortName}</span></button>`;
+  }).join("")}</div>`;
+}
+function bindMolaviTabs(boxEl) {
+  boxEl.querySelectorAll("[data-moltab]").forEach(btn => {
+    btn.onclick = () => { AudioFX.click(); Haptic.tap(); openMolaviShop(MOLAVI_SECS[+btn.dataset.moltab]); };
+  });
 }
 
 function openMolaviShop(specificSec = null) {
@@ -5329,8 +6294,10 @@ function openMolaviShop(specificSec = null) {
       const locked = State.sales < it.need;
       const qty = Math.floor(it.qty);
       const room = Math.max(0, cap - qty);
-      const profit = it.sell - it.buy;
-      const canAfford = Math.floor(State.cash / it.buy);
+      const discMult = (State.molaviDiscUntil > totalTime) ? 0.85 : 1;
+      const effBuy = Math.max(1, Math.round(it.buy * discMult));
+      const profit = it.sell - effBuy;
+      const canAfford = Math.floor(State.cash / effBuy);
       const maxBuy = Math.min(room, canAfford);
       itemsHtml += `
         <div class="shop-row${locked ? " locked" : ""}">
@@ -5338,7 +6305,7 @@ function openMolaviShop(specificSec = null) {
           <div class="shop-info">
             <div class="shop-name">${it.name} ${locked ? `<span class="pop-badge">🔒 ${toFa(it.need)} فروش</span>` : `<span class="pop-badge">${toFa(qty)}/${toFa(cap)}</span>`}</div>
             <div class="shop-meta">
-              <span>خرید: ${Eco.fmtShort(it.buy)}</span>
+              <span>خرید: ${Eco.fmtShort(effBuy)}${discMult < 1 ? " 🚕" : ""}</span>
               <span>فروش: ${Eco.fmtShort(it.sell)}</span>
               <span class="profit-tag">+${Eco.fmtShort(profit)}</span>
               ${locked ? "" : (canAfford > 0 ? `<span class="afford-tag">پولت می‌رسه: ${toFa(canAfford)} تا</span>` : `<span class="afford-tag low">پولت نمی‌رسه</span>`)}
@@ -5346,9 +6313,9 @@ function openMolaviShop(specificSec = null) {
           </div>
           <div class="qty-btns">
             ${locked ? "" : `
-              <button class="q-btn" data-b="${id}:1" ${maxBuy < 1 ? "disabled" : ""}>+۱</button>
-              <button class="q-btn" data-b="${id}:5" ${maxBuy < 5 ? "disabled" : ""}>+۵</button>
-              <button class="q-btn max" data-b="${id}:max" ${maxBuy < 1 ? "disabled" : ""}>پر کن${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
+              <button class="q-btn" data-b="${id}:1" ${maxBuy < 1 ? "disabled" : ""}>+1</button>
+              <button class="q-btn" data-b="${id}:5" ${maxBuy < 5 ? "disabled" : ""}>+5</button>
+              <button class="q-btn max" data-b="${id}:max" ${maxBuy < 1 ? "disabled" : ""}>MAX${maxBuy > 0 ? ` (${maxBuy})` : ""}</button>
             `}
           </div>
         </div>`;
@@ -5380,24 +6347,28 @@ function openMolaviShop(specificSec = null) {
     }
     box.innerHTML = `
       <div class="pop-hdr">
-        <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "عمده‌فروشی دخانیات اسمال آقا 🏢" : sec.name}</h3>
-        <span class="pop-badge">${Eco.fmt(State.cash)} · ظرفیت ${cap}</span>
+        <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "عمده‌فروشی اسمال آقا 🏢" : sec.name}</h3>
+        <span class="pop-badge">${Eco.fmtShort(State.cash)} · Cap ${cap}</span>
       </div>
+      ${molaviTabsHTML(sec)}
       ${asgharShortTip}
       ${isTobacco && State.asgharOwned ? `<div class="ph-tip">🏢 <b>مالک این مغازه‌ای!</b> قیمت خرید همه‌ی سیگارها نصف شده، سیگارهای بازت اتومات شارژ می‌شن و سود عمده‌فروشی مستقیم به حسابت میاد!</div>` : ""}
       ${isTobacco && !State.asgharOwned ? `<div class="ph-card"><div class="ph-card-top"><span class="ph-card-title">🏢 خرید مغازه‌ی دخانیات اصغر آقا</span><span class="pop-badge">${Eco.fmtShort(asgharCost)}</span></div><div class="ph-card-sub">بعد از خرید: قیمت خرید همه‌ی سیگارها <b>نصف</b> می‌شه + سیگارهات <b>اتومات شارژ</b> می‌شن + درآمد عمده‌فروشی!</div><button class="opt-btn primary" id="mol-buy-asghar" ${State.cash < asgharCost ? "disabled" : ""}>🏢 خرید مغازه اصغر آقا (${Eco.fmt(asgharCost)})</button></div>` : ""}
-      ${isTobacco ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-quick">⚡ پر کردن سریع سیگارهای باز (+۱۰ تا از هر کدوم)</button></div>` : ""}
+      ${isTobacco ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-quick">⚡ شارژ سریع سیگارهای باز (+10 هر کدام)</button></div>` : ""}
       <div class="shop-list">${itemsHtml}${upsHtml}</div>
       ${isTobacco && State.coins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-coin">🪙 فروش ۱ سکه (+${Eco.fmtShort(coinP)})</button>${State.coins > 1 ? `<button class="ph-chip-btn green" id="mol-coin-all">🪙 فروش همه (${toFa(State.coins)} سکه = +${Eco.fmtShort(coinP * State.coins)})</button>` : ""}</div>` : ""}
+      ${isTobacco && State.injasCoins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn" id="mol-injas-coin" style="background:linear-gradient(135deg,#a60028,#6b0019);border-color:#ff4d6d;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px"><img src="${INJAS_LOGO_URI}" style="width:16px;height:16px" alt=""> فروش سکه اینجاس ۲× (+${Eco.fmtShort(coinP * 2)})</button></div>` : ""}
       <button class="opt-btn" id="mol-close">بستن مغازه</button>`;
 
+    bindMolaviTabs(box);
     box.querySelectorAll("[data-b]").forEach(btn => {
       btn.onclick = () => {
         const [idStr, amt] = btn.dataset.b.split(":");
         const it = State.items[+idStr];
         const room = Math.max(0, cap - Math.floor(it.qty));
-        const q = amt === "max" ? Math.min(room, Math.floor(State.cash / it.buy)) : Math.min(room, +amt);
-        if (q > 0 && Eco.pay(it.buy * q)) {
+        const unitP = Math.max(1, Math.round(it.buy * ((State.molaviDiscUntil > totalTime) ? 0.85 : 1)));
+        const q = amt === "max" ? Math.min(room, Math.floor(State.cash / unitP)) : Math.min(room, +amt);
+        if (q > 0 && Eco.pay(unitP * q)) {
           it.qty += q; AudioFX.click();
           if (it.hot) hotContraband = true;
           openMolaviShop();
@@ -5437,7 +6408,7 @@ function openMolaviShop(specificSec = null) {
           : "";
         UI.showPop({
           title: "🪙 فروش سکه پیش اصغر آقا",
-          badge: "روز " + toFa(State.day) + " / ۳۰",
+          badge: "روز " + State.day + " / 30",
           text: `ارزش امروز هر سکه ${Eco.fmt(coinP)} هست؛ ولی هر روز با تورم دلار خیلی گرون‌تر می‌شه (تا روز ۲۵–۳۰ حدود ۲۰۰ میلیون)!${earlyPoliceHint}`,
           opts: [
             { label: "🪙 نگه می‌دارم گرون‌تر شه!", primary: true, fn: () => openMolaviShop() },
@@ -5450,33 +6421,77 @@ function openMolaviShop(specificSec = null) {
     if (cBtn) cBtn.onclick = () => sellCoins(1);
     const cAllBtn = box.querySelector("#mol-coin-all");
     if (cAllBtn) cAllBtn.onclick = () => sellCoins(State.coins);
+    const injBtn = box.querySelector("#mol-injas-coin");
+    if (injBtn) injBtn.onclick = () => {
+      if (State.injasCoins <= 0) return;
+      const val = coinP * 2;
+      UI.showPop({
+        title: "فروش سکه ویژه اینجاس (۲×)", logo: INJAS_LOGO_URI,
+        text: `ارزش امروز سکه اینجاس ۲ برابر سکه معمولیه (${Eco.fmt(val)})! می‌خوای الان نقدش کنی یا نگه داری گرون‌تر شه؟`,
+        opts: [
+          { label: "نگه می‌دارم گرون‌تر شه", primary: true, fn: () => openMolaviShop() },
+          { label: `💵 نقد کن (+${Eco.fmtShort(val)})`, danger: true, fn: () => {
+            State.injasCoins--; Eco.addCash(val); AudioFX.chime();
+            UI.toast(`سکه اینجاس رو به ۲ برابر قیمت فروختی! (+${Eco.fmtShort(val)})`);
+            Save.write(); openMolaviShop();
+          }}
+        ]
+      });
+    };
     box.querySelector("#mol-close").onclick = () => { AudioFX.click(); UI.closePop(); };
   });
 }
 
 function openHomeShop() {
-  const opts = HOME_ITEMS.filter(h => !State.home[h[0]]).map(([k, name, price, desc]) => {
-    const pNow = infl(price);
-    return {
-      label: name + "\n" + Eco.fmt(pNow),
-      fn: () => {
-        if (Eco.pay(pNow)) { State.home[k] = true; furnishHome(k); addFamily(5, name + " برای خانه"); AudioFX.chime(); UI.toast("🏠 " + desc); }
-        openHomeShop();
+  const homeSec = MOLAVI_SECS[7];
+  UI.showCustomSheet(box => {
+    box.className = "solid-shop";
+    const items = HOME_ITEMS.filter(h => !State.home[h[0]]);
+    const gcP = currentGoldCartCost();
+    const rowsHtml = items.map(([k, name, price, desc]) => {
+      const pNow = infl(price);
+      return `
+        <div class="shop-row">
+          <div class="pack-ico" style="background:#1d4e89">🏠</div>
+          <div class="shop-info">
+            <div class="shop-name">${name}</div>
+            <div class="shop-meta"><span>${desc}</span></div>
+          </div>
+          <button class="q-btn max" data-home="${k}" ${State.cash < pNow ? "disabled" : ""}>${Eco.fmtShort(pNow)}</button>
+        </div>`;
+    }).join("") || `<div class="ph-tip">✨ همه‌ی لوازم خانه رو خریدی اسمال آقا!</div>`;
+    box.innerHTML = `
+      <div class="pop-hdr">
+        <h3 class="pop-title">🏠 لوازم خانه و گاری</h3>
+        <span class="pop-badge">${Eco.fmtShort(State.cash)}</span>
+      </div>
+      ${molaviTabsHTML(homeSec)}
+      ${!State.cartGold ? `
+        <div class="ph-card">
+          <div class="ph-card-top"><span class="ph-card-title">🛺 گاری طلایی (+40% سود + صف شلوغ‌تر)</span><span class="pop-badge">${Eco.fmtShort(gcP)}</span></div>
+          <button class="opt-btn primary" id="buy-gold-cart" ${State.cash < gcP ? "disabled" : ""}>🛺 خرید گاری طلایی (${Eco.fmt(gcP)})</button>
+        </div>` : ""}
+      <div class="shop-list">${rowsHtml}</div>
+      <button class="opt-btn" id="hs-close">بستن مغازه</button>`;
+    bindMolaviTabs(box);
+    box.querySelectorAll("[data-home]").forEach(btn => {
+      btn.onclick = () => {
+        const it = HOME_ITEMS.find(x => x[0] === btn.dataset.home);
+        if (!it) return;
+        const pNow = infl(it[2]);
+        if (Eco.pay(pNow)) { State.home[it[0]] = true; furnishHome(it[0]); addFamily(10, it[1] + " برای خانه"); AudioFX.chime(); UI.toast("🏠 " + it[3]); openHomeShop(); }
+      };
+    });
+    const gcBtn = box.querySelector("#buy-gold-cart");
+    if (gcBtn) gcBtn.onclick = () => {
+      if (Eco.pay(gcP)) {
+        State.cartGold = true; syncPricesToDollar(); paintGoldCart(); AudioFX.chime();
+        UI.flashNews("🛺 گاری طلایی خریدی! سود +40% و مشتری‌ها صف می‌کشن!");
+        Story.checkProgress(); Save.write(); openHomeShop();
       }
     };
+    box.querySelector("#hs-close").onclick = () => { AudioFX.click(); UI.closePop(); };
   });
-  if (!State.cartGold) {
-    const gcP = currentGoldCartCost();
-    opts.push({
-      label: "🛺 گاری طلایی (+۴۰٪ سود + جذب مشتری بیشتر)\n" + Eco.fmt(gcP), primary: true, span2: true,
-      fn: () => {
-        if (Eco.pay(gcP)) { State.cartGold = true; syncPricesToDollar(); paintGoldCart(); AudioFX.chime(); UI.flashNews("🛺 گاری طلایی خریدی! سود +۴۰٪ و مشتری‌ها صف می‌کشن! حالا برو سراغ ۵۰ میلیون پول پیش و شهریه سارا!"); Story.checkProgress(); Save.write(); }
-        openHomeShop();
-      }
-    });
-  }
-  opts.push({ label: "بستن", span2: true, fn: () => {} });
-  UI.showPop({ title: "🏠 لوازم خانه و گاری", badge: Eco.fmt(State.cash), solid: true, text: "هر وسیله‌ای برای خونه بخری، دلِ مریم گرم می‌شه.", opts });
 }
 
 /* Home, Maryam & Sleep */
@@ -5534,6 +6549,9 @@ function sleepNight() {
           Story.triggerLose();
           return;
         }
+        const prevDay = State.day;
+        if (State.msgMaryamDay !== prevDay && State.homeChatDay !== prevDay) State.family = clamp(State.family - 3, 0, 100);
+        if (State.msgSaraDay !== prevDay && prevDay >= 2) State.family = clamp(State.family - 1, 0, 100);
         State.day++; State.clock = 7.0; State.dayEarned = 0; State.daySpent = 0;
         State.branches.forEach(b => { if (b.staff) b.staff.today = 0; });
         if (State.kioskStaff) State.kioskStaff.today = 0;
@@ -5561,6 +6579,182 @@ function phoneStatusHTML() {
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(((State.clock % 1) * 6) | 0) + "0";
   return `<div class="ph-status"><span>📶 4G ایرانسل</span><span>${hh}:${mm}</span><span>💵 ${formatDollarShort(State.dollar)}</span></div>`;
 }
+function openProfileApp() {
+  AudioFX.paper();
+  const coinP = currentCoinSellPrice();
+  UI.showCustomPhone(box => {
+    box.innerHTML = phoneStatusHTML() + `
+      <div class="pop-hdr">
+        <h3 class="pop-title">👤 وضعیت اسمال آقا</h3>
+        <button class="ph-chip-btn" style="flex:0;min-width:60px" id="pr-back">↩ گوشی</button>
+      </div>
+      <div class="ph-card">
+        <div class="ph-card-top"><span class="ph-card-title">🏅 رتبه: ${fameRank()}</span><span class="pop-badge">روز ${State.day} / 30</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <div>
+            <div class="ph-card-top"><span style="font-size:12px">😇 آبرو و انصاف</span><b>${(State.rep > 0 ? "+" : "") + toFa(State.rep)}</b></div>
+            <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${clamp((State.rep + 100) / 2, 4, 100)}%;background:${State.rep >= 0 ? "var(--good)" : "var(--bad)"}"></div></div>
+          </div>
+          <div>
+            <div class="ph-card-top"><span style="font-size:12px">⭐ شهرت خیابانی</span><b>${toFa(State.fame)}</b></div>
+            <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${clamp(State.fame, 4, 100)}%;background:var(--purple)"></div></div>
+          </div>
+          <div>
+            <div class="ph-card-top"><span style="font-size:12px">❤️ رابطه با خانواده</span><b>${toFa(State.family)}</b></div>
+            <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${clamp(State.family, 4, 100)}%;background:var(--heart)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-kpi-row">
+        <div class="ph-kpi"><b>🪙 ${toFa(State.coins)}</b><span>سکه (${Eco.fmtShort(coinP)})</span></div>
+        <div class="ph-kpi"><b style="color:#ff8ea3">${toFa(State.injasCoins || 0)} ×۲</b><span>سکه اینجاس</span></div>
+        <div class="ph-kpi"><b>${toFa(State.sales)}</b><span>کل فروش</span></div>
+      </div>
+      <div class="ph-home-bar"></div>`;
+    box.querySelector("#pr-back").onclick = () => { AudioFX.click(); openPhone(); };
+  });
+}
+
+
+function openFamilyChatApp(tab = "maryam") {
+  AudioFX.paper();
+  const isM = (tab === "maryam");
+  const sentToday = isM ? (State.msgMaryamDay === State.day) : (State.msgSaraDay === State.day);
+  const lastReply = isM
+    ? (State.lastMaryamReply || "«اسمال جان مراقب خودت باش، شب زودتر بیا خونه ❤️»")
+    : (State.lastSaraReply || "«بابا جونم دلم برات تنگ شده، دانشگاه خوب پیش می‌ره ❤️»");
+  const groceryCost = Math.round(120 * State.inflation);
+  const saraGiftCost = Math.round(350 * State.inflation);
+
+  const presets = isM ? [
+    {
+      txt: "❤️ دلم برات تنگ شده مریم، خیلی زحمت می‌کشی",
+      sub: "تاثیر: +خانه (دلگرمی) · سرحالی بیشتر",
+      fn: () => {
+        State.msgMaryamDay = State.day;
+        State.mood = Math.min(100, (State.mood || 0) + 30);
+        addFamily(9, "پیام گرم به مریم");
+        State.lastMaryamReply = "«الهی قربونت برم اسمال... همین پیامِ تو خستگیمو در کرد ❤️»";
+        AudioFX.chime(); openFamilyChatApp("maryam");
+      }
+    },
+    {
+      txt: "🌙 امشب کمی دیر می‌رسم، نگرانم نباش",
+      sub: "تاثیر: +خانه · آرامش و کاهش تماس‌های مکرر",
+      fn: () => {
+        State.msgMaryamDay = State.day;
+        Director.phoneTimer = Math.max(Director.phoneTimer, 165);
+        addFamily(5, "خبر دادن به مریم");
+        State.lastMaryamReply = "«باشه عزیزم، غذا رو گرم نگه می‌دارم. مواظب زانوهات باش.»";
+        AudioFX.click(); openFamilyChatApp("maryam");
+      }
+    },
+    {
+      txt: `🛍️ سر راه نون و میوه می‌گیرم میارم (${Eco.fmtShort(groceryCost)})`,
+      sub: "تاثیر: ++خانه و +آبرو · هزینه دارد",
+      disabled: State.cash < groceryCost,
+      fn: () => {
+        if (!Eco.pay(groceryCost)) return;
+        State.msgMaryamDay = State.day;
+        addFamily(14, "خرید برای خانه");
+        addRep(4, "مرام برای خانه");
+        State.lastMaryamReply = "«دستت درد نکنه مردِ خونه! واقعاً به یادمونی 💐»";
+        AudioFX.chime(); openFamilyChatApp("maryam");
+      }
+    },
+    {
+      txt: "📵 انقدر وسط کار بهم زنگ نزن، مشتری دارم!",
+      sub: "تاثیر: --خانه · تا آخر روز دیگه زنگ نمی‌زنه",
+      danger: true,
+      fn: () => {
+        State.msgMaryamDay = State.day;
+        Director.phoneRing = 0;
+        Director.phoneTimer = 280;
+        addFamily(-8, "برخورد تند با مریم");
+        State.lastMaryamReply = "«باشه... دیگه مزاحم کارت نمی‌شم.»";
+        Haptic.warn(); openFamilyChatApp("maryam");
+      }
+    }
+  ] : [
+    {
+      txt: "❤️ دلم برات یه ذره شده سارا جون، مراقب خودت باش",
+      sub: "تاثیر: +خانه (محبت پدرانه)",
+      fn: () => {
+        State.msgSaraDay = State.day;
+        addFamily(9, "پیام محبت‌آمیز به سارا");
+        State.lastSaraReply = "«منم خیلی دلتنگتم بابا! هر شب برات دعا می‌کنم ❤️»";
+        AudioFX.chime(); openFamilyChatApp("sara");
+      }
+    },
+    {
+      txt: "💪 سخت کار می‌کنم شهریه‌ت جور شه، خیالت راحت",
+      sub: "تاثیر: +خانه و +انگیزه اسمال آقا",
+      fn: () => {
+        State.msgSaraDay = State.day;
+        State.mood = 100;
+        addFamily(7, "امید دادن به سارا");
+        State.lastSaraReply = "«تو قهرمان منی بابا! قول می‌دم رو سفیدت کنم 🎓»";
+        AudioFX.chime(); openFamilyChatApp("sara");
+      }
+    },
+    {
+      txt: `💵 یه کم پول توجیبی برات فرستادم (${Eco.fmtShort(saraGiftCost)})`,
+      sub: "تاثیر: ++خانه و +آبرو · هزینه دارد",
+      disabled: State.cash < saraGiftCost,
+      fn: () => {
+        if (!Eco.pay(saraGiftCost)) return;
+        State.msgSaraDay = State.day;
+        addFamily(16, "حمایت مالی از سارا");
+        addRep(5, "پدر دلسوز");
+        State.lastSaraReply = "«مرسی بابا جونم! واقعاً لازم داشتم، دستتو می‌بوسم ❤️»";
+        AudioFX.chime(); openFamilyChatApp("sara");
+      }
+    },
+    {
+      txt: "⏳ الان سرم خیلی شلوغه، بعداً پیام می‌دم",
+      sub: "تاثیر: -خانه",
+      danger: true,
+      fn: () => {
+        State.msgSaraDay = State.day;
+        addFamily(-5, "بی‌توجهی به سارا");
+        State.lastSaraReply = "«باشه بابا... هر وقت وقت داشتی بهم خبر بده.»";
+        Haptic.warn(); openFamilyChatApp("sara");
+      }
+    }
+  ];
+
+  UI.showCustomPhone(box => {
+    box.innerHTML = phoneStatusHTML() + `
+      <div class="pop-hdr">
+        <h3 class="pop-title">💌 پیام‌های خانواده</h3>
+        <button class="ph-chip-btn" style="flex:0;min-width:58px" id="fc-back">↩ گوشی</button>
+      </div>
+      <div class="chat-tabs">
+        <button class="chat-tab${isM ? " active" : ""}" id="ct-m">👩 مریم (همسر)</button>
+        <button class="chat-tab${!isM ? " active" : ""}" id="ct-s">👧 سارا (دختر)</button>
+      </div>
+      <div class="chat-bubble"><b>${isM ? "مریم" : "سارا"}:</b> ${lastReply}</div>
+      <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between">
+        <span>❤️ وضعیت خانه: <b>${State.family}/100</b></span>
+        <span>${sentToday ? "✅ امروز پیام دادی" : "📩 یک پیام آماده انتخاب کن"}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px" id="fc-list"></div>
+      <div class="ph-home-bar"></div>`;
+    box.querySelector("#fc-back").onclick = () => { AudioFX.click(); openPhone(); };
+    box.querySelector("#ct-m").onclick = () => { AudioFX.click(); openFamilyChatApp("maryam"); };
+    box.querySelector("#ct-s").onclick = () => { AudioFX.click(); openFamilyChatApp("sara"); };
+    const list = box.querySelector("#fc-list");
+    presets.forEach(pr => {
+      const b = document.createElement("button");
+      b.className = "msg-preset" + (pr.danger ? " danger" : "");
+      b.disabled = sentToday || !!pr.disabled;
+      b.innerHTML = `<span>${pr.txt}</span><small>${pr.sub}</small>`;
+      b.onclick = () => { Haptic.tap(); pr.fn(); Save.write(); };
+      list.appendChild(b);
+    });
+  });
+}
+
 function openPhone() {
   if (Director.phoneRing > 0) {
     const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
@@ -5574,35 +6768,81 @@ function openPhone() {
     });
     return;
   }
-  const staffIncome = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0);
+  const claimableT = countClaimableTasks();
+  const activeDealers = (State.dealers || []).filter(Boolean).length;
+  const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
   UI.showCustomPhone(box => {
-    box.innerHTML = phoneStatusHTML() + `
-      <div class="pop-hdr"><h3 class="pop-title">📱 گوشی اسمال آقا</h3><span class="pop-badge">روز ${State.day}</span></div>
-      <div class="ph-kpi-row">
-        <div class="ph-kpi"><b>${State.branches.length}/۶</b><span>شاگرد فعال</span></div>
-        <div class="ph-kpi"><b>${Eco.fmtShort(staffIncome)}</b><span>دخل شاگردها</span></div>
-        <div class="ph-kpi"><b>⭐ ${State.fame}</b><span>شهرت</span></div>
+    box.innerHTML = `
+      <div class="ph-notch">
+        <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
+        <span style="color:var(--gold)">گوشی اسمال آقا</span>
+        <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
       </div>
-      <div class="ph-actions" style="flex-direction:column;gap:7px">
-        <button class="opt-btn primary" id="ph-app-biz">📊 مدیریت شاگردها و خرید خودکار بار</button>
-        ${State.kioskOwned ? `<button class="opt-btn" id="ph-app-kiosk">🏪 قفسه و سفارش دکه‌ی پارک</button>` : ""}
-        <button class="opt-btn" id="ph-app-love">💌 پیام محبت‌آمیز به مریم</button>
-        <button class="opt-btn" id="ph-app-story">📖 دفترچه داستان اسمال آقا</button>
-        <button class="opt-btn ${State.wifeBlocked ? "" : "danger"}" id="ph-app-blk">${State.wifeBlocked ? "🔓 آنبلاک کردن مریم" : "🚫 بی‌صدا کردن مریم"}</button>
-        <button class="opt-btn" id="ph-app-close">بستن گوشی</button>
-      </div>`;
+      <div class="pop-hdr" style="padding:2px 0">
+        <span style="font-size:12px;color:#cfd7ea;font-weight:700">روز ${toFa(State.day)} · ${Eco.fmtShort(State.cash)}</span>
+        <span class="pop-badge">دلار: ${formatDollarShort(State.dollar)}</span>
+      </div>
+      <div class="ph-app-grid">
+        <button class="ph-app" id="ph-app-tasks">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#2ea866,#16683c)">📋${claimableT > 0 ? `<span class="ph-app-dot">${toFa(claimableT)}</span>` : ""}</div>
+          <span class="ph-app-lbl">تسک‌ها</span>
+        </button>
+        <button class="ph-app" id="ph-app-map">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#2b82d4,#164682)">🗺️</div>
+          <span class="ph-app-lbl">نقشه</span>
+        </button>
+        <button class="ph-app" id="ph-app-biz">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#e59f35,#a85e12)">🧑‍🔧${(State.branches.length + activeDealers) > 0 ? `<span class="ph-app-dot" style="background:#2ea866">${toFa(State.branches.length + activeDealers)}</span>` : ""}</div>
+          <span class="ph-app-lbl">شاگردها</span>
+        </button>
+        <button class="ph-app" id="ph-app-market">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#d94848,#871b24)">📈</div>
+          <span class="ph-app-lbl">بازار</span>
+        </button>
+        <button class="ph-app" id="ph-app-profile">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#7b52d9,#45278a)">👤</div>
+          <span class="ph-app-lbl">وضعیت</span>
+        </button>
+        <button class="ph-app" id="ph-app-story">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#c98627,#7a4a0c)">📖</div>
+          <span class="ph-app-lbl">داستان</span>
+        </button>
+        <button class="ph-app" id="ph-app-inv">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#d97b2b,#8a440d)">🎒</div>
+          <span class="ph-app-lbl">انبار</span>
+        </button>
+        <button class="ph-app" id="ph-app-love">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#e85687,#992049)">💌</div>
+          <span class="ph-app-lbl">خانواده</span>
+        </button>
+        <button class="ph-app" id="ph-app-help">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#2aa6b8,#145a6b)">❓</div>
+          <span class="ph-app-lbl">راهنما</span>
+        </button>
+        ${State.kioskOwned ? `<button class="ph-app" id="ph-app-kiosk">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#388e5c,#1b4d31)">🏪</div>
+          <span class="ph-app-lbl">دکه</span>
+        </button>` : ""}
+      </div>
+      <div class="ph-actions" style="margin-top:2px">
+        <button class="ph-chip-btn ${State.wifeBlocked ? "" : "red"}" id="ph-app-blk">${State.wifeBlocked ? "🔓 آنبلاک مریم" : "🔕 سایلنت مریم"}</button>
+        <button class="ph-chip-btn" id="ph-app-close">بستن گوشی</button>
+      </div>
+      <div class="ph-home-bar"></div>`;
+    box.querySelector("#ph-app-tasks").onclick = () => { AudioFX.click(); openTasksCenter(); };
+    box.querySelector("#ph-app-map").onclick = () => { AudioFX.click(); openTerritoryMenu(); };
     box.querySelector("#ph-app-biz").onclick = () => { AudioFX.click(); openBranchesApp(); };
-    if (State.kioskOwned) box.querySelector("#ph-app-kiosk").onclick = () => { AudioFX.click(); openKioskOrderPhone(); };
-    box.querySelector("#ph-app-love").onclick = () => {
-      AudioFX.click();
-      if (State.wifeBlocked) { UI.toast("مریم رو بلاک کردی!"); return; }
-      if (State.loveDay !== State.day) { State.loveDay = State.day; addFamily(5, "دلگرمی به مریم"); }
-      UI.showPop({ phone: true, title: "💌 پیامِ مریم", text: State.family >= 40 ? "«منم دلم برات تنگ شده اسمال... زود بیا خونه ❤️»" : "«ای کاش واقعاً وقت می‌ذاشتی...»", opts: [{ label: "↩ برگشت", primary: true, fn: openPhone }] });
-    };
-    box.querySelector("#ph-app-story").onclick = () => { AudioFX.click(); UI.closePop(); Story.openJournal(); };
+    box.querySelector("#ph-app-market").onclick = () => { AudioFX.click(); openMarketPulse(); };
+    box.querySelector("#ph-app-profile").onclick = () => { AudioFX.click(); openProfileApp(); };
+    box.querySelector("#ph-app-story").onclick = () => { AudioFX.click(); Story.openJournal(); };
+    box.querySelector("#ph-app-help").onclick = () => { AudioFX.click(); openHelpCenter(); };
+    box.querySelector("#ph-app-inv").onclick = () => { AudioFX.click(); openInventory(); };
+    const kBtn = box.querySelector("#ph-app-kiosk");
+    if (kBtn) kBtn.onclick = () => { AudioFX.click(); openKioskOrderPhone(); };
+    box.querySelector("#ph-app-love").onclick = () => { AudioFX.click(); openFamilyChatApp("maryam"); };
     box.querySelector("#ph-app-blk").onclick = () => {
       AudioFX.click(); State.wifeBlocked = !State.wifeBlocked; Director.phoneRing = 0;
-      if (State.wifeBlocked) addFamily(-15, "مریم رو بلاک کردی!"); openPhone();
+      if (State.wifeBlocked) addFamily(-15, "مریم رو سایلنت کردی!"); openPhone();
     };
     box.querySelector("#ph-app-close").onclick = () => { AudioFX.click(); UI.closePop(); };
   });
@@ -5631,9 +6871,9 @@ function openBranchesApp() {
         <button class="ph-chip-btn" style="flex:0;min-width:60px" id="biz-back">↩ گوشی</button>
       </div>
       <div class="ph-kpi-row">
-        <div class="ph-kpi"><b>${State.branches.length}/۶</b><span>منطقه شاگرددار</span></div>
+        <div class="ph-kpi"><b>${State.branches.length}/6</b><span>منطقه شاگرددار</span></div>
         <div class="ph-kpi"><b>${Eco.fmtShort(totalToday)}</b><span>دخل امروز</span></div>
-        <div class="ph-kpi"><b>${Story.claimedTotal()}/۶</b><span>منطقه فتح‌شده</span></div>
+        <div class="ph-kpi"><b>${Story.claimedTotal()}/6</b><span>منطقه فتح‌شده</span></div>
       </div>
       <div class="ph-tip">🛒 <b>خرید هوشمند شاگردها:</b> هر شاگرد دخلش که به <b>۶ میلیون</b> رسید، <b>۴ میلیونش</b> رو هوشمندانه سیگار و خوراکی می‌خره و <b>۲ میلیون سود خالص</b> رو به حسابت می‌ریزه!<br>${
         openSide >= 0
@@ -5660,6 +6900,27 @@ function openBranchesApp() {
             <button class="ph-chip-btn ${autoOn ? "green" : ""}" data-auto="${i}">🛒 خرید خودکار: ${autoOn ? "روشن ✅" : "خاموش"}</button>
             <button class="ph-chip-btn gold" data-boost="${i}" ${boosted ? "disabled" : ""}>🎁 پاداش ۲۰۰K</button>
             <button class="ph-chip-btn red" data-del="${i}">📦 جمع کن</button>
+          </div>
+        </div>`;
+    });
+
+    // Underground Illegal Dealers Section (3 city slots: Azadi, Tajrish, Iranshahr)
+    html += `<div class="ph-tip" style="border-color:rgba(179,136,255,0.45);background:rgba(100,58,150,0.18)">🕶️ <b>شبکه فروش زیرزمینی (۳ منطقه):</b> فروشنده‌های غیرقانونی با خرید خودکار جنس زیرزمینی می‌فروشن. بی‌تجربه‌ها ممکنه دستگیر شن!</div>`;
+    DEALER_ZONES.forEach((dz, di) => {
+      const dl = (State.dealers || [])[di];
+      const riskPct = dl ? Math.round(dealerBustChance(dl, di) * 100) : 0;
+      html += `
+        <div class="ph-card">
+          <div class="ph-card-top">
+            <span class="ph-card-title">🕶️ ${dz.name} ${dl ? "· " + dl.name : "· خالی"}</span>
+            <span class="pop-badge">${dl ? `ریسک ${toFa(riskPct)}٪ · ${Eco.fmtShort(dl.today || 0)}` : "بدون فروشنده"}</span>
+          </div>
+          ${dl ? `<div class="ph-card-sub">دخل خرید خودکار: <b>${Eco.fmtShort(dl.till || 0)}</b> · تجربه: ${toFa(dl.xp || 0)} · خرید خودکار: ${toFa(dl.restocks || 0)} بار</div>` : ""}
+          <div class="ph-actions">
+            ${dl
+              ? `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خرید خودکار: ${dl.autoRestock !== false ? "روشن" : "خاموش"}</button>
+                 <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`
+              : `<button class="ph-chip-btn gold" data-dpick="${di}">🕶️ استخدام فروشنده زیرزمینی</button>`}
           </div>
         </div>`;
     });
@@ -5702,15 +6963,79 @@ function openBranchesApp() {
       btn.onclick = () => { State.branches.splice(+btn.dataset.del, 1); rebuildBranches(); AudioFX.click(); openBranchesApp(); };
     });
     const kHire = box.querySelector("#k-hire");
-    if (kHire) kHire.onclick = () => {
-      const cand = pick(RESIDENTS.filter(r => !r.tour));
-      State.kioskStaff = { name: cand.name, f: cand.f, xp: 0, total: 0, today: 0, rate: 0.08 };
-      AudioFX.chime(); UI.toast("🏪 " + cand.name + " فروشنده‌ی دکه‌ی پارک شد!"); openBranchesApp();
-    };
+    if (kHire) kHire.onclick = () => { AudioFX.click(); openKioskStaffPicker(); };
     const kAuto = box.querySelector("#k-auto");
     if (kAuto) kAuto.onclick = () => { State.kioskAuto = !State.kioskAuto; AudioFX.click(); openBranchesApp(); };
     const kFire = box.querySelector("#k-fire");
     if (kFire) kFire.onclick = () => { State.kioskStaff = null; AudioFX.click(); openBranchesApp(); };
+    box.querySelectorAll("[data-dpick]").forEach(btn => { btn.onclick = () => { AudioFX.click(); openDealerPicker(+btn.dataset.dpick); }; });
+    box.querySelectorAll("[data-dauto]").forEach(btn => {
+      btn.onclick = () => { const dl = State.dealers[+btn.dataset.dauto]; if (dl) dl.autoRestock = (dl.autoRestock === false); AudioFX.click(); openBranchesApp(); };
+    });
+    box.querySelectorAll("[data-dfire]").forEach(btn => { btn.onclick = () => { State.dealers[+btn.dataset.dfire] = null; AudioFX.click(); Save.write(); openBranchesApp(); }; });
+  });
+}
+
+
+function getAvailableKnownStaffCandidates() {
+  const hiredIds = new Set(State.branches.map(b => b.staff && b.staff.id).filter(x => x != null));
+  if (State.kioskStaff && State.kioskStaff.id != null) hiredIds.add(State.kioskStaff.id);
+  const knownSet = new Set();
+  (State.knownIdsByZone || []).forEach(arr => (arr || []).forEach(id => knownSet.add(id)));
+  Object.keys(State.ppl || {}).forEach(k => {
+    const rec = State.ppl[k];
+    if (rec && (rec[0] > 0 || rec[2])) knownSet.add(+k);
+  });
+  return RESIDENTS
+    .filter(r => !r.tour && knownSet.has(r.id) && !hiredIds.has(r.id))
+    .map(r => {
+      const rec = State.ppl[r.id] || [0, 0, 1];
+      return { id: r.id, name: r.name, f: !!r.f, visits: rec[0] || 0, loyal: rec[1] || 0, seeker: !!r.seeker };
+    })
+    .sort((a, b) => (b.seeker ? 1 : 0) - (a.seeker ? 1 : 0) || b.visits - a.visits);
+}
+
+function openKioskStaffPicker() {
+  AudioFX.paper();
+  const cands = getAvailableKnownStaffCandidates();
+  UI.showCustomPhone(box => {
+    const cur = State.kioskStaff;
+    let rowsHtml = "";
+    if (!cands.length) {
+      rowsHtml = `<div class="ph-tip">👋 هنوز آشنایی برای استخدام آزاد نداری!<br>برو توی خیابون به مردم سلام بده یا جنس بفروش تا به لیست آشناهات اضافه شن، بعد از همین‌جا بیارشون تو دکه!</div>`;
+    } else {
+      rowsHtml = cands.slice(0, 12).map((c, idx) => {
+        const rate = c.visits >= 2 ? 0.06 : 0.08;
+        return `
+          <div class="ph-card">
+            <div class="ph-card-top">
+              <span class="ph-card-title">${c.seeker ? "🙋" : "⭐"} ${c.name}</span>
+              <span class="pop-badge">${c.visits > 0 ? toFa(c.visits) + " خرید" : "آشنا"} · پورسانت ${toFa(Math.round(rate * 100))}٪</span>
+            </div>
+            <div class="ph-actions">
+              <button class="ph-chip-btn gold" data-khire="${idx}">🤝 استخدام در دکه</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    box.innerHTML = phoneStatusHTML() + `
+      <div class="pop-hdr">
+        <h3 class="pop-title">🧑‍🔧 استخدام فروشنده دکه</h3>
+        <button class="ph-chip-btn" style="flex:0;min-width:60px" id="ksp-back">↩ بستن</button>
+      </div>
+      ${cur ? `<div class="ph-tip">فروشنده فعلی: <b>${cur.name}</b> — برای عوض کردنش یکی از آشناها رو انتخاب کن.</div>` : `<div class="ph-tip">از بین <b>آدم‌های آشنای خودت</b> یک فروشنده بذار پشت دکه تا وقتی بیرون کار می‌کنی خودش بفروشه و قفسه رو پر نگه داره!</div>`}
+      <div style="display:flex;flex-direction:column;gap:7px">${rowsHtml}</div>`;
+    box.querySelector("#ksp-back").onclick = () => { AudioFX.click(); UI.closePop(); };
+    box.querySelectorAll("[data-khire]").forEach(btn => {
+      btn.onclick = () => {
+        const c = cands[+btn.dataset.khire]; if (!c) return;
+        const rate = c.visits >= 2 ? 0.06 : 0.08;
+        State.kioskStaff = { id: c.id, name: c.name, f: c.f, xp: 0, total: 0, today: 0, rate };
+        AudioFX.chime(); Haptic.success();
+        UI.toast(`🏪 ${c.name} از آشناهات شد فروشنده‌ی دکه (پورسانت ${toFa(Math.round(rate * 100))}٪)!`);
+        Save.write(); UI.closePop(); UI.refreshActions();
+      };
+    });
   });
 }
 
@@ -5736,10 +7061,12 @@ function openKioskOrderPhone() {
         <button class="ph-chip-btn gold" id="ko-50">🛵 پر کردن ۵۰٪</button>
         <button class="ph-chip-btn gold" id="ko-100">🛵 پر کردن ۱۰۰٪</button>
       </div>
+      <button class="opt-btn ${State.kioskStaff ? "" : "primary"}" id="ko-staff">${State.kioskStaff ? "🧑‍🔧 فروشنده دکه: " + State.kioskStaff.name + " (تغییر)" : "🧑‍🔧 استخدام فروشنده از لیست آشناها"}</button>
       ${eqNext ? `<button class="opt-btn" id="ko-eq">⬆️ خرید ${eqNext[0]} (${Eco.fmt(infl(eqNext[1]))})</button>` : `<div class="ph-tip">✨ همه‌ی تجهیزات دکه‌ی پارک تکمیله!</div>`}`;
     box.querySelector("#ko-back").onclick = () => { AudioFX.click(); UI.closePop(); };
     box.querySelector("#ko-50").onclick = () => { AudioFX.click(); Kiosk.sendOrder(50); UI.closePop(); };
     box.querySelector("#ko-100").onclick = () => { AudioFX.click(); Kiosk.sendOrder(100); UI.closePop(); };
+    box.querySelector("#ko-staff").onclick = () => { AudioFX.click(); openKioskStaffPicker(); };
     if (eqNext) box.querySelector("#ko-eq").onclick = () => {
       if (Eco.pay(infl(eqNext[1]))) { State.kioskEq++; rebuildKioskStock(); AudioFX.chime(); UI.toast("✨ " + eqNext[0] + " نصب شد!"); }
       openKioskOrderPhone();
@@ -5820,7 +7147,7 @@ function openSelfCare() {
     title: "☕ یه نفس تازه کن اسمال آقا", text: "وقتی سرحالی، مشتری‌ها خیلی کمتر چونه می‌زنن.",
     opts: [
       { label: "☕ چای داغ " + (State.up.tea ? "(سماور خودت)" : Eco.fmt(Math.round(25 * State.inflation))), primary: true, fn: () => { if (State.up.tea || Eco.pay(Math.round(25 * State.inflation))) startSelfAction("tea"); } },
-      { label: "🌯 فلافل داغ (" + Eco.fmt(Math.round(90 * State.inflation)) + ")", fn: () => { if (Eco.pay(Math.round(90 * State.inflation))) startSelfAction("food"); } },
+      { label: "🥖 ساندویچ فلافل داغ (" + Eco.fmt(Math.round(90 * State.inflation)) + ")", fn: () => { if (Eco.pay(Math.round(90 * State.inflation))) startSelfAction("food"); } },
       {
         label: "🚬 یه نخ سیگار",
         fn: () => {
@@ -5839,7 +7166,17 @@ function startSelfAction(kind) {
   handProp.clear();
   if (kind === "cig") cyl(0.024, 0.024, 0.26, 0xffffff, 0, -0.66, 0.16, handProp, false).rotation.x = Math.PI / 2;
   if (kind === "tea") { AudioFX.teaPour(); cyl(0.085, 0.065, 0.17, 0xb5651d, 0, -0.68, 0.14, handProp, false); }
-  if (kind === "food") ball(0.12, 0xd9a441, 0, -0.68, 0.14, handProp, false);
+  if (kind === "food") {
+    // Detailed 3D Falafel Sandwich (baguette bun + lettuce + crispy falafel + tomato + paper wrap!)
+    const sw = new THREE.Group(); sw.position.set(0, -0.66, 0.16); sw.rotation.set(0.55, 0.2, 0.15);
+    const bun = cyl(0.055, 0.052, 0.26, mat(0xd89c4a, 0.85), 0, 0, 0, sw, false);
+    ball(0.054, mat(0xd89c4a, 0.85), 0, 0.13, 0, sw, false);
+    cyl(0.059, 0.056, 0.13, mat(0xf6f4ee, 0.92), 0, -0.065, 0, sw, false); // White sandwich paper wrap
+    box(0.045, 0.14, 0.032, mat(0x4ca64c, 0.82), 0, 0.04, 0.046, sw, false); // Crisp lettuce
+    for (let k = -1; k <= 1; k++) ball(0.028, mat(0x8a4b1e, 0.9), 0, 0.02 + k * 0.046, 0.054, sw, false); // Falafel patties
+    box(0.024, 0.045, 0.022, mat(0xd63636, 0.65), 0.015, 0.06, 0.055, sw, false); // Tomato slice
+    handProp.add(sw);
+  }
   UI.floatAt(me.position, "😌 سرحال شدی اسمال آقا!", "#6ef2a8");
   UI.toast("😌 سرحال شدی: تا ۱۰۰ ثانیه مشتری‌ها کمتر چونه می‌زنن");
 }
@@ -5871,7 +7208,7 @@ function openMarketPulse() {
         <span class="pop-badge">روز ${toFa(State.day)}</span>
       </div>
       <div class="ph-kpi-row">
-        <div class="ph-kpi"><b style="color:#ff9c9a">${formatDollarShort(State.dollar)}</b><span>دلار آزاد</span></div>
+        <div class="ph-kpi"><b style="color:#ff9c9a">${formatDollarShort(State.dollar)}</b><span>دلار بازی</span></div>
         <div class="ph-kpi"><b>×${State.inflation.toFixed(2)}</b><span>ضریب تورم</span></div>
         <div class="ph-kpi"><b>${Eco.fmtShort(coinP)}</b><span>سکه طلا</span></div>
       </div>
@@ -5930,6 +7267,7 @@ function openHelpCenter() {
         </div>
       </div>
       <div class="ph-card">
+        <button class="opt-btn primary" id="hp-spot" style="margin-bottom:6px">🔦 آموزش دکمه‌ها و رابط کاربری (نورانی)</button>
         <div class="ph-card-title">🎬 بازپخش کات‌سین‌های آموزشی</div>
         <div class="ph-card-sub">روی هر مورد بزن تا دوربین سینمایی نحوه کار با اون بخش رو دوباره نشون بده:</div>
         <div class="pop-grid" id="hp-replays"></div>
@@ -5956,30 +7294,53 @@ function openHelpCenter() {
       b.onclick = () => { AudioFX.click(); Haptic.tap(); UI.closePop(); Cutscene.playTut(id, ctx, null, true); };
       grid.appendChild(b);
     });
+    const spBtn = boxEl.querySelector("#hp-spot");
+    if (spBtn) spBtn.onclick = () => { AudioFX.click(); UI.closePop(); SpotlightTour.start(true); };
     boxEl.querySelector("#hp-close").onclick = () => { AudioFX.click(); Haptic.tap(); UI.closePop(); };
   });
 }
 
 function openMainMenu() {
   UI.showPop({
-    title: "☰ منوی بساط اسمال آقا", badge: "نسخه نهایی",
-    text: "قانون بازی (مهلت ۳۰ روزه):\n• آزادی: ۱ مأمور (۳ رشوه) + ۶ آشنا | تجریش و ایرانشهر: ۲ مأمور (۶ رشوه) + ۶ آشنا!\n• شاگردها دخلشون به ۶M برسه، ۴M هوشمندانه سیگار و خوراکی می‌خرن و ۲M سود خالص می‌دن.\n• دکه ایرانشهر مدام از دخل خودش قفسه‌ها رو پر می‌کنه.\n• اهداف: گاری طلایی، ۵۰M پول پیش (ثابت)، مغازه اصغر آقا (۵۰۰M با تورم؛ سیگار نیم‌بها و شارژ اتومات) و شهریه آمریکا (۸۰۰M با تورم) تا روز ۳۰!",
+    title: "⏸️ مکث و تنظیمات", badge: "روز " + toFa(State.day),
+    instant: true,
+    text: "بازی موقتاً متوقف شده. (نقشه، تسک‌ها و راهنما داخل 📱 گوشی هستن)",
     opts: [
-      { label: "📋 تسک‌ها و ماموریت‌ها", primary: true, fn: () => openTasksCenter() },
-      { label: "📖 دفترچه اهداف", fn: () => Story.openJournal() },
-      { label: "📊 نبض دلار و بازار", fn: () => openMarketPulse() },
-      { label: "❓ آموزش و کات‌سین‌ها", fn: () => openHelpCenter() },
-      { label: State.muted ? "🔊 وصل کردن صدا" : "🔇 قطع کردن صدا", fn: () => { AudioFX.setMute(!State.muted); openMainMenu(); } },
-      { label: "💾 ذخیره دستی", fn: () => { Save.write(); UI.toast("💾 بازی ذخیره شد"); } },
+      { label: "▶ ادامه بازی", primary: true, span2: true, fn: () => {} },
+      { label: State.muted ? "🔊 صدا: قطع" : "🔊 صدا: وصل", fn: () => { AudioFX.setMute(!State.muted); openMainMenu(); } },
+      { label: State.haptics ? "📳 لرزش: روشن" : "📳 لرزش: خاموش", fn: () => { State.haptics = !State.haptics; Save.write(); openMainMenu(); } },
+      { label: State.tutEnabled ? "🎓 کات‌سین: روشن" : "🎓 کات‌سین: خاموش", fn: () => { State.tutEnabled = !State.tutEnabled; Save.write(); openMainMenu(); } },
+      { label: "💾 ذخیره دستی", fn: () => { Save.write(true); UI.toast("💾 ذخیره شد"); } },
+      {
+        label: "🔐 پشتیبان / بازیابی",
+        fn: () => {
+          const code = Save.exportCode();
+          UI.showPop({
+            title: "🔐 پشتیبان‌گیری ذخیره", instant: true,
+            text: "کد ذخیره رو کپی کن یا کد قبلی رو وارد کن:",
+            opts: [
+              { label: "📋 کپی کد فعلی", primary: true, fn: () => {
+                if (navigator.clipboard && code) navigator.clipboard.writeText(code).then(() => UI.toast("📋 کپی شد")).catch(() => prompt("کد ذخیره:", code));
+                else prompt("کد ذخیره:", code);
+              }},
+              { label: "📥 بازیابی کد", fn: () => {
+                const inp = prompt("کد ذخیره رو اینجا پیست کن:");
+                if (inp && Save.importCode(inp)) { UI.toast("✅ بازیابی شد..."); setTimeout(() => location.reload(), 600); }
+                else if (inp) UI.toast("⚠️ کد نامعتبر بود");
+              }},
+              { label: "بستن", span2: true, fn: () => {} }
+            ]
+          });
+        }
+      },
       {
         label: "🔄 شروع از اول", danger: true,
         fn: () => UI.showPop({
-          title: "شروع داستان از ابتدا؟", moral: true,
-          text: "تمامی پیشرفت فعلی پاک می‌شود و از روز اول زیر برج آزادی شروع می‌کنی.",
+          title: "شروع داستان از ابتدا؟", moral: true, instant: true,
+          text: "تمامی پیشرفت فعلی پاک می‌شود.",
           opts: [{ label: "بله، پاک کن", danger: true, fn: () => { Save.clear(); location.reload(); } }, { label: "انصراف", fn: () => {} }]
         })
-      },
-      { label: "ادامه بازی", span2: true, fn: () => {} }
+      }
     ]
   });
 }
@@ -5989,16 +7350,41 @@ function openMainMenu() {
    ═══════════════════════════════════════════════════════════════════════ */
 let toastTimer = 0, flashTimer = 0, lastActionSig = "", lastStockSig = "";
 function toggleStall() {
-  if (State.stallOut && me.position.distanceTo(stall.position) < 3.6) {
+  if (State.stallOut && me.position.distanceTo(stall.position) < 3.8) {
+    const closeCop = (typeof Police !== "undefined" && Police.list)
+      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && p.m.position.distanceTo(stall.position) < 12.0)
+      : null;
+    if (closeCop && !MiniGame.active && zoneGraceT <= 0) {
+      slowMoT = 3.2;
+      MiniGame.startTiming("⚡ پلیس نزدیکه! وسط سبز بزن تا چیزی نریزه", "جمع کن!", 3.0, 0.34, 0.32, (ok) => {
+        slowMoT = 0;
+        State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
+        if (ok) {
+          UI.toast("👌 تمیز و بی‌ریزش جمع کردی!");
+        } else {
+          const it = State.items.find(x => Math.floor(x.qty) > 0);
+          if (it) it.qty = Math.max(0, it.qty - 1);
+          UI.toast("😅 هول شدی، یه بسته از بارت افتاد!");
+        }
+        UI.refreshActions();
+      });
+      return;
+    }
     State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
-    UI.toast("📦 بساط رو جمع کردی — حالا سریع از مأمور دور شو یا به مردم سلام کن!"); UI.refreshActions(); return;
+    UI.toast("📦 بساط جمع شد"); UI.refreshActions(); return;
   }
   const q = State.at >= 4 ? State.at : sideOf(me.position);
-  if (!State.open[q]) { UI.toast("این ضلع هنوز باز نشده — اول ضلع قبلی رو فتح کن!"); return; }
-  State.at = q; State.stallOut = stall.visible = true; AudioFX.stallToggle(true);
-  stall.position.copy(me.position); stall.rotation.y = yaw;
-  me.position.x += Math.sin(yaw) * 1.5; me.position.z += Math.cos(yaw) * 1.5;
-  Crowd.clearQueue(); UI.toast("📦 بساط اسمال آقا پهن شد!"); UI.refreshActions();
+  if (!State.open[q]) { UI.toast("اول ضلع قبلی رو فتح کن!"); return; }
+  State.at = q; State.stallOut = stall.visible = true;
+  // Place stall cleanly directly IN FRONT of Esmaal Agha's facing direction (frontOfStall faces customers, player stands behind!)
+  const face = me.rotation.y || 0;
+  let sx = me.position.x + Math.sin(face) * 1.45;
+  let sz = me.position.z + Math.cos(face) * 1.45;
+  if (isBlocked(sx, sz)) { sx = me.position.x; sz = me.position.z; me.position.x -= Math.sin(face) * 1.45; me.position.z -= Math.cos(face) * 1.45; }
+  stall.position.set(sx, 0, sz);
+  stall.rotation.y = face + Math.PI;
+  AudioFX.stallToggle(true);
+  Crowd.clearQueue(); UI.toast("📦 بساط روبه‌روت پهن شد!"); UI.refreshActions();
 }
 
 const CONTEXT_ACTIONS = [
@@ -6006,7 +7392,9 @@ const CONTEXT_ACTIONS = [
   { id: "kserve", icon: "🤝", label: "تحویل",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.serveBuyer(),         when: () => inKiosk && !!Kiosk.buyer && Kiosk.buyer.wait > 0 },
   { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !!Kiosk.buyer && Kiosk.buyer.wait > 0 },
   { id: "korder", icon: "📦", label: "سفارش پیک",    key: "KeyB",  hint: "B",     prio: 1, fn: openKioskOrderPhone,              when: () => inKiosk },
+  { id: "kstaff", icon: "🧑‍🔧", label: "استخدام فروشنده", key: "KeyG", hint: "G", prio: 2, fn: openKioskStaffPicker, when: () => inKiosk && !State.kioskStaff },
   { id: "kexit",  icon: "↩️", label: "خروج",         key: "KeyX",  hint: "X",     prio: 0, fn: () => Kiosk.leave(),              when: () => inKiosk },
+  { id: "injas",  icon: "🎭", label: "ناشناس",       key: "KeyV",  hint: "V",     prio: 4, fn: () => InjasStranger.talk(),       when: () => InjasStranger.active && !inMolavi && !inHome && !inKiosk },
   { id: "enc",    icon: "❗", label: "گوش کن",       key: "KeyV",  hint: "V",     prio: 3, fn: openActiveEncounter,              when: () => !!Director.activeEnc && !inMolavi && !inHome && !inKiosk },
   { id: "quest",  icon: "💬", label: "پدر مسن",      key: "KeyT",  hint: "T",     prio: 3, fn: () => Quest.talk(),               when: () => Quest.visible && !inMolavi && !inHome && !inKiosk },
   { id: "kid",    icon: "🧒", label: "پسرک",         key: "KeyY",  hint: "Y",     prio: 3, fn: talkKidBeat,                      when: () => !!kidMesh && !inMolavi && !inHome && !inKiosk && kidMesh.position.distanceTo(me.position) < 6 },
@@ -6029,24 +7417,40 @@ const CONTEXT_ACTIONS = [
 ];
 
 const DOCK_TOOLS = [
-  { id: "tasks",  icon: "📋", label: "تسک‌ها",  key: "KeyL", fn: openTasksCenter,    when: () => true },
-  { id: "phone",  icon: "📱", label: "گوشی",    key: "KeyC", fn: openPhone,          when: () => true },
-  { id: "inv",    icon: "🎒", label: "انبار",   key: "KeyI", fn: openInventory,      when: () => true },
-  { id: "map",    icon: "🗺️", label: "قلمرو",   key: "KeyR", fn: openTerritoryMenu,  when: () => !inMolavi && !inHome && !inKiosk },
-  { id: "molavi", icon: "🛒", label: "مولوی",   key: "KeyM", fn: enterMolavi,        when: () => !inMolavi && !inHome && !inKiosk },
-  { id: "self",   icon: "☕", label: "خودم",    key: "KeyQ", fn: openSelfCare,       when: () => !inMolavi && !inHome && !inKiosk }
+  { id: "molavi",  icon: "🛒", label: "مولوی",   key: "KeyM", fn: enterMolavi,          when: () => !inMolavi && !inHome && !inKiosk },
+  { id: "self",    icon: "☕", label: "خودم",    key: "KeyQ", fn: openSelfCare,         when: () => !inMolavi && !inHome && !inKiosk },
+  { id: "shout",   icon: "📣", label: "داد",     key: "KeyF", fn: () => Crowd.callOut(), when: () => !inMolavi && !inHome && !inKiosk && State.stallOut },
+  { id: "behind",  icon: "📦", label: "بساط",    key: "KeyO", fn: goBehindStall,        when: () => !inMolavi && !inHome && !inKiosk && State.stallOut }
 ];
 
 let lastGuidePingKey = "";
+const BannerQueue = {
+  active: null,
+  push(type, msg, dur) {
+    const now = performance.now();
+    if (type === "toast" && this.active && this.active.type === "news" && now < this.active.until) return;
+    this.active = { type, msg, until: now + dur };
+    $("toast").classList.remove("show");
+    $("eco-flash").classList.remove("show");
+    const target = $(type === "news" ? "eco-flash" : "toast");
+    target.textContent = msg;
+    target.classList.add("show");
+    if (type === "news") flashTimer = this.active.until;
+    else toastTimer = this.active.until;
+  },
+  clearForPolice() {
+    $("toast").classList.remove("show");
+    $("eco-flash").classList.remove("show");
+    $("onboard-tip").style.display = "none";
+  }
+};
 const UI = {
   popOpen: false, modalLocked: false,
   toast(msg) {
-    const el = $("toast"); el.textContent = msg; el.classList.add("show");
-    toastTimer = performance.now() + 5800;
+    BannerQueue.push("toast", msg, 4600);
   },
   flashNews(msg) {
-    const el = $("eco-flash"); el.textContent = msg; el.classList.add("show");
-    flashTimer = performance.now() + 6800;
+    BannerQueue.push("news", msg, 5600);
   },
   floatAt(worldPos, text, color = "#6ef2a8", yExtra = 0) {
     const v = worldPos.clone().setY(2.2 + yExtra).project(cam);
@@ -6069,7 +7473,7 @@ const UI = {
     renderFn(box);
     this.injectTopClose(box);
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("dock").style.opacity = "0"; $("stock-strip").style.opacity = "0"; $("quick-corner").style.opacity = "0";
+    closeDockPopup(); $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
   },
   showCustomPhone(renderFn) {
     this.popOpen = true; this.modalLocked = false; hideAllFloatingTags();
@@ -6077,17 +7481,42 @@ const UI = {
     renderFn(box);
     this.injectTopClose(box);
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("dock").style.opacity = "0"; $("stock-strip").style.opacity = "0"; $("quick-corner").style.opacity = "0";
+    closeDockPopup(); $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
   },
-  showPop({ title, badge = "", text = "", opts = [], phone = false, solid = false, moral = false }) {
+  _typeTimer: null,
+  _advanceDialogue: null,
+  _stopType() { if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; } this._advanceDialogue = null; },
+  _splitDialoguePages(text) {
+    const rawLines = String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const chunks = [];
+    rawLines.forEach(ln => {
+      if (ln.length <= 105) { chunks.push(ln); return; }
+      const parts = ln.split(/(?<=[.!؟!])\s+/).filter(Boolean);
+      let buf = "";
+      parts.forEach(pt => {
+        if ((buf + " " + pt).trim().length > 105 && buf) { chunks.push(buf.trim()); buf = pt; }
+        else buf = (buf ? buf + " " : "") + pt;
+      });
+      if (buf.trim()) chunks.push(buf.trim());
+    });
+    return chunks.length ? chunks : [""];
+  },
+  showPop({ title, badge = "", text = "", pages = null, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
+    this._stopType();
+    closeDockPopup();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
     const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : ""); box.innerHTML = phone ? phoneStatusHTML() : "";
     const hdr = document.createElement("div"); hdr.className = "pop-hdr";
+    if (logo) {
+      const im = document.createElement("img"); im.src = logo; im.alt = "";
+      im.style.cssText = "width:26px;height:26px;object-fit:contain;flex-shrink:0";
+      hdr.append(im);
+    }
     const h = document.createElement("h3"); h.className = "pop-title"; h.textContent = title; hdr.append(h);
     if (badge) { const b = document.createElement("span"); b.className = "pop-badge"; b.textContent = badge; hdr.append(b); }
     box.append(hdr);
     if (!moral) this.injectTopClose(box);
-    if (text) { const p = document.createElement("p"); p.className = "pop-body"; p.textContent = text; box.append(p); }
+
     const grid = document.createElement("div");
     grid.className = "pop-grid" + (phone || opts.length <= 2 ? " single" : "");
     opts.forEach(o => {
@@ -6100,13 +7529,74 @@ const UI = {
       btn.onclick = () => { AudioFX.click(); Haptic.tap(); this.closePop(); if (o.fn) o.fn(); };
       grid.append(btn);
     });
-    box.append(grid);
+
+    const pageList = Array.isArray(pages) && pages.length ? pages : (text ? this._splitDialoguePages(text) : []);
+    const usePagedType = !instant && pageList.length > 0 && (pageList.length > 1 || pageList[0].length > 52);
+
+    if (usePagedType) {
+      const p = document.createElement("p"); p.className = "pop-body typing-body"; box.append(p);
+      const pager = document.createElement("div"); pager.className = "pop-pager";
+      const dots = document.createElement("span"); dots.className = "pop-page-dots";
+      const nextBtn = document.createElement("button"); nextBtn.className = "pop-next-btn";
+      pager.append(dots, nextBtn);
+      box.append(pager);
+      grid.style.display = "none";
+      box.append(grid);
+
+      let pIdx = 0, cIdx = 0, typing = false;
+      const finishChunk = () => {
+        if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
+        typing = false;
+        p.textContent = pageList[pIdx];
+        if (pIdx >= pageList.length - 1) {
+          pager.style.display = "none";
+          grid.style.display = "grid";
+        } else {
+          nextBtn.textContent = "بعدی ◀";
+        }
+      };
+      const startChunk = () => {
+        const full = pageList[pIdx];
+        cIdx = 0; typing = true;
+        dots.textContent = pageList.length > 1 ? `${toFa(pIdx + 1)} / ${toFa(pageList.length)}` : "…";
+        nextBtn.textContent = "سریع ⏩";
+        pager.style.display = "flex";
+        grid.style.display = "none";
+        p.innerHTML = '<span class="type-caret"></span>';
+        this._typeTimer = setInterval(() => {
+          cIdx += 2; // Fast snappy typing!
+          if (cIdx >= full.length) { finishChunk(); return; }
+          p.textContent = full.slice(0, cIdx);
+          const cr = document.createElement("span"); cr.className = "type-caret"; p.append(cr);
+        }, 20);
+      };
+      const advance = () => {
+        AudioFX.click();
+        if (typing) { finishChunk(); return; }
+        if (pIdx < pageList.length - 1) { pIdx++; startChunk(); }
+      };
+      this._advanceDialogue = advance;
+      p.onclick = advance;
+      nextBtn.onclick = advance;
+      startChunk();
+    } else {
+      if (text) { const p = document.createElement("p"); p.className = "pop-body"; p.textContent = text; box.append(p); }
+      box.append(grid);
+    }
+
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("dock").style.opacity = "0"; $("stock-strip").style.opacity = "0"; $("quick-corner").style.opacity = "0";
+    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0";
+    if ($("dock-fab")) $("dock-fab").style.opacity = "0";
+    if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
   },
   closePop() {
-    this.popOpen = false; this.modalLocked = false; $("pop").classList.remove("open");
-    $("bar").style.opacity = "1"; $("dock").style.opacity = "1"; $("stock-strip").style.opacity = "1"; $("quick-corner").style.opacity = "1";
+    this._stopType();
+    this.popOpen = false; this.modalLocked = false; popClosedAt = performance.now();
+    joyX = 0; joyY = 0; dragState = null;
+    $("pop").classList.remove("open");
+    $("bar").style.opacity = "1"; $("stock-strip").style.opacity = "1";
+    if ($("dock-fab")) $("dock-fab").style.opacity = "1";
+    if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "1";
     this.refreshActions();
   },
   refreshActions() {
@@ -6139,52 +7629,65 @@ const UI = {
       if (top) pulseId = top.id;
     }
 
-    $("dock").replaceChildren(...docks.map(d => {
-      const b = document.createElement("button");
-      const isTaskReady = (d.id === "tasks" && claimableT > 0);
-      const isTaskIdle  = (d.id === "tasks" && idleGuide && !lowStock && claimableT === 0);
-      const isMolAlert  = (d.id === "molavi" && lowStock);
-      const cls = isMolAlert || isTaskReady ? " guide-alert" : ((d.id === pulseId || isTaskIdle) ? " pulse-primary" : "");
-      b.className = "dock-btn" + cls;
-      const badge = isMolAlert
-        ? `<span class="dock-badge" style="background:#e35d5b">!</span>`
-        : (isTaskReady
-            ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>`
-            : (isTaskIdle ? `<span class="dock-badge" style="background:#f0b854;color:#191104">؟</span>` : ""));
-      b.innerHTML = `${badge}<i>${d.icon}</i><span>${d.id === "phone" && ringing ? "زنگ!" : (isMolAlert ? "بار بیار!" : d.label)}</span>`;
-      b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) d.fn(); this.refreshActions(); };
-      return b;
-    }));
+    // Update Left Tools Popup FAB & Popup Grid (Closed by default!)
+    const dockFab = $("dock-fab"), dockPop = $("dock-pop");
+    if (dockFab) {
+      dockFab.style.display = docks.length ? "grid" : "none";
+      dockFab.classList.toggle("guide-alert", lowStock && !inMolavi);
+      dockFab.innerHTML = `🧰${lowStock && !inMolavi ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}`;
+    }
+    if (dockPop) {
+      dockPop.replaceChildren(...docks.map(d => {
+        const b = document.createElement("button");
+        const isMolAlert = (d.id === "molavi" && lowStock);
+        b.className = "dp-tile" + (isMolAlert ? " guide-alert" : "");
+        b.setAttribute("aria-label", d.label);
+        b.innerHTML = `${isMolAlert ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}<i>${d.icon}</i><span>${d.label}</span>`;
+        b.onclick = () => { AudioFX.init(); Haptic.tap(); resetIdle(); closeDockPopup(); if (!this.popOpen) d.fn(); this.refreshActions(); };
+        return b;
+      }));
+    }
+    // Update Right Standalone Smartphone FAB
+    const phFab = $("btn-phone-fab");
+    if (phFab) {
+      phFab.classList.toggle("ringing", ringing);
+      phFab.classList.toggle("guide-alert", !ringing && claimableT > 0);
+      const phBadge = ringing
+        ? '<span class="dock-badge" style="background:#2ea866">📞</span>'
+        : (claimableT > 0 ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>` : "");
+      phFab.innerHTML = `${phBadge}<i>📱</i><span>${ringing ? "زنگ!" : "گوشی"}</span>`;
+    }
 
     $("bar").replaceChildren(...acts.map(a => {
       const b = document.createElement("button");
       const isCopStall = (a.id === "stall" && copThreatNow);
       b.className = "act-btn" + (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : ""));
       const lbl = isCopStall ? "جمع کن!" : a.label;
-      b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span><span class="k-hint">${a.hint}</span>`;
+      b.setAttribute("aria-label", lbl);
+      b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span>${isTouch ? "" : `<span class="k-hint"><bdi>${a.hint}</bdi></span>`}`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
       return b;
     }));
   },
   updateStockStrip() {
-    const el = $("stock-strip");
-    if (inMolavi || inHome || inKiosk || this.popOpen || Cutscene.active) { el.style.display = "none"; return; }
-    const held = State.items.filter(i => i.qty > 0 || (State.sales >= i.need && i.isCig)).slice(0, 6);
-    const sig = held.map(i => i.name + Math.floor(i.qty)).join(",") + State.hotItemIdx;
-    el.style.display = "flex";
+    const invBtn = $("btn-inv-fab");
+    if (!invBtn) return;
+    const showInv = !inHome && !inKiosk && !this.popOpen && !Cutscene.active && (State.stallOut || inMolavi);
+    invBtn.style.display = showInv ? "flex" : "none";
+    if (!showInv) return;
+    const totalQty = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
+    const sig = String(totalQty) + "|" + (inMolavi ? 1 : 0);
     if (sig === lastStockSig) return;
     lastStockSig = sig;
-    el.innerHTML = held.map(i => {
-      const q = Math.floor(i.qty);
-      const isHot = State.items.indexOf(i) === State.hotItemIdx;
-      return `<span class="ss-chip${q <= 1 ? " low" : isHot ? " hot" : ""}">${i.icon} ${i.name.split(" ")[0]}: ${q}</span>`;
-    }).join("") + `<span class="ss-chip">🎒</span>`;
+    const isLow = totalQty <= 4;
+    invBtn.classList.toggle("guide-alert", isLow && !inMolavi);
+    invBtn.innerHTML = `<span class="dock-badge" style="background:${isLow ? "#e35d5b" : "#2b82d4"}">${totalQty}</span><i>🎒</i><span>انبار</span>`;
   },
   updateHUD() {
-    const hh = String(State.clock | 0).padStart(2, "0"), mm = String(((State.clock % 1) * 6) | 0) + "0";
-    $("day-txt").textContent = "روز " + toFa(State.day) + " / ۳۰";
-    $("time-txt").textContent = hh + ":" + mm;
-    $("dollar-pill").textContent = `دلار: ${formatDollarShort(State.dollar)}${State.inflationStage > 0 ? " ▲" : " ▾"}`;
+    const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
+    $("day-txt").textContent = "روز " + State.day + " / 30";
+    $("time-txt").textContent = toFa(hh + ":" + mm);
+    $("dollar-pill").textContent = `دلار بازی: ${formatDollarShort(State.dollar)}${State.inflationStage > 0 ? " ▲" : " ▾"}`;
     $("rush-badge").style.display = (!inMolavi && !inHome && isRushHour()) ? "inline-block" : "none";
     $("cash-val").textContent = Eco.fmt(State.cash);
     $("fame-title").textContent = fameRank();
@@ -6193,18 +7696,20 @@ const UI = {
     if (saleStreak >= 2) stEl.textContent = "🔥 ×" + saleStreak;
     const coinsEl = $("coins-val");
     coinsEl.style.display = State.coins > 0 ? "inline-block" : "none";
-    coinsEl.textContent = "🪙 " + State.coins;
+    coinsEl.textContent = "🪙 " + toFa(State.coins);
+    const icEl = $("injas-coin-pill");
+    if (icEl) { icEl.style.display = (State.injasCoins || 0) > 0 ? "inline-flex" : "none"; $("injas-coins-num").textContent = toFa(State.injasCoins || 0); }
     $("mood-ico").textContent = State.mood > 0 ? "😌" : State.rep > 25 ? "😇" : State.rep < -25 ? "😠" : "😐";
 
-    $("rep-num").textContent = (State.rep > 0 ? "+" : "") + State.rep;
+    $("rep-num").textContent = (State.rep > 0 ? "+" : "") + toFa(State.rep);
     $("rep-fill").style.width = clamp((State.rep + 100) / 2, 4, 100) + "%";
     $("rep-fill").style.background = State.rep >= 0 ? "var(--good)" : "var(--bad)";
-    $("fame-num").textContent = State.fame;
+    $("fame-num").textContent = toFa(State.fame);
     $("fame-fill").style.width = clamp(State.fame, 4, 100) + "%";
-    $("fam-num").textContent = State.family;
+    $("fam-num").textContent = toFa(State.family);
     $("fam-fill").style.width = clamp(State.family, 4, 100) + "%";
 
-    $("obj-chap").textContent = "فصل " + State.chapter;
+    $("obj-chap").textContent = "فصل " + toFa(State.chapter);
     $("obj-text").textContent = Story.dynamicGoalText();
     const activeGoalVal = Story.activeTargetAmount();
     $("nowruz-fill").style.width = clamp((State.cash / Math.max(1, activeGoalVal)) * 100, 0, 100) + "%";
@@ -6219,9 +7724,9 @@ const UI = {
       cqEl.style.display = "flex";
       cqEl.innerHTML = done
         ? `<span class="cq-chip done">🏴 ${ZONES[State.at].name} فتح شد ${hasBr ? "· 🧑‍🔧 شاگرد فعاله" : "· 🙋 حضوری شاگرد بگیر!"}</span>`
-        : `<span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 امنیت: ${bp.done}/${bp.goal}</span>
+        : `<span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 امنیت: ${toFa(bp.done)}/${toFa(bp.goal)}</span>
            <span>|</span>
-           <span class="cq-chip${kn >= SIDE_KNOWN_GOAL ? " done" : ""}">👥 آشنا: ${kn}/${SIDE_KNOWN_GOAL}</span>`;
+           <span class="cq-chip${kn >= SIDE_KNOWN_GOAL ? " done" : ""}">👥 آشنا: ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}</span>`;
     } else cqEl.style.display = "none";
 
     this.updateStockStrip();
@@ -6264,7 +7769,7 @@ const UI = {
 
 $("obj-pill").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) Story.openJournal(); };
 $("stock-strip").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
-$("onboard-tip").onclick = () => { hintDismissUntil = performance.now() + 25000; $("onboard-tip").style.display = "none"; };
+$("onboard-tip").onclick = () => { hintDismissUntil = performance.now() + 40000; $("onboard-tip").style.display = "none"; lastActionSig = ""; UI.refreshActions(); };
 $("btn-help").onclick = () => { AudioFX.init(); if (!Cutscene.active) openHelpCenter(); };
 $("dollar-pill").onclick = () => { AudioFX.init(); if (!Cutscene.active) openMarketPulse(); };
 $("btn-mute").onclick = () => { AudioFX.init(); Haptic.tap(); AudioFX.setMute(!State.muted); };
@@ -6272,6 +7777,90 @@ $("btn-menu").onclick = () => { AudioFX.init(); Haptic.tap(); if (!Cutscene.acti
 $("btn-go-stall").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) goBehindStall(); };
 $("btn-shout").onclick = () => { AudioFX.init(); Haptic.tap(); if (!UI.popOpen && !Cutscene.active) Crowd.callOut(); };
 $("pop").onclick = e => { if (e.target === $("pop") && UI.popOpen && !UI.modalLocked) { AudioFX.click(); Haptic.tap(); UI.closePop(); } };
+
+let dockPopupOpen = false;
+function openDockPopup() {
+  dockPopupOpen = true;
+  $("dock-pop").classList.add("open");
+  $("dock-pop-backdrop").classList.add("open");
+  $("dock-fab").setAttribute("aria-expanded", "true");
+}
+function closeDockPopup() {
+  dockPopupOpen = false;
+  if ($("dock-pop")) $("dock-pop").classList.remove("open");
+  if ($("dock-pop-backdrop")) $("dock-pop-backdrop").classList.remove("open");
+  if ($("dock-fab")) $("dock-fab").setAttribute("aria-expanded", "false");
+}
+$("dock-fab").onclick = e => {
+  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap();
+  if (dockPopupOpen) closeDockPopup(); else openDockPopup();
+};
+$("dock-pop-backdrop").onclick = () => { AudioFX.click(); closeDockPopup(); };
+$("cash-val").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); $("status-card").classList.toggle("meters-open"); };
+$("btn-inv-fab").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle(); closeDockPopup(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
+$("btn-phone-fab").onclick = () => {
+  AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  closeDockPopup();
+  if (!UI.popOpen && !Cutscene.active) openPhone();
+};
+$("injas-tag").onclick = () => { AudioFX.init(); if (InjasStranger.active) InjasStranger.talk(); };
+
+/* ── Spotlight Interactive UI Tutorial (Dark Backdrop + Glowing Highlight + Callout) ── */
+const SpotlightTour = {
+  active: false, idx: 0, steps: [],
+  start(force = false) {
+    if (!force && State.spotTourDone) return;
+    closeDockPopup();
+    this.steps = [
+      { sel: "#status-card", txt: "روز، ساعت و پولت اینجاست. هر وقت روی پولت بزنی، وضعیت آبرو، شهرت و خونه‌ت زیرش باز می‌شه." },
+      { sel: "#btn-phone-fab", txt: "گوشیت اینجاست! نقشه تهران، تسک‌ها، شاگردها، پیام به مریم و سارا، انبار و نرخ دلار همه تو گوشین." },
+      { sel: "#dock-fab", txt: "ابزار سریع؛ هر وقت خواستی بزن باز شه تا سریع بری بازار مولوی، نفس تازه کنی یا داد بزنی مشتری بیاد." },
+      { sel: "#bar", txt: "کارهای اصلیت اینجا میاد: پهن کردن بساط، فروش به مشتری، سلام به مردم و راه اومدن با پلیس." },
+      { sel: "#btn-menu", txt: "منوی مکث، ذخیره و تنظیمات صدا هم اینجاست." }
+    ].filter(s => { const el = document.querySelector(s.sel); return el && el.getBoundingClientRect().width > 0; });
+    if (!this.steps.length) { State.spotTourDone = true; return; }
+    this.active = true; this.idx = 0;
+    $("spot-overlay").classList.add("active");
+    this.showStep();
+  },
+  showStep() {
+    const s = this.steps[this.idx];
+    const el = document.querySelector(s.sel);
+    if (!el) { this.next(); return; }
+    const r = el.getBoundingClientRect();
+    const pad = 7;
+    const ring = $("spot-ring");
+    ring.style.left = Math.max(4, r.left - pad) + "px";
+    ring.style.top = Math.max(4, r.top - pad) + "px";
+    ring.style.width = (r.width + pad * 2) + "px";
+    ring.style.height = (r.height + pad * 2) + "px";
+
+    $("spot-step").textContent = `راهنمای دکمه‌ها · ${toFa(this.idx + 1)} / ${toFa(this.steps.length)}`;
+    $("spot-txt").textContent = s.txt;
+    $("spot-next").textContent = this.idx >= this.steps.length - 1 ? "شروع کنیم! ✓" : "بعدی ◀";
+
+    const card = $("spot-card");
+    const cw = Math.min(300, window.innerWidth * 0.86);
+    const placeBelow = (r.bottom + 170 < window.innerHeight);
+    card.style.left = clamp(r.left + r.width / 2 - cw / 2, 12, window.innerWidth - cw - 12) + "px";
+    card.style.top = placeBelow ? (r.bottom + 16) + "px" : Math.max(14, r.top - 154) + "px";
+  },
+  next() {
+    AudioFX.click(); Haptic.tap();
+    this.idx++;
+    if (this.idx >= this.steps.length) this.finish();
+    else this.showStep();
+  },
+  finish() {
+    this.active = false;
+    State.spotTourDone = true;
+    $("spot-overlay").classList.remove("active");
+    Save.write();
+  }
+};
+$("spot-next").onclick = () => SpotlightTour.next();
+$("spot-skip").onclick = () => { AudioFX.click(); SpotlightTour.finish(); };
+
 
 /* ═══════════════════════════════════════════════════════════════════════
    13. INPUTS, CAMERA & LIVING WORLD MAIN LOOP
@@ -6281,7 +7870,9 @@ const raycaster = new THREE.Raycaster();
 const keys = {};
 let joyX = 0, joyY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
-let focusTarget = null, focusBlend = 0, zoneGraceT = 0;
+let focusTarget = null, focusBlend = 0, zoneGraceT = 0, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
+const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
+function snapCamera() { camPosCurr.set(me.position.x + Math.sin(yaw) * 5.6, 3.35, me.position.z + Math.cos(yaw) * 5.6); camLookCurr.set(me.position.x - Math.sin(yaw) * 7.5, 2.3, me.position.z - Math.cos(yaw) * 7.5); }
 let weatherWet = false, weatherSnow = false, weatherT = 75;
 let timeScale = 1, totalTime = 0, stepTimer = 0, autoSaveT = 0, musicNoteT = 0, idleTime = 0, hintDismissUntil = 0;
 function resetIdle() { idleTime = 0; }
@@ -6299,11 +7890,22 @@ addEventListener("keydown", e => {
     if (e.code === "Escape") Cutscene.finish();
     return;
   }
-  if (e.code === "Escape") { if (UI.popOpen) UI.closePop(); else openMainMenu(); return; }
+  if (SpotlightTour.active) {
+    if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); SpotlightTour.next(); }
+    if (e.code === "Escape") SpotlightTour.finish();
+    return;
+  }
+  if (e.code === "Escape") { if (dockPopupOpen) closeDockPopup(); else if (UI.popOpen) UI.closePop(); else openMainMenu(); return; }
   if (e.code === "Space") e.preventDefault();
   if (e.repeat) return;
   AudioFX.init(); resetIdle(); keys[e.code] = true;
-  if (UI.popOpen) return;
+  if (UI.popOpen) {
+    if ((e.code === "Space" || e.code === "Enter") && UI._advanceDialogue) { e.preventDefault(); UI._advanceDialogue(); }
+    return;
+  }
+  if (e.code === "KeyC") { openPhone(); return; }
+  if (e.code === "KeyL") { openTasksCenter(); return; }
+  if (e.code === "KeyR" && !inMolavi && !inHome && !inKiosk) { openTerritoryMenu(); return; }
   if (e.code === "KeyO" && !inMolavi && !inHome && !inKiosk) { goBehindStall(); return; }
   if (e.code === "KeyF" && !inMolavi && !inHome && !inKiosk) { Crowd.callOut(); return; }
   const act = CONTEXT_ACTIONS.find(a => a.key === e.code && a.when()) || DOCK_TOOLS.find(a => a.key === e.code && a.when());
@@ -6315,6 +7917,7 @@ addEventListener("blur", () => { for (const k in keys) keys[k] = false; joyX = j
 function tapTargets() {
   const list = [];
   if (Crowd.waiting) list.push([Crowd.waiting.m, () => Crowd.ready() ? Crowd.serve() : UI.toast("برو کنار بساط")]);
+  if (InjasStranger.active && InjasStranger.mesh) list.push([InjasStranger.mesh, () => InjasStranger.talk()]);
   if (Director.activeEnc) list.push([guestMesh, openActiveEncounter]);
   if (Quest.visible) list.push([Quest.man, () => Quest.talk()]);
   const swAsk = askingSweeper();
@@ -6346,15 +7949,23 @@ function tapTargets() {
 }
 
 cv.onpointerdown = e => { if (Cutscene.active) return; AudioFX.init(); resetIdle(); dragState = { x: e.clientX, moved: 0 }; cv.setPointerCapture(e.pointerId); };
-cv.onpointermove = e => { if (!dragState) return; const dx = e.clientX - dragState.x; dragState.x = e.clientX; dragState.moved += Math.abs(dx); targetYaw -= dx * 0.0062; };
+let camManualTimer = 0;
+cv.onpointermove = e => { if (!dragState) return; const dx = e.clientX - dragState.x; dragState.x = e.clientX; dragState.moved += Math.abs(dx); if (Math.abs(dx) > 0.6) camManualTimer = 2.4; targetYaw -= dx * 0.0062; };
 cv.onpointerup = e => {
-  if (dragState && dragState.moved < 8 && !UI.popOpen && !Cutscene.active) {
+  if (dragState && dragState.moved < 8 && !UI.popOpen && !Cutscene.active && (performance.now() - popClosedAt > 280)) {
     const rect = cv.getBoundingClientRect();
     if (inMolavi && !inHome) {
+      // 1) Raycast against full Molavi shop buildings (counter, awning, sign, shelves & keeper!)
+      raycaster.setFromCamera({ x: ((e.clientX - rect.left) / rect.width) * 2 - 1, y: -((e.clientY - rect.top) / rect.height) * 2 + 1 }, cam);
+      const shopHits = raycaster.intersectObjects(molaviHitBoxes, false);
+      if (shopHits.length && shopHits[0].object.userData && shopHits[0].object.userData.molaviSec) {
+        dragState = null; openMolaviShop(shopHits[0].object.userData.molaviSec); UI.refreshActions(); return;
+      }
+      // 2) Generous screen-space fallback around shop pad
       for (const s of MOLAVI_SECS) {
         const sv = new THREE.Vector3(s.x, 1.35, s.z).project(cam);
         const sx = (sv.x + 1) / 2 * rect.width + rect.left, sy = (1 - sv.y) / 2 * rect.height + rect.top;
-        if (sv.z < 1 && Math.hypot(sx - e.clientX, sy - e.clientY) < 74) {
+        if (sv.z < 1 && Math.hypot(sx - e.clientX, sy - e.clientY) < 92) {
           dragState = null; openMolaviShop(s); UI.refreshActions(); return;
         }
       }
@@ -6390,7 +8001,7 @@ if (isTouch) {
     joy.firstChild.style.transform = `translate(${cx}px,${cy}px)`;
     joyX = dist > 6 ? cx / maxR : 0; joyY = dist > 6 ? -cy / maxR : 0;
   };
-  joy.onpointerdown = e => { e.stopPropagation(); AudioFX.init(); joy.setPointerCapture(e.pointerId); setJoy(e); };
+  joy.onpointerdown = e => { if (UI.popOpen || performance.now() - popClosedAt < 280) return; e.stopPropagation(); AudioFX.init(); joy.setPointerCapture(e.pointerId); setJoy(e); };
   joy.onpointermove = e => { if (e.buttons) { e.stopPropagation(); setJoy(e); } };
   joy.onpointerup = joy.onpointercancel = () => setJoy(null);
 }
@@ -6401,16 +8012,86 @@ const chatBubbles = [0, 1].map(() => {
 });
 
 let lastFrame = performance.now();
+
+/* ── v11 MiniGame Controller (Timing Slider & Minute-90 Combo) ── */
+const MiniGame = {
+  active: false, mode: "", t: 0, dur: 3, dir: 1, pos: 0, zL: 0.36, zW: 0.28, cb: null, seq: [], step: 0,
+  startTiming(title, btnText, dur, zL, zW, cb) {
+    this.active = true; this.mode = "timing"; this.t = 0; this.dur = dur; this.dir = 1; this.pos = 0.08;
+    this.zL = zL; this.zW = zW; this.cb = cb;
+    const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns");
+    if (!bar) { cb(true); this.active = false; return; }
+    $("mg-title").textContent = title;
+    track.style.display = "block";
+    zone.style.left = (zL * 100) + "%"; zone.style.width = (zW * 100) + "%";
+    btns.innerHTML = "";
+    const b = document.createElement("button"); b.className = "mg-btn good"; b.textContent = btnText;
+    b.onclick = (e) => { e.stopPropagation(); this.finishTiming(); };
+    btns.appendChild(b);
+    bar.classList.add("show");
+  },
+  finishTiming() {
+    if (!this.active) return;
+    const ok = this.pos >= this.zL && this.pos <= (this.zL + this.zW);
+    const fn = this.cb; this.close(); if (fn) fn(ok);
+  },
+  startCombo(title, options, cb) {
+    this.active = true; this.mode = "combo"; this.t = 0; this.dur = 4.2; this.cb = cb; this.step = 0; this.seq = options.slice(0, 2);
+    const bar = $("minigame-bar"), track = $("mg-track"), btns = $("mg-btns");
+    if (!bar) { cb(false); this.active = false; return; }
+    $("mg-title").textContent = title;
+    track.style.display = "none";
+    btns.innerHTML = "";
+    this.seq.forEach((lbl, idx) => {
+      const b = document.createElement("button"); b.className = "mg-btn"; b.textContent = lbl;
+      b.onclick = (e) => {
+        e.stopPropagation();
+        if (idx === this.step) { b.classList.add("good"); b.disabled = true; this.step++; if (this.step >= this.seq.length) { const fn = this.cb; this.close(); if (fn) fn(true); } }
+        else { const fn = this.cb; this.close(); if (fn) fn(false); }
+      };
+      btns.appendChild(b);
+    });
+    bar.classList.add("show");
+  },
+  tick(realDt) {
+    if (!this.active) return;
+    this.t += realDt;
+    if (this.mode === "timing") {
+      this.pos += this.dir * realDt * 0.92;
+      if (this.pos >= 0.96) { this.pos = 0.96; this.dir = -1; }
+      if (this.pos <= 0.02) { this.pos = 0.02; this.dir = 1; }
+      const n = $("mg-needle"); if (n) n.style.left = (this.pos * 100) + "%";
+    }
+    if (this.t >= this.dur) {
+      const fn = this.cb; this.close(); if (fn) fn(false);
+    }
+  },
+  close() {
+    this.active = false; this.cb = null;
+    const bar = $("minigame-bar"); if (bar) bar.classList.remove("show");
+    document.body.classList.remove("slowmo");
+  }
+};
+
 function loop(now) {
   requestAnimationFrame(loop);
+  if (tabHidden) { lastFrame = now; return; }
   const realDt = clamp((now - lastFrame) / 1000, 0, 0.05);
   lastFrame = now;
+  frameCount++;
+  if (isTouch && (frameCount % 4 === 0)) ren.shadowMap.needsUpdate = true;
 
-  const targetScale = (UI.popOpen || Cutscene.active) ? 0.04 : 1.0;
+  const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
   timeScale += (targetScale - timeScale) * Math.min(1, realDt * 9);
   const d = realDt * timeScale;
   totalTime += d;
   if (zoneGraceT > 0) zoneGraceT = Math.max(0, zoneGraceT - d);
+  if (slowMoT > 0) { slowMoT = Math.max(0, slowMoT - realDt); document.body.classList.add("slowmo"); }
+  else { document.body.classList.remove("slowmo"); }
+  document.body.classList.toggle("pop-open", !!UI.popOpen);
+  document.body.classList.toggle("mg-open", !!MiniGame.active);
+  MiniGame.tick(realDt);
+  if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
   yaw = lerp(yaw, targetYaw, Math.min(1, realDt * 12));
 
   if (!gameStarted) {
@@ -6457,7 +8138,7 @@ function loop(now) {
     if (speed > 0.15) {
       const p = me.position; let nx = p.x + moveVx * d, nz = p.z + moveVz * d;
       if (inHome) p.set(clamp(nx, HX - 4.1, HX + 4.1), 0, clamp(nz, -2.0, 4.1));
-      else if (inMolavi) p.set(clamp(nx, MX - 4.75, MX + 4.75), 0, clamp(nz, -5.2, 16.5));
+      else if (inMolavi) p.set(clamp(nx, MX - 5.95, MX + 5.95), 0, clamp(nz, -5.2, 16.5));
       else {
         const isPark = State.at === 5, isTaj = State.at === 4;
         nx = clamp(nx, isPark ? PX - 48 : -44, isPark ? PX + 48 : 44);
@@ -6470,6 +8151,13 @@ function loop(now) {
       const targetRot = Math.atan2(moveVx, moveVz);
       const diff = Math.atan2(Math.sin(targetRot - me.rotation.y), Math.cos(targetRot - me.rotation.y));
       me.rotation.y += diff * Math.min(1, d * 12);
+      // Auto-align camera smoothly behind player when moving (unless user is manually orbiting!)
+      if (!dragState && camManualTimer <= 0 && speed > 0.4 && !inHome) {
+        const behindYaw = me.rotation.y + Math.PI;
+        const yDiff = Math.atan2(Math.sin(behindYaw - targetYaw), Math.cos(behindYaw - targetYaw));
+        const followRate = walkGoal ? 3.2 : (fwd > 0.12 ? 2.6 : (Math.abs(side) > 0.25 && fwd >= -0.1 ? 1.4 : 0));
+        if (followRate > 0) targetYaw += yDiff * Math.min(1, realDt * followRate);
+      }
       walkAnim(me, d * speed * 0.72);
       if ((stepTimer += d) > 0.36) { stepTimer = 0; AudioFX.step(); }
     } else idleAnim(me, d);
@@ -6671,7 +8359,7 @@ function loop(now) {
     m.rotation.y = z > m.position.z ? 0 : Math.PI; m.position.set(i % 2 ? MX + 2.5 : MX - 2.5, 0, z); walkAnim(m, d);
   });
 
-  Crowd.tick(d); Police.tick(d); Quest.tick(d); Kids.tick(d, totalTime);
+  Crowd.tick(d); Police.tick(d); Quest.tick(d); Kids.tick(d, totalTime); InjasStranger.tick(d);
   Director.tick(d); DailyQuest.tick(); tickBranches(d); Kiosk.tick(d);
 
   if (!inMolavi && !inHome && !inKiosk) {
@@ -6733,7 +8421,10 @@ function loop(now) {
     const baseCam = new THREE.Vector3(p.x + Math.sin(yaw) * 5.6 + Math.cos(yaw) * 0.9, 3.35, p.z + Math.cos(yaw) * 5.6 - Math.sin(yaw) * 0.9);
     const baseLook = new THREE.Vector3(p.x - Math.sin(yaw) * 7.5 + Math.cos(yaw) * 0.7, 2.3, p.z - Math.cos(yaw) * 7.5 - Math.sin(yaw) * 0.7);
     if (inHome) baseCam.z = Math.min(baseCam.z, 7.2);
-    cam.position.copy(baseCam); cam.lookAt(baseLook);
+    const camSmooth = Math.min(1, realDt * 8.5);
+    camPosCurr.lerp(baseCam, camSmooth);
+    camLookCurr.lerp(baseLook, camSmooth);
+    cam.position.copy(camPosCurr); cam.lookAt(camLookCurr);
 
     focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 7);
     if (focusBlend > 0.01 && focusTarget) {
@@ -6741,7 +8432,8 @@ function loop(now) {
       if (focusTarget !== wifeMesh) turnToward(focusTarget, p, 0.2);
       turnToward(me, fp, 0.2);
       cam.position.lerp(fp.clone().addScaledVector(dir, 2.75 * h + 0.35).setY(1.88 * h), focusBlend);
-      cam.lookAt(baseLook.lerp(fp.clone().setY(1.12 * h), focusBlend));
+      const tgtLook = camLookCurr.clone().lerp(fp.clone().setY(1.12 * h), focusBlend);
+      cam.lookAt(tgtLook);
       me.visible = focusBlend < 0.45;
     } else { me.visible = true; if (!UI.popOpen) focusTarget = null; }
   }
@@ -6771,11 +8463,15 @@ function loop(now) {
   $("danger-edge").classList.toggle("warn", !!nearCopWarn && !UI.popOpen && !Cutscene.active);
   const pWarnEl = $("police-warn");
   pWarnEl.style.display = (nearCopWarn && !UI.popOpen && !Cutscene.active) ? "flex" : "none";
-  if (nearCopWarn) {
+  if (nearCopWarn && !UI.popOpen && !Cutscene.active) {
+    BannerQueue.clearForPolice();
     const bFee = Police.bribeCost(threatCop);
-    pWarnEl.textContent = State.cash < bFee
-      ? `👮 ${threatCop.tag} نزدیکه! پول شیرینی (${Eco.fmtShort(bFee)}) نداری — سریع با E بساط جمع کن و جای دیگه پهن کن!`
-      : `👮 ${threatCop.tag} نزدیکه! با E بساط جمع کن یا نزدیکش برو P بزن (${Eco.fmtShort(bFee)}) | ${Police.pips(threatCop.bribes)}`;
+    const isFam = threatCop.i === 0;
+    pWarnEl.textContent = isFam
+      ? `👮 سرگرد رضا (آشنا) نزدیکه — با یه سیگار رایگان یا ۲ سکه راه میاد!`
+      : (State.cash < bFee
+          ? `👮 پلیس نزدیکه! سریع بساط رو جمع کن (${Eco.fmtShort(bFee)} نداری)`
+          : `👮 پلیس نزدیکه! بساط رو جمع کن یا راه بیا (${Eco.fmtShort(bFee)})`);
   }
   [$("cop-tag"), $("cop-tag-2")].forEach((tagEl, idx) => {
     const c = zoneCops[idx];
@@ -6943,25 +8639,51 @@ const introActions = $("intro-actions");
 if (Save.exists()) {
   const contBtn = document.createElement("button");
   contBtn.className = "intro-btn play"; contBtn.textContent = "▶ ادامه داستان اسمال آقا";
-  contBtn.onclick = () => { AudioFX.init(); Save.read(); bootWorldFromState(); $("intro").remove(); UI.toast("خوش برگشتی اسمال آقا!"); };
+  contBtn.onclick = () => {
+    AudioFX.init();
+    if (!Save.read()) {
+      UI.toast("⚠️ ذخیره خوانده نشد؛ نسخه پشتیبان نگه داشته شد");
+      return;
+    }
+    bootWorldFromState(); $("intro").remove(); UI.toast("خوش برگشتی اسمال آقا!");
+  };
   const newBtn = $("btn-start"); newBtn.className = "intro-btn sec"; newBtn.textContent = "شروع داستان جدید";
   introActions.prepend(contBtn);
 }
 
-$("btn-start").onclick = () => {
+let newGameArmed = false;
+$("btn-start").onclick = e => {
+  if (Save.exists() && !newGameArmed) {
+    newGameArmed = true;
+    e.currentTarget.textContent = "⚠️ پیشرفت قبلی پاک می‌شه؛ دوباره بزن";
+    setTimeout(() => { newGameArmed = false; if ($("btn-start")) $("btn-start").textContent = "شروع داستان جدید"; }, 6000);
+    return;
+  }
   AudioFX.init(); Save.clear(); State = createFreshState();
   bootWorldFromState(); $("intro").remove(); State.seenCuts.intro = true;
   Cutscene.play("intro", () => {
     Cutscene.playTut("tut_controls", {}, () => {
-      UI.toast("👆 بفروش (Space)، به مردم سلام کن (G)، و با مأمور راه بیا (P)!");
+      SpotlightTour.start(true);
     });
   });
 };
+
+document.addEventListener("visibilitychange", () => {
+  tabHidden = document.hidden;
+  if (document.hidden) {
+    if (gameStarted) Save.write();
+    if (AudioFX.ctx && AudioFX.ctx.state === "running") AudioFX.ctx.suspend().catch(() => {});
+  } else {
+    lastFrame = performance.now();
+    if (AudioFX.ctx && AudioFX.ctx.state === "suspended" && !State.muted) AudioFX.ctx.resume().catch(() => {});
+  }
+});
 
 Police.init();
 for (let i = 0; i < 10; i++) Crowd.spawn(0);
 goToZone(0);
 requestAnimationFrame(loop);
 </script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
