@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بساط ۱ — داستان اسمال آقا</title>
 <meta name="description" content="بازی سه‌بعدی داستان اسمال آقا زیر برج آزادی تهران تا بازار مولوی، میدان تجریش و دکه‌ی پارک هنرمندان.">
 <meta name="theme-color" content="#0c101b">
@@ -1438,6 +1438,79 @@ body.mg-open #btn-inv-fab, body.mg-open #joy { opacity: 0 !important; pointer-ev
   #box.phone.call-screen { min-height: 430px; }
 }
 
+
+/* ── v17 Final Polish: Anti-Zoom, Behind-Stall FAB Next to Phone, Top Dialogue Pager & Anti-Misclick Guard ── */
+html, body, button, #pop, #box, .pop-body, .pop-pager-top, .pop-next-pill, .opt-btn, .q-btn, .ph-app, .ph-chip-btn, .act-btn, .tmap-pin {
+  touch-action: manipulation !important;
+}
+
+/* Right-Side Group: Phone FAB + Auto Behind-Stall FAB side-by-side (Zero overlap!) */
+#right-fabs-group {
+  display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+}
+#btn-behind-fab {
+  position: relative; width: 52px; height: 56px; border-radius: 16px;
+  background: linear-gradient(160deg, #1b2848 0%, #0d1428 100%);
+  border: 2px solid rgba(240, 184, 84, 0.58); color: #fff;
+  font-family: inherit; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 0; flex-shrink: 0; transition: transform .15s ease, opacity .2s ease, border-color .15s ease;
+}
+#btn-behind-fab i { font-style: normal; font-size: 19px; line-height: 1; }
+#btn-behind-fab span { font-size: 8.8px; font-weight: 800; color: var(--gold); line-height: 1; white-space: nowrap; }
+#btn-behind-fab:active { transform: scale(0.93); }
+body.cinematic #btn-behind-fab, body.pop-open #btn-behind-fab { opacity: 0 !important; pointer-events: none !important; }
+
+/* Dedicated Top Dialogue Toolbar (Separated from bottom choices -> ZERO accidental misclick!) */
+.pop-meta-strip {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  background: rgba(240, 184, 84, 0.13); border: 1px solid rgba(240, 184, 84, 0.34);
+  border-radius: 12px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; color: #ffe7b3;
+}
+.pop-pager-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px; padding: 4px 8px;
+}
+.pop-pager-top .pop-page-dots {
+  font-size: 11px; font-weight: 800; color: var(--muted);
+}
+.pop-next-pill {
+  border: 1px solid rgba(255, 235, 180, 0.58); border-radius: 99px;
+  background: linear-gradient(135deg, #f0b854, #d28d26); color: #191104;
+  font-family: inherit; font-size: 11.5px; font-weight: 900;
+  padding: 5px 14px; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(240, 184, 84, 0.28);
+  transition: transform .12s ease, filter .12s ease;
+}
+.pop-next-pill:active { transform: scale(0.94); }
+.pop-body.typing-body {
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px; padding: 10px 12px; min-height: 3.2em; cursor: pointer;
+  transition: border-color .15s ease;
+}
+.pop-body.typing-body.has-next { border-color: rgba(240, 184, 84, 0.42); }
+.pop-body.typing-body:active { background: rgba(255, 255, 255, 0.08); }
+
+/* Anti-Misclick Reveal Shield on Bottom Option Buttons */
+.pop-grid.choices-guard {
+  pointer-events: none !important;
+  opacity: 0.52;
+  transform: translateY(4px);
+  transition: opacity .26s ease, transform .26s ease;
+}
+.pop-grid.choices-ready {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .24s ease, transform .24s ease;
+}
+
+@media (max-width: 640px) {
+  #right-fabs-group { gap: 6px; }
+  #btn-behind-fab { width: 48px; height: 52px; }
+  #btn-behind-fab span { font-size: 8.2px; }
+}
+
 </style>
 </head>
 <body>
@@ -1504,7 +1577,10 @@ body.mg-open #btn-inv-fab, body.mg-open #joy { opacity: 0 !important; pointer-ev
   </div>
 
   <div id="side-fabs-row">
-    <button id="btn-phone-fab" aria-label="گوشی اسمال آقا" title="گوشی (C)"><i>📱</i><span>گوشی</span></button>
+    <div id="right-fabs-group">
+      <button id="btn-phone-fab" aria-label="گوشی اسمال آقا" title="گوشی (C)"><i>📱</i><span>گوشی</span></button>
+      <button id="btn-behind-fab" aria-label="برگشت اتومات پشت بساط" title="پشت بساط (O)"><i>📦</i><span>پشت بساط</span></button>
+    </div>
     <button id="dock-fab" aria-label="بازار مولوی" title="بازار مولوی (M)"><i>🛒</i><span class="fab-lbl">مولوی</span></button>
   </div>
 </div>
@@ -3788,7 +3864,7 @@ function paintGoldCart() {
 const MOLAVI_SECS = [
   { icon: "🚬", name: "دخانیات اصغر آقا", x: MX,       z: -4.6, items: [1,2,3,6,7,8],   ups: [],             col: "#a8242b" },
   { icon: "🔥", name: "کبریت و پیپر",      x: MX - 5.4, z: 3,    items: [0,4],           ups: [],             col: "#d9922b" },
-  { icon: "🥔", name: "خواربار",           x: MX + 5.4, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
+  { icon: "🥔", name: "خواروبار",           x: MX + 5.4, z: 3,    items: [5],             ups: [],             col: "#5b8a42" },
   { icon: "🦜", name: "پرنده‌فروشی",       x: MX - 5.4, z: 10.5, items: [],              ups: ["parrot"],     col: "#24a85e" },
   { icon: "🧥", name: "پوشاک",             x: MX + 5.4, z: 10.5, items: [],              ups: ["coat"],       col: "#3b6e8c" },
   { icon: "🫖", name: "سماور و ویترین",    x: MX - 5.4, z: -2.8, items: [],              ups: ["tea","case"], col: "#c29424" },
@@ -4577,10 +4653,14 @@ const Crowd = {
     }
     opts.push({ label: "👋 ندارم", span2: opts.length % 2 === 0, fn: () => leave("مشتری رفت") });
 
+    const salePages = infLine.trim()
+      ? [infLine.trim(), "«اسمال آقا، " + want.icon + " " + want.name + " داری؟»"]
+      : ["«اسمال آقا، " + want.icon + " " + want.name + " داری؟»"];
+    const saleMeta = "🏷️ قیمت: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : "") + "  ·  🎒 موجودی: " + toFa(Math.floor(want.qty)) + (quickBonus ? "  ·  ⚡ انعام سرعت!" : "");
     UI.showPop({
       title: c.name + (c.visits ? " · ⭐" + c.visits : ""), badge: archTag,
-      text: infLine + "«اسمال آقا، " + want.icon + " " + want.name + " داری؟»\nقیمت: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : "") + "   |   موجودی: " + Math.floor(want.qty) +
-            (quickBonus ? "\n⚡ اگه سریع بدی انعام می‌ده!" : ""),
+      metaStrip: saleMeta,
+      pages: salePages,
       opts
     });
   },
@@ -5318,7 +5398,7 @@ const GUIDE_TASKS = [
   },
   {
     id: "t_potato", icon: "🥔", title: "فروش سیب‌زمینی و تخم‌مرغ داغ",
-    desc: "از غرفه «خواربار» مولوی سیب‌زمینی بخر و ۵ تا بفروش",
+    desc: "از غرفه «خواروبار» مولوی سیب‌زمینی بخر و ۵ تا بفروش",
     coins: 0, cash: 650, fame: 6,
     prog: () => { const c = Math.min(5, State.itemSales[5] || 0); return { cur: c, max: 5, text: `${c} / ۵ فروش` }; }
   },
@@ -8000,7 +8080,7 @@ const UI = {
     renderFn(box);
     this.injectTopClose(box);
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
+    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
   },
   showCustomPhone(renderFn, locked = false) {
     this.popOpen = true; this.modalLocked = !!locked; hideAllFloatingTags();
@@ -8008,27 +8088,32 @@ const UI = {
     renderFn(box);
     if (!locked) this.injectTopClose(box);
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
+    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
   },
   _typeTimer: null,
+  _choiceGuardTimer: null,
   _advanceDialogue: null,
-  _stopType() { if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; } this._advanceDialogue = null; },
+  _stopType() {
+    if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
+    if (this._choiceGuardTimer) { clearTimeout(this._choiceGuardTimer); this._choiceGuardTimer = null; }
+    this._advanceDialogue = null;
+  },
   _splitDialoguePages(text) {
     const rawLines = String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
     const chunks = [];
     rawLines.forEach(ln => {
-      if (ln.length <= 105) { chunks.push(ln); return; }
+      if (ln.length <= 135) { chunks.push(ln); return; }
       const parts = ln.split(/(?<=[.!؟!])\s+/).filter(Boolean);
       let buf = "";
       parts.forEach(pt => {
-        if ((buf + " " + pt).trim().length > 105 && buf) { chunks.push(buf.trim()); buf = pt; }
+        if ((buf + " " + pt).trim().length > 135 && buf) { chunks.push(buf.trim()); buf = pt; }
         else buf = (buf ? buf + " " : "") + pt;
       });
       if (buf.trim()) chunks.push(buf.trim());
     });
     return chunks.length ? chunks : [""];
   },
-  showPop({ title, badge = "", text = "", pages = null, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
+  showPop({ title, badge = "", text = "", pages = null, metaStrip = "", logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
     const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : ""); box.innerHTML = phone ? phoneStatusHTML() : "";
@@ -8043,6 +8128,12 @@ const UI = {
     box.append(hdr);
     if (!moral) this.injectTopClose(box);
 
+    if (metaStrip) {
+      const ms = document.createElement("div"); ms.className = "pop-meta-strip"; ms.textContent = metaStrip;
+      box.append(ms);
+    }
+
+    let choicesUnlockAt = 0;
     const grid = document.createElement("div");
     grid.className = "pop-grid" + (phone || opts.length <= 2 ? " single" : "");
     opts.forEach(o => {
@@ -8052,53 +8143,87 @@ const UI = {
       if (o.span2) btn.classList.add("span2");
       if (o.disabled) btn.disabled = true;
       btn.textContent = o.label;
-      btn.onclick = () => { AudioFX.click(); Haptic.tap(); this.closePop(); if (o.fn) o.fn(); };
+      btn.onclick = () => {
+        if (performance.now() < choicesUnlockAt) return; // Anti-misclick shield!
+        AudioFX.click(); Haptic.tap(); this.closePop(); if (o.fn) o.fn();
+      };
       grid.append(btn);
     });
 
     const pageList = Array.isArray(pages) && pages.length ? pages : (text ? this._splitDialoguePages(text) : []);
-    const usePagedType = !instant && pageList.length > 0 && (pageList.length > 1 || pageList[0].length > 52);
+    const usePagedType = !instant && pageList.length > 0 && (pageList.length > 1 || pageList[0].length > 36);
 
     if (usePagedType) {
-      const p = document.createElement("p"); p.className = "pop-body typing-body"; box.append(p);
-      const pager = document.createElement("div"); pager.className = "pop-pager";
+      // Top Pager Bar sits ABOVE dialogue text -> physically separated from bottom choices!
+      const pagerTop = document.createElement("div"); pagerTop.className = "pop-pager-top";
       const dots = document.createElement("span"); dots.className = "pop-page-dots";
-      const nextBtn = document.createElement("button"); nextBtn.className = "pop-next-btn";
-      pager.append(dots, nextBtn);
-      box.append(pager);
+      const nextBtn = document.createElement("button"); nextBtn.className = "pop-next-pill";
+      pagerTop.append(dots, nextBtn);
+      box.append(pagerTop);
+
+      const p = document.createElement("p"); p.className = "pop-body typing-body"; box.append(p);
       grid.style.display = "none";
       box.append(grid);
 
-      let pIdx = 0, cIdx = 0, typing = false;
+      let pIdx = 0, cIdx = 0, typing = false, chunkStartedAt = 0;
+      const revealChoicesSafely = () => {
+        pagerTop.style.display = "none";
+        p.classList.remove("has-next");
+        grid.style.display = "grid";
+        grid.classList.remove("choices-ready");
+        grid.classList.add("choices-guard");
+        choicesUnlockAt = performance.now() + 450;
+        if (this._choiceGuardTimer) clearTimeout(this._choiceGuardTimer);
+        this._choiceGuardTimer = setTimeout(() => {
+          grid.classList.remove("choices-guard");
+          grid.classList.add("choices-ready");
+        }, 450);
+      };
       const finishChunk = () => {
         if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
         typing = false;
         p.textContent = pageList[pIdx];
         if (pIdx >= pageList.length - 1) {
-          pager.style.display = "none";
-          grid.style.display = "grid";
+          revealChoicesSafely();
         } else {
-          nextBtn.textContent = "بعدی ◀";
+          p.classList.add("has-next");
+          nextBtn.textContent = "ادامه ◀";
         }
       };
       const startChunk = () => {
         const full = pageList[pIdx];
-        cIdx = 0; typing = true;
-        dots.textContent = pageList.length > 1 ? `${toFa(pIdx + 1)} / ${toFa(pageList.length)}` : "…";
-        nextBtn.textContent = "سریع ⏩";
-        pager.style.display = "flex";
+        cIdx = 0; typing = true; chunkStartedAt = performance.now();
+        const isLast = pIdx >= pageList.length - 1;
+        dots.textContent = pageList.length > 1
+          ? `صفحه ${toFa(pIdx + 1)} از ${toFa(pageList.length)}`
+          : "💬 در حال صحبت...";
+        nextBtn.textContent = isLast ? "نمایش گزینه‌ها ✓" : "ادامه ◀";
+        pagerTop.style.display = "flex";
+        p.classList.toggle("has-next", !isLast);
         grid.style.display = "none";
         p.innerHTML = '<span class="type-caret"></span>';
         this._typeTimer = setInterval(() => {
-          cIdx += 2; // Fast snappy typing!
+          cIdx += 3; // Brisk, lively typing so player never gets bored!
           if (cIdx >= full.length) { finishChunk(); return; }
           p.textContent = full.slice(0, cIdx);
           const cr = document.createElement("span"); cr.className = "type-caret"; p.append(cr);
-        }, 20);
+        }, 14);
       };
-      const advance = () => {
+      const advance = (e) => {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         AudioFX.click();
-        if (typing) { finishChunk(); return; }
+        if (typing) {
+          // Single-click flow: if on a non-final page and typing is mostly done (>240ms), go straight to next page!
+          if (pIdx < pageList.length - 1 && (performance.now() - chunkStartedAt > 240)) {
+            if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
+            typing = false;
+            pIdx++;
+            startChunk();
+          } else {
+            finishChunk();
+          }
+          return;
+        }
         if (pIdx < pageList.length - 1) { pIdx++; startChunk(); }
       };
       this._advanceDialogue = advance;
@@ -8113,7 +8238,7 @@ const UI = {
     $("pop").classList.add("open");
     $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0";
     if ($("dock-fab")) $("dock-fab").style.opacity = "0";
-    if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0";
+    if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
   },
   closePop() {
     this._stopType();
@@ -8123,7 +8248,7 @@ const UI = {
     $("pop").classList.remove("open");
     $("bar").style.opacity = "1"; $("stock-strip").style.opacity = "1";
     if ($("dock-fab")) $("dock-fab").style.opacity = "1";
-    if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "1";
+    if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "1"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "1";
     this.refreshActions();
   },
   refreshActions() {
@@ -8161,6 +8286,12 @@ const UI = {
       dockFab.style.display = showMol ? "flex" : "none";
       dockFab.classList.toggle("guide-alert", lowStock && showMol);
       dockFab.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#e35d5b">!</span>' : ""}<i>🛒</i><span class="fab-lbl">مولوی</span>`;
+    }
+    // Update Behind-Stall FAB (Right next to Smartphone FAB when stall is spread!)
+    const bhFab = $("btn-behind-fab");
+    if (bhFab) {
+      const showBh = !inMolavi && !inHome && !inKiosk && State.stallOut;
+      bhFab.style.display = showBh ? "flex" : "none";
     }
     // Update Right Standalone Smartphone FAB
     const phFab = $("btn-phone-fab");
@@ -8307,6 +8438,10 @@ $("btn-inv-fab").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap()
 $("btn-phone-fab").onclick = () => {
   AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
   if (!UI.popOpen && !Cutscene.active) openPhone();
+};
+$("btn-behind-fab").onclick = () => {
+  AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  if (!UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk) goBehindStall();
 };
 $("injas-tag").onclick = () => { AudioFX.init(); if (InjasStranger.active) InjasStranger.talk(); };
 
@@ -9066,7 +9201,7 @@ function loop(now) {
       } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 5) {
         tip = "💡 پولت می‌رسه! حتماً از «سماور و ویترین» سماور چای بخر";
       } else if (State.sales >= 6 && State.items[5].qty === 0 && (State.itemSales[5] || 0) < 5 && idleTime > 5) {
-        tip = "💡 از غرفه «خواربار» سیب‌زمینی و تخم‌مرغ بخر؛ سودش عالیه!";
+        tip = "💡 از غرفه «خواروبار» سیب‌زمینی و تخم‌مرغ بخر؛ سودش عالیه!";
       } else if (!State.up.case && State.cash >= casePrice && idleTime > 5) {
         tip = "💡 از «سماور و ویترین» ویترین بزرگ بخر (جایزه: 🪙 ۱ سکه طلا در 📋 تسک‌ها!)";
       } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 5) {
@@ -9089,7 +9224,7 @@ function loop(now) {
       } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 8) {
         tip = "🫖 پولت به «سماور چای» می‌رسه! برو مولوی بخر تا درآمد شبانه بگیری و رفتگر بیاد سراغت";
       } else if (State.up.tea && State.sales >= 6 && (State.itemSales[5] || 0) < 5 && State.items[5].qty === 0 && idleTime > 8) {
-        tip = "🥔 برو مولوی از خواربار «سیب‌زمینی و تخم‌مرغ» بخر — سودش خیلی بیشتره!";
+        tip = "🥔 برو مولوی از خواروبار «سیب‌زمینی و تخم‌مرغ» بخر — سودش خیلی بیشتره!";
       } else if (!State.up.case && State.cash >= casePrice && idleTime > 8) {
         tip = "🗄️ برو مولوی «ویترین بزرگ» بخر تا ظرفیتت ۳ برابر شه + ۱ سکه جایزه بگیری";
       } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 8) {
