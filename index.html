@@ -359,15 +359,15 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 
 #toast {
   position: fixed; left: 50%; top: calc(108px + var(--safe-t));
-  transform: translateX(-50%) translateY(-6px); z-index: 13;
-  background: rgba(12, 18, 34, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid rgba(240, 184, 84, 0.62); border-radius: 16px;
-  padding: 8px 16px; font-size: 13px; font-weight: 700;
+  transform: translateX(-50%) translateY(-14px) scale(0.96); z-index: 16;
+  background: rgba(12, 18, 34, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(240, 184, 84, 0.68); border-radius: 16px;
+  padding: 7px 15px; font-size: 12.6px; font-weight: 700;
   color: #fdf8ee; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
-  pointer-events: none; opacity: 0; transition: all .22s ease;
-  width: max-content; max-width: min(460px, 90vw); text-align: center; line-height: 1.55; white-space: normal;
+  pointer-events: none; opacity: 0; transition: opacity .20s ease, transform .26s cubic-bezier(.2,.9,.3,1);
+  width: max-content; max-width: min(440px, 90vw); text-align: center; line-height: 1.5; white-space: normal;
 }
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
 .say {
   position: fixed; transform: translate(-50%, -100%); z-index: 6;
@@ -731,7 +731,10 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
   #stock-strip { bottom: calc(52px + var(--safe-b)); }
   #joy { width: 88px; height: 88px; bottom: calc(88px + var(--safe-b)); right: calc(10px + var(--safe-r)); }
   #joy i { left: 25px; top: 25px; width: 34px; height: 34px; }
-  #police-warn, #eco-flash, #toast, #onboard-tip { top: calc(132px + var(--safe-t)); font-size: 13px; padding: 7px 14px; line-height: 1.55; max-width: 92vw; border-radius: 15px; }
+  #police-warn { top: calc(126px + var(--safe-t)); font-size: 11px; padding: 5px 12px; line-height: 1.45; max-width: 92vw; border-radius: 14px; }
+  #eco-flash { top: calc(158px + var(--safe-t)); font-size: 11px; padding: 5px 12px; line-height: 1.45; max-width: 92vw; border-radius: 14px; }
+  #toast { top: calc(130px + var(--safe-t)); font-size: 12.2px; padding: 6px 13px; line-height: 1.48; max-width: 90vw; border-radius: 14px; }
+  #onboard-tip { top: calc(164px + var(--safe-t)); font-size: 11.8px; padding: 6px 12px; line-height: 1.48; max-width: 90vw; border-radius: 14px; }
   #cine-text { font-size: 14px; }
   #box.phone { margin: 0 auto; width: 94vw; }
   .inv-grid { grid-template-columns: 1fr; }
@@ -2880,7 +2883,7 @@ function buildMolaviBazaar() {
     cyl(0.22, 0.30, 0.45, MAT_BRASS, MX, 5.4, z + 2.5, scene, false);
     ball(0.18, 0xffe9a8, MX, 5.2, z + 2.5, scene, false); addGlow(MX, 5.2, z + 2.5, 3.0);
   }
-  box(4.8, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
+  box(5.6, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
   for (const lz of [-4, 4, 13]) { const ml = new THREE.PointLight(0xffd291, 1.1, 16); ml.position.set(MX, 4.1, lz); scene.add(ml); }
 
   // Shop 0: Asghar Agha Tobacco Showcase
@@ -3968,7 +3971,7 @@ const Police = {
       if (vis) walkAnim(p.m, d * 1.4);
 
       // Proactive patrol bust: if stall is left open when un-bribed cop gets close (< 7.2m), cop busts Esmaal Agha!
-      if (out && !UI.popOpen && !Cutscene.active && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
+      if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
         if (p.m.position.distanceTo(stall.position) < 7.2) {
           p.cool = 28;
           AudioFX.whistle(); Haptic.warn();
@@ -3989,7 +3992,7 @@ const Police = {
     this.openBribeModal(p, "مذاکره حضوری برای امن کردن منطقه", false);
   },
   witness(chance, reason) {
-    if (inMolavi || inHome || inKiosk || !State.stallOut) return;
+    if (inMolavi || inHome || inKiosk || !State.stallOut || zoneGraceT > 0) return;
     const activeCops = this.list.filter(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0);
     for (const p of activeCops) {
       if (p.m.position.distanceTo(stall.position) <= 14.5 && R() <= chance) {
@@ -4781,7 +4784,7 @@ const Kiosk = {
       const v = this.buyer.m.position.clone().setY(2.38).project(cam);
       this.bub.hidden = v.z > 1;
       this.bub.style.left = clamp((v.x + 1) / 2, 0.22, 0.78) * cv.clientWidth + "px";
-      this.bub.style.top = Math.max(132, (1 - v.y) / 2 * cv.clientHeight) + "px";
+      this.bub.style.top = Math.max(146, (1 - v.y) / 2 * cv.clientHeight) + "px";
     }
   },
   sendOrder(pct) {
@@ -4908,7 +4911,7 @@ function buyAsgharShop() {
   addFame(20, "مالک عمده‌فروشی دخانیات مولوی");
   addRep(10);
   AudioFX.chime();
-  UI.flashNews("🏢 مغازه دخانیات اصغر آقا مال اسمال آقا شد! قیمت خرید سیگارها نصف شد + شارژ اتومات + درآمد عمده!");
+  UI.flashNews("🏢 مغازه مولوی مال تو شد! سیگار نیم‌بها + اتومات");
   Story.checkProgress(); Save.write();
 }
 
@@ -5078,7 +5081,7 @@ const Story = {
 
       const bGold = box.querySelector("#g-gold");
       if (bGold) bGold.onclick = () => {
-        if (Eco.pay(goldNow)) { State.cartGold = true; syncPricesToDollar(); paintGoldCart(); AudioFX.chime(); UI.flashNews("🛺 گاری طلایی خریدی! سودت +۴۰٪ و مشتری‌هات خیلی بیشتر شدن!"); Story.checkProgress(); Save.write(); Story.openJournal(); }
+        if (Eco.pay(goldNow)) { State.cartGold = true; syncPricesToDollar(); paintGoldCart(); AudioFX.chime(); UI.flashNews("🛺 گاری طلایی! سود +۴۰٪ و صف شلوغ‌تر"); Story.checkProgress(); Save.write(); Story.openJournal(); }
       };
       const bDep = box.querySelector("#g-dep");
       if (bDep) bDep.onclick = () => { payDepositGoal(); if (!State.ended) Story.openJournal(); };
@@ -5110,6 +5113,7 @@ function hideAllFloatingTags() {
 function goToZone(idx) {
   inMolavi = false; inHome = false; inKiosk = false;
   State.at = idx; walkGoal = null; walkRing.visible = false;
+  zoneGraceT = 12.0;
   Crowd.clearQueue(); hideAllFloatingTags();
   const z = ZONES[idx];
   if (idx === 5) {
@@ -5484,7 +5488,7 @@ function goHome() {
   Crowd.clearQueue(); hideAllFloatingTags();
   me.position.set(HX, 0, 2.7); me.rotation.y = Math.PI;
   const late = State.clock >= 23.5 || State.clock < 6.5;
-  UI.toast(late ? "🏠 آروم اسمال آقا... مریم خوابیده. برو سمت تخت برای استراحت" : "🏠 خوش اومدی خونه اسمال آقا! مریم بیداره — می‌تونی باهاش گپ بزنی یا بخوابی");
+  UI.toast(late ? "🏠 مریم خوابیده؛ سمت تخت برو" : "🏠 خوش اومدی! با مریم گپ بزن یا بخواب");
   UI.refreshActions();
   triggerTut("tut_home");
 }
@@ -6277,7 +6281,7 @@ const raycaster = new THREE.Raycaster();
 const keys = {};
 let joyX = 0, joyY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
-let focusTarget = null, focusBlend = 0;
+let focusTarget = null, focusBlend = 0, zoneGraceT = 0;
 let weatherWet = false, weatherSnow = false, weatherT = 75;
 let timeScale = 1, totalTime = 0, stepTimer = 0, autoSaveT = 0, musicNoteT = 0, idleTime = 0, hintDismissUntil = 0;
 function resetIdle() { idleTime = 0; }
@@ -6406,6 +6410,7 @@ function loop(now) {
   timeScale += (targetScale - timeScale) * Math.min(1, realDt * 9);
   const d = realDt * timeScale;
   totalTime += d;
+  if (zoneGraceT > 0) zoneGraceT = Math.max(0, zoneGraceT - d);
   yaw = lerp(yaw, targetYaw, Math.min(1, realDt * 12));
 
   if (!gameStarted) {
