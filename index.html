@@ -3207,6 +3207,17 @@ body.pop-open #pop::before {
   border-color: rgba(227, 93, 91, 0.85) !important;
   background: rgba(156, 32, 38, 0.22) !important;
 }
+
+/* ── v36 Polish: Sleek Compact Toast Pill (Never Blocks Center Gameplay!) ── */
+#toast {
+  top: calc(96px + var(--safe-t)) !important;
+  padding: 5px 12px !important;
+  font-size: 11.8px !important;
+  border-radius: 99px !important;
+  max-width: min(360px, 86vw) !important;
+  line-height: 1.42 !important;
+  border-width: 1px !important;
+}
 </style>
 </head>
 <body>
@@ -4353,6 +4364,7 @@ function createFreshState() {
     rivalDefeated: { 4: false, 5: false }, // Defeat classy coffee rival at >=80% fame in Tajrish & Iranshahr!
     rivalClearedRem: { 4: 0, 5: 0 },       // Police-cleared rival countdown (26s = 1 game hour)!
     boycottUntilDay: {},                   // Overpriced customers boycott stall for 3 days!
+    overpriceCounts: {},                   // Track per-person overpricing strikes (3rd strike -> rival boycott)!
     lastEncDay: 0,                         // Strictly 1 side mission encounter per day!
     conquered: [false, false, false, false, false, false], // All 6 zones (4 Azadi + Tajrish + Iranshahr)!
     tajSides: [0, 0, 0, 0], stallOut: true,
@@ -4451,6 +4463,7 @@ const Save = {
     }
     if (!State.rivalClearedRem || typeof State.rivalClearedRem !== "object") State.rivalClearedRem = { 4: 0, 5: 0 };
     if (!State.boycottUntilDay || typeof State.boycottUntilDay !== "object") State.boycottUntilDay = {};
+    if (!State.overpriceCounts || typeof State.overpriceCounts !== "object") State.overpriceCounts = {};
     if (typeof State.lastEncDay !== "number") State.lastEncDay = 0;
     const curZ = clamp(State.at || 0, 0, 5);
     State.fame = State.zoneFame[curZ] || 0;
@@ -4514,11 +4527,18 @@ function isRivalActive(zIdx) {
   if (State.rivalClearedRem && (State.rivalClearedRem[zIdx] || 0) > 0) return false;
   return true;
 }
+function isRivalStillUndefeated(zIdx = (State ? State.at : 0)) {
+  // Azadi (zones 0..3) has NO rival vendor — overpricing there NEVER sends customers to a rival!
+  if (zIdx < 4) return false;
+  if (!State || !State.rivalDefeated) return true;
+  return !State.rivalDefeated[zIdx];
+}
 function isBoycotting(personId) {
+  if (!isRivalStillUndefeated(State ? State.at : 0)) return false;
   return !!(State && State.boycottUntilDay && State.boycottUntilDay[personId] && State.day < State.boycottUntilDay[personId]);
 }
 function activeBoycottCount() {
-  if (!State || !State.boycottUntilDay) return 0;
+  if (!State || !State.boycottUntilDay || !isRivalStillUndefeated(State.at)) return 0;
   let n = 0;
   for (const k in State.boycottUntilDay) {
     if (State.day < State.boycottUntilDay[k]) n++;
@@ -6732,9 +6752,15 @@ function startRivalDefeatCutscene(zIdx) {
   Haptic.success();
   Cutscene.play("rival_defeat_" + zIdx, () => {
     rivalActor.visible = false;
+    State.boycottUntilDay = {};
+    State.overpriceCounts = {};
+    if (typeof Crowd !== "undefined" && Array.isArray(Crowd.list)) {
+      Crowd.list.forEach(c => { if ((c.boughtUntil || 0) > totalTime + 200) c.boughtUntil = 0; });
+    }
     syncRivalVisibility();
     AudioFX.chime();
-    UI.flashNews(`🏴 ${ZONES[zIdx].name} فتح شد! کاسبِ رقیب شکست خورد و بساطش رو جمع کرد — حالا می‌تونی اینجا شاگرد بذاری!`, 6800, "snitch-warn-alert");
+    UI.flashNews(`🏴 ${ZONES[zIdx].name} فتح شد! رقیب رفت، مشتری‌ها برگشتن و می‌تونی شاگرد بذاری!`, 4800, "snitch-warn-alert");
+    Save.write();
     UI.refreshActions();
   });
 }
@@ -7111,12 +7137,12 @@ const Crowd = {
     }, 0);
     const listPrice = isBundle ? Math.round(rawSum * 1.06) : rawSum;
     const quickBonus = (c.arch.key === "rush" && c.patUsed < 7);
-    const archTag = isBundle ? `🛍️ سبد ${toFa(bundleItems.length)}تایی` : (isAlly ? "🚕 آشنای کاسب" : (c.known ? "⭐ آشنا" : c.arch.label));
+    const archTag = isBundle ? `🛍️ سبد ${toFa(bundleItems.length)}تایی` : (isAlly ? "🚕 آشنای کاسب" : ((c.visits || 0) >= 2 ? "⭐ آشنا" : (c.known ? "👋 کم‌آشنا" : c.arch.label)));
     const infLine = isSnitch ? "" : (isParkHot ? "«اینجا پارک هنرمندانه، جنس زیرزمینی اصل می‌خوام — بیشتر می‌دم!»\n" : weatherPremium
       ? (weatherSnow ? "«توی این برف جایی گیر نمیاد، بیشتر می‌دم عمو!»\n" : "«زیر این بارون کارمو راه بنداز، بیشتر می‌دم!»\n")
       : (State.inflation >= 1.08 ? pick(["«با این تورم یه کم راه بیا عمو!»", "«دلار باز رفت بالا...»"]) + "\n" : ""));
 
-    const completeSale = (finalPrice, isStick = false, packCount = 1) => {
+    const completeSale = (finalPrice, isStick = false, packCount = 1, skipFamiliarGain = false) => {
       let soldUnits = 0;
       if (isBundle) {
         for (const bi of bundleItems) {
@@ -7147,7 +7173,8 @@ const Crowd = {
       const tipMult = (quickBonus ? c.arch.tip : (c.tour ? 1.16 : 1)) * suitTip;
       const earned = Math.round(finalPrice * tipMult);
       Eco.addCash(earned, stall.position);
-      State.sales += soldUnits; c.visits++; c.loyal = Math.min(3, c.loyal + 1);
+      State.sales += soldUnits;
+      if (!skipFamiliarGain) { c.visits++; c.loyal = Math.min(3, c.loyal + 1); }
       if (!c.known) {
         c.known = true;
         registerKnownInZone(c.id, State.at);
@@ -7288,7 +7315,15 @@ const Crowd = {
       0.04, 0.88
     );
 
-    const isMaxFamiliar = c.visits >= 5;
+    const isFamiliar = (c.visits || 0) >= 2 || isAlly;
+    const isMaxFamiliar = (c.visits || 0) >= 5;
+    const rivalStillHere = isRivalStillUndefeated(State.at);
+    const prevStrikes = (State.overpriceCounts && State.overpriceCounts[c.id]) || 0;
+    const highSub = isMaxFamiliar
+      ? "+۱۸٪ ✓"
+      : (isFamiliar
+          ? "+۱۸٪ · آشنا"
+          : (rivalStillHere ? `+۱۸٪ · ${toFa(prevStrikes)}/۳${prevStrikes >= 2 ? " ⚠️" : ""}` : "+۱۸٪"));
     // Fixed 2x2 RTL Grid: [TR: به قیمت, TL: تخفیف, BR: قیمت بالا, BL: ندارم]
     const opts = [
       {
@@ -7304,33 +7339,56 @@ const Crowd = {
         }
       },
       {
-        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪ · ریسک ۳روز", tileCls: "tile-high", blink: "amber",
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: highSub, tileCls: "tile-high", blink: "amber",
         fn: () => {
-          const markOverpricedBoycott = () => {
-            if (!State.boycottUntilDay) State.boycottUntilDay = {};
-            State.boycottUntilDay[c.id] = State.day + 3;
-            c.loyal = Math.max(0, (c.loyal || 0) - 2);
-            c.boughtUntil = totalTime + 9999;
-            const rv = RIVAL_VENDORS[State.at];
-            if (rv && rv.grp && rv.grp.visible) {
-              c.tx = rv.x + (R() - 0.5) * 2.2;
-              c.tz = rv.z + 1.9 + R() * 0.7;
+          const applyOverpriceStrike = () => {
+            if (!State.overpriceCounts) State.overpriceCounts = {};
+            const cnt = (State.overpriceCounts[c.id] || 0) + 1;
+            if (cnt >= 3) {
+              State.overpriceCounts[c.id] = 0;
+              if (!State.boycottUntilDay) State.boycottUntilDay = {};
+              State.boycottUntilDay[c.id] = State.day + 3;
+              c.loyal = Math.max(0, (c.loyal || 0) - 2);
+              c.boughtUntil = totalTime + 9999;
+              const rv = RIVAL_VENDORS[State.at];
+              if (rv && rv.grp && rv.grp.visible) {
+                c.tx = rv.x + (R() - 0.5) * 2.2;
+                c.tz = rv.z + 1.9 + R() * 0.7;
+              }
+              return { cnt: 3, boycotted: true };
             }
+            State.overpriceCounts[c.id] = cnt;
+            return { cnt, boycotted: false };
           };
           if (isMaxFamiliar) {
-            markOverpricedBoycott();
             completeSale(Math.round(listPrice * 1.18));
-            UI.toast(`😠 ${c.name} از گرون‌فروشی دلخور شد؛ رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
             return;
           }
           MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
-            markOverpricedBoycott();
+            // Acquaintances OR Azadi (no rival vendor!) -> overprice smoothly with ZERO rival boycott!
+            if (isFamiliar || !rivalStillHere) {
+              if (ok) {
+                completeSale(Math.round(listPrice * 1.18));
+              } else {
+                leave(isFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 گرون گفتی! مشتری نخرید و رفت");
+              }
+              return;
+            }
+            // Tajrish / Iranshahr with undefeated rival & unfamiliar customer: 3rd overprice triggers 3-day rival boycott!
+            const st = applyOverpriceStrike();
             if (ok) {
-              completeSale(Math.round(listPrice * 1.18));
-              UI.toast(`😠 ${c.name} گرون خرید ولی رفت پیش رقیب؛ تا ۳ روز برنمی‌گرده!`);
+              completeSale(Math.round(listPrice * 1.18), false, 1, true);
+              if (st.boycotted) {
+                UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
+              } else {
+                UI.toast(`⚠️ گرون‌فروشی ${toFa(st.cnt)}/۳ به ${c.name} (بار سوم می‌ره پیش رقیب)`, 2600);
+              }
             } else {
               if (Crowd.queue[0]) Crowd.queue[0].qTime += 5;
-              leave(`😠 گرون گفتی! ${c.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
+              Save.write();
+              leave(st.boycotted
+                ? `😠 بار سوم گرون‌فروشی! ${c.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`
+                : `😠 گرون گفتی! (${toFa(st.cnt)}/۳ · بار سوم می‌ره پیش رقیب)`);
             }
           }, "sell");
         }
@@ -7974,7 +8032,7 @@ const Police = {
           State.rivalClearedRem[p.zone] = ONE_GAME_HOUR_SEC;
           syncRivalVisibility();
           AudioFX.whistle(); Haptic.success();
-          UI.flashNews(`👮 مأمور بساط رقیب در ${ZONES[p.zone].name} رو برای ۱ ساعت کامل جمع کرد! الان بدون مزاحم بفروش!`, 6200, "snitch-warn-alert");
+          UI.toast("👮 بساط رقیب تا ۱ ساعت جمع شد!", 2800);
           Save.write(); UI.refreshActions();
         }
       });
@@ -9047,7 +9105,7 @@ const Kiosk = {
     this.walkers = []; this.buyer = null; this.injasTriggered = false;
     goToZone(kioskReturnZone);
   },
-  completeKioskSale(finalPrice, isStick = false, packCount = 1) {
+  completeKioskSale(finalPrice, isStick = false, packCount = 1, skipFamiliarGain = false) {
     const b = this.buyer; if (!b) return;
     const g = b.want;
     const curQty = State.kioskStock[g.key] || 0;
@@ -9068,7 +9126,7 @@ const Kiosk = {
       Eco.addCash(earned, b.m.position);
     }
     State.sales += isStick ? 1 : packCount;
-    State.ppl[b.p.id] = [oldVisits + 1, 3, 1];
+    if (!skipFamiliarGain) State.ppl[b.p.id] = [oldVisits + 1, 3, 1];
     addFame(1, "", b.m.position, true);
     shakeAnim = 0.55;
     if (g.key === "tea" || g.key === "coffee") AudioFX.teaPour();
@@ -9131,20 +9189,51 @@ const Kiosk = {
       });
     };
 
+    const kVisits = (State.ppl && State.ppl[b.p.id] && State.ppl[b.p.id][0]) || 0;
+    const kFamiliar = kVisits >= 2;
+    const kMaxFamiliar = kVisits >= 5;
+    const kRivalStillHere = isRivalStillUndefeated(5);
+    const kPrevStrikes = (State.overpriceCounts && State.overpriceCounts[b.p.id]) || 0;
+    const kHighSub = kMaxFamiliar
+      ? "+۱۸٪ ✓"
+      : (kFamiliar
+          ? "+۱۸٪ · آشنا"
+          : (kRivalStillHere ? `+۱۸٪ · ${toFa(kPrevStrikes)}/۳${kPrevStrikes >= 2 ? " ⚠️" : ""}` : "+۱۸٪"));
     const opts = [
       { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
       { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc", fn: () => { addRep(2); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
       {
-        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪ · ریسک ۳روز", tileCls: "tile-high", blink: "amber",
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: kHighSub, tileCls: "tile-high", blink: "amber",
         fn: () => {
+          if (kMaxFamiliar) {
+            this.completeKioskSale(Math.round(listPrice * 1.18));
+            return;
+          }
           MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
-            if (!State.boycottUntilDay) State.boycottUntilDay = {};
-            State.boycottUntilDay[b.p.id] = State.day + 3;
-            if (ok) {
-              this.completeKioskSale(Math.round(listPrice * 1.18));
-              UI.toast(`😠 ${b.p.name} از گرون‌فروشی شاکی شد و تا ۳ روز برنمی‌گرده!`);
+            if (kFamiliar || !kRivalStillHere) {
+              if (ok) this.completeKioskSale(Math.round(listPrice * 1.18));
+              else { UI.toast(kFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 مشتری دکه نخرید و رفت"); this.dismissBuyer(); }
+              return;
+            }
+            if (!State.overpriceCounts) State.overpriceCounts = {};
+            const cnt = (State.overpriceCounts[b.p.id] || 0) + 1;
+            const boycotted = cnt >= 3;
+            if (boycotted) {
+              State.overpriceCounts[b.p.id] = 0;
+              if (!State.boycottUntilDay) State.boycottUntilDay = {};
+              State.boycottUntilDay[b.p.id] = State.day + 3;
             } else {
-              UI.toast(`😠 گرون گفتی! ${b.p.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
+              State.overpriceCounts[b.p.id] = cnt;
+            }
+            if (ok) {
+              this.completeKioskSale(Math.round(listPrice * 1.18), false, 1, true);
+              if (boycotted) UI.toast(`😠 بار سوم گرون‌فروشی! ${b.p.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
+              else UI.toast(`⚠️ گرون‌فروشی ${toFa(cnt)}/۳ به ${b.p.name} (بار سوم می‌ره پیش رقیب)`, 2600);
+            } else {
+              Save.write();
+              UI.toast(boycotted
+                ? `😠 بار سوم گرون‌فروشی! ${b.p.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`
+                : `😠 گرون گفتی! (${toFa(cnt)}/۳ · بار سوم می‌ره پیش رقیب)`);
               this.dismissBuyer();
             }
           }, "sell");
@@ -9154,7 +9243,7 @@ const Kiosk = {
     ];
 
     UI.showPop({
-      title: b.p.name, badge: "🏪 دکه ایرانشهر",
+      title: b.p.name + (kVisits ? ` · ⭐${Math.min(5, kVisits)}/5` : ""), badge: kFamiliar ? "⭐ آشنا · دکه" : "🏪 دکه ایرانشهر",
       reqBarHTML: reqHTML,
       sideBubble: `«${weatherWet ? "تو این هوا فقط دکه‌ی تو می‌چسبه!" : b.line} ${gTitle} داری؟»`,
       voice: bVoice, voiceSeed: b.p.id,
@@ -12019,8 +12108,8 @@ const BannerQueue = {
 };
 const UI = {
   popOpen: false, modalLocked: false,
-  toast(msg) {
-    BannerQueue.push("toast", msg, 4600);
+  toast(msg, dur = 4000) {
+    BannerQueue.push("toast", msg, dur);
   },
   flashNews(msg, dur = 5600, extraCls = "") {
     BannerQueue.push("news", msg, dur, extraCls);
