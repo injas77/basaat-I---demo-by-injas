@@ -3209,19 +3209,24 @@ body.pop-open #pop::before {
   background: rgba(156, 32, 38, 0.22) !important;
 }
 
-/* ── v40 Polish: Dynamic Top-Below-HUD Swipeable Notification Lane + Sleek Familiarity & Glowing Overprice Meter ── */
+/* ── v40+v42 Polish: Strictly Center-Bounded Swipeable Top Notification Lane (ZERO Overlap with Side Buttons!) ── */
 #toast, #eco-flash, #onboard-tip {
   --swipe-x: 0px;
-  top: var(--notif-top, calc(164px + var(--safe-t))) !important;
+  left: 50% !important;
+  top: var(--notif-top, calc(96px + var(--safe-t))) !important;
   bottom: auto !important;
+  width: max-content !important;
+  max-width: var(--notif-max-w, min(280px, calc(100vw - 148px - var(--safe-l) - var(--safe-r)))) !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  padding: 6px 14px !important;
-  font-size: 11.4px !important;
-  border-radius: 99px !important;
-  max-width: min(352px, 88vw) !important;
+  padding: 5px 12px !important;
+  font-size: 11.1px !important;
+  border-radius: 14px !important;
   line-height: 1.42 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  box-sizing: border-box !important;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -3270,20 +3275,22 @@ body.pop-open #pop::before {
 }
 @media (max-width: 640px) {
   #toast, #eco-flash, #onboard-tip {
-    top: var(--notif-top, calc(168px + var(--safe-t))) !important;
+    top: var(--notif-top, calc(96px + var(--safe-t))) !important;
     bottom: auto !important;
     height: auto !important;
-    max-width: min(344px, 90vw) !important;
+    max-width: var(--notif-max-w, min(252px, calc(100vw - 140px - var(--safe-l) - var(--safe-r)))) !important;
+    font-size: 10.8px !important;
+    padding: 5px 10px !important;
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   #toast, #eco-flash, #onboard-tip {
-    top: var(--notif-top, calc(62px + var(--safe-t))) !important;
+    top: var(--notif-top, calc(58px + var(--safe-t))) !important;
     bottom: auto !important;
     height: auto !important;
-    max-width: 58vw !important;
-    font-size: 10.8px !important;
-    padding: 4px 12px !important;
+    max-width: var(--notif-max-w, min(320px, calc(100vw - 150px - var(--safe-l) - var(--safe-r)))) !important;
+    font-size: 10.6px !important;
+    padding: 4px 11px !important;
   }
 }
 
@@ -5720,16 +5727,24 @@ const Director = {
    ═══════════════════════════════════════════════════════════════════════ */
 const scene = new THREE.Scene();
 const isTouch = matchMedia("(pointer:coarse)").matches || (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
-const cam = new THREE.PerspectiveCamera(58, 1, 0.1, isTouch ? 260 : 360);
-const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+// Near plane 0.35 (instead of 0.1) boosts mobile depth-buffer precision by 3.5x — ZERO ground Z-fighting!
+const cam = new THREE.PerspectiveCamera(58, 1, 0.35, isTouch ? 260 : 360);
+let ren;
+try {
+  ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+} catch {
+  ren = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+}
 ren.domElement.id = "game-canvas";
+ren.setClearColor(0x000000, 0);
 document.body.prepend(ren.domElement);
-const MAX_DPR = Math.min(devicePixelRatio || 1, isTouch ? 1.85 : 2.0);
+const MAX_DPR = Math.min(devicePixelRatio || 1, isTouch ? 1.75 : 2.0);
 let activeDpr = MAX_DPR;
 ren.setPixelRatio(activeDpr);
 ren.shadowMap.enabled = true;
 ren.shadowMap.type = THREE.PCFSoftShadowMap;
 if (isTouch) { ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true; }
+function requestShadowRefresh() { if (isTouch && ren && ren.shadowMap) ren.shadowMap.needsUpdate = true; }
 function disposeObject3D(obj) {
   if (!obj) return;
   obj.traverse(ch => {
@@ -5758,9 +5773,10 @@ const sun = new THREE.DirectionalLight(0xffd8a8, 1.32);
 sun.position.set(28, 36, 18);
 sun.castShadow = true;
 sun.shadow.mapSize.set(isTouch ? 1024 : 2048, isTouch ? 1024 : 2048);
-Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, far: 100 });
-sun.shadow.bias = -0.0004;
-sun.shadow.normalBias = 0.032;
+Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 6, far: 92 });
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias = -0.0005;
+sun.shadow.normalBias = 0.025;
 const rim = new THREE.DirectionalLight(0x96c2ff, 0.42);
 rim.position.set(-24, 18, -28);
 scene.add(hemi, sun, sun.target, rim);
@@ -5807,63 +5823,154 @@ function heightToNormalTex(hCanvas, strength = 2.4) {
   return tex;
 }
 const MAX_ANISO = Math.min(4, ren.capabilities.getMaxAnisotropy ? ren.capabilities.getMaxAnisotropy() : 1);
-function makePBR({ size = 128, repeat = [1, 1], draw, roughBase = 0.72, metal = 0.04, normalScale = 0.85, strength = 2.2 }) {
+function prepTex(tex, repX, repY, isColor = false) {
+  if (isColor) tex.encoding = THREE.sRGBEncoding;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repX, repY);
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = MAX_ANISO;
+  tex.needsUpdate = true;
+  return tex;
+}
+function makePBR({ size = 128, repeat = [1, 1], draw, roughBase = 0.72, metal = 0.04, normalScale = 0.65, strength = 1.8, polyOffset = 0 }) {
   const albC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "alb"));
-  const map = new THREE.CanvasTexture(albC); map.encoding = THREE.sRGBEncoding;
-  map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(repeat[0], repeat[1]);
-  map.anisotropy = MAX_ANISO;
+  const map = prepTex(new THREE.CanvasTexture(albC), repeat[0], repeat[1], true);
   const hgtC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "hgt"));
-  const normalMap = heightToNormalTex(hgtC, strength);
-  normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping; normalMap.repeat.set(repeat[0], repeat[1]);
-  normalMap.anisotropy = MAX_ANISO;
-  if (isTouch) {
-    return new THREE.MeshStandardMaterial({
-      map, normalMap,
-      normalScale: new THREE.Vector2(normalScale * 0.85, normalScale * 0.85),
-      roughness: roughBase, metalness: metal
-    });
-  }
-  const rghC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "rgh"));
-  const roughnessMap = new THREE.CanvasTexture(rghC);
-  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping; roughnessMap.repeat.set(repeat[0], repeat[1]);
-  roughnessMap.anisotropy = MAX_ANISO;
-  return new THREE.MeshStandardMaterial({
-    map, normalMap, roughnessMap,
-    normalScale: new THREE.Vector2(normalScale, normalScale),
+  const normalMap = prepTex(heightToNormalTex(hgtC, strength), repeat[0], repeat[1], false);
+  const opts = {
+    map, normalMap,
+    normalScale: new THREE.Vector2(normalScale * (isTouch ? 0.65 : 0.9), normalScale * (isTouch ? 0.65 : 0.9)),
     roughness: roughBase, metalness: metal
+  };
+  if (polyOffset) {
+    opts.polygonOffset = true;
+    opts.polygonOffsetFactor = polyOffset;
+    opts.polygonOffsetUnits = polyOffset;
+  }
+  if (!isTouch) {
+    const rghC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "rgh"));
+    opts.roughnessMap = prepTex(new THREE.CanvasTexture(rghC), repeat[0], repeat[1], false);
+  }
+  return new THREE.MeshStandardMaterial(opts);
+}
+
+// Shared crisp 256px Stone Paver generator -> cloned with exact world-metric UVs per zone (ZERO moire or shader shimmer!)
+const _PLAZA_ALB_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#5c5855"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const shade = 114 + ((i * 19 + j * 31) % 22);
+    q.fillStyle = `rgb(${shade + 6},${shade + 2},${shade - 3})`;
+    q.fillRect(i * 64 + 3, j * 64 + 3, 58, 58);
+    // Subtle warm bevel highlight & stone grain
+    q.fillStyle = "rgba(255,248,236,0.09)";
+    q.fillRect(i * 64 + 3, j * 64 + 3, 58, 3);
+    q.fillStyle = "rgba(24,20,18,0.09)";
+    q.fillRect(i * 64 + 3, j * 64 + 58, 58, 3);
+    for (let k = 0; k < 18; k++) {
+      q.fillStyle = k % 2 ? "rgba(255,250,240,0.06)" : "rgba(20,18,16,0.06)";
+      q.fillRect(i * 64 + 6 + ((k * 29 + i * 11) % 50), j * 64 + 6 + ((k * 41 + j * 17) % 50), 3, 3);
+    }
+  }
+});
+const _PLAZA_HGT_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#363636"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const v = 196 + ((i + j) % 4) * 7;
+    q.fillStyle = `rgb(${v},${v},${v})`;
+    q.fillRect(i * 64 + 3, j * 64 + 3, 58, 58);
+  }
+});
+const _PLAZA_RGH_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#eaeaea"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const v = 172 + ((i * 7 + j * 13) % 34);
+    q.fillStyle = `rgb(${v},${v},${v})`;
+    q.fillRect(i * 64 + 3, j * 64 + 3, 58, 58);
+  }
+});
+const _PLAZA_NORM_BASE = heightToNormalTex(_PLAZA_HGT_C, 1.05);
+const PLAZA_MATS = [];
+function makePlazaMat(repX, repY, polyOffset = 0, tintHex = 0xffffff) {
+  const map = prepTex(new THREE.CanvasTexture(_PLAZA_ALB_C), repX, repY, true);
+  const normalMap = prepTex(_PLAZA_NORM_BASE.clone(), repX, repY, false);
+  const opts = {
+    color: new THREE.Color(tintHex),
+    map, normalMap,
+    normalScale: new THREE.Vector2(isTouch ? 0.24 : 0.34, isTouch ? 0.24 : 0.34),
+    roughness: 0.78, metalness: 0.03
+  };
+  if (polyOffset) { opts.polygonOffset = true; opts.polygonOffsetFactor = polyOffset; opts.polygonOffsetUnits = polyOffset; }
+  if (!isTouch) opts.roughnessMap = prepTex(new THREE.CanvasTexture(_PLAZA_RGH_C), repX, repY, false);
+  const m = new THREE.MeshStandardMaterial(opts);
+  m.userData.baseTint = new THREE.Color(tintHex);
+  PLAZA_MATS.push(m);
+  return m;
+}
+const MAT_PLAZA = makePlazaMat(120, 90, 4);
+
+// Procedural Lush Grass Material Factory (replaces flat plastic grass & never Z-fights!)
+const _GRASS_ALB_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#486a34"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 950; i++) {
+    const gx = (i * 73) % w, gy = (i * 131) % h;
+    const g = 88 + ((i * 29) % 44);
+    q.fillStyle = `rgb(${Math.round(g * 0.68)},${g},${Math.round(g * 0.46)})`;
+    q.fillRect(gx, gy, 3 + (i % 3), 2 + (i % 4));
+  }
+});
+const _GRASS_HGT_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#808080"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 650; i++) {
+    const v = 100 + ((i * 37) % 60);
+    q.fillStyle = `rgb(${v},${v},${v})`;
+    q.fillRect((i * 73) % w, (i * 131) % h, 3, 3);
+  }
+});
+const _GRASS_NORM_BASE = heightToNormalTex(_GRASS_HGT_C, 0.9);
+function makeGrassMat(repX, repY, tintHex = 0xffffff) {
+  const map = prepTex(new THREE.CanvasTexture(_GRASS_ALB_C), repX, repY, true);
+  const normalMap = prepTex(_GRASS_NORM_BASE.clone(), repX, repY, false);
+  return new THREE.MeshStandardMaterial({
+    color: new THREE.Color(tintHex),
+    map, normalMap,
+    normalScale: new THREE.Vector2(0.22, 0.22),
+    roughness: 0.92, metalness: 0.0
   });
 }
 
-const MAT_PLAZA = makePBR({
-  size: 128, repeat: [105, 105], roughBase: 0.80, metal: 0.04, normalScale: 0.34, strength: 1.15,
-  draw(q, w, h, mode) {
-    q.fillStyle = mode === "alb" ? "#5d5a58" : mode === "hgt" ? "#282828" : "#f0f0f0";
-    q.fillRect(0, 0, w, h);
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-      const shade = 104 + ((i * 19 + j * 31) % 24);
-      if (mode === "alb") q.fillStyle = `rgb(${shade + 4},${shade + 1},${shade - 2})`;
-      else if (mode === "hgt") q.fillStyle = `rgb(${195 + (i + j) * 5},${195 + (i + j) * 5},${195 + (i + j) * 5})`;
-      else q.fillStyle = `rgb(${165 + ((i * 7 + j * 13) % 40)},${165 + ((i * 7 + j * 13) % 40)},${165 + ((i * 7 + j * 13) % 40)})`;
-      q.fillRect(i * 32 + 2, j * 32 + 2, 28, 28);
-      for (let k = 0; k < 14; k++) {
-        q.fillStyle = mode === "alb" ? "rgba(255,250,240,0.08)" : "rgba(0,0,0,0.08)";
-        q.fillRect(i * 32 + 3 + ((k * 17 + i * 7) % 24), j * 32 + 3 + ((k * 23 + j * 11) % 24), 2, 2);
-      }
-    }
+// Clean Asphalt Generator with proper scale per surface
+const _ASPHALT_ALB_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#2d3139"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1200; i++) {
+    const v = (i * 29) % 34;
+    q.fillStyle = `rgb(${38 + v},${41 + v},${48 + v})`;
+    q.fillRect((i * 59) % w, (i * 97) % h, 2, 2);
   }
 });
-const MAT_ASPHALT = makePBR({
-  size: 128, repeat: [18, 18], roughBase: 0.9, normalScale: 0.65, strength: 1.8,
-  draw(q, w, h, mode) {
-    q.fillStyle = mode === "alb" ? "#2e3138" : mode === "hgt" ? "#808080" : "#d8d8d8";
-    q.fillRect(0, 0, w, h);
-    for (let i = 0; i < 420; i++) {
-      const v = (i * 29) % 50;
-      q.fillStyle = mode === "alb" ? `rgb(${40 + v},${42 + v},${48 + v})` : `rgb(${95 + v * 2},${95 + v * 2},${95 + v * 2})`;
-      q.fillRect((i * 47) % w, (i * 83) % h, 2, 2);
-    }
+const _ASPHALT_HGT_C = makeCanvas(256, 256, (q, w, h) => {
+  q.fillStyle = "#808080"; q.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) {
+    const v = 96 + ((i * 31) % 64);
+    q.fillStyle = `rgb(${v},${v},${v})`;
+    q.fillRect((i * 59) % w, (i * 97) % h, 2, 2);
   }
 });
+const _ASPHALT_NORM_BASE = heightToNormalTex(_ASPHALT_HGT_C, 1.1);
+function makeAsphaltMat(repX, repY) {
+  const map = prepTex(new THREE.CanvasTexture(_ASPHALT_ALB_C), repX, repY, true);
+  const normalMap = prepTex(_ASPHALT_NORM_BASE.clone(), repX, repY, false);
+  const m = new THREE.MeshStandardMaterial({
+    map, normalMap,
+    normalScale: new THREE.Vector2(0.32, 0.32),
+    roughness: 0.88, metalness: 0.03
+  });
+  m.userData.baseTint = new THREE.Color(0xffffff);
+  PLAZA_MATS.push(m);
+  return m;
+}
+const MAT_ASPHALT = makeAsphaltMat(20, 20);
 const MAT_TRAVERTINE = makePBR({
   size: 128, repeat: [3, 3], roughBase: 0.56, metal: 0.06, normalScale: 0.55, strength: 1.5,
   draw(q, w, h, mode) {
@@ -5978,7 +6085,7 @@ const GEO = {
   cone:    new THREE.ConeGeometry(1, 1, 7),
   blob:    new THREE.CircleGeometry(0.42, 12)
 };
-const BLOB_MAT = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.30, depthWrite: false });
+const BLOB_MAT = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.30, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 const WIN_MAT  = new THREE.MeshStandardMaterial({
   color: new THREE.Color(0x9ec0d6).convertSRGBToLinear(),
   emissive: new THREE.Color(0xffbe55).convertSRGBToLinear(),
@@ -6220,9 +6327,20 @@ function addTreesInstanced(list, foliageCols) {
   });
 }
 
-const groundFloor = new THREE.Mesh(new THREE.PlaneGeometry(1650, 1250), MAT_PLAZA);
-groundFloor.rotation.x = -Math.PI / 2; groundFloor.position.set(450, 0, 120); groundFloor.receiveShadow = true;
-scene.add(groundFloor);
+function groundPlane(w, d, matOrCol, x, y, z, par = scene) {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, d),
+    typeof matOrCol === "number" ? mat(matOrCol, 0.9) : matOrCol
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y, z);
+  m.castShadow = false;
+  m.receiveShadow = true;
+  par.add(m);
+  return m;
+}
+// Distant base horizon plane sits cleanly BELOW all zone floors (y = -0.05) -> ZERO Z-fighting anywhere!
+const groundFloor = groundPlane(1650, 1250, MAT_PLAZA, 450, -0.05, 120);
 
 const walkRing = new THREE.Mesh(
   new THREE.RingGeometry(0.32, 0.48, 24),
@@ -6260,14 +6378,19 @@ function buildAzadiSquare() {
   }
   scene.add(azadiTower);
 
+  // Dedicated Azadi circular stone plaza (world-scale UVs, full soft shadows, ZERO Z-fighting!)
+  const azPlaza = new THREE.Mesh(new THREE.CircleGeometry(38.4, 64), makePlazaMat(22, 22, 0, 0xfaf6f0));
+  azPlaza.rotation.x = -Math.PI / 2; azPlaza.position.y = 0.0; azPlaza.castShadow = false; azPlaza.receiveShadow = true; scene.add(azPlaza);
   const ring = (a, b, mOrCol, y) => {
     const m = new THREE.Mesh(new THREE.RingGeometry(a, b, 64), typeof mOrCol === "number" ? mat(mOrCol, 0.9) : mOrCol);
-    m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m);
+    m.rotation.x = -Math.PI / 2; m.position.y = y; m.castShadow = false; m.receiveShadow = true; scene.add(m);
   };
-  ring(38, 41.2, 0x4b7437, 0.02); ring(41.2, 50.5, MAT_ASPHALT, 0.03);
+  ring(38.1, 41.4, makeGrassMat(24, 24, 0xf0f6e8), 0.012);
+  ring(41.2, 51.0, MAT_ASPHALT, 0.018);
+  ring(50.8, 66.0, makePlazaMat(28, 28, 1, 0xe6e0d8), 0.008);
   for (let i = 0; i < 48; i++) {
     const a = (i / 48) * Math.PI * 2;
-    box(1.9, 0.02, 0.2, 0xe8e4da, Math.cos(a) * 45.8, 0.05, Math.sin(a) * 45.8, scene, false).rotation.y = -a + Math.PI / 2;
+    box(1.9, 0.02, 0.2, 0xe8e4da, Math.cos(a) * 45.8, 0.036, Math.sin(a) * 45.8, scene, false).rotation.y = -a + Math.PI / 2;
   }
   for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + 0.26; addLamp(Math.cos(a) * 32, Math.sin(a) * 32, 4.8); }
   const azTrees = [];
@@ -6654,7 +6777,8 @@ function buildMolaviBazaar() {
     cyl(0.22, 0.30, 0.45, MAT_BRASS, MX, 5.4, z + 2.5, scene, false);
     ball(0.18, 0xffe9a8, MX, 5.2, z + 2.5, scene, false); addGlow(MX, 5.2, z + 2.5, 3.0);
   }
-  box(7.2, 0.03, 24, MAT_RUG, MX, 0.02, 5.5, scene, false);
+  groundPlane(20, 34, makePlazaMat(6, 10, 0, 0xeee2cf), MX, 0.0, 5.5);
+  groundPlane(7.2, 24, MAT_RUG, MX, 0.016, 5.5);
   /* Molavi warm lighting powered by pooled dynamic zone light */
 
   // Shop 0: Asghar Agha Tobacco Showcase
@@ -6706,8 +6830,8 @@ const homeBedBase = box(2.8, 0.46, 3.2, MAT_DARKWOOD, HX - 2.4, 0.23, -2.35);
 const homeQuilt   = box(2.68, 0.26, 2.15, mat(0x8e2c3a, 0.88), HX - 2.4, 0.64, -1.85);
 const wifeMesh = createPerson(0x7b3b6b, 0x2d2a32, 0x1c120c, true, { id: 102 });
 function buildHomeBedroom() {
-  box(9.6, 0.12, 9.6, MAT_WOOD, HX, -0.04, 0, scene, false);
-  box(4.8, 0.03, 4.2, MAT_RUG, HX + 0.9, 0.03, 0.4, scene, false);
+  groundPlane(9.6, 9.6, MAT_WOOD, HX, 0.0, 0);
+  groundPlane(4.8, 4.2, MAT_RUG, HX + 0.9, 0.016, 0.4);
   box(9.6, 4.0, 0.22, MAT_PLASTER, HX, 2.0, -4.4, scene, false);
   box(0.22, 4.0, 9.6, MAT_PLASTER, HX - 4.7, 2.0, 0, scene, false);
   box(0.22, 4.0, 9.6, MAT_PLASTER, HX + 4.7, 2.0, 0, scene, false);
@@ -6805,10 +6929,12 @@ const fountainJet = ball(0.42, mat(0x9fd8ef, 0.15, 0.2), PX + 4, 1.6, 2);
 const parkJoggers = [];
 function buildHonarmandanPark() {
   // Expanded spacious Honarmandan Park (104 x 94) with wide open central plaza & tidy perimeter trees!
-  box(104, 0.1, 94, mat(0x496833, 0.94), PX, -0.02, 0, scene, false);
-  for (const x of PARK_XS) box(4.6, 0.04, 72, MAT_PLAZA, PX + x, 0.04, 1, scene, false);
-  for (const z of PARK_ZS) box(84, 0.04, 4.6, MAT_PLAZA, PX, 0.045, z, scene, false);
-  box(22, 0.05, 22, MAT_PLAZA, PX + 4, 0.048, 2, scene, false);
+  groundPlane(112, 102, makeGrassMat(24, 22, 0xf2f7ea), PX, 0.0, 0);
+  const parkWalkXMat = makePlazaMat(1.4, 21, 0, 0xf4efe6);
+  const parkWalkZMat = makePlazaMat(24, 1.4, 0, 0xf4efe6);
+  for (const x of PARK_XS) groundPlane(4.6, 72, parkWalkXMat, PX + x, 0.012, 1);
+  for (const z of PARK_ZS) groundPlane(84, 4.6, parkWalkZMat, PX, 0.018, z);
+  groundPlane(22, 22, makePlazaMat(6.5, 6.5, 0, 0xfaf5ec), PX + 4, 0.024, 2);
 
   const pbld = (x, z, w, h, ht, col, roof, label) => {
     COLLIDERS.push([PX + x, z, w, h]);
@@ -6889,14 +7015,14 @@ scene.add(kioskStockGroup);
 function buildKioskInterior() {
   const kb = (w, h, d, m, x, y, z, cs = true) => box(w, h, d, m, KX + x, y, z, scene, cs);
   // Full lush Honarmandan Park & Iranshahr neighborhood ground (ZERO empty void in any direction!)
-  kb(150, 0.12, 150, mat(0x3f5e2e, 0.94), 0, -0.06, 4, false);
-  kb(120, 0.05, 9.0, MAT_PLAZA, 0, 0.02, 2.8, false);            // Wide stone park promenade
-  kb(120, 0.06, 7.6, MAT_ASPHALT, 0, 0.03, 10.6, false);         // Iranshahr street asphalt
-  kb(120, 0.05, 5.0, MAT_PLAZA, 0, 0.02, 16.5, false);           // Opposite sidewalk
+  groundPlane(156, 156, makeGrassMat(32, 32, 0xeef5e6), KX, 0.0, 4);
+  groundPlane(120, 9.0, makePlazaMat(34, 2.6, 0, 0xf5f0e6), KX, 0.014, 2.8);        // Wide stone park promenade
+  groundPlane(120, 7.6, makeAsphaltMat(30, 2.2), KX, 0.018, 10.6);                  // Iranshahr street asphalt
+  groundPlane(120, 5.0, makePlazaMat(34, 1.5, 0, 0xeee8de), KX, 0.014, 16.5);       // Opposite sidewalk
   // Dashed street lane markings
-  for (let i = -14; i <= 14; i++) kb(2.0, 0.02, 0.18, 0xe8e2d5, i * 4.0, 0.065, 10.6, false);
+  for (let i = -14; i <= 14; i++) kb(2.0, 0.016, 0.18, 0xe8e2d5, i * 4.0, 0.030, 10.6, false);
   // Back park walkway & low wrought-iron fence behind & flanking the kiosk
-  kb(96, 0.04, 4.2, MAT_PLAZA, 0, 0.015, -7.2, false);
+  groundPlane(96, 4.2, makePlazaMat(26, 1.3, 0, 0xf0ebe2), KX, 0.014, -7.2);
   for (let i = -12; i <= 12; i++) {
     if (Math.abs(i) <= 1) continue;
     kb(0.32, 1.05, 0.32, MAT_TRAVERTINE, i * 3.8, 0.52, -3.6, false);
@@ -7013,7 +7139,7 @@ const TAJRISH_SHOPS = [
   { id: "shrine",   icon: "🕌", name: "صحن امامزاده صالح",    x:  0,    z: TZ - 32.5 }
 ];
 function buildTajrishSquare() {
-  box(58, 0.04, 58, MAT_PLAZA, 0, 0.03, TZ, scene, false);
+  groundPlane(70, 76, makePlazaMat(19, 21, 0, 0xf7f1e6), 0, 0.0, TZ - 3);
   const tNames = ["میوه‌فروشی", "آش و حلیم", "لواشک تجریش", "بازار قائم", "خشکبار", "کبابی تجریش", "پارچه‌سرا", "سبزی تازه"];
   for (const k of [-1, 1]) {
     for (let i = 0; i < 7; i++) {
@@ -7119,7 +7245,7 @@ function buildRivalCoffeeZone(zoneIdx, x, z, rotY) {
   // Visual Restricted-Zone Ground Ring (softly visible when player gets close to warn: no stall allowed here!)
   const zoneRingMat = new THREE.MeshBasicMaterial({ color: 0xe35d5b, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
   const zoneRing = new THREE.Mesh(new THREE.RingGeometry(7.6, 8.05, 40), zoneRingMat);
-  zoneRing.rotation.x = -Math.PI / 2; zoneRing.position.y = 0.035;
+  zoneRing.rotation.x = -Math.PI / 2; zoneRing.position.y = 0.045;
   grp.add(zoneRing);
 
   // Classy Signboard mounted on canopy
@@ -9601,7 +9727,7 @@ const Kiosk = {
     if (!State.kioskInjasDone) {
       this.spawnT = 1.0;
     }
-    rebuildKioskStock(); this.renderHUD(); UI.refreshActions();
+    requestShadowRefresh(); rebuildKioskStock(); this.renderHUD(); UI.refreshActions();
     if (State.kioskInjasDone) triggerTut("tut_kiosk_inside");
   },
   leave() {
@@ -10414,7 +10540,7 @@ function goToZone(idx) {
   azadiTower.visible = idx < 4;
   Crowd.list.forEach(c => Crowd.placeInCurrentZone(c));
   UI.toast(idx === 5 ? "⛲ پارک هنرمندان · کنار حوض (رقیب و دکه‌ی ایرانشهر اینجان)" : "📍 " + z.zoneLabel);
-  snapCamera(); UI.refreshActions();
+  requestShadowRefresh(); snapCamera(); UI.refreshActions();
   if (idx === 4) triggerTut("tut_tajrish");
   if (idx === 5) triggerTut("tut_park_kiosk");
 }
@@ -10720,6 +10846,7 @@ function enterMolavi() {
   walkGoal = null; walkRing.visible = false; yaw = targetYaw = 0;
   Crowd.clearQueue(); hideAllFloatingTags();
   me.position.set(MX, 0, 14); me.rotation.y = Math.PI;
+  requestShadowRefresh();
   UI.toast("🛒 بازار مولوی — مستقیم روی هر مغازه یا حلقه‌ی طلاییش بزن تا ویترینش باز شه!");
   UI.refreshActions();
   triggerTut("tut_molavi");
@@ -11225,6 +11352,7 @@ function goHome() {
   Crowd.clearQueue(); hideAllFloatingTags();
   me.position.set(HX, 0, 2.7); me.rotation.y = Math.PI;
   const late = State.clock >= 23.5 || State.clock < 6.5;
+  requestShadowRefresh();
   UI.toast(late ? "🏠 مریم خوابیده؛ سمت تخت برو" : "🏠 خوش اومدی! با مریم گپ بزن یا بخواب");
   UI.refreshActions();
   if (State.day >= 7 && !State.injasDay7Called) {
@@ -12596,27 +12724,58 @@ const DOCK_TOOLS = [
 
 let lastGuidePingKey = "";
 let _lastNotifTopPx = -1;
+let _lastNotifMaxW = -1;
 function syncTopNotificationLane() {
+  const vw = window.innerWidth || 360;
   const objW = $("obj-wrap");
   const statC = $("status-card");
   const radW = $("radar-wrap");
+  const objBtn = $("obj-toggle-btn");
   const objOpen = !!(objW && objW.classList.contains("obj-open"));
   const pWarn = $("police-warn");
   const pWarnVis = !!(pWarn && pWarn.style.display && pWarn.style.display !== "none");
+
+  // 1) Vertical lane: sit cleanly right below top cards (and below open drawer or police warning if active)
   let maxBot = 0;
-  // Measure only the top HUD bar (and expanded objectives drawer / police warning if open!) so notifications hug the top edge cleanly above the character!
-  const targets = [statC, radW];
-  if (objOpen && objW) targets.push(objW);
-  if (pWarnVis && pWarn) targets.push(pWarn);
-  targets.forEach(el => {
+  const vTargets = [statC, radW];
+  if (objOpen && objW) vTargets.push(objW);
+  if (pWarnVis && pWarn) vTargets.push(pWarn);
+  vTargets.forEach(el => {
     if (!el) return;
     const r = el.getBoundingClientRect();
     if (r.height > 0 && r.bottom > maxBot) maxBot = r.bottom;
   });
-  const targetTop = Math.round(clamp(maxBot > 40 ? maxBot + 6 : 92, 56, Math.max(120, window.innerHeight * 0.36)));
+  const targetTop = Math.round(clamp(maxBot > 40 ? maxBot + 6 : 92, 54, Math.max(120, window.innerHeight * 0.36)));
   if (Math.abs(targetTop - _lastNotifTopPx) >= 2) {
     _lastNotifTopPx = targetTop;
     document.documentElement.style.setProperty("--notif-top", targetTop + "px");
+  }
+
+  // 2) Horizontal safe corridor: measure actual left & right side buttons so centered notifications NEVER touch any button!
+  let leftClear = 68;
+  let rightClear = 68;
+  const hubBtn = $("corner-hub-btn");
+  const phGrp = $("right-fabs-group");
+  if (hubBtn) {
+    const r = hubBtn.getBoundingClientRect();
+    if (r.width > 0 && r.right < vw * 0.45) leftClear = Math.max(leftClear, Math.ceil(r.right + 10));
+  }
+  if (phGrp) {
+    const r = phGrp.getBoundingClientRect();
+    if (r.width > 0 && r.left > vw * 0.55) rightClear = Math.max(rightClear, Math.ceil((vw - r.left) + 10));
+  }
+  if (!objOpen && objBtn) {
+    const r = objBtn.getBoundingClientRect();
+    if (r.width > 0) {
+      if (r.left > vw * 0.55) rightClear = Math.max(rightClear, Math.ceil((vw - r.left) + 10));
+      else if (r.right < vw * 0.45) leftClear = Math.max(leftClear, Math.ceil(r.right + 10));
+    }
+  }
+  const sideGuard = Math.max(leftClear, rightClear);
+  const maxSafeW = Math.round(clamp(vw - sideGuard * 2, 148, 320));
+  if (Math.abs(maxSafeW - _lastNotifMaxW) >= 2) {
+    _lastNotifMaxW = maxSafeW;
+    document.documentElement.style.setProperty("--notif-max-w", maxSafeW + "px");
   }
 }
 function resetBannerSwipeState(el) {
@@ -13809,7 +13968,7 @@ function loop(now) {
       if (nextDpr !== activeDpr) { activeDpr = nextDpr; ren.setPixelRatio(activeDpr); }
       loop._fpsAcc = 0; loop._fpsN = 0;
     }
-    if (!inMolavi && !inHome && !inKiosk && (frameCount % 6 === 0)) ren.shadowMap.needsUpdate = true;
+    if (frameCount % 2 === 0) ren.shadowMap.needsUpdate = true;
   }
 
   const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || TimeSkip.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
@@ -14250,7 +14409,8 @@ function loop(now) {
     }
   }
   AudioFX.setRain(weatherWet && !weatherSnow && !inMolavi && !inHome);
-  MAT_PLAZA.roughness = lerp(MAT_PLAZA.roughness, (weatherWet && !weatherSnow) ? 0.24 : 0.76, realDt * 2.5);
+  const tgtRough = (weatherWet && !weatherSnow) ? 0.26 : 0.78;
+  for (let pi = 0; pi < PLAZA_MATS.length; pi++) PLAZA_MATS[pi].roughness = lerp(PLAZA_MATS[pi].roughness, tgtRough, realDt * 2.5);
 
   const dayFactor = clamp(Math.sin(((State.clock - 6) / 24) * Math.PI * 2) * 1.3 + 0.25, 0.07, 1);
   const isNight = State.clock >= 19 || State.clock < 6;
@@ -14273,7 +14433,13 @@ function loop(now) {
     GLOW_MAT.opacity = (isNight || inMolavi || inHome) ? 0.95 : dusk * 0.60;
     WIN_MAT.emissiveIntensity = isNight ? 1.15 : (dusk * 0.65 + 0.08);
     LAMP_BULB_MAT.emissiveIntensity = (isNight || inMolavi || inHome) ? 1.65 : (dusk * 0.9 + 0.2);
-    groundFloor.material.color.setScalar(weatherSnow ? 1.85 : 1.0);
+    for (let pi = 0; pi < PLAZA_MATS.length; pi++) {
+      const pm = PLAZA_MATS[pi], bt = pm.userData && pm.userData.baseTint;
+      if (bt) {
+        if (weatherSnow) pm.color.setRGB(Math.min(1.22, bt.r * 1.15), Math.min(1.25, bt.g * 1.18), Math.min(1.30, bt.b * 1.24));
+        else pm.color.copy(bt);
+      }
+    }
   }
   weatherPts.visible = !inMolavi && !inHome && weatherWet;
   if (weatherPts.visible) {
