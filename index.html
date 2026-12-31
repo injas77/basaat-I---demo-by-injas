@@ -3950,6 +3950,134 @@ body.hub-paused::before {
   backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important;
   background: rgba(6, 10, 20, 0.68) !important;
 }
+
+/* ── v47 Final Polish: Compact Lower-Right Floating Joystick (Full Camera Drag Over Character)
+   + Live Animated Timing-Bar Visual Preview inside Cutscenes ── */
+#cine-visual-demo {
+  margin: 4px auto 8px;
+  padding: 8px 11px 7px;
+  border-radius: 13px;
+  background: rgba(9, 14, 26, 0.88);
+  border: 1px solid rgba(78, 201, 134, 0.45);
+  box-shadow: inset 0 0 18px rgba(78, 201, 134, 0.14);
+  width: min(300px, 82vw);
+}
+.cine-demo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.6px;
+  font-weight: 800;
+  color: #a9f5c8;
+  margin-bottom: 6px;
+}
+.cine-demo-track {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(90deg,
+    rgba(227, 68, 66, 0.86) 0%,
+    rgba(227, 68, 66, 0.86) 20%,
+    rgba(240, 184, 84, 0.84) 20%,
+    rgba(240, 184, 84, 0.84) 80%,
+    rgba(227, 68, 66, 0.86) 80%,
+    rgba(227, 68, 66, 0.86) 100%);
+}
+.cine-demo-green {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 38%; width: 24%;
+  background: linear-gradient(90deg, rgba(46, 204, 113, 0.82), rgba(110, 245, 168, 0.98), rgba(46, 204, 113, 0.82));
+  border-left: 2px solid #d4ffe6;
+  border-right: 2px solid #d4ffe6;
+  box-shadow: 0 0 12px rgba(78, 201, 134, 0.82);
+}
+.cine-demo-needle {
+  position: absolute;
+  top: -2px; bottom: -2px;
+  left: 6%;
+  width: 7px;
+  border-radius: 99px;
+  background: #ffffff;
+  box-shadow: 0 0 10px #fff, 0 0 16px rgba(255, 224, 130, 0.9);
+  animation: cineDemoSweep 2.1s ease-in-out infinite alternate;
+}
+@keyframes cineDemoSweep {
+  0%   { left: 5%; }
+  48%  { left: 48.5%; transform: scaleY(1.12); }
+  52%  { left: 48.5%; transform: scaleY(1.12); }
+  100% { left: 91%; }
+}
+.cine-demo-cap {
+  margin-top: 5px;
+  font-size: 10.2px;
+  font-weight: 700;
+  color: #ffe5a3;
+  text-align: center;
+}
+
+/* Strictly Compact Lower-Right Floating Joystick Zone (Character & Upper/Center Screen = 100% Camera Look!) */
+#joy-zone {
+  right: 0 !important;
+  bottom: calc(92px + var(--safe-b)) !important;
+  width: min(36vw, 146px) !important;
+  height: min(18vh, 144px) !important;
+  z-index: 11 !important;
+}
+#joy {
+  width: 84px !important;
+  height: 84px !important;
+  right: calc(12px + var(--safe-r)) !important;
+  bottom: calc(102px + var(--safe-b)) !important;
+}
+#joy i {
+  left: 24px !important;
+  top: 24px !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+#cm-cam-zone {
+  top: calc(10vh + var(--safe-t)) !important;
+  left: 3vw !important;
+  right: 3vw !important;
+  height: 55vh !important;
+}
+#cm-joy-zone {
+  right: 6px !important;
+  bottom: calc(92px + var(--safe-b)) !important;
+  width: min(36vw, 146px) !important;
+  height: min(18vh, 144px) !important;
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #joy-zone {
+    right: 0 !important;
+    bottom: calc(12px + var(--safe-b)) !important;
+    width: min(25vw, 172px) !important;
+    height: min(44vh, 158px) !important;
+  }
+  #joy {
+    width: 78px !important;
+    height: 78px !important;
+    right: calc(14px + var(--safe-r)) !important;
+    bottom: calc(20px + var(--safe-b)) !important;
+  }
+  #joy i {
+    left: 21px !important;
+    top: 21px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  #cm-joy-zone {
+    right: 6px !important;
+    bottom: calc(12px + var(--safe-b)) !important;
+    width: min(25vw, 172px) !important;
+    height: min(44vh, 158px) !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4133,6 +4261,7 @@ body.hub-paused::before {
   </div>
   <div id="cine-sub-box">
     <div id="cine-speaker"></div>
+    <div id="cine-visual-demo" hidden></div>
     <p id="cine-text"></p>
     <div id="cine-action-tip"></div>
     <div id="cine-next-hint">برای ادامه کلیک کنید یا Space بزنید</div>
@@ -4763,12 +4892,16 @@ function buildCutscene(id) {
     };
   }
   if (id === "intro") {
+    const sx = (typeof stall !== "undefined" && stall) ? stall.position.x : 0;
+    const sz = (typeof stall !== "undefined" && stall) ? stall.position.z : 26.2;
+    const mx = (px + sx) * 0.5, mz = (pz + sz) * 0.5;
     return {
       tag: "فصل اول · تهران، آذرماه",
+      keepHeroVisible: true,
       shots: [
-        { from: [36, 16, 38], to: [24, 12, 32], look: [0, 12, 0],   speaker: "راوی",       text: "تهرانِ دم‌غروب... زیر طاقِ سفیدِ برج آزادی، هزاران آدم هر روز بی‌تفاوت از کنار هم رد می‌شن." },
-        { from: [11, 4.5, 32], to: [6, 3.4, 28], look: [0, 1.5, 22], speaker: "اسمال آقا", text: "دو ماه کرایه‌خونه عقب افتاده، دلار هر روز می‌ره بالا، و شهریه‌ی ترم آخرِ سارا توی غربت روی شونه‌مه..." },
-        { from: [-5, 2.6, 27], to: [-2.2, 2.2, 25.2], look: [0, 1.35, 22], speaker: "اسمال آقا", text: "از همه‌ی اون سال‌ها فقط همین بساط مونده و دوازده قوطی کبریت. اما من اسمال آقام — با مردم آشنا می‌شم، ضلع به ضلع جلو می‌رم و تا عید دست خالی برنمی‌گردم." }
+        { from: [34, 15, 42], to: [20, 10.5, 35], look: [0, 9.5, 8], speaker: "راوی", text: "تهرانِ دم‌غروب... زیر طاقِ سفیدِ برج آزادی، هزاران آدم هر روز بی‌تفاوت از کنار هم رد می‌شن." },
+        { from: [sx + 5.6, 3.05, sz + 5.4], to: [sx + 3.4, 2.25, sz + 3.6], look: [mx, 1.32, mz], speaker: "اسمال آقا", text: "دو ماه کرایه‌خونه عقب افتاده، دلار هر روز می‌ره بالا، و شهریه‌ی ترم آخرِ سارا توی غربت روی شونه‌مه..." },
+        { from: [sx - 3.6, 2.30, sz - 3.2], to: [sx - 2.15, 1.85, sz - 2.15], look: [mx, 1.25, mz + 0.35], speaker: "اسمال آقا", text: "از همه‌ی اون سال‌ها فقط همین بساط مونده و دوازده قوطی کبریت. اما من اسمال آقام — با مردم آشنا می‌شم، ضلع به ضلع جلو می‌رم و تا عید دست خالی برنمی‌گردم." }
       ]
     };
   }
@@ -4950,7 +5083,8 @@ function buildTutorialCutscene(id, ctx = {}) {
         {
           ...shot2,
           speaker: "⭐ مشتری آشنا (۳ ستاره)",
-          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره (۶ خرید) برسه «آشنا» می‌شه و می‌تونی با اهرم بدون خطر رفتن پیش رقیب بهش گرون بفروشی.",
+          demo: "timingBar",
+          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره (۶ خرید) برسه «آشنا» می‌شه و می‌تونی با زدن روی ناحیه‌ی سبز، بدون خطر رفتن پیش رقیب بهش گرون بفروشی.",
           tip: "در تجریش و ایرانشهر، شمارنده‌ی ۳ بار گرون‌فروشی غریبه‌ها بالای کارت فروش میاد و روی ۲/۳ هشدار قرمز می‌ده."
         }
       ]
@@ -4966,14 +5100,15 @@ function buildTutorialCutscene(id, ctx = {}) {
           ? { from: [KX - 2.4, 2.15, 2.8], to: [KX - 1.2, 1.90, 2.0], look: [KX, 1.42, 0.0] }
           : { from: [sx + 4.2, 2.55, sz + 4.5], to: [sx + 2.3, 1.98, sz + 2.9], look: [sx, 1.3, sz] });
     return {
-      tag: "⚡ اهرم فروش",
+      tag: "🎯 دقت در فروش",
       isTut: true,
       shots: [
         {
           ...shot1,
-          speaker: "⚡ قانون اهرم فروش",
+          demo: "timingBar",
+          speaker: "🎯 زدن روی ناحیه‌ی سبز",
           text: "هر وقت نتونی دقیق روی ناحیه‌ی سبز بزنی، معامله خراب می‌شه و اون مشتری تا ۱ روز ازت خرید نمی‌کنه!",
-          tip: "توی ۲ دور اول (قبل از اینکه عقربه سریع شه) دقیق روی سبز بزن."
+          tip: "توی ۲ دور اول (قبل از اینکه عقربه سریع شه) دقیق روی ناحیه‌ی سبز بزن."
         }
       ]
     };
@@ -5403,6 +5538,7 @@ function triggerLeverFailRedEdge() {
   _leverFailEdgeTimer = setTimeout(() => { if ($("danger-edge")) $("danger-edge").classList.remove("lever-fail"); }, 1120);
 }
 function handleSaleLeverFail(personId, personName, actorMesh = null, isUnderground = false, rivalBoycotted = false) {
+  resetSaleStreak();
   triggerLeverFailRedEdge();
   AudioFX.alert(); Haptic.warn();
   logIntel(isUnderground ? "ugFail" : "overpriceFail", 1); logIntel("boycottedToday", 1);
@@ -7952,6 +8088,7 @@ let guestMesh = createPerson(0xc84b5c, 0x30475e, undefined, false);
 guestMesh.visible = false;
 let kidMesh = null;
 let stallBounce = 0, shakeAnim = 0, saleStreak = 0, streakTimer = 0;
+function resetSaleStreak() { saleStreak = 0; streakTimer = 0; if (typeof UI !== "undefined" && UI.updateHUD) UI.updateHUD(); }
 
 function isRushHour() { return (State.clock >= 17 && State.clock < 20) || Director.waveUntil > totalTime; }
 function sideOf(pos) {
@@ -8256,6 +8393,7 @@ const Crowd = {
         this.aim(c);
       } else {
         c.wait = 24;
+        resetSaleStreak();
       }
       UI.toast(msg); UI.refreshActions();
     };
@@ -8550,7 +8688,7 @@ const Crowd = {
           const opDur = hasUnderground ? 5.8 : 6.4;
           const opTitle = hasUnderground
             ? "🕶️⚡ زیرزمینی + قیمت بالا! دقیق روی سبز «بفروش» رو بزن!"
-            : "⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!";
+            : "🎯 قیمت بالا! دقیق روی ناحیه‌ی سبز «بفروش» رو بزن!";
           MiniGame.startTiming(opTitle, "", opDur, opL, opW, ok => {
             // Familiar (>= 6 buys / 3 stars) OR zones without a rival -> overprice with lever & ZERO rival boycott!
             if (isFamiliar || !rivalStillHere) {
@@ -8666,6 +8804,7 @@ const Crowd = {
       }
       if (c.inQueueSpot && c.patUsed >= c.arch.patience) {
         this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.inQueueSpot = false; c.wait = 22;
+        resetSaleStreak();
         logIntel("queueLeft", 1);
         UI.floatAt(c.m.position, "😤 صبرم تو صف تموم شد!", "#ff8e8c", 0.35);
         UI.toast(c.name + ": «صف خیلی کند بود اسمال آقا، رفتم!»");
@@ -8767,7 +8906,7 @@ const Crowd = {
           c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.18 : 1.0);
           c.qTime = c.patUsed;
           if (c.patUsed >= c.arch.patience) {
-            this.waiting = null; c.arrived = false; c.patUsed = 0; c.qTime = 0; c.wait = 24; saleStreak = 0; streakTimer = 0;
+            this.waiting = null; c.arrived = false; c.patUsed = 0; c.qTime = 0; c.wait = 24; resetSaleStreak();
             logIntel("queueLeft", 1);
             UI.floatAt(c.m.position, "😤 صبرم تموم شد!", "#ff8e8c", 0.35);
             UI.toast(c.name + " منتظر موند و رفت"); UI.refreshActions();
@@ -9114,7 +9253,7 @@ const Police = {
       box(0.09, 0.09, 0.04, 0xffd23f, 0.12, 1.34, 0.19, m);
       ball(0.055, sp.id === 0 ? 0x4ec986 : (sp.sub === 1 ? 0xff9f1c : 0x3b8cff), 0, 2.18, 0, m, false);
       // Start Azadi South officer far away on his patrol arc so he NEVER bothers player at game start!
-      return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.55 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 18 : 0 };
+      return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.55 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 18 : 0, harassing: false };
     });
   },
   inCurrentZone() {
@@ -9166,18 +9305,16 @@ const Police = {
       }
       if (vis) walkAnim(p.m, d * 1.4);
 
-      // Proactive patrol bust: never interrupt open modals, cutscenes, minigame, or active ringing phone!
+      if (!State.stallOut || p.bribes >= SIDE_BRIBE_GOAL || p.zone !== State.at) p.harassing = false;
+      // Proactive patrol sight & bust (ALL unbribed officers including Officer 0 actively confront open stalls!)
       if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
-        if (p.m.position.distanceTo(stall.position) < 6.4) {
-          if (p.i === 0) {
-            p.cool = 28;
-            AudioFX.whistle(); Haptic.warn();
-            this.openBribeModal(p, "سلام اسمال آقا!", true);
-          } else {
-            policeAutoLeverT = 0;
-            AudioFX.whistle(); Haptic.warn();
-            this.triggerPackupEscapeLever(p, true);
-          }
+        const dCopStall = p.m.position.distanceTo(stall.position);
+        const dCopMe = p.m.position.distanceTo(me.position);
+        if (dCopStall < 15.0 || dCopMe < 15.0) p.harassing = true;
+        if (dCopStall < 6.6 || (p.harassing && dCopMe < 5.6)) {
+          policeAutoLeverT = 0;
+          AudioFX.whistle(); Haptic.warn();
+          this.triggerPackupEscapeLever(p, true);
         }
       }
     }
@@ -9209,7 +9346,11 @@ const Police = {
     const target = 2;
     let dropped = 0;
     const names = [];
-    const ordered = [...State.items.filter(x => x.isCig && Math.floor(x.qty) > 0), ...State.items.filter(x => !x.isCig && Math.floor(x.qty) > 0)];
+    // Spill 2 small / petty items first (cheapest items like matches, paper, snacks, small cigs)
+    const ordered = State.items
+      .filter(x => Math.floor(x.qty) > 0)
+      .slice()
+      .sort((a, b) => (a.baseBuy || 0) - (b.baseBuy || 0));
     for (const it of ordered) {
       if (dropped >= target) break;
       const take = Math.min(target - dropped, Math.floor(it.qty));
@@ -9228,39 +9369,45 @@ const Police = {
   },
   triggerPackupEscapeLever(cop, autoTriggered = false) {
     if (!cop || MiniGame.active || UI.popOpen || !State.stallOut) return;
+    cop.harassing = true;
     slowMoT = 4.6;
-    const copW = autoTriggered ? 0.18 : 0.20;
+    const isFirst = cop.i === 0;
+    const copW = autoTriggered ? (isFirst ? 0.22 : 0.18) : (isFirst ? 0.24 : 0.20);
     const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
     const title = autoTriggered
-      ? "🚨 دیر جنبیدی! سریع روی سبز «جمع کردن بساط» رو بزن!"
-      : "🚨 پلیس نزدیکه! روی سبز «جمع کردن بساط» رو بزن!";
+      ? "🚨 مأمور دیدت! سریع روی ناحیه‌ی سبز «جمع کردن بساط» رو بزن!"
+      : "🚨 پلیس حواسش بهته! دقیق روی ناحیه‌ی سبز «جمع کردن بساط» رو بزن!";
     MiniGame.startTiming(title, "", 5.6, copL, copW, (ok) => {
       slowMoT = 0;
       policeAutoLeverT = 0;
-      State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
       if (ok) {
+        State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         logIntel("copEscapes", 1);
-        cop.cool = Math.max(cop.cool || 0, 20);
+        cop.harassing = false;
+        cop.cool = Math.max(cop.cool || 0, 22);
         Haptic.success();
         const bp = zoneBribeProgress(State.at);
         const bribeNudge = bp.done < bp.goal ? " (برای فتح ضلع، با مأمور راه بیا!)" : "";
-        UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و در رفتی!" + bribeNudge);
+        UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و فرار کردی!" + bribeNudge);
       } else {
+        // Failed! Stall does NOT pack up -> 2 small items spill & police keeps harassing you!
+        triggerLeverFailRedEdge();
         Haptic.warn(); AudioFX.whistle();
         logIntel("copBusts", 1);
         const spilledTxt = this.spillOnPackFail();
-        UI.toast(spilledTxt ? `😅 هول شدی! ${spilledTxt} ریخت زمین و مأمور رسید!` : "😅 هول شدی و مأمور رسید بالاسرت!");
-        cop.cool = 28;
+        cop.harassing = true;
+        cop.cool = 4.5;
+        UI.toast(spilledTxt ? `😅 نتونستی جمع کنی! ${spilledTxt} ریخت زمین و مأمور هنوز بالاسرته!` : "😅 نتونستی بساط رو جمع کنی! مأمور هنوز بهت گیر داده!");
         setTimeout(() => {
-          if (!UI.popOpen && !Cutscene.active) {
-            this.openBribeModal(cop, spilledTxt ? `ریختن ${spilledTxt} هنگام فرار از مأمور!` : "تعلل در جمع‌کردن بساط جلوی مأمور!", true, true);
+          if (!UI.popOpen && !Cutscene.active && State.stallOut) {
+            this.openBribeModal(cop, spilledTxt ? `ریختن ${spilledTxt} هنگام جمع‌کردن بساط!` : "نتونستی به موقع بساطت رو جمع کنی!", true, false);
           }
         }, 320);
       }
       Save.write();
       UI.refreshActions();
       UI.updateStockStrip();
-    }, "stall", autoTriggered ? 1.18 : 1.12);
+    }, "stall", autoTriggered ? (isFirst ? 1.08 : 1.18) : (isFirst ? 1.04 : 1.12));
   },
   openBribeModal(p, reason, isBust, noEscapeOpt = false) {
     focusTarget = p.m;
@@ -9309,7 +9456,7 @@ const Police = {
         fn: () => {
           if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
           logIntel("copBribes", 1);
-          addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.cool = 24;
+          addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.harassing = false; p.cool = 28;
           if (p.bribes >= SIDE_BRIBE_GOAL) {
             AudioFX.chime();
             UI.toast(`🤝 ${p.tag} امن شد! دیگه کاریت نداره`);
@@ -9349,6 +9496,7 @@ const Police = {
         fn: () => {
           freeSmokeItem.qty = Math.max(0, freeSmokeItem.qty - 1);
           State.cop0FreeTreats = (State.cop0FreeTreats || 0) + 1;
+          p.harassing = false;
           p.cool = 65;
           if (p.bribes < SIDE_BRIBE_GOAL - 1 && State.cop0FreeTreats % 2 === 1) {
             p.bribes++; State.policeBribes[0] = p.bribes;
@@ -9407,7 +9555,7 @@ const Police = {
                     State.coins -= 2;
                     [0, 1, 2, 3].forEach(idx => {
                       State.policeBribes[idx] = SIDE_BRIBE_GOAL;
-                      if (Police.list[idx]) { Police.list[idx].bribes = SIDE_BRIBE_GOAL; Police.list[idx].cool = 30; }
+                      if (Police.list[idx]) { Police.list[idx].bribes = SIDE_BRIBE_GOAL; Police.list[idx].harassing = false; Police.list[idx].cool = 30; }
                       checkSideConquest(idx);
                     });
                     AudioFX.chime(); Haptic.success();
@@ -9421,39 +9569,34 @@ const Police = {
         }
       });
     }
-    if (isBust && !isFamiliarCop && !noEscapeOpt) {
+    if (isBust && !noEscapeOpt) {
       opts.push({
-        label: "🏃 جمع کن فرار کن (اهرم فرار!)", danger: true,
+        label: "🏃 جمع کردن بساط و فرار!", danger: true, span2: true,
         fn: () => {
-          slowMoT = 4.2;
-          const escW = 0.17;
-          const escL = +(0.22 + R() * (0.56 - escW)).toFixed(2);
-          MiniGame.startTiming("🚨 فرار از دست مأمور! دقیق روی سبز «جمع کردن بساط» رو بزن!", "", 5.6, escL, escW, (ok) => {
-            slowMoT = 0;
-            addRep(3, "زیر بار رشوه نرفتی");
-            State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
-            if (ok) {
-              Haptic.success();
-              UI.toast("🏃⚡ محشر فرار کردی! بارت سالم موند و زیر بار رشوه نرفتی!");
-            } else {
-              Haptic.warn();
-              this.seize();
-              UI.toast("👮 دیر جنبیدی! نصف بارت ضبط شد اما در رفتی...");
-            }
-            Save.write();
-            UI.refreshActions();
-            UI.updateStockStrip();
-          }, "stall", 1.18);
+          setTimeout(() => Police.triggerPackupEscapeLever(p, false), 60);
         }
       });
+      if (!isFamiliarCop) {
+        opts.push({
+          label: "📦 قبول جریمه (ضبط بخشی از بار · بدون رشوه)",
+          danger: true, span2: true,
+          fn: () => { p.harassing = false; p.cool = 24; this.seize(); addRep(2); }
+        });
+      } else {
+        opts.push({
+          label: "⏳ فعلاً صبر کن سرگرد",
+          span2: true,
+          fn: () => { p.harassing = true; p.cool = 5.0; UI.toast("👮 سرگرد رضا هنوز حواسش به بساطته! یا راه بیا یا سریع جمع کن"); }
+        });
+      }
     } else if (isBust && noEscapeOpt && !isFamiliarCop) {
       opts.push({
         label: "📦 قبول جریمه (ضبط بخشی از بار · بدون رشوه)",
         danger: true, span2: true,
-        fn: () => { this.seize(); addRep(2); }
+        fn: () => { p.harassing = false; p.cool = 24; this.seize(); addRep(2); }
       });
     } else {
-      opts.push({ label: isFamiliarCop ? "👋 فعلاً مخلصیم سرگرد" : "فعلاً بیخیال", fn: () => { if (isFamiliarCop) p.cool = Math.max(p.cool, 16); } });
+      opts.push({ label: isFamiliarCop ? "👋 فعلاً مخلصیم سرگرد" : "فعلاً بیخیال", fn: () => { if (isFamiliarCop && !p.harassing) p.cool = Math.max(p.cool, 10); } });
     }
 
     UI.showPop({
@@ -10594,7 +10737,9 @@ const Kiosk = {
     addFame(1, "", b.m.position, true);
     shakeAnim = 0.55;
     if (g.key === "tea" || g.key === "coffee") AudioFX.teaPour();
-    AudioFX.cash(2);
+    saleStreak = streakTimer > 0 ? Math.min(10, saleStreak + 1) : 1;
+    streakTimer = 25;
+    AudioFX.cash(saleStreak);
     // Give departing Kiosk buyer post-purchase cig/food action!
     if (g.isCig) {
       b.postAct = "smoke"; b.postActT = 10;
@@ -10608,7 +10753,7 @@ const Kiosk = {
     }
     rebuildKioskStock(); this.renderHUD(); Story.checkProgress(); Save.write();
     UI.toast("💰 +" + Eco.fmt(earned));
-    this.dismissBuyer();
+    this.dismissBuyer(true);
   },
   openSaleModal() {
     const b = this.buyer; if (!b || b.isInjas) return;
@@ -10668,7 +10813,7 @@ const Kiosk = {
           // ALWAYS require the challenging overpricing timing lever — EVEN for very familiar customers!
           const kOpW = kFamiliar ? 0.22 : 0.20;
           const kOpL = +(0.22 + R() * (0.56 - kOpW)).toFixed(2);
-          MiniGame.startTiming("⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!", "", 6.4, kOpL, kOpW, ok => {
+          MiniGame.startTiming("🎯 قیمت بالا! دقیق روی ناحیه‌ی سبز «بفروش» رو بزن!", "", 6.4, kOpL, kOpW, ok => {
             if (kFamiliar || !kRivalStillHere) {
               if (ok) this.completeKioskSale(Math.round(listPrice * 1.18));
               else {
@@ -10721,8 +10866,9 @@ const Kiosk = {
   serveBuyer() {
     this.openSaleModal();
   },
-  dismissBuyer() {
+  dismissBuyer(bought = false) {
     if (!this.buyer) return;
+    if (!bought) resetSaleStreak();
     this.buyer.gone = true; this.buyer.v = -1.5;
     this.walkers.push(this.buyer); this.buyer = null;
     this.spawnT = (2.2 + R() * 2.5) * (1 + activeBoycottCount() * 0.22); UI.refreshActions();
@@ -10896,6 +11042,8 @@ const Cutscene = {
   _startNow(scriptData, onDone = null) {
     this.script = scriptData; this.active = true; this.idx = 0; this.onDone = onDone; this.pendingTips = [];
     UI.closePop(); document.body.classList.add("cinematic");
+    if (!inMolavi && !inHome && !inKiosk && typeof stall !== "undefined" && stall) stall.visible = !!State.stallOut;
+    if (scriptData && scriptData.keepHeroVisible && typeof me !== "undefined" && me) me.visible = true;
     const el = $("cutscene");
     el.classList.toggle("tut-mode", !!scriptData.isTut);
     el.classList.toggle("no-buttons", !!scriptData.noButtons);
@@ -10942,6 +11090,19 @@ const Cutscene = {
       this.blendDur = 0.72;
     }
     $("cine-speaker").textContent = sh.speaker || "";
+    const demoEl = $("cine-visual-demo");
+    if (demoEl) {
+      if (sh.demo === "timingBar") {
+        demoEl.innerHTML = `
+          <div class="cine-demo-top"><span>🎯 ناحیه‌ی سبز</span><span>⏱️ ۲ دور اول آرومه</span></div>
+          <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
+          <div class="cine-demo-cap">👆 هر وقت عقربه رسید روی سبز، دکمه رو بزن!</div>`;
+        demoEl.hidden = false;
+      } else {
+        demoEl.innerHTML = "";
+        demoEl.hidden = true;
+      }
+    }
     $("cine-text").textContent = "";
     const stepEl = $("cine-step");
     if (stepEl) stepEl.textContent = `${toFa(i + 1)} / ${toFa(this.script.shots.length)}`;
@@ -10984,6 +11145,7 @@ const Cutscene = {
     }
     document.body.classList.remove("cinematic");
     $("cutscene").classList.remove("active", "cine-ready", "tut-mode", "no-buttons");
+    const demoElF = $("cine-visual-demo"); if (demoElF) { demoElF.innerHTML = ""; demoElF.hidden = true; }
     const sb = $("cine-sub-box");
     if (sb) { sb.classList.remove("side-bubble", "tail-left", "tail-right"); sb.style.left = "50%"; sb.style.top = ""; }
     // Hand off final cutscene camera pose to gameplay camera for a silky return glide (ZERO jump-cut!)
@@ -11058,6 +11220,9 @@ const Cutscene = {
         }
       }
       // Keep Esmaal Agha's stall always visible during cutscenes too (zero pop-out!)
+    } else if (this.script && this.script.keepHeroVisible) {
+      if (me) me.visible = true;
+      if (!inMolavi && !inHome && !inKiosk && stall) stall.visible = !!State.stallOut;
     }
     if (this.shotTime < this.blendDur) {
       const u = clamp(this.shotTime / Math.max(0.01, this.blendDur), 0, 1);
@@ -12651,7 +12816,7 @@ function getInjasLiveObservation() {
     return `امروز سرِ جمع‌کردن بساط جلوی مأمور ${zName} هول شدی و بارت ریخت! فرار موقته اسمال آقا؛ پولت که رسید با مأمور راه بیا تا خیالت راحت شه و ضلع رو ببندی.`;
   }
   if ((it.overpriceFail || 0) + (it.ugFail || 0) >= 2) {
-    return `امروز ${toFa((it.overpriceFail || 0) + (it.ugFail || 0))} بار اهرم فروشت خطا رفت و مشتری‌ها با گلایه رفتن! عجله نکن؛ توی ۲ دور اول عقربه آرومه، همون‌جا دقیق روی سبز بزن.`;
+    return `امروز ${toFa((it.overpriceFail || 0) + (it.ugFail || 0))} بار موقع فروش، عقربه بیرونِ ناحیه‌ی سبز خورد و مشتری‌ها با گلایه رفتن! عجله نکن؛ توی ۲ دور اول عقربه آرومه، همون‌جا دقیق روی سبز بزن.`;
   }
   if ((it.ugOk || 0) >= 2) {
     return "می‌بینم امروز دستت تو جنس زیرزمینی حسابی راه افتاده! سودش عالیه، فقط حواست به مأمورهای اطراف و خبرچین‌ها باشه که زحمتت هدر نره.";
@@ -13836,7 +14001,7 @@ function toggleStall() {
   if (State.stallOut) {
     // Always pack up when stall is out (never accidentally re-spread if player walked away!)
     const closeCop = (typeof Police !== "undefined" && Police.list)
-      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 15.0 || p.m.position.distanceTo(me.position) < 15.0))
+      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && (p.harassing || (p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 16.0 || p.m.position.distanceTo(me.position) < 16.0))))
       : null;
     if (closeCop) {
       Police.triggerPackupEscapeLever(closeCop, false);
@@ -14346,7 +14511,7 @@ const UI = {
     const totalQtyNow = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
     const lowStock = totalQtyNow <= 4;
     const idleGuide = idleTime > 9 && !inMolavi && !inHome && !inKiosk && !Crowd.ready();
-    const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(me.position) < 14.0);
+    const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && (c.harassing || (c.cool <= 0 && (c.m.position.distanceTo(me.position) < 15.0 || c.m.position.distanceTo(stall.position) < 15.0))));
     const awayWithCustomer = !inMolavi && !inHome && !inKiosk && State.stallOut && Crowd.ready() && me.position.distanceTo(stall.position) > 3.2;
     const lateNightHome = !inMolavi && !inHome && !inKiosk && State.clock >= 3.0 && State.clock < 6.8;
     const mgStall = (typeof MiniGame !== "undefined" && MiniGame.active && MiniGame.externalBtn === "stall") ? 1 : 0;
@@ -15002,7 +15167,7 @@ if (isTouch) {
   const joy = $("joy"), joyZone = $("joy-zone");
   joy.style.display = "block";
   joyZone.style.display = "block";
-  const maxR = 64, deadR = 11;
+  const maxR = 54, deadR = 10;
   let joyOriginX = 0, joyOriginY = 0;
 
   const resetJoy = () => {
@@ -15016,9 +15181,9 @@ if (isTouch) {
   const updateJoy = (clientX, clientY) => {
     const dx = clientX - joyOriginX, dy = clientY - joyOriginY;
     const dist = Math.hypot(dx, dy), cl = Math.min(dist, maxR), ang = Math.atan2(dy, dx);
-    // Let the thumb lever travel further away from center axis for smooth, low-sensitivity precision steering!
-    joyKnobTgtX = Math.cos(ang) * Math.min(dist, 46);
-    joyKnobTgtY = Math.sin(ang) * Math.min(dist, 46);
+    // Smooth precision steering scaled for the compact lower-right corner!
+    joyKnobTgtX = Math.cos(ang) * Math.min(dist, 34);
+    joyKnobTgtY = Math.sin(ang) * Math.min(dist, 34);
     if (dist <= deadR) {
       joyRawX = 0; joyRawY = 0;
     } else {
@@ -15035,11 +15200,11 @@ if (isTouch) {
     e.preventDefault(); e.stopPropagation();
     AudioFX.init(); resetIdle();
     activeJoyPid = e.pointerId;
-    const half = (joy.offsetWidth || 88) / 2;
+    const half = (joy.offsetWidth || 84) / 2;
     const jr = joyZone.getBoundingClientRect();
-    // Anchor joystick strictly inside the calibrated lower-right zone (never leaks into upper camera zone!)
-    joyOriginX = clamp(e.clientX, jr.left + half * 0.65, jr.right - half - 4);
-    joyOriginY = clamp(e.clientY, jr.top + half * 0.65, jr.bottom - half * 0.65);
+    // Floating/variable origin strictly inside the compact lower-right corner (character area = 100% camera look!)
+    joyOriginX = clamp(e.clientX, jr.left + half * 0.55, jr.right - half - 2);
+    joyOriginY = clamp(e.clientY, jr.top + half * 0.55, jr.bottom - half * 0.55);
     joy.classList.add("floating");
     joy.style.left = (joyOriginX - half) + "px";
     joy.style.top = (joyOriginY - half) + "px";
@@ -15887,7 +16052,7 @@ function loop(now) {
   // Police Proximity Edge + Floating 3-Pip Trust Badges (Supports 1 cop in Azadi, 2 cops in Tajrish & Iranshahr!)
   const zoneCops = Police.inCurrentZone();
   const threatCop = zoneCops
-    .filter(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && c.cool <= 0 && c.m.position.distanceTo(me.position) < 14.0)
+    .filter(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && (c.harassing || (c.cool <= 0 && (c.m.position.distanceTo(me.position) < 15.0 || c.m.position.distanceTo(stall.position) < 15.0))))
     .sort((a, b) => a.m.position.distanceTo(me.position) - b.m.position.distanceTo(me.position))[0] || null;
   const curCop = threatCop || zoneCops[0] || null;
   const nearCopWarn = !!threatCop;
@@ -15898,21 +16063,22 @@ function loop(now) {
   pWarnEl.style.display = (nearCopWarn && !UI.popOpen && !Cutscene.active) ? "flex" : "none";
   if (nearCopWarn && !UI.popOpen && !Cutscene.active && !fullPaused && !MiniGame.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && Director.phoneRing <= 0 && zoneGraceT <= 0) {
     BannerQueue.clearForPolice();
+    threatCop.harassing = true;
     const bFee = Police.bribeCost(threatCop);
     const isFam = threatCop.i === 0;
-    if (!isFam && State.stallOut) {
+    const autoLimit = isFam ? 7.0 : 5.0;
+    if (State.stallOut) {
       policeAutoLeverT += realDt;
-      const remSec = Math.max(1, Math.ceil(5.0 - policeAutoLeverT));
-      pWarnEl.textContent = State.cash < bFee
-        ? `👮 پلیس نزدیکه! سریع بساط جمع کن (${toFa(remSec)}ث تا اهرم خودکار)`
-        : `👮 پلیس نزدیکه! جمع کن (${toFa(remSec)}ث) یا با ${Eco.fmtShort(bFee)} راه بیا`;
-      if (policeAutoLeverT >= 5.0) {
+      const remSec = Math.max(1, Math.ceil(autoLimit - policeAutoLeverT));
+      pWarnEl.textContent = isFam
+        ? `👮 سرگرد رضا دیدت! سریع بساط جمع کن (${toFa(remSec)}ث) یا با سیگار/شیرینی راه بیا`
+        : (State.cash < bFee
+            ? `👮 پلیس دیدت! سریع بساط جمع کن (${toFa(remSec)}ث)`
+            : `👮 پلیس دیدت! بساط جمع کن (${toFa(remSec)}ث) یا با ${Eco.fmtShort(bFee)} راه بیا`);
+      if (policeAutoLeverT >= autoLimit) {
         policeAutoLeverT = 0;
         Police.triggerPackupEscapeLever(threatCop, true);
       }
-    } else {
-      policeAutoLeverT = 0;
-      pWarnEl.textContent = `👮 سرگرد رضا (آشنا) نزدیکه — با یه سیگار رایگان یا خرید کل آزادی راه میاد!`;
     }
   } else {
     if (!nearCopWarn || !State.stallOut) policeAutoLeverT = 0;
