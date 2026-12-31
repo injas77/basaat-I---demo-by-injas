@@ -4238,6 +4238,11 @@ const AudioFX = {
     this.tone(587.33, 0.14, 0.07, "sine", 0, 0);
     this.tone(880.00, 0.28, 0.085, "triangle", 0, 0.09);
   },
+  alert() {
+    // Crisp pure-waveform warning chime (zero noise!)
+    this.tone(523.25, 0.14, 0.095, "triangle", -0.15, 0, 440);
+    this.tone(659.25, 0.18, 0.105, "sine", 0.15, 0.12, 523.25);
+  },
   lowStockAlert() {
     // Crisp, attention-grabbing amber warning chime (zero noise!)
     this.tone(440, 0.16, 0.11, "triangle", -0.18, 0, 349.23);
@@ -6002,6 +6007,10 @@ function sideOf(pos) {
 }
 function isBlocked(x, z) {
   if (State.at < 4 && Math.abs(x) < 14.5 && Math.abs(z) < 4.8) return true;
+  if (State.at >= 4 && typeof RIVAL_VENDORS !== "undefined") {
+    const rv = RIVAL_VENDORS[State.at];
+    if (rv && rv.grp && rv.grp.visible && Math.hypot(x - rv.x, z - rv.z) < 1.85) return true;
+  }
   return COLLIDERS.some(([cx, cz, w, d]) => Math.abs(x - cx) < w / 2 + 0.45 && Math.abs(z - cz) < d / 2 + 0.45);
 }
 function turnToward(mesh, target, rate = 0.16) {
@@ -6974,6 +6983,7 @@ const Police = {
     opts.push({
       label: `💵 رشوه / شیرینی نقدی (${Eco.fmt(fee)} · آبرو -۲)`,
       primary: true,
+      forcePrimary: true,
       span2: true,
       disabled: !canAfford && !isBust,
       fn: () => {
@@ -7034,18 +7044,14 @@ const Police = {
               moral: true,
               instant: true,
               text:
-                `🪙 ارزش فروش ۲ سکه الان در مولوی: ${Eco.fmt(twoCoinsVal)}
-` +
-                `💵 کل هزینه نقدی باقی‌مانده برای ۴ پلیس آزادی: ${Eco.fmt(remainingCash)}
-
-` +
-                diffText + "
-
-مطمئنی می‌خوای ۲ سکه بدی؟",
+                `🪙 ارزش فروش ۲ سکه الان در مولوی: ${Eco.fmt(twoCoinsVal)}\n` +
+                `💵 کل هزینه نقدی باقی‌مانده برای ۴ پلیس آزادی: ${Eco.fmt(remainingCash)}\n\n` +
+                diffText + "\n\nمطمئنی می‌خوای ۲ سکه بدی؟",
               opts: [
                 {
                   label: "💵 برگرد و نقدی بده (عاقلانه‌تر)",
                   primary: true,
+                  forcePrimary: true,
                   span2: true,
                   fn: () => { setTimeout(() => Police.openBribeModal(p, reason, isBust), 60); }
                 },
@@ -7970,6 +7976,7 @@ const Kiosk = {
   },
   enter(fromZone) {
     AudioFX.door();
+    syncRivalVisibility();
     kioskReturnZone = fromZone;
     inKiosk = true; inMolavi = false; inHome = false;
     State.stallOut = stall.visible = false;
@@ -10627,7 +10634,7 @@ const UI = {
     grid.className = "pop-grid" + (phone || opts.length <= 2 ? " single" : "");
     opts.forEach(o => {
       const btn = document.createElement("button"); btn.className = "opt-btn";
-      if (!moral && o.primary) btn.classList.add("primary");
+      if ((!moral && o.primary) || o.forcePrimary) btn.classList.add("primary");
       if (o.danger) btn.classList.add("danger");
       if (o.span2) btn.classList.add("span2");
       if (o.disabled) btn.disabled = true;
