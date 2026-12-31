@@ -85,7 +85,7 @@ body::after {
 body.cinematic #hud, body.cinematic #bar, body.cinematic #dock, body.cinematic #joy,
 body.cinematic #police-warn, body.cinematic #onboard-tip, body.cinematic #cop-tag, body.cinematic #cop-tag-2,
 body.cinematic #stock-strip, body.cinematic #seeker-tag, body.cinematic #eco-flash,
-body.cinematic #quick-corner, body.cinematic #parrot-say {
+body.cinematic #quick-corner, body.cinematic #parrot-say, body.cinematic #rival-say {
   opacity: 0 !important; pointer-events: none !important; transform: translateY(-8px);
 }
 .hud-col { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
@@ -188,10 +188,23 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 #radar-col { align-items: center; }
 #radar-wrap {
   position: relative; width: 104px; height: 104px; border-radius: 50%;
-  background: var(--glass); border: 1.5px solid rgba(255,255,255,0.18);
-  box-shadow: var(--shadow); overflow: hidden;
+  background: var(--glass); border: 1.5px solid rgba(240,184,84,0.34);
+  box-shadow: var(--shadow); overflow: hidden; cursor: pointer;
+  pointer-events: auto; touch-action: manipulation;
+  transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
 }
-#map { display: block; width: 104px; height: 104px; }
+#radar-wrap:hover, #radar-wrap:active {
+  border-color: var(--gold); transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(240,184,84,0.38), var(--shadow);
+}
+#radar-map-badge {
+  position: absolute; top: 5px; right: 5px; z-index: 2;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(12, 18, 34, 0.88); border: 1px solid rgba(240,184,84,0.58);
+  display: grid; place-items: center; font-size: 11px; line-height: 1;
+  pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+#map { display: block; width: 104px; height: 104px; pointer-events: none; }
 #zone-tag {
   position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
   background: rgba(8,12,22,0.85); padding: 1px 7px; border-radius: 99px;
@@ -388,8 +401,19 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
   color: #caf0f8; font-weight: 800; font-size: 11px; padding: 3px 9px; pointer-events: auto; cursor: pointer;
 }
 #parrot-say {
-  z-index: 8; background: rgba(17, 56, 36, 0.92); border-color: rgba(78, 201, 134, 0.65);
-  color: #d8ffe7; font-weight: 800; font-size: 11.5px; padding: 4px 10px;
+  z-index: 8; background: rgba(14, 48, 32, 0.94); border: 1.5px solid rgba(94, 224, 152, 0.72);
+  color: #e6fff0; font-weight: 800; font-size: 11.5px; padding: 5px 12px;
+  border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+#parrot-say::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  border-width: 6px 6px 0 6px; border-style: solid;
+  border-color: rgba(94, 224, 152, 0.72) transparent transparent transparent;
+}
+#rival-say {
+  z-index: 8; background: rgba(20, 32, 46, 0.94); border: 1.5px solid rgba(240, 184, 84, 0.70);
+  color: #ffefc7; font-weight: 800; font-size: 11px; padding: 5px 11px;
+  border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.48);
 }
 /* Fixed Right-Side Corner Quick Buttons: Behind Stall + Shout */
 #quick-corner {
@@ -774,7 +798,7 @@ body.cinematic #quick-corner, body.cinematic #parrot-say {
 .mg-btn:active { transform: scale(0.95); }
 .mg-btn.good { border-color: var(--good); background: rgba(78,201,134,0.28); }
 body.slowmo #danger-edge { box-shadow: inset 0 0 110px rgba(76,201,240,0.42); }
-body.pop-open .say, body.pop-open #parrot-say, body.pop-open #cop-tag, body.pop-open #cop-tag-2 {
+body.pop-open .say, body.pop-open #parrot-say, body.pop-open #rival-say, body.pop-open #cop-tag, body.pop-open #cop-tag-2 {
   opacity: 0 !important; pointer-events: none !important;
 }
 body.pop-open #pop::before {
@@ -2826,6 +2850,75 @@ body.mg-sell #bar-ctx .ctx-slot-l {
     background: rgba(13, 19, 34, 0.88) !important;
   }
 }
+/* Minimal Square Sale & Bargain Sheet with Geometric Shape-Icon Badges */
+#box.sale-sheet {
+  padding: 12px 13px 13px;
+  width: min(390px, 100%);
+  background: rgba(11, 16, 29, 0.74);
+  gap: 8px;
+}
+#box.sale-sheet .pop-body {
+  padding: 7px 11px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 13px;
+  font-size: 12.2px;
+  line-height: 1.55;
+  text-align: center;
+}
+.pop-grid.sale-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pop-grid.sale-tiles.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#box .opt-btn.tile-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; aspect-ratio: 1 / 0.96; min-height: 88px; padding: 8px 5px;
+  border-radius: 18px; font-size: 11px; line-height: 1.25;
+  background: rgba(20, 29, 49, 0.90); border: 1.5px solid rgba(255,255,255,0.14);
+  position: relative; overflow: hidden;
+}
+#box .opt-btn.tile-btn .t-shape {
+  width: 34px; height: 34px; display: grid; place-items: center; flex-shrink: 0;
+  font-size: 17px; line-height: 1; transition: transform .18s ease;
+  background: rgba(255,255,255,0.10); border: 1.5px solid rgba(255,255,255,0.22);
+}
+#box .opt-btn.tile-btn:active .t-shape { transform: scale(0.92); }
+/* Distinct Geometric Shapes per Purchase Action */
+#box .opt-btn.tile-btn .t-shape.shp-circle  { border-radius: 50%; background: rgba(25,17,4,0.18); border-color: rgba(25,17,4,0.34); }
+#box .opt-btn.tile-btn .t-shape.shp-diamond { border-radius: 10px; transform: rotate(45deg); width: 28px; height: 28px; margin: 3px 0; background: rgba(78,201,134,0.20); border-color: rgba(78,201,134,0.68); }
+#box .opt-btn.tile-btn .t-shape.shp-diamond > span { transform: rotate(-45deg); display: block; font-size: 14px; }
+#box .opt-btn.tile-btn .t-shape.shp-hex     { border-radius: 10px; clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%); width: 36px; height: 32px; background: rgba(255,198,64,0.26); border: 0; }
+#box .opt-btn.tile-btn .t-shape.shp-squircle{ border-radius: 11px; background: rgba(179,136,255,0.22); border-color: rgba(179,136,255,0.62); }
+#box .opt-btn.tile-btn .t-shape.shp-pill    { border-radius: 99px; width: 42px; height: 28px; background: rgba(76,201,240,0.20); border-color: rgba(76,201,240,0.62); }
+#box .opt-btn.tile-btn .t-shape.shp-stop    { border-radius: 12px; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); width: 32px; height: 32px; background: rgba(227,93,91,0.26); border: 0; }
+
+#box .opt-btn.tile-btn .t-lbl { font-weight: 800; color: #f6f1e6; font-size: 11.2px; }
+#box .opt-btn.tile-btn .t-sub {
+  font-size: 9.5px; color: #c4cde0; font-weight: 700; direction: ltr;
+  background: rgba(0,0,0,0.24); padding: 1px 6px; border-radius: 99px;
+}
+#box .opt-btn.tile-btn.primary .t-lbl { color: #191104; font-weight: 900; }
+#box .opt-btn.tile-btn.primary .t-sub { color: #2b1c04; background: rgba(255,255,255,0.34); }
+#box .opt-btn.tile-btn.tile-disc  { border-color: rgba(78, 201, 134, 0.44); background: linear-gradient(180deg, rgba(22,52,41,0.92), rgba(14,32,27,0.95)); }
+#box .opt-btn.tile-btn.tile-high  { border-color: rgba(255, 198, 72, 0.68); background: linear-gradient(180deg, rgba(64,46,16,0.94), rgba(38,27,12,0.96)); }
+#box .opt-btn.tile-btn.tile-stick { border-color: rgba(76, 201, 240, 0.44); background: linear-gradient(180deg, rgba(18,44,64,0.92), rgba(13,29,44,0.95)); }
+#box .opt-btn.tile-btn.tile-box   { border-color: rgba(179, 136, 255, 0.46); background: linear-gradient(180deg, rgba(44,28,68,0.92), rgba(28,18,46,0.95)); }
+#box .opt-btn.tile-btn.tile-no    { border-color: rgba(227, 93, 91, 0.42); background: linear-gradient(180deg, rgba(56,22,26,0.92), rgba(36,15,18,0.95)); }
+
+@keyframes tileBlinkGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 184, 84, 0.16); transform: scale(1); filter: brightness(1); }
+  50%      { box-shadow: 0 0 18px 2px rgba(240, 184, 84, 0.62); transform: scale(1.022); filter: brightness(1.10); }
+}
+@keyframes tileBlinkAmber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 198, 72, 0.14); border-color: rgba(255, 198, 72, 0.55); filter: brightness(1); }
+  50%      { box-shadow: 0 0 16px 2px rgba(255, 198, 72, 0.58); border-color: rgba(255, 224, 130, 0.95); filter: brightness(1.14); }
+}
+#box .opt-btn.tile-blink       { animation: tileBlinkGold 1.45s ease-in-out infinite; }
+#box .opt-btn.tile-blink-amber { animation: tileBlinkAmber 1.45s ease-in-out 0.4s infinite; }
 #cutscene.no-buttons #cine-skip { display: none !important; }
 #cutscene.no-buttons #cine-sub-box {
   padding: 13px 16px 11px !important;
@@ -2907,7 +3000,8 @@ body.mg-sell #bar-ctx .ctx-slot-l {
   </div>
 
   <div class="hud-col" id="radar-col">
-    <div id="radar-wrap">
+    <div id="radar-wrap" role="button" aria-label="باز کردن نقشه قلمرو" title="باز کردن نقشه تهران">
+      <span id="radar-map-badge">🗺️</span>
       <canvas id="map" width="104" height="104"></canvas>
       <div id="zone-tag">میدان آزادی</div>
     </div>
@@ -2961,7 +3055,8 @@ body.mg-sell #bar-ctx .ctx-slot-l {
 <div id="cop-tag-2" class="say" hidden>👮 ○○○</div>
 <div id="seeker-tag" class="say" hidden>🙋 جویای کار</div>
 <div id="injas-tag" class="say" hidden><span>🎭 شخص ناشناس</span></div>
-<div id="parrot-say" class="say" hidden>🦜 بیاید از اسمال آقا خرید کنید!</div>
+<div id="parrot-say" class="say" hidden>🦜 بیایید از اسمال آقا خرید کنید!</div>
+<div id="rival-say" class="say" hidden>☕ اسپرسو و سیگار خارجی!</div>
 <div id="mark" class="say" hidden>
   <span id="mark-lbl">🚬 مشتری</span>
   <div id="mark-pat-track"><div id="mark-pat-fill"></div></div>
@@ -3514,6 +3609,28 @@ function buildTutorialCutscene(id, ctx = {}) {
   const [zx, zz] = zoneCenter();
   const px = me.position.x, pz = me.position.z;
   const tp = ctx.pos ? [ctx.pos.x, ctx.pos.y || 0, ctx.pos.z] : [px, 0, pz];
+  const frontCam = (dFrom = 3.8, dTo = 2.35, yFrom = 2.05, yTo = 1.65, lookY = 1.48) => {
+    const act = ctx.actor || null;
+    let fx = 0, fz = 1;
+    if (act) {
+      const wp = new THREE.Vector3(), wd = new THREE.Vector3();
+      act.getWorldPosition(wp); act.getWorldDirection(wd);
+      tp[0] = wp.x; tp[1] = wp.y; tp[2] = wp.z;
+      const l = Math.hypot(wd.x, wd.z);
+      if (l > 0.01) { fx = wd.x / l; fz = wd.z / l; }
+    } else {
+      const dx = px - tp[0], dz = pz - tp[2], l = Math.hypot(dx, dz);
+      if (l > 0.1) { fx = dx / l; fz = dz / l; }
+    }
+    // Slight 10-deg cinematic offset while staying dead-front on character's face
+    const rx = fz, rz = -fx;
+    return {
+      from: [tp[0] + fx * dFrom + rx * 0.45, yFrom, tp[2] + fz * dFrom + rz * 0.45],
+      to:   [tp[0] + fx * dTo   + rx * 0.20, yTo,   tp[2] + fz * dTo   + rz * 0.20],
+      look: [tp[0], lookY, tp[2]],
+      focusActor: act
+    };
+  };
 
   if (id === "tut_controls") {
     return {
@@ -3547,7 +3664,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       tag: "🟡 مشتری",
       isTut: true,
       shots: [{
-        from: [tp[0] + 4.4, 2.6, tp[2] + 4.6], to: [tp[0] + 2.4, 2.0, tp[2] + 2.9], look: [tp[0], 1.4, tp[2]],
+        ...frontCam(3.8, 2.35, 2.05, 1.68, 1.45),
         speaker: "💰 فروش سریع",
         text: "روی حباب زرد یا «بفروش» بزن تا کومبو 🔥 بگیری.",
         tip: "نوار قرمز شه مشتری می‌ره."
@@ -3560,7 +3677,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       tag: "🕵️ هشدار محله",
       isTut: true,
       shots: [{
-        from: [tp[0] + 3.6, 2.25, tp[2] + 3.8], to: [tp[0] + 2.0, 1.85, tp[2] + 2.3], look: [tp[0], 1.55, tp[2]],
+        ...frontCam(3.4, 2.15, 1.92, 1.68, 1.56),
         speaker: "🕵️ حواست به این تیپ باشه!",
         text: "این مشتری خبرچینه! هر وقت آدم‌هایی مثل این رو دیدی، گرون‌فروشی نکن و جنس زیرزمینی نده وگرنه سریع لو می‌ری."
       }]
@@ -3574,13 +3691,13 @@ function buildTutorialCutscene(id, ctx = {}) {
       isTut: true,
       shots: [
         {
-          from: [tp[0] + 5.2, 2.9, tp[2] + 5.4], to: [tp[0] + 2.8, 2.1, tp[2] + 3.1], look: [tp[0], 1.45, tp[2]],
+          ...frontCam(4.4, 2.6, 2.25, 1.75, 1.48),
           speaker: "🏃 فرار و جمع‌کردن",
           text: "دکمه «📦 بساط» چشمک زد ← سریع جمع کن و جابه‌جا شو!",
           tip: "پول نداری با بساط فرار کن."
         },
         {
-          from: [tp[0] - 4.2, 2.7, tp[2] + 4.2], to: [tp[0] - 2.4, 2.1, tp[2] + 2.6], look: [tp[0], 1.45, tp[2]],
+          ...frontCam(3.2, 2.2, 1.95, 1.68, 1.50),
           speaker: "🤝 امن کردن",
           text: "۳ بار «راه بیا» + ۶ آشنا ← ضلع امن و باز می‌شه.",
           tip: "بعدش حضوری شاگرد استخدام کن."
@@ -3609,7 +3726,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       tag: "❗ دیدار ویژه",
       isTut: true,
       shots: [{
-        from: [tp[0] + 4.5, 2.6, tp[2] + 4.5], to: [tp[0] + 2.5, 2.0, tp[2] + 2.7], look: [tp[0], 1.4, tp[2]],
+        ...frontCam(3.9, 2.35, 2.05, 1.68, 1.48),
         speaker: "❗ دوراهی خیابانی",
         text: "انتخابت روی آبرو، ⭐ شهرت و ❤️ خانه اثر می‌ذاره.",
         tip: "دکمه‌ی «❗ گوش کن» (V) رو بزن."
@@ -3622,7 +3739,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       tag: "💬 پدر مسن",
       isTut: true,
       shots: [{
-        from: [tp[0] + 4.2, 2.5, tp[2] + 4.4], to: [tp[0] + 2.3, 1.9, tp[2] + 2.6], look: [tp[0], 1.35, tp[2]],
+        ...frontCam(3.7, 2.25, 1.98, 1.65, 1.42),
         speaker: "💬 مأموریت ویژه",
         text: "پدر مسن کنارت منتظره — کمکش کن و جایزه بگیر.",
         tip: "روی «💬 پدر مسن» (T) بزن."
@@ -3676,7 +3793,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       tag: "🙋 شاگرد حضوری",
       isTut: true,
       shots: [{
-        from: [tp[0] + 4.4, 2.5, tp[2] + 4.4], to: [tp[0] + 2.4, 2.0, tp[2] + 2.6], look: [tp[0], 1.45, tp[2]],
+        ...frontCam(3.8, 2.3, 2.0, 1.68, 1.48),
         speaker: "🧑‍🔧 " + zName + " فتح شد!",
         text: "نزدیک هر رهگذری برو و «سلام» (G) بزن تا شاگردت شه.",
         tip: "خودش می‌فروشه و از مولوی بار میاره!"
@@ -3904,7 +4021,7 @@ function syncActiveZoneStats() {
 function fameTrafficMult() {
   const z = clamp(State.at || 0, 0, 5);
   const f = currentZoneFame(z);
-  const rivalDrag = (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) ? 0.84 : 1.0;
+  const rivalDrag = (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) ? 0.76 : 1.0;
   return (1 + clamp(f, 0, 100) / 115) * rivalDrag;
 }
 function addFame(n, why = "", pos = null) {
@@ -3915,7 +4032,7 @@ function addFame(n, why = "", pos = null) {
   if (n > 0) {
     let mult = State.up.suit ? 0.36 : (State.up.coat ? 0.27 : 0.20);
     // In Tajrish & Iranshahr Park, the popular coffee rival makes building fame genuinely challenging until defeated!
-    if (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) mult *= 0.68;
+    if (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) mult *= 0.64;
     const raw = n * mult + (State._fameFrac || 0);
     delta = Math.floor(raw);
     State._fameFrac = raw - delta;
@@ -4563,13 +4680,15 @@ const Director = {
    ═══════════════════════════════════════════════════════════════════════ */
 const scene = new THREE.Scene();
 const isTouch = matchMedia("(pointer:coarse)").matches || (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
-const cam = new THREE.PerspectiveCamera(58, 1, 0.1, isTouch ? 175 : 360);
-const ren = new THREE.WebGLRenderer({ antialias: !isTouch, alpha: true, powerPreference: "high-performance" });
+const cam = new THREE.PerspectiveCamera(58, 1, 0.1, isTouch ? 260 : 360);
+const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
 ren.domElement.id = "game-canvas";
 document.body.prepend(ren.domElement);
-ren.setPixelRatio(Math.min(devicePixelRatio || 1, isTouch ? 1.0 : 1.75));
+const MAX_DPR = Math.min(devicePixelRatio || 1, isTouch ? 1.85 : 2.0);
+let activeDpr = MAX_DPR;
+ren.setPixelRatio(activeDpr);
 ren.shadowMap.enabled = true;
-ren.shadowMap.type = isTouch ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+ren.shadowMap.type = THREE.PCFSoftShadowMap;
 if (isTouch) { ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true; }
 function disposeObject3D(obj) {
   if (!obj) return;
@@ -4598,7 +4717,7 @@ const hemi = new THREE.HemisphereLight(0xbdd4f5, 0x453528, 0.72);
 const sun = new THREE.DirectionalLight(0xffd8a8, 1.32);
 sun.position.set(28, 36, 18);
 sun.castShadow = true;
-sun.shadow.mapSize.set(isTouch ? 512 : 1024, isTouch ? 512 : 1024);
+sun.shadow.mapSize.set(isTouch ? 1024 : 2048, isTouch ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, far: 100 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.032;
@@ -4647,18 +4766,27 @@ function heightToNormalTex(hCanvas, strength = 2.4) {
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   return tex;
 }
+const MAX_ANISO = Math.min(4, ren.capabilities.getMaxAnisotropy ? ren.capabilities.getMaxAnisotropy() : 1);
 function makePBR({ size = 128, repeat = [1, 1], draw, roughBase = 0.72, metal = 0.04, normalScale = 0.85, strength = 2.2 }) {
   const albC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "alb"));
   const map = new THREE.CanvasTexture(albC); map.encoding = THREE.sRGBEncoding;
   map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(repeat[0], repeat[1]);
-  if (isTouch) {
-    return new THREE.MeshStandardMaterial({ map, roughness: roughBase, metalness: metal });
-  }
+  map.anisotropy = MAX_ANISO;
   const hgtC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "hgt"));
-  const rghC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "rgh"));
   const normalMap = heightToNormalTex(hgtC, strength);
+  normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping; normalMap.repeat.set(repeat[0], repeat[1]);
+  normalMap.anisotropy = MAX_ANISO;
+  if (isTouch) {
+    return new THREE.MeshStandardMaterial({
+      map, normalMap,
+      normalScale: new THREE.Vector2(normalScale * 0.85, normalScale * 0.85),
+      roughness: roughBase, metalness: metal
+    });
+  }
+  const rghC = makeCanvas(size, size, (q, w, h) => draw(q, w, h, "rgh"));
   const roughnessMap = new THREE.CanvasTexture(rghC);
-  [normalMap, roughnessMap].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); });
+  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping; roughnessMap.repeat.set(repeat[0], repeat[1]);
+  roughnessMap.anisotropy = MAX_ANISO;
   return new THREE.MeshStandardMaterial({
     map, normalMap, roughnessMap,
     normalScale: new THREE.Vector2(normalScale, normalScale),
@@ -4834,7 +4962,7 @@ function box(w, h, d, mOrCol, x, y, z, par = scene, shadow = true) {
 }
 function cyl(rt, rb, h, mOrCol, x, y, z, par = scene, shadow = true) {
   const sh = shadow && (!isTouch || Math.max(rt, rb, h) >= 0.9);
-  return addMesh(new THREE.CylinderGeometry(rt, rb, h, isTouch ? 8 : 12), mOrCol, x, y, z, par, sh);
+  return addMesh(new THREE.CylinderGeometry(rt, rb, h, 12), mOrCol, x, y, z, par, sh);
 }
 function ball(r, mOrCol, x, y, z, par = scene, shadow = true) {
   const m = new THREE.Mesh(GEO.sphere, typeof mOrCol === "number" ? mat(mOrCol) : mOrCol);
@@ -5884,7 +6012,21 @@ function buildRivalCoffeeZone(zoneIdx, x, z, rotY) {
   for (let c = 0; c < 3; c++) {
     cyl(0.04, 0.03, 0.09, mat(0xf6f0e4, 0.25), 0.18 + c * 0.12, 0.98, 0.24, grp, false);
   }
-  addGlow(x, 2.22, z, 3.0);
+  // Cigarette packs & display rack on Rival's counter (he sells premium cigarettes + coffee!)
+  box(0.54, 0.04, 0.22, mat(0x231b16, 0.6), -0.72, 0.96, 0.24, grp, false);
+  [0xc1121f, 0x1d3557, 0xe9c46a, 0x2a9d8f].forEach((cc, ci) => {
+    box(0.085, 0.135, 0.048, mat(cc, 0.35), -0.90 + ci * 0.115, 1.045, 0.25, grp, false);
+    box(0.085, 0.025, 0.050, mat(0xf6f3ec, 0.4), -0.90 + ci * 0.115, 1.10, 0.25, grp, false);
+  });
+  // Restrained warm canopy accent light (zero washed-out white glare!)
+  const rGlowMat = new THREE.SpriteMaterial({ map: HALO_TEX, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.42 });
+  const rGlow = new THREE.Sprite(rGlowMat); rGlow.position.set(0, 2.32, 0.15); rGlow.scale.setScalar(1.65); grp.add(rGlow);
+
+  // Visual Restricted-Zone Ground Ring (softly visible when player gets close to warn: no stall allowed here!)
+  const zoneRingMat = new THREE.MeshBasicMaterial({ color: 0xe35d5b, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
+  const zoneRing = new THREE.Mesh(new THREE.RingGeometry(7.6, 8.05, 40), zoneRingMat);
+  zoneRing.rotation.x = -Math.PI / 2; zoneRing.position.y = 0.035;
+  grp.add(zoneRing);
 
   // Classy Signboard mounted on canopy
   const signMap = makeTex(360, 88, q => {
@@ -5894,31 +6036,38 @@ function buildRivalCoffeeZone(zoneIdx, x, z, rotY) {
     q.textAlign = "center"; q.direction = "rtl";
     q.fillText("☕ کافه‌بساطِ آرش", 180, 42);
     q.fillStyle = "#ffd166"; q.font = "600 18px Vazirmatn, Tahoma, sans-serif";
-    q.fillText("اسپرسو · لاته · قهوه تخصصی", 180, 72);
+    q.fillText("قهوه تخصصی · اسپرسو · سیگار", 180, 72);
   });
   const signM = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.58), new THREE.MeshBasicMaterial({ map: signMap }));
   signM.position.set(0, 2.74, 0.52); grp.add(signM);
 
-  // Classy Rival Vendor standing behind his coffee cart
+  // Classy Rival Vendor standing behind his coffee & cigarette cart
   const vendor = createClassyRivalPerson(zoneIdx === 4 ? 0x1e2638 : 0x3b1f2b);
   vendor.position.set(0, 0, -0.88);
   vendor.rotation.y = 0;
   grp.add(vendor);
 
-  // 2 Admiring Fans standing in front of his coffee stall
+  // 2 Admiring Fans standing in front of his stall (one sipping coffee, one smoking a cigarette!)
   const fans = [
-    { x: -0.78, z: 1.18, ry: Math.PI - 0.32, fem: true, col: 0x8e4162 },
-    { x:  0.76, z: 1.24, ry: Math.PI + 0.28, fem: false, col: 0x355c7d }
+    { x: -0.78, z: 1.24, ry: Math.PI - 0.30, fem: true,  col: 0x8e4162, prop: "cup" },
+    { x:  0.76, z: 1.28, ry: Math.PI + 0.26, fem: false, col: 0x355c7d, prop: "cig" }
   ].map((fd, fi) => {
     const fm = createPerson(fd.col, 0x222630, undefined, fd.fem, { id: 620 + zoneIdx * 10 + fi });
     fm.position.set(fd.x, 0, fd.z);
     fm.rotation.y = fd.ry;
+    if (fd.prop === "cup") {
+      cyl(0.038, 0.030, 0.10, mat(0xf6f0e4, 0.3), 0, -0.55, 0.08, fm.arms[1], false);
+    } else {
+      box(0.022, 0.022, 0.13, 0xf6f6f6, 0, -0.53, 0.14, fm.arms[1], false);
+      const emb = new THREE.Mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0xff6a1a }));
+      emb.scale.setScalar(0.018); emb.position.set(0, -0.53, 0.205); fm.arms[1].add(emb);
+    }
     grp.add(fm);
     return fm;
   });
 
   scene.add(grp);
-  RIVAL_VENDORS[zoneIdx] = { grp, vendor, fans, x, z, rotY, zoneIdx };
+  RIVAL_VENDORS[zoneIdx] = { grp, vendor, fans, zoneRing, x, z, rotY, zoneIdx, callT: 6 + zoneIdx * 2, bubbleUntil: 0, stealCd: 14 };
 }
 buildRivalCoffeeZone(4, 9.5, TZ - 12.5, -0.36);
 buildRivalCoffeeZone(5, PX + 14.5, -5.5, -0.72);
@@ -5944,8 +6093,8 @@ function talkToRival(zIdx) {
     title: "☕ آرش · کاسبِ رقیب (" + zName + ")",
     badge: `⭐ شهرت تو اینجا: ${toFa(f)}٪ / ۸۰٪`,
     text: f < 45
-      ? `آرش با یه لبخندِ از بالا به پایین فنجون اسپرسوش رو می‌چرخونه: «اسمال آقا، مردمِ ${zName} دنبال کافه و اسپرسوی تخصصی‌ان! شهرتت اینجا هنوز ${toFa(f)} درصده... عمراً به ۸۰ درصد برسی!»`
-      : `آرش کمی جا خورده و اخمش تو همه: «عجب! شهرتت توی ${zName} رسیده به ${toFa(f)} درصد... ولی تا وقتی بالای ۸۰ درصد نرسیدی، این محله هنوز مالِ منه!»`,
+      ? `آرش با لبخندِ از بالا به پایین اسپرسوش رو می‌چرخونه و به پاکت‌های سیگارش اشاره می‌کنه: «اسمال آقا، مردمِ ${zName} هم قهوه‌ی تخصصی‌شون رو از من می‌گیرن هم سیگارشون رو! شهرتت اینجا هنوز ${toFa(f)} درصده... عمراً به ۸۰ درصد برسی!»`
+      : `آرش کمی جا خورده و اخمش تو همه: «عجب! با اینکه مشتری‌هاتو می‌کشونم سمت خودم، شهرتت توی ${zName} رسیده به ${toFa(f)} درصد... ولی تا ۸۰ درصد نشی این محله مالِ منه!»`,
     opts: [
       { label: "🔥 می‌بینیم کی این محله رو می‌بره!", primary: true, span2: true, fn: () => { UI.toast(`⭐ برای شکست دادن آرش در ${zName} شهرتت رو به ۸۰٪ برسون!`); } }
     ]
@@ -6116,7 +6265,13 @@ const Crowd = {
     }
     if (c.camProp) c.camProp.visible = false;
     if (c.flashSp) c.flashSp.visible = false;
+    if (c.postProp) c.postProp.visible = false;
+    if (c.postGlow) c.postGlow.visible = false;
+    if (c.postEatProp) c.postEatProp.visible = false;
+    if (c.postSmoke) c.postSmoke.forEach(sp => { sp.visible = false; });
+    if (c.m && c.m.arms && c.m.arms[1]) c.m.arms[1].rotation.z = 0;
     c.act = null; c.actT = 0; c.didFlash = false;
+    c.postAct = null; c.postActT = 0;
   },
   placeInCurrentZone(c) {
     this.releaseAction(c);
@@ -6360,48 +6515,83 @@ const Crowd = {
         Police.witness(0.22, "بساط بدون مجوز");
       }
 
+      // Post-purchase action: single cig -> smoke with ember & rising puffs, single food -> eat, bundle or non-food -> just walk away!
+      const isFoodPurchase = !want.isCig && (want.icon === "🥔" || want.icon === "🍓" || want.icon === "☕" || want.icon === "🍰" || want.icon === "🍟" || want.name.includes("سیب") || want.name.includes("لواشک"));
+      if (c.postProp) c.postProp.visible = false;
+      if (c.postGlow) c.postGlow.visible = false;
+      if (c.postEatProp) c.postEatProp.visible = false;
+      if (c.postSmoke) c.postSmoke.forEach(sp => { sp.visible = false; });
+      if (!isBundle && want.isCig) {
+        c.postAct = "smoke"; c.postActT = 13.0;
+        if (!c.postProp) {
+          c.postProp = cyl(0.011, 0.011, 0.135, mat(0xf7f5f0, 0.5), 0, -0.53, 0.13, c.m.arms[1], false);
+          c.postProp.rotation.x = Math.PI / 2;
+          c.postGlow = new THREE.Mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0xff621a }));
+          c.postGlow.scale.setScalar(0.018);
+          c.postGlow.position.set(0, -0.53, 0.20);
+          c.m.arms[1].add(c.postGlow);
+          c.postSmoke = [0, 1, 2].map(() => {
+            const sm = new THREE.Mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0xd8dee9, transparent: true, opacity: 0.42, depthWrite: false }));
+            sm.scale.setScalar(0.045); sm.visible = false; c.m.add(sm); return sm;
+          });
+        }
+        c.postProp.visible = true;
+        c.postGlow.visible = true;
+      } else if (!isBundle && isFoodPurchase) {
+        c.postAct = "eat"; c.postActT = 11.0;
+        const foodHex = want.icon === "🍓" ? 0xa62c4b : 0xd49a45;
+        if (!c.postEatProp) {
+          c.postEatProp = cyl(0.048, 0.036, 0.11, mat(foodHex, 0.55), 0, -0.54, 0.11, c.m.arms[1], false);
+        } else if (c.postEatProp.material && c.postEatProp.material.color) {
+          c.postEatProp.material.color.setHex(foodHex);
+        }
+        c.postEatProp.visible = true;
+      } else {
+        c.postAct = null; c.postActT = 0;
+      }
+
       DailyQuest.onSale();
       Story.checkProgress();
       Save.write();
       leave(note, true);
     };
 
+    const rivalActiveHere = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
     const startBargain = offer => {
       UI.showPop({
-        title: c.name + " · چونه می‌زنه", badge: archTag,
-        text: (State.inflation > 1.06 ? "«اسمال آقا با این تورم رحم کن! " : "«گرونه اسمال آقا! ") + Eco.fmt(offer) + " بده بریم، دیگه مشتری خودتیم.»",
+        title: c.name + " · چونه می‌زنه", badge: archTag, instant: true,
+        text: (State.inflation > 1.06 ? "«اسمال آقا با این تورم رحم کن! " : "«گرونه اسمال آقا! ") + Eco.fmt(offer) + " بده بریم.»",
         opts: [
-          { label: "🤝 قبول (" + Eco.fmt(offer) + ")", primary: true, fn: () => completeSale(offer) },
           {
-            label: "⚖️ وسطش (" + Eco.fmt(Math.round((offer + listPrice) / 2)) + ")",
-            fn: () => {
-              const mid = Math.round((offer + listPrice) / 2);
-              if (R() < 0.78 + State.rep / 400) completeSale(mid);
-              else leave("«نه بابا، می‌رم از دکه می‌گیرم»");
-            }
+            tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(offer), primary: true, blink: true,
+            fn: () => completeSale(offer)
           },
           {
-            label: "💪 همین قیمته",
+            tile: true, shape: "shp-hex", ico: "💪", label: "همینه که هست", sub: Eco.fmtShort(listPrice), tileCls: "tile-high",
             fn: () => {
-              if (R() < 0.36 + State.rep / 300 + (State.up.coat ? 0.12 : 0)) completeSale(listPrice);
+              const acceptOdds = clamp(0.40 + State.rep / 300 + (State.up.coat ? 0.12 : 0) - (rivalActiveHere ? 0.10 : 0), 0.12, 0.85);
+              if (R() < acceptOdds) completeSale(listPrice);
               else leave("«خیلی سخت‌گیری اسمال آقا!»");
             }
           },
-          { label: "👋 نمی‌صرفه", fn: () => leave("مشتری رفت") }
+          {
+            tile: true, shape: "shp-stop", ico: "✋", label: "نداریم", sub: "رد معامله", tileCls: "tile-no",
+            fn: () => leave("مشتری رفت")
+          }
         ]
       });
     };
 
     const infHaggle = Math.min(0.20, (State.inflation - 1) * 0.45);
     const haggleOdds = clamp(
-      c.arch.haggleChance + infHaggle + (State.rep < -15 ? 0.15 : 0) - c.loyal * 0.08 - (State.mood > 0 ? 0.12 : 0) - (State.up.coat ? 0.08 : 0),
-      0.04, 0.86
+      c.arch.haggleChance + infHaggle + (rivalActiveHere ? 0.12 : 0) + (State.rep < -15 ? 0.15 : 0) - c.loyal * 0.08 - (State.mood > 0 ? 0.12 : 0) - (State.up.coat ? 0.08 : 0),
+      0.04, 0.88
     );
     const opts = [
-      { label: "🤝 به قیمت (" + Eco.fmt(listPrice) + ")", primary: true, fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice) },
-      { label: "🔻 ۸٪ تخفیف (آبرو +۱)", fn: () => { addRep(1); completeSale(Math.round(listPrice * 0.92)); } },
+      { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice) },
+      { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۱", tileCls: "tile-disc", fn: () => { addRep(1); completeSale(Math.round(listPrice * 0.92)); } },
       {
-        label: "⚡ قیمت بالا (+۱۸٪)",
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
         fn: () => {
           MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن تا گرون‌تر بخره!", "", 5.0, 0.36, 0.28, ok => {
             if (ok) {
@@ -6413,18 +6603,17 @@ const Crowd = {
             }
           }, "sell");
         }
-      },
-      { label: "🔺 ۱۲٪ گرون‌تر (ریسک)", fn: () => R() < (c.arch.key === "haggler" ? 0.12 : 0.38) ? completeSale(Math.round(listPrice * 1.12)) : startBargain(listPrice) }
+      }
     ];
     if (!isBundle && Math.floor(want.qty) >= 5 && (State.cartGold || State.fame >= 15 || c.loyal >= 1)) {
       const boxPrice = Math.round(listPrice * 5 * 0.96);
-      opts.push({ label: "📦 باکس ۵تایی (" + Eco.fmtShort(boxPrice) + ")", fn: () => completeSale(boxPrice, false, 5) });
+      opts.push({ tile: true, shape: "shp-squircle", ico: "📦", label: "باکس ۵تایی", sub: Eco.fmtShort(boxPrice), tileCls: "tile-box", fn: () => completeSale(boxPrice, false, 5) });
     }
     if (!isBundle && want.isCig) {
       const stickPrice = Math.max(5, Math.round(want.sell / 16));
-      opts.push({ label: "🚬 یه نخ (" + Eco.fmt(stickPrice) + ")", fn: () => completeSale(stickPrice, true) });
+      opts.push({ tile: true, shape: "shp-pill", ico: "🚬", label: "یه نخ", sub: Eco.fmtShort(stickPrice), tileCls: "tile-stick", fn: () => completeSale(stickPrice, true) });
     }
-    opts.push({ label: "👋 ندارم", span2: opts.length % 2 === 0, fn: () => leave("مشتری رفت") });
+    opts.push({ tile: true, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد مشتری", tileCls: "tile-no", fn: () => leave("مشتری رفت") });
 
     const reqText = isBundle
       ? bundleItems.map(bi => bi.icon + " " + bi.name).join(" + ")
@@ -6537,16 +6726,19 @@ const Crowd = {
           if (!this.waiting) this.assignWaiting(c);
           else this.enqueue(c);
           parrotTalkT = 1.6;
-          parrotBubbleUntil = performance.now() + 3400;
+          parrotBubbleUntil = performance.now() + 3600;
           const pLines = [
-            "🦜 «بیاید از اسمال آقا خرید کنید!»",
-            "🦜 «بفرما! بهترین جنس پیش اسمال آقا!»",
-            "🦜 «بدو بیا پیش اسمال آقا، سیگار و چای تازه!»"
+            "🦜 بیایید از اسمال آقا خرید کنید!",
+            "🦜 چایی می‌خوری؟",
+            "🦜 سیب‌زمینی خوشمزه!",
+            "🦜 اسمال آقا اینجاست!",
+            "🦜 بیا اینور بازار!",
+            "🦜 چای داغ و سیگار تازه!",
+            "🦜 بفرما اینجا، بهترین جنس!"
           ];
           const pEl = $("parrot-say");
           if (pEl) pEl.textContent = pick(pLines);
           AudioFX.parrot();
-          UI.toast("🦜 طوطی صدا زد: «بیاید از اسمال آقا خرید کنید!»");
           UI.refreshActions();
         }
       }
@@ -6677,6 +6869,39 @@ const Crowd = {
       } else {
         if (fix.has(c)) { idleAnim(c.m, d); turnToward(c.m, stall.position, 0.18); if (c.nodT > 0) { c.nodT = Math.max(0, c.nodT - d); c.m.position.y = Math.abs(Math.sin(c.nodT * 9)) * 0.05; } else c.m.position.y = 0; }
         else this.aim(c);
+      }
+
+      // Post-purchase smoking / eating animation applied AFTER walkAnim so raised arm is never overwritten!
+      if (!fix.has(c) && c.postAct && c.postActT > 0) {
+        c.postActT = Math.max(0, c.postActT - d);
+        if (c.postAct === "smoke") {
+          const cyc = (totalTime * 1.15 + c.id * 0.7) % 3.2;
+          const puff = cyc < 1.0 ? Math.sin(cyc * Math.PI) : 0;
+          c.m.arms[1].rotation.x = -0.82 - puff * 0.88;
+          c.m.arms[1].rotation.z = 0.08 + puff * 0.22;
+          if (c.postGlow) c.postGlow.scale.setScalar(0.017 + puff * 0.011);
+          if (c.postSmoke) {
+            c.postSmoke.forEach((sm, si) => {
+              const k = (totalTime * 0.72 + si / 3 + c.id * 0.17) % 1;
+              sm.visible = true;
+              sm.position.set(0.14 + Math.sin(k * 5 + si) * 0.06, 1.74 + k * 0.65, 0.26 + k * 0.12);
+              sm.scale.setScalar(0.032 + k * 0.065);
+              sm.material.opacity = (1 - k) * 0.44;
+            });
+          }
+        } else if (c.postAct === "eat") {
+          const bite = Math.max(0, Math.sin(totalTime * 3.1 + c.id));
+          c.m.arms[1].rotation.x = -0.95 - bite * 0.72;
+          c.m.arms[1].rotation.z = 0.12 + bite * 0.18;
+        }
+        if (c.postActT <= 0) {
+          c.postAct = null;
+          c.m.arms[1].rotation.z = 0;
+          if (c.postProp) c.postProp.visible = false;
+          if (c.postGlow) c.postGlow.visible = false;
+          if (c.postEatProp) c.postEatProp.visible = false;
+          if (c.postSmoke) c.postSmoke.forEach(sp => { sp.visible = false; });
+        }
       }
 
       if (weatherWet && c.rainProp) {
@@ -8258,6 +8483,21 @@ const Cutscene = {
         rivalActor.arms[1].rotation.x = -0.32 + Math.sin(this.shotTime * 3.0) * 0.16;
       }
     }
+    if (sh.focusActor) {
+      const awp = new THREE.Vector3(); sh.focusActor.getWorldPosition(awp);
+      // Turn tutorial actor smoothly toward cutscene camera so face is always front-on!
+      const dy = Math.atan2(dollyPos.x - awp.x, dollyPos.z - awp.z) - sh.focusActor.rotation.y;
+      sh.focusActor.rotation.y += Math.atan2(Math.sin(dy), Math.cos(dy)) * Math.min(1, dt * 8);
+      if (me.visible && me !== sh.focusActor) { me.visible = false; _focusHidden.push(me); }
+      if (State.stallOut && stall.visible && !inMolavi && !inHome && !inKiosk) {
+        const abx = dollyPos.x - awp.x, abz = dollyPos.z - awp.z, len2 = abx * abx + abz * abz || 1;
+        const t = clamp(((stall.position.x - awp.x) * abx + (stall.position.z - awp.z) * abz) / len2, 0, 1);
+        const cx = awp.x + abx * t, cz = awp.z + abz * t;
+        if (Math.hypot(stall.position.x - cx, stall.position.z - cz) < 2.25) {
+          stall.visible = false; _focusHidden.push(stall);
+        }
+      }
+    }
     this.camPos.lerp(dollyPos, Math.min(1, dt * 2.4));
     this.camLook.lerp(tLook, Math.min(1, dt * 2.6));
     cam.position.copy(this.camPos); cam.lookAt(this.camLook);
@@ -8516,7 +8756,7 @@ function triggerNoStockAlert() {
 }
 function hideAllFloatingTags() {
   closeCornerHub();
-  ["mark", "seeker-tag", "injas-tag", "cop-tag", "cop-tag-2", "parrot-say"].forEach(id => {
+  ["mark", "seeker-tag", "injas-tag", "cop-tag", "cop-tag-2", "parrot-say", "rival-say"].forEach(id => {
     const el = $(id); if (el) el.hidden = true;
   });
   const pw = $("police-warn"); if (pw) pw.style.display = "none";
@@ -10462,11 +10702,20 @@ function toggleStall() {
   }
   const q = State.at >= 4 ? State.at : sideOf(me.position);
   if (!State.open[q]) { UI.toast("اول ضلع قبلی رو فتح کن!"); return; }
-  State.at = q; State.stallOut = stall.visible = true;
-  // Place stall cleanly directly IN FRONT of Esmaal Agha's facing direction (frontOfStall faces customers, player stands behind!)
   const face = me.rotation.y || 0;
   let sx = me.position.x + Math.sin(face) * 1.45;
   let sz = me.position.z + Math.cos(face) * 1.45;
+  // Cannot set up stall near the Rival Vendor in Tajrish (4) or Iranshahr Park (5)!
+  if (q >= 4 && typeof RIVAL_VENDORS !== "undefined") {
+    const rv = RIVAL_VENDORS[q];
+    if (rv && rv.grp && rv.grp.visible && (Math.hypot(me.position.x - rv.x, me.position.z - rv.z) < 8.4 || Math.hypot(sx - rv.x, sz - rv.z) < 8.2)) {
+      AudioFX.alert(); Haptic.warn();
+      UI.toast("⛔ اینجا محدوده‌ی کاسبِ رقیبه! از حلقه‌ی قرمز دورتر شو تا بتونی بساط پهن کنی");
+      return;
+    }
+  }
+  State.at = q; State.stallOut = stall.visible = true;
+  // Place stall cleanly directly IN FRONT of Esmaal Agha's facing direction (frontOfStall faces customers, player stands behind!)
   if (isBlocked(sx, sz)) { sx = me.position.x; sz = me.position.z; me.position.x -= Math.sin(face) * 1.45; me.position.z -= Math.cos(face) * 1.45; }
   stall.position.set(sx, 0, sz);
   stall.rotation.y = face + Math.PI;
@@ -10608,7 +10857,8 @@ const UI = {
   showPop({ title, badge = "", badgeDanger = false, snitchAlert = "", text = "", pages = null, metaStrip = "", logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
-    const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : ""); box.innerHTML = phone ? phoneStatusHTML() : "";
+    const hasTiles = opts.some(x => x.tile);
+    const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : (hasTiles ? "sale-sheet" : "")); box.innerHTML = phone ? phoneStatusHTML() : "";
     const hdr = document.createElement("div"); hdr.className = "pop-hdr";
     if (logo) {
       const im = document.createElement("img"); im.src = logo; im.alt = "";
@@ -10631,14 +10881,24 @@ const UI = {
 
     let choicesUnlockAt = 0;
     const grid = document.createElement("div");
-    grid.className = "pop-grid" + (phone || opts.length <= 2 ? " single" : "");
+    const tileColsCls = (hasTiles && opts.length === 4) ? " cols-2" : "";
+    grid.className = (hasTiles ? ("pop-grid sale-tiles" + tileColsCls) : ("pop-grid" + (phone || opts.length <= 2 ? " single" : "")));
     opts.forEach(o => {
       const btn = document.createElement("button"); btn.className = "opt-btn";
+      if (o.tile) btn.classList.add("tile-btn");
+      if (o.tileCls) btn.classList.add(o.tileCls);
+      if (o.blink === "amber") btn.classList.add("tile-blink-amber");
+      else if (o.blink) btn.classList.add("tile-blink");
       if ((!moral && o.primary) || o.forcePrimary) btn.classList.add("primary");
       if (o.danger) btn.classList.add("danger");
       if (o.span2) btn.classList.add("span2");
       if (o.disabled) btn.disabled = true;
-      btn.textContent = o.label;
+      if (o.tile) {
+        const shp = o.shape || "shp-circle";
+        btn.innerHTML = `<span class="t-shape ${shp}"><span>${o.ico || ""}</span></span><span class="t-lbl">${o.label}</span>${o.sub ? `<span class="t-sub">${o.sub}</span>` : ""}`;
+      } else {
+        btn.textContent = o.label;
+      }
       btn.onclick = () => {
         if (performance.now() < choicesUnlockAt) return; // Anti-misclick shield!
         AudioFX.click(); Haptic.tap(); this.closePop(); if (o.fn) o.fn();
@@ -11054,6 +11314,18 @@ $("spot-next").onclick = () => SpotlightTour.next();
 $("spot-skip").onclick = () => { AudioFX.click(); SpotlightTour.finish(); };
 
 /* Unified Corner Hub Popup Bindings */
+if ($("radar-wrap")) {
+  const rw = $("radar-wrap");
+  rw.addEventListener("pointerdown", e => { e.stopPropagation(); });
+  rw.onclick = e => {
+    e.preventDefault(); e.stopPropagation();
+    AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+    if (Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active) return;
+    if (UI.popOpen && UI.modalLocked) return;
+    if (UI.popOpen) UI.closePop();
+    openTerritoryMenu();
+  };
+}
 $("corner-hub-btn").onclick = e => {
   e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
   const pop = $("corner-hub-pop");
@@ -11092,7 +11364,7 @@ const raycaster = new THREE.Raycaster();
 const keys = {};
 let joyX = 0, joyY = 0, joyRawX = 0, joyRawY = 0, joyKnobX = 0, joyKnobY = 0, joyKnobTgtX = 0, joyKnobTgtY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
-let focusTarget = null, focusBlend = 0, zoneGraceT = 0, tutCooldown = 16, nightPromptShown = false, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
+let focusTarget = null, focusBlend = 0, _focusLastObj = null, _focusCamDir = new THREE.Vector3(0, 0, 1), _focusHidden = [], zoneGraceT = 0, tutCooldown = 16, nightPromptShown = false, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
 const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
 function getCamRig() {
   const portrait = window.innerHeight > window.innerWidth;
@@ -11451,7 +11723,20 @@ function loop(now) {
   const realDt = clamp((now - lastFrame) / 1000, 0, 0.05);
   lastFrame = now;
   frameCount++;
-  if (isTouch && !inMolavi && !inHome && !inKiosk && (frameCount % 8 === 0)) ren.shadowMap.needsUpdate = true;
+  if (isTouch) {
+    // Silent adaptive pixel-ratio guard: keeps image razor-sharp while protecting smooth FPS on weaker GPUs!
+    loop._fpsAcc = (loop._fpsAcc || 0) + realDt;
+    loop._fpsN   = (loop._fpsN || 0) + 1;
+    if (loop._fpsAcc >= 2.2) {
+      const avgFps = loop._fpsN / loop._fpsAcc;
+      let nextDpr = activeDpr;
+      if (avgFps < 29 && activeDpr > 1.25) nextDpr = Math.max(1.25, +(activeDpr - 0.18).toFixed(2));
+      else if (avgFps > 51 && activeDpr < MAX_DPR) nextDpr = Math.min(MAX_DPR, +(activeDpr + 0.12).toFixed(2));
+      if (nextDpr !== activeDpr) { activeDpr = nextDpr; ren.setPixelRatio(activeDpr); }
+      loop._fpsAcc = 0; loop._fpsN = 0;
+    }
+    if (!inMolavi && !inHome && !inKiosk && (frameCount % 4 === 0)) ren.shadowMap.needsUpdate = true;
+  }
 
   const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || TimeSkip.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
   timeScale += (targetScale - timeScale) * Math.min(1, realDt * 9);
@@ -11634,16 +11919,68 @@ function loop(now) {
     }
   });
 
-  // Animate Classy Coffee Rival & admiring fans in Tajrish (4) & Iranshahr Park (5)
+  // Animate Classy Coffee & Cigarette Rival, restricted zone ring, callout bubble & active customer stealing!
   const activeRv = RIVAL_VENDORS[State.at];
+  const rSayEl = $("rival-say");
   if (activeRv && activeRv.grp.visible) {
+    const distToRv = Math.hypot(me.position.x - activeRv.x, me.position.z - activeRv.z);
+    if (activeRv.zoneRing) {
+      const showRing = !State.stallOut && distToRv < 13.5 && !UI.popOpen && !Cutscene.active;
+      const tgtOp = showRing ? (0.32 + Math.sin(now * 0.006) * 0.14) : 0;
+      activeRv.zoneRing.material.opacity = lerp(activeRv.zoneRing.material.opacity, tgtOp, Math.min(1, realDt * 6));
+    }
+    // Rival actively lures customers from your queue or waiting spot (harder competition until defeated!)
+    activeRv.stealCd = Math.max(0, (activeRv.stealCd || 0) - d);
+    if (State.stallOut && !UI.popOpen && !Cutscene.active && activeRv.stealCd <= 0 && (Crowd.queue.length > 0 || (Crowd.waiting && Crowd.waiting.arrived && Crowd.waiting.patUsed > 3.2))) {
+      if (R() < d * 0.085) {
+        activeRv.stealCd = 16 + R() * 12;
+        const stolen = Crowd.queue.length > 0 ? Crowd.queue.pop() : Crowd.waiting;
+        if (stolen === Crowd.waiting) { Crowd.waiting = null; stolen.arrived = false; stolen.patUsed = 0; }
+        stolen.wait = 22;
+        stolen.tx = activeRv.x + (R() - 0.5) * 2.2;
+        stolen.tz = activeRv.z + 1.9 + R() * 0.7;
+        activeRv.bubbleUntil = now + 3600;
+        if (rSayEl) rSayEl.textContent = pick([
+          "☕ بیا اینجا، اسپرسو و سیگار خارجی داریم!",
+          "🚬 قهوه‌ی تازه و بهترین سیگار محله پیش آرش!",
+          "☕ صف نایست رفیق، بیا کافه‌بساطِ آرش!"
+        ]);
+        UI.toast(`☕🚬 ${stolen.name} رفت از آرش (رقیب) قهوه و سیگار بگیره!`);
+        UI.refreshActions();
+      }
+    }
+    // Periodic rival callout bubble when player is within earshot
+    activeRv.callT = (activeRv.callT || 8) - d;
+    if (activeRv.callT <= 0 && distToRv < 24 && !UI.popOpen && !Cutscene.active) {
+      activeRv.callT = 13 + R() * 8;
+      activeRv.bubbleUntil = now + 3400;
+      if (rSayEl) rSayEl.textContent = pick([
+        "☕ اسپرسو، لاته و سیگار خارجی اینجاست!",
+        "🚬 سیگارِ اصل و قهوه‌ی داغِ آرش!",
+        "☕ بفرما کافه‌بساط، همه‌چیز ردیفه!"
+      ]);
+    }
     activeRv.vendor.arms[1].rotation.x = -0.45 + Math.sin(totalTime * 1.8) * 0.16;
     activeRv.vendor.arms[0].rotation.x = -0.25 + Math.cos(totalTime * 1.4) * 0.12;
     activeRv.vendor.rotation.y = Math.sin(totalTime * 0.7) * 0.24;
     activeRv.fans.forEach((fm, fi) => {
-      fm.arms[0].rotation.x = -0.30 + Math.sin(totalTime * 2.2 + fi * 1.9) * 0.18;
-      fm.arms[1].rotation.x = -0.24 + Math.cos(totalTime * 1.9 + fi) * 0.14;
+      fm.arms[0].rotation.x = -0.24 + Math.sin(totalTime * 2.0 + fi * 1.9) * 0.14;
+      // Fan 0 sips coffee, Fan 1 puffs cigarette!
+      fm.arms[1].rotation.x = -1.35 - Math.max(0, Math.sin(totalTime * (fi === 0 ? 1.5 : 1.9) + fi * 2)) * 0.36;
     });
+    if (rSayEl) {
+      const showRvSay = now < (activeRv.bubbleUntil || 0) && !UI.popOpen && !Cutscene.active && distToRv < 26;
+      rSayEl.hidden = !showRvSay;
+      if (showRvSay) {
+        const wp = new THREE.Vector3(); activeRv.vendor.getWorldPosition(wp); wp.y += 2.35;
+        const pv = wp.project(cam);
+        rSayEl.hidden = pv.z > 1;
+        rSayEl.style.left = clamp(((pv.x + 1) / 2) * cv.clientWidth, 95, cv.clientWidth - 95) + "px";
+        rSayEl.style.top  = clamp(((1 - pv.y) / 2) * cv.clientHeight, 128, cv.clientHeight - 135) + "px";
+      }
+    }
+  } else if (rSayEl) {
+    rSayEl.hidden = true;
   }
 
   if (inMolavi && !inHome) molaviParrots.forEach((pr, i) => {
@@ -11677,8 +12014,8 @@ function loop(now) {
       const wp = new THREE.Vector3(); stallParrot.getWorldPosition(wp); wp.y += 0.72;
       const pv = wp.project(cam);
       pSayEl.hidden = pv.z > 1;
-      pSayEl.style.left = ((pv.x + 1) / 2) * cv.clientWidth + "px";
-      pSayEl.style.top = ((1 - pv.y) / 2) * cv.clientHeight + "px";
+      pSayEl.style.left = clamp(((pv.x + 1) / 2) * cv.clientWidth, 92, cv.clientWidth - 92) + "px";
+      pSayEl.style.top  = clamp(((1 - pv.y) / 2) * cv.clientHeight, 128, cv.clientHeight - 140) + "px";
     }
   }
   if (inHome) positionMaryam(totalTime);
@@ -11865,6 +12202,7 @@ function loop(now) {
   }
 
   /* Camera Rig */
+  if (_focusHidden.length) { for (let hi = 0; hi < _focusHidden.length; hi++) _focusHidden[hi].visible = true; _focusHidden.length = 0; }
   if (Cutscene.active) { me.visible = true; Cutscene.tick(realDt); }
   else if (inKiosk) {
     me.visible = false; targetYaw = clamp(targetYaw, -0.85, 0.85);
@@ -11886,53 +12224,85 @@ function loop(now) {
     camLookCurr.lerp(_camLook, camSmooth);
     cam.position.copy(camPosCurr); cam.lookAt(camLookCurr);
 
-    focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 7.5);
+    // Restore any objects temporarily hidden for unobstructed portrait framing
+    if (_focusHidden.length) {
+      for (let hi = 0; hi < _focusHidden.length; hi++) _focusHidden[hi].visible = true;
+      _focusHidden.length = 0;
+    }
+
+    focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 8.5);
     const isFocused = focusBlend > 0.01 && !!focusTarget;
     document.body.classList.toggle("npc-focus", isFocused && focusBlend > 0.20);
     if (isFocused) {
-      const fp = focusTarget.position;
+      const fp = new THREE.Vector3();
+      focusTarget.getWorldPosition(fp);
       const h = focusTarget.scale.y || 1;
-      const baseDir = p.clone().sub(fp).setY(0);
-      if (baseDir.lengthSq() < 0.001) baseDir.set(0, 0, 1);
-      else baseDir.normalize();
-      const camDist = 2.05 * h + 0.55;
-      const camY = Math.max(1.22, 1.62 * h + 0.10);
-      const lookY = Math.max(0.85, 1.24 * h);
+      const camDist = 2.05 * h + 0.48;
+      const camY = Math.max(1.26, 1.56 * h + 0.06);
+      const lookY = Math.max(0.88, 1.24 * h);
 
-      // Compute clean unobstructed camera direction so stall/samovar NEVER sit between camera & talking NPC!
-      let bestDir = baseDir;
-      if (State.stallOut && !inMolavi && !inHome && !inKiosk) {
-        const segClearance = (dVec) => {
-          const cPos = fp.clone().addScaledVector(dVec, camDist);
-          // Distance from stall center to segment [fp -> cPos] in XZ
-          const abx = cPos.x - fp.x, abz = cPos.z - fp.z;
-          const len2 = abx * abx + abz * abz || 1;
-          const t = clamp(((stall.position.x - fp.x) * abx + (stall.position.z - fp.z) * abz) / len2, 0, 1);
-          const cx = fp.x + abx * t, cz = fp.z + abz * t;
-          return Math.hypot(stall.position.x - cx, stall.position.z - cz);
-        };
-        if (segClearance(baseDir) < 1.85) {
-          const baseAng = Math.atan2(baseDir.x, baseDir.z);
-          const awayStall = fp.clone().sub(stall.position).setY(0);
-          const awayAng = awayStall.lengthSq() > 0.001 ? Math.atan2(awayStall.x, awayStall.z) : baseAng + Math.PI;
-          const candAngs = [awayAng, baseAng + 1.05, baseAng - 1.05, awayAng + 0.6, awayAng - 0.6, baseAng + Math.PI];
-          let bestScore = -1;
-          for (const ang of candAngs) {
-            const dVec = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang));
-            const cl = segClearance(dVec);
-            if (cl > bestScore) { bestScore = cl; bestDir = dVec; }
-          }
-        }
+      // Lock stable dead-front camera direction once per focus target (using world forward direction!)
+      if (_focusLastObj !== focusTarget) {
+        _focusLastObj = focusTarget;
+        const wd = new THREE.Vector3();
+        focusTarget.getWorldDirection(wd); wd.y = 0;
+        if (wd.lengthSq() < 0.001) wd.copy(p).sub(fp).setY(0);
+        if (wd.lengthSq() < 0.001) wd.set(0, 0, 1);
+        _focusCamDir.copy(wd.normalize());
       }
-      const goalCam = fp.clone().addScaledVector(bestDir, camDist).setY(camY);
-      if (focusTarget !== wifeMesh) turnToward(focusTarget, goalCam, 0.22);
+      const goalCam = fp.clone().addScaledVector(_focusCamDir, camDist).setY(camY);
+
+      // Face character dead-straight toward the camera (world-space aware, handles nested rv.vendor too!)
+      if (focusTarget !== wifeMesh) {
+        const desiredWorldYaw = Math.atan2(goalCam.x - fp.x, goalCam.z - fp.z);
+        let parentYaw = 0;
+        if (focusTarget.parent && focusTarget.parent !== scene) parentYaw = focusTarget.parent.rotation.y || 0;
+        const desiredLocalYaw = desiredWorldYaw - parentYaw;
+        const diffY = Math.atan2(Math.sin(desiredLocalYaw - focusTarget.rotation.y), Math.cos(desiredLocalYaw - focusTarget.rotation.y));
+        focusTarget.rotation.y += diffY * Math.min(1, realDt * 14);
+      }
       turnToward(me, fp, 0.2);
       cam.position.lerp(goalCam, focusBlend);
       const tgtLook = camLookCurr.clone().lerp(fp.clone().setY(lookY), focusBlend);
       cam.lookAt(tgtLook);
-      me.visible = focusBlend < 0.45;
+
+      // Hide ANY object blocking the clear front-facing view of the focused character!
+      const hideIfBlocking = (obj, radius = 1.4) => {
+        if (!obj || !obj.visible || obj === focusTarget) return;
+        const op = new THREE.Vector3(); obj.getWorldPosition(op);
+        const abx = goalCam.x - fp.x, abz = goalCam.z - fp.z;
+        const len2 = abx * abx + abz * abz || 1;
+        const t = ((op.x - fp.x) * abx + (op.z - fp.z) * abz) / len2;
+        if (t > -0.15 && t < 1.25) {
+          const cx = fp.x + abx * clamp(t, 0, 1), cz = fp.z + abz * clamp(t, 0, 1);
+          if (Math.hypot(op.x - cx, op.z - cz) < radius) {
+            obj.visible = false;
+            _focusHidden.push(obj);
+          }
+        }
+      };
+      if (me.visible) { me.visible = false; _focusHidden.push(me); }
+      if (!inMolavi && !inHome && !inKiosk) {
+        if (State.stallOut) {
+          hideIfBlocking(stall, 2.35);
+          if (!stall.visible && catGroup.visible) { catGroup.visible = false; _focusHidden.push(catGroup); }
+          if (!stall.visible && musicianMesh.visible) { musicianMesh.visible = false; _focusHidden.push(musicianMesh); }
+        }
+        // Hide any bystander crowd NPCs standing between camera and focused character
+        for (let ci = 0; ci < Crowd.list.length; ci++) {
+          const cm = Crowd.list[ci].m;
+          if (cm !== focusTarget) hideIfBlocking(cm, 1.35);
+        }
+        // When talking to Rival Vendor, temporarily hide cart/fans blocking his front view (keep rv.vendor visible!)
+        const curRv = RIVAL_VENDORS[State.at];
+        if (curRv && curRv.grp && curRv.grp.visible && focusTarget === curRv.vendor) {
+          curRv.grp.children.forEach(ch => {
+            if (ch !== curRv.vendor && ch.visible) { ch.visible = false; _focusHidden.push(ch); }
+          });
+        }
+      }
     } else {
-      me.visible = true;
+      _focusLastObj = null;
       if (!UI.popOpen) focusTarget = null;
     }
   }
@@ -12101,25 +12471,25 @@ function loop(now) {
           State.seenTut.tut_snitch = true;
           try { localStorage.setItem("bassat1_snitch_tut_done", "1"); } catch {}
           Save.write();
-          Cutscene.playTut("tut_snitch", { pos: Crowd.waiting.m.position.clone() }, () => {
+          Cutscene.playTut("tut_snitch", { pos: Crowd.waiting.m.position.clone(), actor: Crowd.waiting.m }, () => {
             AudioFX.alert();
             Haptic.warn();
             UI.flashNews("⚠️ قیافه و استایل خبرچین رو به خاطر بسپار؛ دیگه بالای سرش علامتی نشون داده نمی‌شه!", 6800, "snitch-warn-alert");
           }, true);
         }
       } else if (Crowd.ready() && !State.seenTut.tut_customer && tutCooldown <= 0) {
-        triggerTut("tut_customer", { pos: Crowd.waiting.m.position.clone() });
+        triggerTut("tut_customer", { pos: Crowd.waiting.m.position.clone(), actor: Crowd.waiting.m });
       } else if (nearCopWarn && curCop && !State.seenTut.tut_police && State.sales >= 1 && tutCooldown <= 0) {
         Haptic.warn();
-        triggerTut("tut_police", { pos: curCop.m.position.clone(), side: curCop.zone });
+        triggerTut("tut_police", { pos: curCop.m.position.clone(), actor: curCop.m, side: curCop.zone });
       } else if (Director.phoneRing > 0 && !State.seenTut.tut_phone_maryam && tutCooldown <= 0) {
         triggerTut("tut_phone_maryam");
       } else if (Director.activeEnc && guestMesh.visible && !State.seenTut.tut_encounter && tutCooldown <= 0) {
-        triggerTut("tut_encounter", { pos: guestMesh.position.clone() });
+        triggerTut("tut_encounter", { pos: guestMesh.position.clone(), actor: guestMesh });
       } else if (Quest.visible && Quest.man.visible && State.sales >= 2 && !State.seenTut.tut_oldman && tutCooldown <= 0 && me.position.distanceTo(Quest.man.position) < 18) {
-        triggerTut("tut_oldman", { pos: Quest.man.position.clone() });
+        triggerTut("tut_oldman", { pos: Quest.man.position.clone(), actor: Quest.man });
       } else if (nearSk && !State.seenTut.tut_conquest_seeker && tutCooldown <= 0) {
-        triggerTut("tut_conquest_seeker", { pos: nearSk.m.position.clone(), side: openSide });
+        triggerTut("tut_conquest_seeker", { pos: nearSk.m.position.clone(), actor: nearSk.m, side: openSide });
       }
     }
   }
