@@ -3670,6 +3670,214 @@ body.mg-open .flt {
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
 }
 .brq-foot .ph-chip-btn { padding: 6px 8px; font-size: 10.6px; }
+
+/* ── v44 Final Polish: Fixed Zero-Jump Buttons, Higher Portrait Controls, Full Landscape Phone/Popups,
+   Hub Pause Indicator & Typewriter Injas Phone Calls ── */
+
+/* Lock #obj-wrap & #side-fabs-row out of flex reflow so toggling Objectives NEVER moves side buttons! */
+#obj-wrap {
+  position: fixed !important;
+  top: calc(96px + var(--safe-t)) !important;
+  right: calc(14px + var(--safe-r)) !important;
+  left: auto !important;
+  margin: 0 !important;
+  z-index: 15 !important;
+  max-width: min(360px, calc(100vw - 28px)) !important;
+  pointer-events: none !important;
+}
+#side-fabs-row {
+  position: fixed !important;
+  top: calc(140px + var(--safe-t)) !important;
+  left: calc(14px + var(--safe-l)) !important;
+  right: calc(14px + var(--safe-r)) !important;
+  width: auto !important;
+  margin: 0 !important;
+  z-index: 14 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  pointer-events: none !important;
+}
+#police-warn {
+  position: fixed !important;
+  top: calc(82px + var(--safe-t)) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  z-index: 22 !important;
+  max-width: min(320px, calc(100vw - 120px)) !important;
+}
+
+/* Mobile Portrait: Pull Phone, Behind-Stall, Objectives & Menu Buttons Higher & Tighter! */
+@media (max-width: 640px) and (orientation: portrait) {
+  #hud {
+    padding: calc(4px + var(--safe-t)) calc(8px + var(--safe-r)) 0 calc(8px + var(--safe-l)) !important;
+  }
+  #obj-wrap {
+    top: calc(74px + var(--safe-t)) !important;
+    right: calc(8px + var(--safe-r)) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+  #obj-toggle-btn { width: 32px !important; height: 32px !important; border-radius: 10px !important; }
+  #obj-toggle-btn .ot-ico { font-size: 14px !important; }
+  #obj-wrap.obj-open #obj-drawer { max-width: calc(100vw - 56px) !important; }
+  #side-fabs-row {
+    top: calc(112px + var(--safe-t)) !important;
+    left: calc(8px + var(--safe-l)) !important;
+    right: calc(8px + var(--safe-r)) !important;
+  }
+  #btn-phone-fab, #btn-behind-fab, #corner-hub-btn {
+    width: 46px !important; height: 48px !important; border-radius: 14px !important;
+  }
+  #btn-phone-fab i, #btn-behind-fab i, #corner-hub-btn i { font-size: 18px !important; }
+  #btn-phone-fab span, #btn-behind-fab span, #corner-hub-btn span.hub-lbl { font-size: 8.2px !important; }
+  #corner-hub-pop { top: 54px !important; }
+  #police-warn {
+    top: calc(74px + var(--safe-t)) !important;
+    max-width: min(260px, calc(100vw - 110px)) !important;
+    font-size: 10.2px !important;
+    padding: 4px 10px !important;
+  }
+}
+
+/* Mobile Landscape: 100% Complete, Unclipped Phone & Popups + Fixed Edge Controls! */
+@media (orientation: landscape) and (max-height: 580px) {
+  #obj-wrap {
+    top: calc(4px + var(--safe-t)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: 44vw !important;
+  }
+  #side-fabs-row {
+    top: calc(60px + var(--safe-t)) !important;
+    left: calc(8px + var(--safe-l)) !important;
+    right: calc(8px + var(--safe-r)) !important;
+  }
+  #police-warn {
+    top: calc(42px + var(--safe-t)) !important;
+    font-size: 10px !important;
+    padding: 3px 10px !important;
+  }
+  #pop {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: calc(6px + var(--safe-t)) calc(10px + var(--safe-r)) calc(6px + var(--safe-b)) calc(10px + var(--safe-l)) !important;
+  }
+  #box {
+    max-height: calc(100dvh - 14px) !important;
+    max-width: min(520px, 92vw) !important;
+    padding: 9px 12px 9px !important;
+    gap: 6px !important;
+    border-radius: 18px !important;
+    overflow-y: auto !important;
+  }
+  #box.solid-shop {
+    width: min(580px, 94vw) !important;
+    max-height: calc(100dvh - 14px) !important;
+    padding: 0 !important;
+  }
+  #box.solid-shop .shop-chrome { padding: 7px 11px 6px !important; gap: 5px !important; }
+  #box.solid-shop .shop-scroll { padding: 7px 10px !important; }
+  #box.solid-shop .shop-footer { padding: 6px 10px !important; }
+  #box.solid-shop .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  #box.solid-shop .prod-frame { height: 70px !important; }
+  #box.phone, #box.phone.call-screen {
+    width: min(460px, 88vw) !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: calc(100dvh - 12px) !important;
+    margin: 0 auto !important;
+    border-width: 4px !important;
+    border-top-width: 10px !important;
+    border-radius: 22px !important;
+    padding: 8px 12px 9px !important;
+    gap: 6px !important;
+    overflow-y: auto !important;
+    justify-content: flex-start !important;
+  }
+  #box.phone::before { top: -7px !important; width: 42px !important; height: 3.5px !important; }
+  #box.phone .ph-notch { padding-bottom: 3px !important; font-size: 9.8px !important; }
+  #box.phone .ph-home-bar { display: none !important; }
+  #box.phone .ph-app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+  #box.phone .ph-app { padding: 7px 4px !important; gap: 3px !important; }
+  #box.phone .ph-app-ico { width: 34px !important; height: 34px !important; font-size: 17px !important; border-radius: 11px !important; }
+  #box.phone .ph-app span { font-size: 9.6px !important; }
+  #box.phone .call-hero {
+    flex-direction: row !important;
+    justify-content: center !important;
+    text-align: right !important;
+    padding: 2px 6px !important;
+    gap: 10px !important;
+  }
+  #box.phone .call-avatar-wrap { width: 52px !important; height: 52px !important; margin: 0 !important; }
+  #box.phone .call-avatar { width: 46px !important; height: 46px !important; font-size: 22px !important; }
+  #box.phone .call-avatar img { width: 28px !important; height: 28px !important; }
+  #box.phone .call-name { font-size: 14.5px !important; margin: 0 !important; }
+  #box.phone .call-sub { font-size: 10.5px !important; }
+  #box.phone .call-msg-card { padding: 7px 10px !important; font-size: 11.4px !important; line-height: 1.55 !important; }
+  #box.phone .call-slide-track { height: 48px !important; }
+  #box.phone .call-slide-thumb { width: 42px !important; height: 42px !important; font-size: 18px !important; }
+  #box.branch-sheet { width: min(440px, 90vw) !important; max-height: calc(100dvh - 14px) !important; padding: 9px 11px !important; gap: 6px !important; }
+  .pop-title { font-size: 13.5px !important; }
+  .pop-body { font-size: 11.8px !important; line-height: 1.55 !important; }
+  .opt-btn { padding: 7px 9px !important; font-size: 11.5px !important; }
+  #box .opt-btn.tile-btn { min-height: 44px !important; padding: 5px 7px !important; }
+}
+
+/* Typewriter Live Dialogue Styling inside Injas Phone Call */
+.injas-call-stage {
+  display: flex; flex-direction: column; gap: 7px;
+  cursor: pointer; padding: 2px 0;
+}
+.injas-dlg-bubble {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 15px; padding: 10px 12px;
+  font-size: 12.6px; line-height: 1.72; color: #f8f3e9;
+  min-height: 62px; text-align: right;
+  transition: border-color .2s ease, background .2s ease;
+}
+.injas-dlg-bubble.spk-injas {
+  background: rgba(229, 9, 20, 0.11);
+  border-color: rgba(255, 92, 114, 0.42);
+}
+.injas-dlg-bubble.spk-esmaal {
+  background: rgba(240, 184, 84, 0.12);
+  border-color: rgba(240, 184, 84, 0.42);
+}
+.injas-dlg-spk {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10.6px; font-weight: 800; margin-bottom: 4px;
+}
+.injas-dlg-bubble.spk-injas .injas-dlg-spk { color: #ff7a8a; }
+.injas-dlg-bubble.spk-esmaal .injas-dlg-spk { color: #ffd166; }
+.injas-tap-hint {
+  text-align: center; font-size: 10.6px; font-weight: 700;
+  color: rgba(205, 216, 240, 0.78);
+  animation: subtlePulse 1.3s infinite ease-in-out;
+}
+.injas-caret {
+  display: inline-block; width: 2px; height: 1em; background: #ff7a8a;
+  margin-right: 2px; vertical-align: -2px; animation: subtlePulse 0.6s infinite;
+}
+
+/* Pause Badge when Quick Hub Menu is Open */
+body.hub-paused::before {
+  content: "⏸️ بازی متوقف شد";
+  position: fixed; bottom: calc(118px + var(--safe-b)); left: 50%; transform: translateX(-50%);
+  z-index: 26; pointer-events: none;
+  background: rgba(12, 18, 34, 0.88); border: 1px solid rgba(240, 184, 84, 0.55);
+  color: #ffe39e; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* TimeSkip Enhanced Blur & Duration Pill */
+#timeskip-overlay {
+  backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important;
+  background: rgba(6, 10, 20, 0.68) !important;
+}
 </style>
 </head>
 <body>
@@ -3963,6 +4171,7 @@ function currentRentCost()       { return infl(BASE_RENT_COST); }
 function currentKioskCost()      { return FIXED_KIOSK_COST; }
 const SIDE_KNOWN_GOAL = 6; // 6 acquaintances required per zone
 const SIDE_BRIBE_GOAL = 3; // 3 bribes per police officer (Azadi: 1 cop = 3, Tajrish/Iranshahr: 2 cops = 6)
+const ELITE_KNOWN_GOAL = 20; // Tajrish & Iranshahr: bribe cops + 20 known -> hire branch even with rival!
 
 /* ═══════════════════════════════════════════════════════════════════════
    2. WORLD LOCATIONS, ITEMS, KIOSK (+CIGS), TAJRISH SHOPS & ENCOUNTERS
@@ -4066,7 +4275,7 @@ const ENCOUNTERS = [
     id: "lost_kitten", icon: "🐾", female: false, minDay: 1,
     title: "بچه‌گربه‌ی گم‌شده",
     text: "پسربچه‌ای با بغض: «عمو بچه‌گربه‌م همین دوروبرا قایم شده، کمکم می‌کنی ۲ دقیقه پیداش کنیم؟»",
-    yes: { label: "🐾 بگردیم پیداش کنیم", cost: 0, rep: 5, fame: 8, fam: 4, delayClock: 0.2, busyTitle: "🐾 گشتن دنبال بچه‌گربه...", busySub: "پشت شمشادها پیداش کردید!", msg: "بچه‌گربه پیدا شد و پسربچه از خوشحالی پرید بغلت!" },
+    yes: { label: "🐾 بگردیم پیداش کنیم", cost: 0, rep: 5, fame: 8, fam: 4, delayClock: 0.25, busyTitle: "🐾 گشتن دنبال بچه‌گربه...", busySub: "۱۵ دقیقه دنبالش گشتید تا پشت شمشادها پیدا شد!", msg: "بچه‌گربه پیدا شد و پسربچه از خوشحالی پرید بغلت!" },
     no:  { label: "✋ بساط رو نمی‌تونم ول کنم", rep: -2, fame: 0, fam: 0, msg: "با بغض رفت سمت کوچه" }
   },
   {
@@ -4087,7 +4296,7 @@ const ENCOUNTERS = [
     id: "grandma_phone", icon: "👵", female: true, minDay: 2,
     title: "مادربزرگِ بی‌حوصله",
     text: "مادربزرگی با گوشی ساده: «پسرم چشمام نمی‌بینه، شماره‌ی پسرمو برام می‌گیری؟»",
-    yes: { label: "📱 شماره رو بگیر", cost: 0, rep: 6, fame: 3, fam: 3, msg: "دعای خیرش بدرقه‌ی کارت شد ❤️" },
+    yes: { label: "📱 شماره رو بگیر", cost: 0, rep: 6, fame: 3, fam: 3, delayClock: 0.17, busyTitle: "📱 تماس برای مادربزرگ...", busySub: "۱۰ دقیقه کمکش کردی با پسرش حرف بزنه", msg: "دعای خیرش بدرقه‌ی کارت شد ❤️" },
     no:  { label: "✋ سرم شلوغه", rep: -3, fame: 0, fam: 0, msg: "آه کشید و رفت" }
   },
   {
@@ -4108,14 +4317,14 @@ const ENCOUNTERS = [
     id: "musician", icon: "🎸", female: false, minDay: 2, minCash: 90,
     title: "موزیسین خیابانی",
     text: "نوازنده‌ی جوان: «اسمال آقا سیم گیتارم پاره شده (۹۰ هزار)، کمک کنی نیم‌ساعت کنار بساطت می‌زنم جمعیت جمع شه!»",
-    yes: { label: "🎸 کمکش کن بزنه", cost: 90, rep: 5, fame: 12, fam: 2, effect: "musician", msg: "صدای ساز پیچید؛ رهگذرها دور بساط جمع می‌شن 🎸" },
+    yes: { label: "🎸 کمکش کن بزنه", cost: 90, rep: 5, fame: 12, fam: 2, effect: "musician", delayClock: 0.2, busyTitle: "🎸 کوک کردن گیتار...", busySub: "۱۲ دقیقه سیم گیتارش رو بستید و کوک کرد", msg: "صدای ساز پیچید؛ رهگذرها دور بساط جمع می‌شن 🎸" },
     no:  { label: "✋ اینجا شلوغ نشه", rep: -2, fame: -3, fam: 0, msg: "رفت آن‌ور میدان" }
   },
   {
     id: "homeless_coat", icon: "🧥", female: false, minDay: 3, minCash: 100,
     title: "مردِ بی‌خانمان در سرما",
     text: "مرد بی‌خانمانی با دست‌های یخ‌زده کنار بساطت ایستاده؛ یه دستکش و کاپشن کهنه ۱۰۰ هزار می‌شه.",
-    yes: { label: "❤️ براش بخر", cost: 100, rep: 10, fame: 4, fam: 6, msg: "اشک تو چشماش جمع شد و دلت آروم گرفت ❤️" },
+    yes: { label: "❤️ براش بخر", cost: 100, rep: 10, fame: 4, fam: 6, delayClock: 0.25, busyTitle: "🧥 گرفتن لباس گرم...", busySub: "۱۵ دقیقه رفتی لباس گرم گرفتی و بهش رسوندی", msg: "اشک تو چشماش جمع شد و دلت آروم گرفت ❤️" },
     no:  { label: "✋ الان نمی‌تونم", rep: -5, fame: 0, fam: 0, msg: "لرزان توی پیاده‌رو دور شد" }
   },
   {
@@ -4129,7 +4338,7 @@ const ENCOUNTERS = [
     id: "arch_student", icon: "📐", female: true, minDay: 3,
     title: "دخترِ دانشجوی معماری",
     text: "دانشجوی معماری با رول نقشه: «عمو اسمال یه نخ و ۵ دقیقه گپ می‌زنی؟ دارم روی بافت این میدون کار می‌کنم.»",
-    yes: { label: "💬 هم‌صحبت شو", cost: 0, rep: 3, fame: 5, fam: 1, reward: 40, days: 0, msg: "انعام ۴۰ هزاری داد و کلی ازت تعریف کرد!" },
+    yes: { label: "💬 هم‌صحبت شو", cost: 0, rep: 3, fame: 5, fam: 1, reward: 40, days: 0, delayClock: 0.2, busyTitle: "📐 گپ با دانشجوی معماری...", busySub: "۱۲ دقیقه درباره میدون و تاریخچه‌ش حرف زدید", msg: "انعام ۴۰ هزاری داد و کلی ازت تعریف کرد!" },
     no:  { label: "✋ وقت ندارم", rep: 0, fame: 0, fam: 0, msg: "لبخند زد و رفت" }
   },
   {
@@ -4150,7 +4359,7 @@ const ENCOUNTERS = [
     id: "photographer", icon: "📷", female: true, minDay: 4,
     title: "جوانِ عکاس",
     text: "عکاس خیابانی: «اسمال آقا نور روی بساطت محشره! اجازه می‌دی برای مستند تهران ازت عکس بگیرم؟»",
-    yes: { label: "📷 بگیر دخترم!", cost: 0, rep: 4, fame: 14, fam: 2, msg: "عکست وایرال شد و مشتری‌های تازه سرازیر شدن ⭐" },
+    yes: { label: "📷 بگیر دخترم!", cost: 0, rep: 4, fame: 14, fam: 2, delayClock: 0.25, busyTitle: "📷 عکاسی مستند از بساط...", busySub: "۱۵ دقیقه چند تا قاب سینمایی ازت ثبت کرد", msg: "عکست وایرال شد و مشتری‌های تازه سرازیر شدن ⭐" },
     no:  { label: "✋ حوصله عکس ندارم", rep: 0, fame: 0, fam: 0, msg: "احترام گذاشت و رفت" }
   },
   {
@@ -4164,14 +4373,14 @@ const ENCOUNTERS = [
     id: "shop_neighbor", icon: "🏪", female: false, minDay: 4,
     title: "صاحب‌مغازه‌ی کناری",
     text: "مغازه‌دار کناری با اخم: «اسمال آقا بساطت جلوی ویترین منو گرفته! یه کم بکش اون‌ورتر.»",
-    yes: { label: "🤝 چشم، جابه‌جا می‌شم", cost: 0, rep: 5, fame: 2, fam: 0, msg: "صلح محله حفظ شد و احترامت بالا رفت" },
+    yes: { label: "🤝 چشم، جابه‌جا می‌شم", cost: 0, rep: 5, fame: 2, fam: 0, delayClock: 0.2, busyTitle: "🤝 جابه‌جایی بساط...", busySub: "۱۲ دقیقه بساطت رو مرتب یه کم کنارتر کشیدی", msg: "صلح محله حفظ شد و احترامت بالا رفت" },
     no:  { label: "😠 جای من همین‌جاست!", rep: -4, fame: 0, fam: 0, effect: "police_risk", msg: "تهدید کرد به مأمور زنگ می‌زنه!" }
   },
   {
     id: "retired_cop", icon: "🎖️", female: false, minDay: 5,
     title: "مأمورِ خوش‌اخلاقِ بازنشسته",
     text: "سرهنگ بازنشسته: «اسمال آقا چه صفایی داره بساطت! یه چای می‌دی دو کلمه از قدیمای میدون بگیم؟»",
-    yes: { label: "☕ مهمانش کن", cost: 0, rep: 6, fame: 4, fam: 1, effect: "calm_cops", msg: "سفارشت رو به مأمورهای منطقه کرد! حساسیت پلیس کم شد" },
+    yes: { label: "☕ مهمانش کن", cost: 0, rep: 6, fame: 4, fam: 1, effect: "calm_cops", delayClock: 0.3, busyTitle: "☕ چای با سرهنگ بازنشسته...", busySub: "۱۸ دقیقه از قدیمای میدون گپ زدید", msg: "سفارشت رو به مأمورهای منطقه کرد! حساسیت پلیس کم شد" },
     no:  { label: "✋ الان شلوغه", rep: 0, fame: 0, fam: 0, msg: "لبخند زد و رفت" }
   },
   {
@@ -4192,14 +4401,14 @@ const ENCOUNTERS = [
     id: "forgetful_wallet", icon: "👛", female: false, minDay: 6,
     title: "مشتریِ فراموش‌کار",
     text: "مشتری کیف پولش رو روی بساطت جا گذاشته؛ ۳۰۰ هزار تومن نقد و کارت ملیش توشه.",
-    yes: { label: "😇 برگردون به صاحبش", cost: 0, rep: 15, fame: 10, fam: 5, reward: 150, days: 0, msg: "برگشت و ۱۵۰ هزار مژدگانی داد؛ آبروت رفت آسمون!" },
+    yes: { label: "😇 برگردون به صاحبش", cost: 0, rep: 15, fame: 10, fam: 5, reward: 150, days: 0, delayClock: 0.3, busyTitle: "👛 برگردوندن کیف پول...", busySub: "۱۸ دقیقه صبر کردی و دنبالش گشتی تا امانت رو بدی", msg: "برگشت و ۱۵۰ هزار مژدگانی داد؛ آبروت رفت آسمون!" },
     no:  { label: "💰 بردار برای خودت", cost: 0, rep: -20, fame: -5, fam: -4, reward: 300, days: 0, effect: "police_risk", msg: "۳۰۰ هزار برداشتی ولی آبروت ریخت و پلیس شکاک شد!" }
   },
   {
     id: "groom_rush", icon: "💐", female: false, minDay: 6,
     title: "مشتریِ عجولِ داماد",
     text: "دامادی با کت‌وشلوار: «اسمال آقا برای رفیقام ۵ تا بسته سیگار و کیک یکجا می‌خوام، ۳۵۰ هزار سود نقد می‌دم!»",
-    yes: { label: "🤝 راهش بنداز", cost: 0, rep: 3, fame: 4, fam: 1, reward: 350, days: 0, msg: "💐 معامله‌ی شیرین! ۳۵۰ هزار سود سریع گرفتی" },
+    yes: { label: "🤝 راهش بنداز", cost: 0, rep: 3, fame: 4, fam: 1, reward: 350, days: 0, delayClock: 0.2, busyTitle: "💐 بسته‌بندی سفارش داماد...", busySub: "۱۲ دقیقه سفارشش رو مرتب آماده کردی", msg: "💐 معامله‌ی شیرین! ۳۵۰ هزار سود سریع گرفتی" },
     no:  { label: "✋ الان نمی‌رسم", rep: 0, fame: 0, fam: 0, msg: "با عجله سوار ماشین عروس شد و رفت" }
   },
   {
@@ -4220,7 +4429,7 @@ const ENCOUNTERS = [
     id: "lost_tourist", icon: "🌍", female: false, minDay: 4, zoneOnly: [0, 1, 2, 3],
     title: "توریستِ گم‌شده در آزادی",
     text: "توریستی با نقشه جلو میاد: «Excuse me! چطوری برم میدون انقلاب؟ خیلی گم شدم!»",
-    yes: { label: "🗺️ راهنماییش کن سمت انقلاب", cost: 0, rep: 5, fame: 6, fam: 1, rewardDollar: 200, msg: "🌍 کلی ذوق کرد و ۲۰۰ دلار (معادل ریالی امروز) انعام داد!" },
+    yes: { label: "🗺️ راهنماییش کن سمت انقلاب", cost: 0, rep: 5, fame: 6, fam: 1, rewardDollar: 200, delayClock: 0.35, busyTitle: "🗺️ راهنمایی توریست...", busySub: "۲۰ دقیقه تا ایستگاه مترو همراهیش کردی و مسیر رو گفتی", msg: "🌍 کلی ذوق کرد و ۲۰۰ دلار (معادل ریالی امروز) انعام داد!" },
     no:  { label: "✋ حوصله ندارم", rep: -1, fame: -2, fam: 0, msg: "با تعجب رفت سمت ایستگاه مترو" }
   },
   {
@@ -4234,7 +4443,7 @@ const ENCOUNTERS = [
     id: "crashed_courier", icon: "🛵", female: false, minDay: 9, minCash: 700,
     title: "پیک‌موتوریِ تصادف‌کرده",
     text: "پیک‌موتوری با دست زخمی: «اسمال آقا سپرم شکسته و سفارشم ریخته زمین، ۷۰۰ هزار تومن خسارت لازم دارم...»",
-    yes: { label: "🤝 ۷۰۰ هزار کمکش کن", cost: 700, rep: 10, fame: 6, fam: 5, msg: "🛵 دعات کرد و یه بسته غذای گرم برای خونه بهت داد ❤️" },
+    yes: { label: "🤝 ۷۰۰ هزار کمکش کن", cost: 700, rep: 10, fame: 6, fam: 5, delayClock: 0.3, busyTitle: "🛵 کمک به پیک‌موتوری...", busySub: "۱۸ دقیقه موتورش رو بلند کردی و دستش رو بستی", msg: "🛵 دعات کرد و یه بسته غذای گرم برای خونه بهت داد ❤️" },
     no:  { label: "✋ خیلی زیاده داداش", rep: -5, fame: 0, fam: 0, msg: "آه کشید و موتورش رو بلند کرد" }
   },
   {
@@ -4680,27 +4889,19 @@ function buildTutorialCutscene(id, ctx = {}) {
     const sx = inKiosk ? KX : stall.position.x;
     const sz = inKiosk ? 0.2 : stall.position.z;
     const shot1 = (ctx.actor && !inKiosk)
-      ? frontCam(4.1, 2.45, 2.10, 1.72, 1.48)
+      ? frontCam(4.0, 2.42, 2.10, 1.72, 1.48)
       : (inKiosk
           ? { from: [KX - 2.4, 2.15, 2.8], to: [KX - 1.2, 1.90, 2.0], look: [KX, 1.42, 0.0] }
           : { from: [sx + 4.2, 2.55, sz + 4.5], to: [sx + 2.3, 1.98, sz + 2.9], look: [sx, 1.3, sz] });
-    const shot2 = inKiosk
-      ? { from: [KX + 2.2, 2.1, 2.7], to: [KX + 1.0, 1.85, 2.0], look: [KX, 1.4, -0.1] }
-      : { from: [px - 3.8, 2.35, pz + 4.1], to: [px - 2.1, 1.92, pz + 2.6], look: [px, 1.38, pz] };
     return {
-      tag: "⚡ خطای اهرم فروش",
+      tag: "⚡ اهرم فروش",
       isTut: true,
       shots: [
         {
           ...shot1,
-          speaker: "😠 مشتری دلخور شد!",
-          text: "اسمال آقا! هر وقت توی اهرم فروش (گران‌فروشی یا جنس زیرزمینی) بیرونِ ناحیه‌ی سبز بزنی، لبه صفحه قرمز می‌شه و اون مشتری با گلایه می‌ره."
-        },
-        {
-          ...shot2,
-          speaker: "📅 ۱ روز قهرِ مشتری",
-          text: "اون شخص به مدت ۱ روز کامل دیگه ازت خرید نمی‌کنه! قبل از اینکه اهرم سرعت بگیره (توی ۲ دور اول) دقیق روی سبز بزن.",
-          tip: "اگر اهرم فروش خطا بره، اون مشتری تا فردا (۱ روز) ازت خرید نمی‌کنه!"
+          speaker: "⚡ قانون اهرم فروش",
+          text: "هر وقت نتونی دقیق روی ناحیه‌ی سبز بزنی، معامله خراب می‌شه و اون مشتری تا ۱ روز ازت خرید نمی‌کنه!",
+          tip: "توی ۲ دور اول (قبل از اینکه عقربه سریع شه) دقیق روی سبز بزن."
         }
       ]
     };
@@ -4896,6 +5097,7 @@ function createFreshState() {
     rivalClearedRem: { 4: 0, 5: 0 },       // Police-cleared rival countdown (26s = 1 game hour)!
     boycottUntilDay: {},                   // Overpriced customers boycott stall for 3 days (Tajrish/Iranshahr rival)!
     leverBoycottUntilDay: {},              // Failed sale-lever customers boycott for 1 day (all zones)!
+    intel: { sales: 0, overpriceOk: 0, overpriceFail: 0, ugOk: 0, ugFail: 0, discounts: 0, copBribes: 0, copEscapes: 0, copSpills: 0, copBusts: 0, snitchHits: 0, molaviVisits: 0, hired: 0, branchBonuses: 0, branchPushes: 0, lastEnc: "", topItem: "", lastBigBuy: "", boycottedToday: 0, queueLeft: 0 },
     overpriceCounts: {},                   // Track per-person overpricing strikes (3rd strike -> rival boycott)!
     lastEncDay: 0,                         // Strictly 1 side mission encounter per day!
     conquered: [false, false, false, false, false, false], // All 6 zones (4 Azadi + Tajrish + Iranshahr)!
@@ -4998,6 +5200,7 @@ const Save = {
     if (!State.rivalClearedRem || typeof State.rivalClearedRem !== "object") State.rivalClearedRem = { 4: 0, 5: 0 };
     if (!State.boycottUntilDay || typeof State.boycottUntilDay !== "object") State.boycottUntilDay = {};
     if (!State.leverBoycottUntilDay || typeof State.leverBoycottUntilDay !== "object") State.leverBoycottUntilDay = {};
+    if (!State.intel || typeof State.intel !== "object") State.intel = { sales: 0, overpriceOk: 0, overpriceFail: 0, ugOk: 0, ugFail: 0, discounts: 0, copBribes: 0, copEscapes: 0, copSpills: 0, copBusts: 0, snitchHits: 0, molaviVisits: 0, hired: 0, branchBonuses: 0, branchPushes: 0, lastEnc: "", topItem: "", lastBigBuy: "", boycottedToday: 0, queueLeft: 0 };
     if (!State.overpriceCounts || typeof State.overpriceCounts !== "object") State.overpriceCounts = {};
     if (typeof State.lastEncDay !== "number") State.lastEncDay = 0;
     const curZ = clamp(State.at || 0, 0, 5);
@@ -5130,6 +5333,7 @@ function triggerLeverFailRedEdge() {
 function handleSaleLeverFail(personId, personName, actorMesh = null, isUnderground = false, rivalBoycotted = false) {
   triggerLeverFailRedEdge();
   AudioFX.alert(); Haptic.warn();
+  logIntel(isUnderground ? "ugFail" : "overpriceFail", 1); logIntel("boycottedToday", 1);
   if (!State.leverBoycottUntilDay) State.leverBoycottUntilDay = {};
   State.leverBoycottUntilDay[personId] = Math.max(State.leverBoycottUntilDay[personId] || 0, State.day + 1);
   Save.write();
@@ -5216,12 +5420,35 @@ function zoneBribeProgress(zIdx) {
   const done = idxs.reduce((a, id) => a + Math.min(SIDE_BRIBE_GOAL, State.policeBribes[id] || 0), 0);
   return { done, goal: idxs.length * SIDE_BRIBE_GOAL };
 }
+
+function logIntel(key, delta = 1) {
+  if (!State) return;
+  if (!State.intel || typeof State.intel !== "object") {
+    State.intel = { sales: 0, overpriceOk: 0, overpriceFail: 0, ugOk: 0, ugFail: 0, discounts: 0, copBribes: 0, copEscapes: 0, copSpills: 0, copBusts: 0, snitchHits: 0, molaviVisits: 0, hired: 0, branchBonuses: 0, branchPushes: 0, lastEnc: "", topItem: "", lastBigBuy: "", boycottedToday: 0, queueLeft: 0 };
+  }
+  if (typeof delta === "string") State.intel[key] = delta;
+  else State.intel[key] = (State.intel[key] || 0) + delta;
+}
+function resetDailyIntel() {
+  State.intel = { sales: 0, overpriceOk: 0, overpriceFail: 0, ugOk: 0, ugFail: 0, discounts: 0, copBribes: 0, copEscapes: 0, copSpills: 0, copBusts: 0, snitchHits: 0, molaviVisits: 0, hired: 0, branchBonuses: 0, branchPushes: 0, lastEnc: "", topItem: "", lastBigBuy: "", boycottedToday: 0, queueLeft: 0 };
+}
+
 function registerKnownInZone(personId, zIdx) {
   const arr = State.knownIdsByZone[zIdx];
   if (!arr || arr.includes(personId)) return false;
   arr.push(personId);
   if (zIdx >= 0 && zIdx < 6) checkSideConquest(zIdx);
   return true;
+}
+function canPlaceBranchInZone(i) {
+  if (i < 0 || i > 5) return false;
+  if (State.conquered[i]) return true;
+  if (i >= 4) {
+    // Tajrish (4) & Iranshahr (5): bribed cops + 20 known lets Esmaal place an apprentice EVEN if rival is still active!
+    const bp = zoneBribeProgress(i);
+    return bp.goal > 0 && bp.done >= bp.goal && knownCountInZone(i) >= ELITE_KNOWN_GOAL;
+  }
+  return false;
 }
 function isSideConquered(i) {
   if (i < 0 || i > 5) return false;
@@ -5244,6 +5471,17 @@ function checkSideConquest(i) {
       Story.checkProgress();
       Save.write();
       UI.refreshActions();
+      return;
+    }
+    if (!State.conquered[i] && canPlaceBranchInZone(i) && !State.branches.some(b => b.side === i)) {
+      const kFlag = "elite_branch_ready_" + i;
+      if (!State.seenTut[kFlag]) {
+        State.seenTut[kFlag] = true;
+        AudioFX.chime();
+        UI.flashNews(`🧑‍🔧 پلیس و ۲۰ آشنای ${ZONES[i].name} تکمیل شد! الان می‌تونی حضوری شاگرد بذاری (با شهرت ۸۰٪ رقیب هم می‌ره)!`);
+        Save.write();
+        UI.refreshActions();
+      }
     }
     return;
   }
@@ -5260,10 +5498,9 @@ function checkSideConquest(i) {
   }
 }
 function openSideWithoutBranch() {
-  // Prefer current zone first if conquered & empty, then any conquered zone 0..5
-  if (State.conquered[State.at] && !State.branches.some(b => b.side === State.at)) return State.at;
+  if (canPlaceBranchInZone(State.at) && !State.branches.some(b => b.side === State.at)) return State.at;
   for (let i = 0; i < 6; i++) {
-    if (State.conquered[i] && !State.branches.some(b => b.side === i)) return i;
+    if (canPlaceBranchInZone(i) && !State.branches.some(b => b.side === i)) return i;
   }
   return -1;
 }
@@ -5795,22 +6032,24 @@ const Director = {
     }
 
     if (this.phoneRing > 0) {
-      this.phoneRing -= d;
+      // Strictly 6 real seconds ring window — auto-disconnects if unanswered!
+      this.phoneRing -= (UI.popOpen ? 0 : (this._lastRealDt || d));
       const b = Math.floor(this.phoneRing * 0.9);
       if (b !== this.phoneLastBeep) { this.phoneLastBeep = b; AudioFX.ring(); }
       if (this.phoneRing <= 0) {
         this.phoneRing = 0;
         const missedWho = this.ringCaller === "sara" ? "جواب سارا رو ندادی" : "جواب مریم رو ندادی";
-        addFamily(-8, missedWho); addRep(-3);
+        addFamily(-6, missedWho); addRep(-2);
+        UI.toast("📵 گوشی رو جواب ندادی و تماس قطع شد");
         this.lock(32); UI.refreshActions();
       }
     } else if (!State.wifeBlocked && !inMolavi && !inHome) {
       this.phoneTimer -= d;
       if (this.phoneTimer <= 0 && this.canInterrupt()) {
         this.ringCaller = "maryam";
-        this.phoneRing = 22; this.phoneTimer = 92 + R() * 48;
+        this.phoneRing = 6.0; this.phoneTimer = 92 + R() * 48;
         this.lock(24);
-        UI.toast("📱 مریم داره به اسمال آقا زنگ می‌زنه..."); UI.refreshActions();
+        UI.toast("📱 مریم داره زنگ می‌زنه! (۶ ثانیه فرصت پاسخ)"); UI.refreshActions();
       }
     }
 
@@ -5839,9 +6078,9 @@ const Director = {
     if (State.day >= 2 && State.saraDay !== State.day && State.clock >= 20.5 && this.canInterrupt()) {
       State.saraDay = State.day;
       this.ringCaller = "sara";
-      this.phoneRing = 24;
+      this.phoneRing = 6.0;
       this.lock(45);
-      UI.toast("📱 سارا داره تماس تصویری می‌گیره! روی گوشی بزن");
+      UI.toast("📱 سارا داره زنگ می‌زنه! (۶ ثانیه فرصت پاسخ)");
       UI.refreshActions();
     }
 
@@ -8111,6 +8350,11 @@ const Crowd = {
         c.postAct = null; c.postActT = 0;
       }
 
+      logIntel("sales", 1); logIntel("topItem", want.name);
+      if (finalPrice > listPrice) logIntel("overpriceOk", 1);
+      else if (finalPrice < listPrice) logIntel("discounts", 1);
+      if (hasUnderground) logIntel("ugOk", 1);
+      if (isSnitch && (finalPrice > listPrice || want.hot)) logIntel("snitchHits", 1);
       DailyQuest.onSale();
       Story.checkProgress();
       Save.write();
@@ -8336,18 +8580,32 @@ const Crowd = {
       }
     }
 
-    // Queue patience starts IMMEDIATELY upon entering the queue (for EVERY queued customer, NOT waiting for their turn!)
+    // Queue patience starts ONLY when each customer reaches the tight radius near the stall!
     for (let i = this.queue.length - 1; i >= 0; i--) {
       const c = this.queue[i];
-      if (!State.stallOut) { this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.wait = 16; continue; }
-      if (!pausePatience) {
-        c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.12 : 0.88);
+      if (!State.stallOut) { this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.inQueueSpot = false; c.wait = 16; continue; }
+      const qTarget = frontOfStall(2.7 + i * 1.45);
+      const distSpot = c.m.position.distanceTo(qTarget);
+      const distStallQ = c.m.position.distanceTo(sPos);
+      if (distSpot < 1.35 || distStallQ < 4.4) c.inQueueSpot = true;
+      if (c.inQueueSpot && !pausePatience) {
+        c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.08 : 0.85);
         c.qTime = c.patUsed;
       }
-      if (c.patUsed >= c.arch.patience) {
-        this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.wait = 22;
+      if (c.inQueueSpot && c.patUsed >= c.arch.patience) {
+        this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.inQueueSpot = false; c.wait = 22;
+        logIntel("queueLeft", 1);
         UI.floatAt(c.m.position, "😤 صبرم تو صف تموم شد!", "#ff8e8c", 0.35);
         UI.toast(c.name + ": «صف خیلی کند بود اسمال آقا، رفتم!»");
+      }
+    }
+    // Guide player proactively whenever the queue gets long (3+ total waiting near stall)!
+    if (!pausePatience && State.stallOut && this.waiting && this.queue.length >= 2) {
+      const nowQ = performance.now();
+      if (nowQ > (this._longQHintAt || 0) && nowQ > toastTimer) {
+        this._longQHintAt = nowQ + 26000;
+        AudioFX.guidePing();
+        UI.toast("🔥 صف بساط شلوغ شده اسمال آقا! سریع‌تر مشتری‌ها رو راه بنداز تا صبرشون تموم نشه");
       }
     }
     if (!this.waiting && this.queue.length && State.stallOut) {
@@ -8426,26 +8684,26 @@ const Crowd = {
         const dStall = p.distanceTo(sPos);
         if (!c.arrived) {
           c.approachT = (c.approachT || 0) + d;
-          if (dStall < 3.5) {
-            // Keep existing queue patience intact when stepping up to the counter!
+          if (dStall < 2.95) {
+            // Start patience strictly once customer arrives right at the stall counter!
             c.arrived = true; UI.refreshActions();
           } else if (c.approachT > 22) {
-            // Safety release if path was somehow blocked
             this.waiting = null; c.wait = 18; c.approachT = 0; c.patUsed = 0; c.qTime = 0; UI.refreshActions();
           }
         }
-        if (this.waiting === c && !pausePatience && !UI.popOpen) {
-          c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.20 : 1.0);
+        if (this.waiting === c && c.arrived && !pausePatience && !UI.popOpen) {
+          c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.18 : 1.0);
           c.qTime = c.patUsed;
           if (c.patUsed >= c.arch.patience) {
             this.waiting = null; c.arrived = false; c.patUsed = 0; c.qTime = 0; c.wait = 24; saleStreak = 0; streakTimer = 0;
+            logIntel("queueLeft", 1);
             UI.floatAt(c.m.position, "😤 صبرم تموم شد!", "#ff8e8c", 0.35);
             UI.toast(c.name + " منتظر موند و رفت"); UI.refreshActions();
           }
         }
       } else if (this.queue.includes(c)) {
         const qi = this.queue.indexOf(c);
-        const target = frontOfStall(3.0 + qi * 1.65); c.tx = target.x; c.tz = target.z;
+        const target = frontOfStall(2.7 + qi * 1.45); c.tx = target.x; c.tz = target.z;
       }
 
       // Dynamic Random NPC Actions: Photo-Taking & Bench-Sitting!
@@ -8657,6 +8915,7 @@ function hireApprenticeInPerson(person, targetSide) {
   rebuildBranches();
   AudioFX.chime();
   addFame(6, "استخدام شاگرد حضوری");
+  logIntel("hired", 1);
   UI.flashNews(`🧑‍🔧 ${person.name} شد شاگردِ ${z.name}! خودش می‌فروشه و از مولوی جنس هم میاره!`);
   Story.checkProgress();
   Save.write();
@@ -8675,7 +8934,8 @@ function greetOrHireCitizen(c) {
   if (counted) {
     c.greetUntil = totalTime + 35;
     addFame(1, c.name + " حالا اسمال آقا رو می‌شناسه!", c.m.position, true);
-    UI.floatAt(c.m.position, "👋 آشنا شد! (" + knownCountInZone(State.at) + "/" + SIDE_KNOWN_GOAL + ")", "#4cc9f0", 0.25);
+    const zKnGoal = State.at >= 4 ? ELITE_KNOWN_GOAL : SIDE_KNOWN_GOAL;
+    UI.floatAt(c.m.position, "👋 آشنا شد! (" + knownCountInZone(State.at) + "/" + zKnGoal + ")", "#4cc9f0", 0.25);
   } else if (totalTime > (c.greetUntil || 0)) {
     c.greetUntil = totalTime + 35;
     addFame(1, "", c.m.position, true);
@@ -8724,7 +8984,7 @@ function greetOrHireCitizen(c) {
 
   UI.showPop({
     title: (c.seeker ? "🙋 " : "👋 ") + c.name + (c.known ? " · آشنا" : ""),
-    badge: `آشنای ${ZONES[State.at].name}: ${knownCountInZone(State.at)}/${SIDE_KNOWN_GOAL}`,
+    badge: `آشنای ${ZONES[State.at].name}: ${toFa(knownCountInZone(State.at))}/${toFa(State.at >= 4 ? ELITE_KNOWN_GOAL : SIDE_KNOWN_GOAL)}`,
     text: greetingText + (c.seeker ? "\n💼 (این شخص دنبال کار می‌گرده!)" : ""),
     opts
   });
@@ -8807,10 +9067,16 @@ const Police = {
 
       // Proactive patrol bust: never interrupt open modals, cutscenes, minigame, or active ringing phone!
       if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
-        if (p.m.position.distanceTo(stall.position) < 7.2) {
-          p.cool = 28;
-          AudioFX.whistle(); Haptic.warn();
-          this.openBribeModal(p, "بساط پهن‌شده جلوی چشم مأمور!", true);
+        if (p.m.position.distanceTo(stall.position) < 6.4) {
+          if (p.i === 0) {
+            p.cool = 28;
+            AudioFX.whistle(); Haptic.warn();
+            this.openBribeModal(p, "سلام اسمال آقا!", true);
+          } else {
+            policeAutoLeverT = 0;
+            AudioFX.whistle(); Haptic.warn();
+            this.triggerPackupEscapeLever(p, true);
+          }
         }
       }
     }
@@ -8838,7 +9104,64 @@ const Police = {
       }
     }
   },
-  openBribeModal(p, reason, isBust) {
+  spillOnPackFail() {
+    const target = 2;
+    let dropped = 0;
+    const names = [];
+    const ordered = [...State.items.filter(x => x.isCig && Math.floor(x.qty) > 0), ...State.items.filter(x => !x.isCig && Math.floor(x.qty) > 0)];
+    for (const it of ordered) {
+      if (dropped >= target) break;
+      const take = Math.min(target - dropped, Math.floor(it.qty));
+      if (take > 0) {
+        it.qty = Math.max(0, it.qty - take);
+        dropped += take;
+        names.push(`${toFa(take)} ${it.isCig ? "پاکت " : ""}${it.name}`);
+      }
+    }
+    if (dropped > 0) {
+      logIntel("copSpills", 1);
+      UI.floatAt(stall.position, `📦 ${names.join(" + ")} ریخت!`, "#ff8e8c", 0.5);
+    }
+    UI.updateStockStrip();
+    return dropped > 0 ? names.join(" و ") : "";
+  },
+  triggerPackupEscapeLever(cop, autoTriggered = false) {
+    if (!cop || MiniGame.active || UI.popOpen || !State.stallOut) return;
+    slowMoT = 4.6;
+    const copW = autoTriggered ? 0.18 : 0.20;
+    const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
+    const title = autoTriggered
+      ? "🚨 دیر جنبیدی! سریع روی سبز «جمع کردن بساط» رو بزن!"
+      : "🚨 پلیس نزدیکه! روی سبز «جمع کردن بساط» رو بزن!";
+    MiniGame.startTiming(title, "", 5.6, copL, copW, (ok) => {
+      slowMoT = 0;
+      policeAutoLeverT = 0;
+      State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
+      if (ok) {
+        logIntel("copEscapes", 1);
+        cop.cool = Math.max(cop.cool || 0, 20);
+        Haptic.success();
+        const bp = zoneBribeProgress(State.at);
+        const bribeNudge = bp.done < bp.goal ? " (برای فتح ضلع، با مأمور راه بیا!)" : "";
+        UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و در رفتی!" + bribeNudge);
+      } else {
+        Haptic.warn(); AudioFX.whistle();
+        logIntel("copBusts", 1);
+        const spilledTxt = this.spillOnPackFail();
+        UI.toast(spilledTxt ? `😅 هول شدی! ${spilledTxt} ریخت زمین و مأمور رسید!` : "😅 هول شدی و مأمور رسید بالاسرت!");
+        cop.cool = 28;
+        setTimeout(() => {
+          if (!UI.popOpen && !Cutscene.active) {
+            this.openBribeModal(cop, spilledTxt ? `ریختن ${spilledTxt} هنگام فرار از مأمور!` : "تعلل در جمع‌کردن بساط جلوی مأمور!", true, true);
+          }
+        }, 320);
+      }
+      Save.write();
+      UI.refreshActions();
+      UI.updateStockStrip();
+    }, "stall", autoTriggered ? 1.18 : 1.12);
+  },
+  openBribeModal(p, reason, isBust, noEscapeOpt = false) {
     focusTarget = p.m;
     const fee = this.bribeCost(p);
     const left = SIDE_BRIBE_GOAL - p.bribes;
@@ -8864,7 +9187,7 @@ const Police = {
       copInstant = !isBust;
       bodyText =
         (isBust ? `«مجوز بساط اسمال آقا؟» (${reason})\n` : `امنیت ${ZONES[p.zone].name}: ${toFa(bp.done)}/${toFa(bp.goal)} · `) +
-        `${toFa(left)} مرحله تا امن شدن (${Eco.fmtShort(fee)})` +
+        `${toFa(left)} مرحله تا امن شدن و فتح ${ZONES[p.zone].name} (${Eco.fmtShort(fee)})` +
         (!canAfford ? ` · ${packTip}` : "");
     }
 
@@ -8884,6 +9207,7 @@ const Police = {
         disabled: !canAfford && !isBust,
         fn: () => {
           if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
+          logIntel("copBribes", 1);
           addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.cool = 24;
           if (p.bribes >= SIDE_BRIBE_GOAL) {
             AudioFX.chime();
@@ -8996,7 +9320,7 @@ const Police = {
         }
       });
     }
-    if (isBust && !isFamiliarCop) {
+    if (isBust && !isFamiliarCop && !noEscapeOpt) {
       opts.push({
         label: "🏃 جمع کن فرار کن (اهرم فرار!)", danger: true,
         fn: () => {
@@ -9020,6 +9344,12 @@ const Police = {
             UI.updateStockStrip();
           }, "stall", 1.18);
         }
+      });
+    } else if (isBust && noEscapeOpt && !isFamiliarCop) {
+      opts.push({
+        label: "📦 قبول جریمه (ضبط بخشی از بار · بدون رشوه)",
+        danger: true, span2: true,
+        fn: () => { this.seize(); addRep(2); }
       });
     } else {
       opts.push({ label: isFamiliarCop ? "👋 فعلاً مخلصیم سرگرد" : "فعلاً بیخیال", fn: () => { if (isFamiliarCop) p.cool = Math.max(p.cool, 16); } });
@@ -9712,6 +10042,7 @@ function openBranchQuickModal(idx) {
         s.morale = clamp((s.morale || 75) + 25, 0, 100);
         s.boostRem = ONE_GAME_HOUR_SEC * 2;
         AudioFX.chime(); Haptic.success();
+        logIntel("branchBonuses", 1);
         UI.toast(`🎁 پاداش دادی! ${s.name}: «دمت گرم اسمال آقا، الان می‌ترکونم!»`);
         Save.write(); render();
       };
@@ -9726,6 +10057,7 @@ function openBranchQuickModal(idx) {
         s.effortRem = ONE_GAME_HOUR_SEC * 1.5;
         s.pushCool = 55;
         AudioFX.click(); Haptic.tap();
+        logIntel("branchPushes", 1);
         UI.toast(`📣 به ${s.name} تذکر دادی بیشتر تلاش کنه! سرعت فروشش بالا رفت.`);
         Save.write(); render();
       };
@@ -10676,6 +11008,7 @@ function payDepositGoal() {
   addRep(12, "خوش‌قولی با صاحبخونه");
   addFame(8);
   AudioFX.chime();
+  logIntel("lastBigBuy", "پول پیش صاحبخونه");
   UI.flashNews("🏠 آفرین اسمال آقا! ۵۰ میلیون پول پیش صاحبخونه پرداخت شد — دیگه خیال مریم راحته!");
   Story.checkProgress(); Save.write();
 }
@@ -10712,6 +11045,7 @@ function buyAsgharShop() {
   addFame(20, "مالک دخانیات اسمال آقا در مولوی");
   addRep(10);
   AudioFX.chime();
+  logIntel("lastBigBuy", "دخانیات اسمال آقا (مولوی)");
   UI.flashNews("🏢 تابلو عوض شد: «دخانیات اسمال آقا»! سیگار نیم‌بها + شارژ اتومات");
   Story.checkProgress(); Save.write();
 }
@@ -11017,14 +11351,22 @@ function openTerritoryMenu(selectedKey = null) {
       locked = Story.claimedAzadi() < 4 && !State.open[4];
       lockMsg = locked ? "اول هر ۴ ضلع میدان آزادی رو فتح کن تا مسیر تجریش باز شه!" : "";
       progTxt = State.conquered[i]
-        ? (hasBr ? "🏴 فتح‌شده (رقیب شکست خورد) · 🧑‍🔧 شاگرد فعال" : "🏴 فتح‌شده! می‌تونی شاگرد بذاری")
-        : `☕ رقیب فعال · ⭐ شهرت تجریش: ${toFa(currentZoneFame(4))}٪ / ۸۰٪`;
+        ? (hasBr ? "🏴 رقیب رفت · 🧑‍🔧 شاگرد فعال" : "🏴 رقیب رفت! می‌تونی شاگرد بذاری")
+        : (hasBr
+            ? `🧑‍🔧 شاگرد فعال · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(4))}٪/۸۰٪`
+            : (canPlaceBranchInZone(4)
+                ? `✨ آماده شاگرد! · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(4))}٪/۸۰٪`
+                : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 ${toFa(kn)}/۲۰ (شاگرد) · ⭐ ${toFa(currentZoneFame(4))}٪/۸۰٪`));
     } else {
       locked = State.sales < 10 && !State.open[5];
       lockMsg = locked ? "اول ۱۰ فروش داشته باش تا مسیر پارک هنرمندان باز شه!" : "";
       progTxt = State.conquered[i]
-        ? (hasBr ? "🏴 فتح‌شده (رقیب شکست خورد) · 🧑‍🔧 شاگرد فعال" : "🏴 فتح‌شده! می‌تونی شاگرد بذاری")
-        : `☕ رقیب فعال · ⭐ شهرت ایرانشهر: ${toFa(currentZoneFame(5))}٪ / ۸۰٪`;
+        ? (hasBr ? "🏴 رقیب رفت · 🧑‍🔧 شاگرد فعال" : "🏴 رقیب رفت! می‌تونی شاگرد بذاری")
+        : (hasBr
+            ? `🧑‍🔧 شاگرد فعال · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(5))}٪/۸۰٪`
+            : (canPlaceBranchInZone(5)
+                ? `✨ آماده شاگرد! · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(5))}٪/۸۰٪`
+                : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 ${toFa(kn)}/۲۰ (شاگرد) · ⭐ ${toFa(currentZoneFame(5))}٪/۸۰٪`));
     }
     return {
       key: String(i), name: z.zoneLabel, shortName: z.name, locked, lockMsg,
@@ -11291,6 +11633,7 @@ function enterMolavi() {
   setTimeout(syncRivalVisibility, 0);
   AudioFX.shopOpen();
   if (State.dadState === "helped") { State.dadState = "return"; Quest.timer = 6; }
+  logIntel("molaviVisits", 1);
   molaviStartSpent = State.daySpent;
   inMolavi = true; inHome = false; inKiosk = false;
   walkGoal = null; walkRing.visible = false; yaw = targetYaw = 0;
@@ -11922,6 +12265,8 @@ function sleepNight() {
       if (State.msgMaryamDay !== prevDay && State.homeChatDay !== prevDay) State.family = clamp(State.family - 3, 0, 100);
       if (State.msgSaraDay !== prevDay && prevDay >= 2) State.family = clamp(State.family - 1, 0, 100);
       State.day++; State.clock = 7.0; State.dayEarned = 0; State.daySpent = 0;
+      resetDailyIntel();
+      if (State.leverBoycottUntilDay) { Object.keys(State.leverBoycottUntilDay).forEach(k => { if (State.day >= State.leverBoycottUntilDay[k]) delete State.leverBoycottUntilDay[k]; }); }
       Director.encTimer = 26 + R() * 16;
       if (State.boycottUntilDay) { Object.keys(State.boycottUntilDay).forEach(k => { if (State.day >= State.boycottUntilDay[k]) delete State.boycottUntilDay[k]; }); }
       State.branches.forEach(b => { if (b.staff) b.staff.today = 0; });
@@ -12165,8 +12510,77 @@ function openFamilyChatApp(tab = "maryam") {
 let activeCallInterval = null;
 function stopCallTimer() {
   if (activeCallInterval) { clearInterval(activeCallInterval); activeCallInterval = null; }
+  if (typeof stopCallExtraTimers === "function") stopCallExtraTimers();
 }
 
+
+let callRingAutoInterval = null, injasTypeInterval = null;
+function stopCallExtraTimers() {
+  if (callRingAutoInterval) { clearInterval(callRingAutoInterval); callRingAutoInterval = null; }
+  if (injasTypeInterval) { clearInterval(injasTypeInterval); injasTypeInterval = null; }
+}
+
+function getInjasLiveObservation() {
+  const it = State.intel || {};
+  const zName = (ZONES[State.at] && ZONES[State.at].name) || "میدون";
+  const totalQty = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
+
+  if (it.lastBigBuy) {
+    return `شنیدم امروز کارِ بزرگی کردی و «${it.lastBigBuy}» رو ردیف کردی! دمت گرم مرد، همین فرمون رو برو.`;
+  }
+  if ((it.snitchHits || 0) > 0) {
+    return "امروز دیدم جلوی یه خبرچین گرون‌فروشی یا زیرزمینی زدی و گوشیشو درآورد! اونایی که عینک دودی و کلاه تیره دارن رو از دور بشناس و جلوشون فقط به قیمت بفروش.";
+  }
+  if ((it.copSpills || 0) > 0 || (it.copBusts || 0) > 0) {
+    return `امروز سرِ جمع‌کردن بساط جلوی مأمور ${zName} هول شدی و بارت ریخت! فرار موقته اسمال آقا؛ پولت که رسید با مأمور راه بیا تا خیالت راحت شه و ضلع رو ببندی.`;
+  }
+  if ((it.overpriceFail || 0) + (it.ugFail || 0) >= 2) {
+    return `امروز ${toFa((it.overpriceFail || 0) + (it.ugFail || 0))} بار اهرم فروشت خطا رفت و مشتری‌ها با گلایه رفتن! عجله نکن؛ توی ۲ دور اول عقربه آرومه، همون‌جا دقیق روی سبز بزن.`;
+  }
+  if ((it.ugOk || 0) >= 2) {
+    return "می‌بینم امروز دستت تو جنس زیرزمینی حسابی راه افتاده! سودش عالیه، فقط حواست به مأمورهای اطراف و خبرچین‌ها باشه که زحمتت هدر نره.";
+  }
+  if ((it.copBribes || 0) > 0) {
+    return `کارِ درستی کردی امروز با مأمور ${zName} راه اومدی! وقتی امنیت یه جا جوره، دیگه نه بارت می‌ریزه نه وسط فروش استرس داری.`;
+  }
+  if ((it.hired || 0) > 0) {
+    return "آفرین که امروز شاگرد گذاشتی سر بساط! هر از گاهی حضوری برو کنار بساطش و روش بزن؛ یه پاداش کوچیک بدی سرعت فروشش می‌ره بالا.";
+  }
+  if ((it.branchBonuses || 0) > 0) {
+    return "خوشم اومد امروز به شاگردت پاداش دادی! کاسبِ بزرگ هوای دستیارشو داره؛ اینجوری دخل شعبه‌هات همیشه گرم می‌مونه.";
+  }
+  if ((it.branchPushes || 0) > 0) {
+    return "امروز به شاگردت تذکر دادی بیشتر تلاش کنه — خوبه، ولی حواست به روحیه‌ش هم باشه که خسته نشه، گاهی یه پاداش بده.";
+  }
+  if ((it.queueLeft || 0) >= 2) {
+    return "امروز چند تا مشتری تو صف معطل موندن و رفتن اسمال آقا! صف که شلوغ می‌شه معطل نکن و سریع‌تر راه بنداز تا کومبوی فروش بگیری.";
+  }
+  if (it.lastEnc) {
+    return `شنیدم امروز وسط کار وقت گذاشتی برای «${it.lastEnc}» — همین معرفتت توی خیابون اسمت رو سر زبونا میندازه.`;
+  }
+  if ((it.overpriceOk || 0) >= 2) {
+    return `امروز ${toFa(it.overpriceOk)} بار دقیق روی سبز زدی و سود اضافه گرفتی! دستت حسابی فرز شده اسمال آقا.`;
+  }
+  if ((it.discounts || 0) >= 2) {
+    return "امروز چند بار به مشتری‌ها تخفیف دادی؛ شاید همون لحظه کمتر گیرت بیاد ولی آبروت می‌ره بالا و مشتری ۳ ستاره برات می‌سازه.";
+  }
+  if ((it.copEscapes || 0) > 0) {
+    return "امروز تمیز از دست مأمور در رفتی، ایول! ولی برای فتح محله و شاگرد گذاشتن آخرش باید پلیس‌ها رو راضی کنی.";
+  }
+  if (State.dayEarned >= infl(1200)) {
+    return `امروز بیش از ${Eco.fmtShort(State.dayEarned)} دخل زدی${it.topItem ? `، مخصوصاً روی «${it.topItem}»` : ""}! اینجوری پیش بری خیلی زود به هدفت می‌رسی.`;
+  }
+  if (totalQty <= 4) {
+    return "بساطت آخر شب تقریباً خالی شده؛ فردا اول صبح قبل هر کاری بزن برو بازار مولوی و بارِ پرسود بیار.";
+  }
+  if (State.family < 45 && State.homeChatDay !== State.day) {
+    return "اسمال آقا این روزا خیلی درگیر خیابونی و مریم یه کم دلش گرفته... قبل خواب دو دقیقه کنارش بشین و باهاش حرف بزن.";
+  }
+  if ((it.molaviVisits || 0) > 0 && (it.sales || 0) > 0) {
+    return `امروز هم مولوی رفتی هم تو ${zName} خوب چرخوندی بساط رو (${toFa(it.sales)} فروش). نظمت عالیه مرد!`;
+  }
+  return `امروز تو ${zName} خوب دووم آوردی اسمال آقا؛ هر شب که با دست پُر برمی‌گردی خونه، یه قدم به آرامش نزدیک‌تری.`;
+}
 
 function getInjasStoryCoaching() {
   const totalQty = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
@@ -12174,100 +12588,112 @@ function getInjasStoryCoaching() {
   const openSide = openSideWithoutBranch();
 
   if (totalQty <= 5) {
-    return "اول صبح قبل هر کاری یه سر برو بازار مولوی و بارت رو پُر کن؛ بساط خالی مشتری رو فراری می‌ده. جنسای پرفروش مثل کبریت و سیگارهای بازشده رو همیشه آماده نگه دار.";
+    return "فردا اول صبح برو مولوی و بارت رو پر کن؛ سیگارهای بازشده و سیب‌زمینی سودشون خیلی بهتر از کبریته.";
   }
   if (!State.conquered[0]) {
     const bp0 = zoneBribeProgress(0);
     const kn0 = knownCountInZone(0);
     if (bp0.done < bp0.goal) {
-      return `توی ضلع اول آزادی فعلاً با مأمور بساز (${toFa(bp0.done)} از ${toFa(bp0.goal)}) تا خیالت از ضبط بار راحت شه. هر وقت مأمور نزدیک شد و پول نداشتی، دقیق روی ناحیه‌ی سبز اهرم فرار بزن تا بارت نریزه.`;
+      return `توی ضلع جنوب آزادی فعلاً ${toFa(bp0.done)} از ${toFa(bp0.goal)} مرحله‌ی امنیت رو رفتی؛ سرگرد رضا هم‌محلیته، با تعارف یا خرید کاملش ضلع اول رو ببند.`;
     }
-    return `امنیت ضلع اولت جوره؛ الان تمرکزت رو بذار روی مشتری ثابت جمع کردن (${toFa(kn0)} از ${toFa(SIDE_KNOWN_GOAL)} آشنا). هر ۶ بار خرید یک مشتری می‌شه ۳ ستاره‌ی آشنا؛ با تخفیف و رفتار خوب زودتر بهت وفادار می‌شن.`;
+    return `امنیت ضلع اولت جوره؛ الان ${toFa(kn0)} از ${toFa(SIDE_KNOWN_GOAL)} آشنا داری. با رهگذرها سلام کن و بفروش تا ضلع اول فتح شه و شاگرد بذاری.`;
   }
   if (openSide >= 0) {
-    const zN = ZONES[openSide] ? ZONES[openSide].name : "منطقه‌ی فتح‌شده";
-    return `حالا که ${zN} رو فتح کردی، توی خیابان دنبال کارجوهای کوله‌آبی (🎒) بگرد و حضوری استخدامش کن تا بساط اونجا بدون حضور تو برات پول بسازه؛ گاهی هم سر بزن و بهش پاداش بده تا پرسرعت کار کنه.`;
+    const zN = ZONES[openSide] ? ZONES[openSide].name : "منطقه‌ی بازشده";
+    return `توی ${zN} می‌تونی همین فردا شاگرد بذاری! دنبال کارجوی کوله‌آبی (🎒) بگرد و استخدامش کن تا برات درآمد ثابت بسازه.`;
   }
   if (azClaimed < 4) {
-    return `تا الان ${toFa(azClaimed)} ضلع میدان آزادی رو فتح کردی؛ خیلی خوبه! حواست به خبرچین‌ها (اونایی که عینک دودی و کلاه تیره دارن) باشه؛ جلوشون اصلاً گرون‌فروشی یا فروش زیرزمینی نکن. ضلع‌های بعدی آزادی رو ببندی، مسیر تجریش برات باز می‌شه.`;
+    const curBp = zoneBribeProgress(State.at);
+    const curKn = knownCountInZone(State.at);
+    return `تا الان ${toFa(azClaimed)} ضلع آزادی رو فتح کردی. توی ${ZONES[State.at].name} (${toFa(curBp.done)}/${toFa(curBp.goal)} پلیس · ${toFa(curKn)}/${toFa(SIDE_KNOWN_GOAL)} آشنا) رو تکمیل کن تا مسیر تجریش باز شه.`;
   }
   if (State.open[4] && !(State.rivalDefeated && State.rivalDefeated[4])) {
-    const tf = currentZoneFame(4);
-    return `توی میدان تجریش حواست به کافه‌بساطِ سامان باشه! فعلاً شهرتت اونجا ${toFa(tf)} درصده و برای شکستش باید به ۸۰٪ برسی. به غریبه‌های تجریش بیش از ۳ بار گرون نفروش وگرنه می‌رن پیش رقیبت؛ مشتری‌ها رو ۳ ستاره کن و با تخفیف آبرو جمع کن.`;
+    const tf = currentZoneFame(4), bp4 = zoneBribeProgress(4), kn4 = knownCountInZone(4);
+    return `توی تجریش شهرتت ${toFa(tf)} درصده (۸۰٪ شهرت رقیب رو می‌فرسته بره). اگه پلیسای تجریش (${toFa(bp4.done)}/${toFa(bp4.goal)}) و ۲۰ آشنا (${toFa(kn4)}/۲۰) رو تکمیل کنی، حتی با وجود رقیب هم می‌تونی اونجا شاگرد بذاری!`;
   }
   if (State.open[5] && !(State.rivalDefeated && State.rivalDefeated[5])) {
-    const pf = currentZoneFame(5);
-    return `پارک هنرمندان (ایرانشهر) بازارِ طلای توئه! شهرتت اونجا الان ${toFa(pf)} درصده. مشتری‌های پارک دنبال جنس زیرزمینی‌ان ولی اهرمش حساسه — توی ۲ دور اول دقیق روی سبز بزن و مراقب رقیبِ پارک (آرش) باش.`;
+    const pf = currentZoneFame(5), bp5 = zoneBribeProgress(5), kn5 = knownCountInZone(5);
+    return `پارک هنرمندان بازارِ طلای توئه! شهرتت ${toFa(pf)} درصده و با ۸۰٪ آرش جمع می‌کنه می‌ره؛ ضمن اینکه با خرید پلیس‌ها (${toFa(bp5.done)}/${toFa(bp5.goal)}) و ۲۰ آشنا (${toFa(kn5)}/۲۰) حتی قبل رفتنش می‌تونی شاگرد بذاری.`;
   }
   if (State.conquered[5] && !State.kioskOwned) {
-    return `پارک هنرمندان رو بردی اسمال آقا! قدم بزرگ بعدی خرید «دکه‌ی کافه ایرانشهر» هست (${Eco.fmtShort(currentKioskCost())})؛ دکه درآمد ثابت و بی‌دردسر بهت می‌ده و دیگه نگران مأمور نیستی.`;
+    return `حالا که ایرانشهر رو بردی، چشم بدوز به «دکه‌ی کافه ایرانشهر» (${Eco.fmtShort(currentKioskCost())})؛ دکه بدون دردسر مأمور برات پول می‌سازه.`;
   }
   if (!State.asgharOwned) {
-    return `اگه بتونی «مغازه‌ی دخانیات اصغر آقا» تو مولوی رو بخری (${Eco.fmtShort(currentAsgharShopCost())})، تابلوش می‌شه «دخانیات اسمال آقا»، سیگارها برات نصف قیمت می‌شن و سود عمده‌فروشی مستقیم میاد حسابت!`;
+    return `مغازه‌ی اصغر آقا تو مولوی (${Eco.fmtShort(currentAsgharShopCost())}) رو بگیری، تابلوش می‌شه «دخانیات اسمال آقا»، خرید سیگار برات نصف می‌شه و سود عمده‌فروشی میاد حسابت.`;
   }
   if (!State.depositPaid) {
-    return `الان وقت جمع کردن ۵۰ میلیون پول پیش صاحبخونه‌ست تا خیال مریم از سقف بالای سرتون راحت شه. نرخ دلار هر روز بالا می‌ره، اما پول پیش ثابته؛ با درآمد شعبه‌ها و دکه خیلی سریع می‌رسی بهش.`;
+    return `الان بهترین موقع برای جمع کردن ۵۰ میلیون پول پیش صاحبخونه‌ست؛ مبلغش ثابته و با تورم بالا نمی‌ره، پس از درآمد شعبه‌ها زودتر ببندش.`;
   }
   if (!State.tuitionPaid) {
-    return `فقط یه قدم بزرگ تا آرامش کامل مونده: شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())})! به خاطر تورم دلار هر روز عددش تغییر می‌کنه؛ سکه‌هات رو هوشمندانه نگه دار و شعبه‌هات رو با پاداش فعال نگه دار تا قبل روز ۳۰ تمومش کنی.`;
+    return `فقط یه قدم تا برد کامل مونده: شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())})! سکه‌هات با دلار بالا می‌رن و با پاداش دادن به شعبه‌ها قبل روز ۳۰ تمومش می‌کنی.`;
   }
-  return "کاری کردی کارستون اسمال آقا! از یه بساط کوچک زیر برج آزادی به همه‌ی اهدافت رسیدی. هر وقت خواستی می‌تونی توی شهر بچرخی، به شعبه‌هات سر بزنی و از نتیجه‌ی زحمتت لذت ببری.";
+  return "از یه بساط ساده زیر برج آزادی به همه‌ی آرزوهات رسیدی اسمال آقا؛ دمت گرم، با خیال راحت توی شهر بچرخ!";
 }
 
-function buildInjasNightCallData() {
-  const callNum = (State.injasCallCount || 0);
+function buildInjasNightCallScript() {
+  const callNum = State.injasCallCount || 1;
+  const obs = getInjasLiveObservation();
   const advice = getInjasStoryCoaching();
-  const isDay7 = State.day === 7;
+
   if (callNum === 1) {
-    return {
-      isEarlyMystery: true,
-      esmaalAsk: "«الو؟ شما کی هستی؟ شماره‌ی منو از کجا آوردی و چرا این وقت شب زنگ زدی؟»",
-      injasReply: "«نیاز نیست دنبال این باشی من کی‌ام اسمال آقا... فقط می‌دونم برای شهریه‌ی سارا و پول پیش خونه داری می‌جنگی و می‌خوام کمکت کنم روی پای خودت وایسی.»",
-      advice
-    };
+    return [
+      { spk: "esmaal", text: "الو؟ بفرمایید... شما کی هستی؟ شماره‌ی منو از کجا آوردی این وقت شب؟" },
+      { spk: "injas",  text: "آروم باش اسمال آقا، نیاز نیست درگیر این شی که من کی‌ام... فقط می‌دونم برای شهریه‌ی سارا و پول پیش خونه داری می‌جنگی و می‌خوام کمکت کنم." },
+      { spk: "injas",  text: obs },
+      { spk: "esmaal", text: "تو... تو از کجا می‌دونی امروز توی خیابون چی گذشته؟!" },
+      { spk: "injas",  text: "من هواسم بهت هست مرد. فردا این کارو بکن: " + advice }
+    ];
   }
   if (callNum === 2) {
-    return {
-      isEarlyMystery: true,
-      esmaalAsk: "«دوباره تویی؟ بگو ببینم بالاخره کی هستی و از کجا از حال و روز من و خونواده‌م خبر داری؟»",
-      injasReply: "«اسم و نشون من مهم نیست مرد؛ مهم اینه که تو این شهر تنها نمونی و به پول پیش خونه و آینده‌ی دخترت برسی. به این نکته‌ای که می‌گم خوب گوش کن...»",
-      advice
-    };
+    return [
+      { spk: "esmaal", text: "دوباره تویی؟ بگو ببینم بالاخره کی هستی و چرا این‌قدر پیگیر کار و زندگی منی؟" },
+      { spk: "injas",  text: "اسم و نشون من به دردت نمی‌خوره اسمال آقا؛ مهم اینه که توی این شهر تنها نمونی و سرِ موعد به پول پیش خونه و شهریه‌ی دخترت برسی." },
+      { spk: "injas",  text: obs },
+      { spk: "injas",  text: "برای فردا هم حواست به این باشه: " + advice }
+    ];
   }
-  if (isDay7) {
-    return {
-      isEarlyMystery: false,
-      opener: "«خسته نباشی اسمال آقا! یه هفته‌ی سخت رو با غیرت پشت سر گذاشتی. اصلاً ناامید نشو و با همین انرژی ادامه بده — تو از پس شهریه‌ی سارا و پول پیش خونه برمیای!»",
-      advice
-    };
+  if (State.day === 7) {
+    return [
+      { spk: "injas",  text: "خسته نباشی اسمال آقا! یه هفته‌ی سخت رو با غیرت پشت سر گذاشتی — اصلاً ناامید نشو و با همین انرژی ادامه بده!" },
+      { spk: "esmaal", text: "ممنون... بعضی وقتا واقعاً فشارش زیاده، ولی صدای تو آدم رو سر حال میاره." },
+      { spk: "injas",  text: obs },
+      { spk: "injas",  text: "اینم نقشه‌ی قدم بعدی: " + advice }
+    ];
   }
   const openers = [
-    "«خسته نباشی اسمال آقا، می‌بینم که دست از تلاش برنمی‌داری!»",
-    "«شب بخیر مردِ زحمتکش؛ یه لحظه خواستم قبل خوابت یه نکته‌ی مهم بهت بگم.»",
-    "«آفرین به پشتکارت اسمال آقا! بذار ببینیم قدم بعدی چی باشه بهتره...»"
+    "سلام اسمال آقا، خسته نباشی مرد!",
+    "شب بخیر اسمال آقا؛ قبل اینکه بخوابی گفتم یه سر بزنم بهت.",
+    "می‌بینم هنوز پُر‌انرژی پای کاری اسمال آقا!"
   ];
-  return {
-    isEarlyMystery: false,
-    opener: openers[(callNum + State.day) % openers.length],
-    advice
-  };
+  const esmaalReplies = [
+    "سلام... امشب چه خبر؟ چی تو چنته داری؟",
+    "خسته‌م ولی هنوز سرپام؛ بگو ببینم چی دیدی امروز؟",
+    "مخلصیم، گوشم با توئه؛ برای فردا چه پیشنهادی داری؟"
+  ];
+  return [
+    { spk: "injas",  text: openers[(callNum + State.day) % openers.length] },
+    { spk: "esmaal", text: esmaalReplies[(callNum + State.day) % esmaalReplies.length] },
+    { spk: "injas",  text: obs },
+    { spk: "injas",  text: advice }
+  ];
 }
 
 function openIncomingMaryamCall(caller = "maryam") {
   stopCallTimer();
+  stopCallExtraTimers();
   const isInjas = (caller === "injas");
   const isSara = (caller === "sara");
   const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
-  const injasData = isInjas ? buildInjasNightCallData() : null;
-  const line = isInjas
-    ? (injasData.isEarlyMystery ? injasData.injasReply : injasData.opener)
-    : (isSara ? SARA_CALLS[tone] : pick(WIFE_CALLS[tone]));
+  const injasScript = isInjas ? buildInjasNightCallScript() : null;
+  const line = isInjas ? "" : (isSara ? SARA_CALLS[tone] : pick(WIFE_CALLS[tone]));
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
   const openedAt = performance.now();
 
   UI.showCustomPhone(box => {
     box.className = "phone call-screen";
     const renderRinging = () => {
+      UI._outsideCloseHandler = null;
+      let ringSecLeft = 6;
       box.innerHTML = `
         <div class="ph-notch">
           <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
@@ -12280,8 +12706,10 @@ function openIncomingMaryamCall(caller = "maryam") {
             <div class="call-sonar s2"></div>
             <div class="call-avatar" style="${isInjas ? "background:#09090b;border-color:#e50914" : ""}">${isInjas ? `<img src="${INJAS_LOGO_URI}" style="width:46px;height:46px;object-fit:contain" alt="اینجاس">` : (isSara ? "👩‍🎓" : "👩")}</div>
           </div>
-          <h3 class="call-name">${isInjas ? "اینجاس" : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
-          <div class="call-sub ringing">📱 در حال زنگ خوردن...</div>
+          <div>
+            <h3 class="call-name">${isInjas ? ((State.injasCallCount || 1) <= 2 ? "تماس ناشناس (اینجاس)" : "اینجاس") : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
+            <div class="call-sub ringing" id="ring-sub-txt">📱 در حال زنگ خوردن... (${toFa(ringSecLeft)}ث)</div>
+          </div>
         </div>
         <div class="call-slider-wrap">
           <div class="call-slide-caption">دکمه وسط رو به راست بکش (پاسخ) یا به چپ بکش (رد)</div>
@@ -12296,19 +12724,32 @@ function openIncomingMaryamCall(caller = "maryam") {
       let settled = false;
       const doAnswer = () => {
         if (settled) return; settled = true;
+        stopCallExtraTimers();
         AudioFX.chime(); Haptic.tap();
         Director.phoneRing = 0;
         UI.refreshActions();
         renderActiveCall();
       };
-      const doDecline = () => {
+      const doDecline = (timedOut = false) => {
         if (settled) return; settled = true;
+        stopCallExtraTimers();
         Haptic.warn(); AudioFX.click();
         Director.phoneRing = 0;
-        if (!isInjas) addFamily(isSara ? -7 : -8, isSara ? "تماس سارا رو رد کردی" : "تماس مریم رو رد کردی");
+        if (!isInjas) addFamily(isSara ? -6 : -7, timedOut ? "تماس بی‌پاسخ موند" : (isSara ? "تماس سارا رو رد کردی" : "تماس مریم رو رد کردی"));
+        if (timedOut) UI.toast("📵 تماس جواب داده نشد و خودکار قطع شد");
         Director.lock(32);
         UI.closePop();
       };
+
+      // Strict 6-second real-time auto-hangup if unanswered!
+      const ringStart = performance.now();
+      callRingAutoInterval = setInterval(() => {
+        if (settled || !UI.popOpen) { stopCallExtraTimers(); return; }
+        const rem = Math.max(0, Math.ceil((6000 - (performance.now() - ringStart)) / 1000));
+        const subEl = box.querySelector("#ring-sub-txt");
+        if (subEl) subEl.textContent = `📱 در حال زنگ خوردن... (${toFa(rem)}ث)`;
+        if (rem <= 0) doDecline(true);
+      }, 250);
 
       const track = box.querySelector("#call-track");
       const thumb = box.querySelector("#call-thumb");
@@ -12326,7 +12767,6 @@ function openIncomingMaryamCall(caller = "maryam") {
       };
 
       const beginSlide = e => {
-        // Strict anti-auto-answer guard: ignore stray taps immediately after modal open!
         if (settled || performance.now() - openedAt < 380) return;
         e.preventDefault(); e.stopPropagation(); AudioFX.init();
         slidePid = e.pointerId;
@@ -12336,7 +12776,6 @@ function openIncomingMaryamCall(caller = "maryam") {
         thumb.classList.add("dragging");
         try { track.setPointerCapture(e.pointerId); } catch {}
       };
-      // Start sliding ONLY when grabbing the center thumb (prevents accidental edge-tap auto-answer!)
       thumb.onpointerdown = beginSlide;
       track.onpointermove = e => {
         if (e.pointerId !== slidePid || settled) return;
@@ -12350,7 +12789,7 @@ function openIncomingMaryamCall(caller = "maryam") {
         slidePid = null;
         thumb.classList.remove("dragging");
         if (movedPx >= 36 && curOffset >= maxOffset * 0.58) { doAnswer(); return; }
-        if (movedPx >= 36 && curOffset <= -maxOffset * 0.58) { doDecline(); return; }
+        if (movedPx >= 36 && curOffset <= -maxOffset * 0.58) { doDecline(false); return; }
         updateThumb(0);
       };
       track.onpointerup = finishSlide;
@@ -12358,24 +12797,130 @@ function openIncomingMaryamCall(caller = "maryam") {
       track.onlostpointercapture = finishSlide;
     };
 
-    const renderActiveCall = (injasStep = 0) => {
+    const renderActiveCall = () => {
       let secs = 1;
       const saraGiftCost = infl(500);
-      let callBodyHTML = `<div class="call-msg-card">«${line}»</div>`;
-      let primaryBtnHTML = `<button class="opt-btn primary" style="width:100%;padding:11px" id="btn-call-end">${isSara ? "❤️ امیدش بده و خداحافظی کن (+۷ خانه · +۳ آبرو)" : "❤️ دلداریش بده و خداحافظی کن (+۷ خانه · +۲ آبرو)"}</button>`;
-      if (isInjas && injasData) {
-        if (injasData.isEarlyMystery && injasStep === 0) {
-          callBodyHTML = `
-            <div class="call-msg-card" style="background:rgba(240,184,84,0.12);border-color:rgba(240,184,84,0.36);font-size:12px"><b>اسمال آقا:</b> ${injasData.esmaalAsk}</div>
-            <div class="call-msg-card" style="margin-top:6px"><b>اینجاس:</b> ${injasData.injasReply}</div>`;
-          primaryBtnHTML = `<button class="opt-btn primary" style="width:100%;padding:11px" id="btn-injas-next">🎧 خب بگو چیکار کنم بهتره؟</button>`;
+      const finishCallCleanly = () => {
+        stopCallTimer(); stopCallExtraTimers(); AudioFX.click(); Haptic.tap();
+        if (isInjas) {
+          UI.toast("🙏 حرفای اینجاس رو گوش دادی — پرانرژی ادامه بده اسمال آقا!");
         } else {
-          callBodyHTML = `
-            ${(!injasData.isEarlyMystery && injasData.opener) ? `<div class="call-msg-card" style="font-size:12.2px">${injasData.opener}</div>` : ""}
-            <div class="call-msg-card" style="margin-top:6px;background:rgba(229,9,20,0.12);border-color:rgba(255,107,129,0.42)"><b>💡 راهنمای اینجاس:</b> «${injasData.advice}»</div>`;
-          primaryBtnHTML = `<button class="opt-btn primary" style="width:100%;padding:11px" id="btn-call-end">🙏 دستت درد نکنه، حواسم هست!</button>`;
+          if (isSara) State.msgSaraDay = State.day;
+          else State.msgMaryamDay = State.day;
+          addFamily(7, isSara ? "حرف زدن با سارا" : "صحبت گرم با مریم"); addRep(isSara ? 3 : 2);
         }
+        Director.lock(38);
+        UI.closePop();
+      };
+
+      if (isInjas && injasScript && injasScript.length) {
+        let stepIdx = 0, charPos = 0, typingDone = false;
+        box.innerHTML = `
+          <div class="ph-notch">
+            <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
+            <span style="color:#6ef2a8" id="call-dur">🟢 00:01</span>
+            <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
+          </div>
+          <div class="call-hero">
+            <div class="call-avatar" style="width:60px;height:60px;font-size:28px;background:#09090b;border-color:#e50914"><img src="${INJAS_LOGO_URI}" style="width:36px;height:36px;object-fit:contain" alt="اینجاس"></div>
+            <div>
+              <h3 class="call-name" style="font-size:16.5px">${(State.injasCallCount || 1) <= 2 ? "ناشناس (اینجاس)" : "اینجاس"}</h3>
+              <div class="call-sub">در حال مکالمه...</div>
+            </div>
+          </div>
+          <div class="injas-call-stage" id="injas-stage">
+            <div class="injas-dlg-bubble spk-injas" id="injas-bubble">
+              <div class="injas-dlg-spk"><span id="injas-spk-lbl"></span><span id="injas-step-cnt"></span></div>
+              <div id="injas-type-txt"></div>
+            </div>
+            <div class="injas-tap-hint" id="injas-tap-hint">روی صفحه بزن برای پیام بعدی ◀</div>
+          </div>
+          <div class="call-btn-row" id="injas-end-row" style="margin-top:4px;display:none">
+            <button class="opt-btn danger" style="width:100%;padding:11px;font-weight:900" id="btn-call-end">📵 قطع تماس</button>
+          </div>
+          <div class="ph-home-bar"></div>`;
+
+        const bubbleEl = box.querySelector("#injas-bubble");
+        const spkEl = box.querySelector("#injas-spk-lbl");
+        const cntEl = box.querySelector("#injas-step-cnt");
+        const txtEl = box.querySelector("#injas-type-txt");
+        const hintEl = box.querySelector("#injas-tap-hint");
+        const endRow = box.querySelector("#injas-end-row");
+        const endBtn = box.querySelector("#btn-call-end");
+
+        const finishTypingLine = () => {
+          stopCallExtraTimers();
+          const item = injasScript[stepIdx];
+          typingDone = true;
+          txtEl.textContent = item.text;
+          const isLast = stepIdx >= injasScript.length - 1;
+          if (isLast) {
+            hintEl.style.display = "none";
+            endRow.style.display = "flex";
+          } else {
+            hintEl.style.display = "block";
+            hintEl.textContent = "روی صفحه بزن برای ادامه ◀";
+          }
+        };
+
+        const startLine = (idx) => {
+          stopCallExtraTimers();
+          stepIdx = idx;
+          const item = injasScript[stepIdx];
+          const isLast = stepIdx >= injasScript.length - 1;
+          charPos = 0; typingDone = false;
+          bubbleEl.className = "injas-dlg-bubble " + (item.spk === "esmaal" ? "spk-esmaal" : "spk-injas");
+          spkEl.textContent = item.spk === "esmaal" ? "🧔 اسمال آقا" : "🎭 اینجاس";
+          cntEl.textContent = `${toFa(stepIdx + 1)} / ${toFa(injasScript.length)}`;
+          txtEl.innerHTML = `<span class="injas-caret"></span>`;
+          endRow.style.display = "none";
+          hintEl.style.display = "block";
+          hintEl.textContent = isLast ? "در حال صحبت..." : "برای پیام بعدی روی صفحه بزن ◀";
+
+          injasTypeInterval = setInterval(() => {
+            charPos += 2;
+            if (charPos >= item.text.length) {
+              finishTypingLine();
+              return;
+            }
+            txtEl.innerHTML = item.text.slice(0, charPos) + `<span class="injas-caret"></span>`;
+            if (charPos % 6 === 0) AudioFX.voiceChatter(item.spk === "esmaal" ? "esmaal" : "injas", stepIdx);
+          }, 30);
+        };
+
+        const handleAdvanceTap = (e) => {
+          if (e && e.target && e.target.closest && e.target.closest("#btn-call-end")) return;
+          if (!typingDone) { finishTypingLine(); return; }
+          if (stepIdx < injasScript.length - 1) {
+            AudioFX.click(); Haptic.tap();
+            startLine(stepIdx + 1);
+          } else {
+            finishCallCleanly();
+          }
+        };
+
+        box.onclick = handleAdvanceTap;
+        UI._outsideCloseHandler = () => {
+          if (!typingDone) { finishTypingLine(); return; }
+          if (stepIdx < injasScript.length - 1) { AudioFX.click(); startLine(stepIdx + 1); return; }
+          finishCallCleanly();
+        };
+        if (endBtn) endBtn.onclick = e => { e.stopPropagation(); finishCallCleanly(); };
+
+        stopCallTimer();
+        activeCallInterval = setInterval(() => {
+          secs++;
+          const el = box.querySelector("#call-dur");
+          if (el) el.textContent = "🟢 00:" + String(secs).padStart(2, "0");
+        }, 1000);
+
+        startLine(0);
+        return;
       }
+
+      // Maryam or Sara Active Call (Clicking outside phone ALSO finishes & closes cleanly!)
+      box.onclick = null;
+      UI._outsideCloseHandler = finishCallCleanly;
       box.innerHTML = `
         <div class="ph-notch">
           <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
@@ -12383,14 +12928,16 @@ function openIncomingMaryamCall(caller = "maryam") {
           <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
         </div>
         <div class="call-hero">
-          <div class="call-avatar" style="width:64px;height:64px;font-size:30px;${isInjas ? "background:#09090b;border-color:#e50914" : ""}">${isInjas ? `<img src="${INJAS_LOGO_URI}" style="width:38px;height:38px;object-fit:contain" alt="اینجاس">` : (isSara ? "👩‍🎓" : "👩")}</div>
-          <h3 class="call-name" style="font-size:17px">${isInjas ? (injasData && injasData.isEarlyMystery && injasStep === 0 ? "تماس ناشناس (اینجاس)" : "اینجاس") : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
-          <div class="call-sub">در حال مکالمه...</div>
+          <div class="call-avatar" style="width:60px;height:60px;font-size:28px">${isSara ? "👩‍🎓" : "👩"}</div>
+          <div>
+            <h3 class="call-name" style="font-size:16.5px">${isSara ? "سارا (دخترت)" : "مریم (همسر)"}</h3>
+            <div class="call-sub">در حال مکالمه...</div>
+          </div>
         </div>
-        ${callBodyHTML}
-        <div class="call-btn-row" style="margin-top:6px;flex-direction:column;gap:7px">
-          ${primaryBtnHTML}
-          ${isSara ? `<button class="opt-btn" style="width:100%;padding:10px" id="btn-sara-gift" ${State.cash < saraGiftCost ? "disabled" : ""}>💵 ${Eco.fmtShort(saraGiftCost)} براش بفرست (+۱۲ خانه · +۵ آبرو)</button>` : ""}
+        <div class="call-msg-card">«${line}»</div>
+        <div class="call-btn-row" style="margin-top:4px;flex-direction:column;gap:7px">
+          <button class="opt-btn primary" style="width:100%;padding:10px" id="btn-call-end">${isSara ? "❤️ امیدش بده و قطع کن (+۷ خانه · +۳ آبرو)" : "❤️ دلداریش بده و قطع کن (+۷ خانه · +۲ آبرو)"}</button>
+          ${isSara ? `<button class="opt-btn" style="width:100%;padding:9px" id="btn-sara-gift" ${State.cash < saraGiftCost ? "disabled" : ""}>💵 ${Eco.fmtShort(saraGiftCost)} براش بفرست (+۱۲ خانه · +۵ آبرو)</button>` : ""}
         </div>
         <div class="ph-home-bar"></div>`;
       stopCallTimer();
@@ -12399,23 +12946,13 @@ function openIncomingMaryamCall(caller = "maryam") {
         const el = box.querySelector("#call-dur");
         if (el) el.textContent = "🟢 00:" + String(secs).padStart(2, "0");
       }, 1000);
-      const nextBtn = box.querySelector("#btn-injas-next");
-      if (nextBtn) nextBtn.onclick = () => { AudioFX.click(); Haptic.tap(); renderActiveCall(1); };
       const endBtn = box.querySelector("#btn-call-end");
-      if (endBtn) endBtn.onclick = () => {
-        stopCallTimer(); AudioFX.click(); Haptic.tap();
-        if (isInjas) {
-          UI.toast("🙏 حرفای اینجاس رو گوش دادی — پرانرژی ادامه بده اسمال آقا!");
-        } else {
-          addFamily(7, isSara ? "حرف زدن با سارا" : "صحبت گرم با مریم"); addRep(isSara ? 3 : 2);
-        }
-        Director.lock(38);
-        UI.closePop();
-      };
+      if (endBtn) endBtn.onclick = finishCallCleanly;
       const sgBtn = box.querySelector("#btn-sara-gift");
       if (sgBtn) sgBtn.onclick = () => {
         if (!Eco.pay(saraGiftCost)) return;
-        stopCallTimer(); AudioFX.chime(); Haptic.success();
+        stopCallTimer(); stopCallExtraTimers(); AudioFX.chime(); Haptic.success();
+        State.msgSaraDay = State.day;
         addFamily(12, "حمایت از سارا"); addRep(5);
         Director.lock(38);
         UI.closePop();
@@ -12887,22 +13424,25 @@ const TimeSkip = {
       const m = String(Math.floor((c % 1) * 60)).padStart(2, "0");
       return toFa(h + ":" + m);
     };
-    if (tmEl) tmEl.textContent = fmtClk(startClock);
+    const minsDelta = Math.max(5, Math.round(hours * 60));
+    if (tmEl) tmEl.textContent = `${fmtClk(startClock)} (+${toFa(minsDelta)} دقیقه)`;
     if (pEl) pEl.style.width = "0%";
     const step = () => {
       const frac = clamp((performance.now() - startTs) / durMs, 0, 1);
-      const curClk = (startClock + hours * frac) % 24;
-      if (tmEl) tmEl.textContent = `${fmtClk(startClock)}  ←  ${fmtClk(curClk)}`;
-      if (pEl) pEl.style.width = Math.round(frac * 100) + "%";
+      const ease = frac * frac * (3 - 2 * frac);
+      const curClk = (startClock + hours * ease) % 24;
+      if (tmEl) tmEl.textContent = `${fmtClk(startClock)}  ←  ${fmtClk(curClk)}  (+${toFa(minsDelta)}د)`;
+      if (pEl) pEl.style.width = Math.round(ease * 100) + "%";
       if (frac < 1) {
         requestAnimationFrame(step);
       } else {
         State.clock = (startClock + hours) % 24;
+        UI.updateHUD();
         setTimeout(() => {
           ov.classList.remove("active");
           this.active = false;
           if (onDone) onDone();
-        }, 260);
+        }, 280);
       }
     };
     requestAnimationFrame(step);
@@ -12935,6 +13475,7 @@ function openActiveEncounter() {
     if (choice.effect === "molavi_disc") { State.molaviDiscUntil = totalTime + 120; }
     if (choice.effect === "police_risk") { Police.witness(0.65, "گزارش مشکوک"); }
     if (choice.effect === "calm_cops") { Police.inCurrentZone().forEach(p => { p.cool = Math.max(p.cool || 0, 45); }); }
+    logIntel("lastEnc", e.title);
     UI.toast(choice.msg); Save.write(); UI.refreshActions();
   };
   const resolve = choice => {
@@ -13119,6 +13660,7 @@ function openHelpCenter() {
 }
 
 function openMainMenu() {
+  UI.isMenuPaused = true;
   UI.showPop({
     title: "⏸️ مکث و تنظیمات", badge: "روز " + toFa(State.day),
     instant: true,
@@ -13181,25 +13723,7 @@ function toggleStall() {
       ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 15.0 || p.m.position.distanceTo(me.position) < 15.0))
       : null;
     if (closeCop) {
-      slowMoT = 4.4;
-      const copW = 0.19;
-      const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
-      MiniGame.startTiming("🚨 پلیس نزدیکه! روی سبز «جمع کردن بساط» رو بزن!", "", 5.8, copL, copW, (ok) => {
-        slowMoT = 0;
-        State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
-        if (ok) {
-          Haptic.success();
-          UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و در رفتی!");
-        } else {
-          Haptic.warn();
-          const it = State.items.find(x => Math.floor(x.qty) > 0);
-          if (it) it.qty = Math.max(0, it.qty - Math.min(2, Math.floor(it.qty)));
-          UI.toast("😅 هول شدی! موقع فرار بخشی از بارت ریخت!");
-        }
-        Save.write();
-        UI.refreshActions();
-        UI.updateStockStrip();
-      }, "stall", 1.14);
+      Police.triggerPackupEscapeLever(closeCop, false);
       return;
     }
     State.stallOut = stall.visible = false;
@@ -13304,7 +13828,8 @@ function syncTopNotificationLane() {
     const r = el.getBoundingClientRect();
     if (r.height > 0 && r.bottom > maxBot) maxBot = r.bottom;
   });
-  const targetTop = Math.round(clamp(maxBot > 40 ? maxBot + 6 : 92, 54, Math.max(120, window.innerHeight * 0.36)));
+  const isLandSm = window.innerWidth > window.innerHeight && window.innerHeight <= 580;
+  const targetTop = Math.round(clamp(maxBot > 36 ? maxBot + (isLandSm ? 4 : 6) : (isLandSm ? 54 : 84), isLandSm ? 46 : 64, Math.max(118, window.innerHeight * 0.34)));
   if (Math.abs(targetTop - _lastNotifTopPx) >= 2) {
     _lastNotifTopPx = targetTop;
     document.documentElement.style.setProperty("--notif-top", targetTop + "px");
@@ -13669,10 +14194,14 @@ const UI = {
     if ($("dock-fab")) $("dock-fab").style.opacity = "0";
     if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
   },
+  _outsideCloseHandler: null,
+  isMenuPaused: false,
   closePop() {
     this._stopType();
     this.hideSideBubble();
     stopCallTimer();
+    this._outsideCloseHandler = null;
+    this.isMenuPaused = false;
     this.popOpen = false; this.modalLocked = false; popClosedAt = performance.now();
     joyX = 0; joyY = 0; joyRawX = 0; joyRawY = 0; joyKnobTgtX = 0; joyKnobTgtY = 0; dragState = null;
     $("pop").classList.remove("open");
@@ -13865,9 +14394,11 @@ const UI = {
       const nextCqHtml = done
         ? `<span class="cq-chip done">🏴 ${ZONES[State.at].name} فتح شد ${hasBr ? "· 🧑‍🔧 شاگرد فعاله" : "· 🙋 حضوری شاگرد بگیر!"}</span>`
         : (State.at >= 4
-            ? `<span class="cq-chip${zf >= 80 ? " done" : ""}">☕ رقیب · ⭐ شهرت محله: ${toFa(zf)}٪/۸۰٪</span>
+            ? `<span class="cq-chip${zf >= 80 ? " done" : ""}">⭐ رقیب: ${toFa(zf)}٪/۸۰٪</span>
                <span>|</span>
-               <span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 امنیت: ${toFa(bp.done)}/${toFa(bp.goal)}</span>`
+               <span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 ${toFa(bp.done)}/${toFa(bp.goal)}</span>
+               <span>|</span>
+               <span class="cq-chip${kn >= ELITE_KNOWN_GOAL ? " done" : ""}">👥 ${toFa(kn)}/۲۰${hasBr ? " · 🧑‍🔧" : (canPlaceBranchInZone(State.at) ? " · شاگرد✓" : "")}</span>`
             : `<span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 امنیت: ${toFa(bp.done)}/${toFa(bp.goal)}</span>
                <span>|</span>
                <span class="cq-chip${kn >= SIDE_KNOWN_GOAL ? " done" : ""}">👥 آشنا: ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}</span>`);
@@ -13991,7 +14522,11 @@ $("dollar-pill").onclick = () => { AudioFX.init(); if (!Cutscene.active) openMar
 $("btn-mute").onclick = () => { AudioFX.init(); Haptic.tap(); AudioFX.setMute(!State.muted); };
 $("btn-menu").onclick = () => { AudioFX.init(); Haptic.tap(); if (!Cutscene.active) openMainMenu(); };
 // #quick-corner removed in v15; Shout & Self-Care now permanently in #bar-fixed!
-$("pop").onclick = e => { if (e.target === $("pop") && UI.popOpen && !UI.modalLocked) { AudioFX.click(); Haptic.tap(); UI.closePop(); } };
+$("pop").onclick = e => {
+  if (e.target !== $("pop") || !UI.popOpen) return;
+  if (typeof UI._outsideCloseHandler === "function") { UI._outsideCloseHandler(); return; }
+  if (!UI.modalLocked) { AudioFX.click(); Haptic.tap(); UI.closePop(); }
+};
 
 $("dock-fab").onclick = e => {
   e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
@@ -14145,7 +14680,7 @@ const raycaster = new THREE.Raycaster();
 const keys = {};
 let joyX = 0, joyY = 0, joyRawX = 0, joyRawY = 0, joyKnobX = 0, joyKnobY = 0, joyKnobTgtX = 0, joyKnobTgtY = 0, yaw = 0, targetYaw = 0;
 let walkGoal = null, dragState = null, moveVx = 0, moveVz = 0;
-let focusTarget = null, focusBlend = 0, _focusLastObj = null, _focusCamDir = new THREE.Vector3(0, 0, 1), _focusHidden = [], zoneGraceT = 0, tutCooldown = 16, nightPromptShown = false, popClosedAt = 0, slowMoT = 0, tabHidden = false, frameCount = 0;
+let focusTarget = null, focusBlend = 0, _focusLastObj = null, _focusCamDir = new THREE.Vector3(0, 0, 1), _focusHidden = [], zoneGraceT = 0, tutCooldown = 16, nightPromptShown = false, popClosedAt = 0, slowMoT = 0, policeAutoLeverT = 0, tabHidden = false, frameCount = 0;
 const camPosCurr = new THREE.Vector3(0, 6, 32), camLookCurr = new THREE.Vector3(0, 2, 22);
 function getCamRig() {
   const portrait = window.innerHeight > window.innerWidth;
@@ -14542,9 +15077,17 @@ function loop(now) {
     if (frameCount % 2 === 0) ren.shadowMap.needsUpdate = true;
   }
 
-  const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || TimeSkip.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
-  timeScale += (targetScale - timeScale) * Math.min(1, realDt * 9);
-  const d = realDt * timeScale;
+  const hubMenuOpen = !!($("corner-hub-pop") && $("corner-hub-pop").classList.contains("open"));
+  const fullPaused = hubMenuOpen || !!UI.isMenuPaused;
+  if (hubMenuOpen !== (loop._lastHubPaused || false)) {
+    loop._lastHubPaused = hubMenuOpen;
+    document.body.classList.toggle("hub-paused", hubMenuOpen);
+  }
+  const targetScale = fullPaused
+    ? 0
+    : ((UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || TimeSkip.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0));
+  timeScale = fullPaused ? 0 : (timeScale + (targetScale - timeScale) * Math.min(1, realDt * 9));
+  const d = fullPaused ? 0 : (realDt * timeScale);
   totalTime += d;
   if (zoneGraceT > 0) zoneGraceT = Math.max(0, zoneGraceT - d);
   if (tutCooldown > 0 && gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active) tutCooldown = Math.max(0, tutCooldown - realDt);
@@ -14555,7 +15098,7 @@ function loop(now) {
   if (wantPop !== _lastPopOpenCls) { _lastPopOpenCls = wantPop; document.body.classList.toggle("pop-open", wantPop); }
   const wantMg = !!MiniGame.active;
   if (wantMg !== _lastMgOpenCls) { _lastMgOpenCls = wantMg; document.body.classList.toggle("mg-open", wantMg); }
-  MiniGame.tick();
+  if (!fullPaused) MiniGame.tick();
   if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
   // Smooth, natural joystick vector & knob interpolation
   if (isTouch) {
@@ -14962,6 +15505,7 @@ function loop(now) {
   });
 
   Crowd.tick(d); Police.tick(d); Quest.tick(d); Kids.tick(d, totalTime); InjasStranger.tick(d);
+  Director._lastRealDt = realDt;
   Director.tick(d); DailyQuest.tick(); tickBranches(d); Kiosk.tick(d);
 
   if (!inMolavi && !inHome && !inKiosk) {
@@ -15226,15 +15770,26 @@ function loop(now) {
   $("danger-edge").classList.toggle("warn", !!nearCopWarn && !UI.popOpen && !Cutscene.active);
   const pWarnEl = $("police-warn");
   pWarnEl.style.display = (nearCopWarn && !UI.popOpen && !Cutscene.active) ? "flex" : "none";
-  if (nearCopWarn && !UI.popOpen && !Cutscene.active) {
+  if (nearCopWarn && !UI.popOpen && !Cutscene.active && !fullPaused && !MiniGame.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && Director.phoneRing <= 0 && zoneGraceT <= 0) {
     BannerQueue.clearForPolice();
     const bFee = Police.bribeCost(threatCop);
     const isFam = threatCop.i === 0;
-    pWarnEl.textContent = isFam
-      ? `👮 سرگرد رضا (آشنا) نزدیکه — با یه سیگار رایگان یا ۲ سکه راه میاد!`
-      : (State.cash < bFee
-          ? `👮 پلیس نزدیکه! سریع بساط رو جمع کن (${Eco.fmtShort(bFee)} نداری)`
-          : `👮 پلیس نزدیکه! بساط رو جمع کن یا راه بیا (${Eco.fmtShort(bFee)})`);
+    if (!isFam && State.stallOut) {
+      policeAutoLeverT += realDt;
+      const remSec = Math.max(1, Math.ceil(5.0 - policeAutoLeverT));
+      pWarnEl.textContent = State.cash < bFee
+        ? `👮 پلیس نزدیکه! سریع بساط جمع کن (${toFa(remSec)}ث تا اهرم خودکار)`
+        : `👮 پلیس نزدیکه! جمع کن (${toFa(remSec)}ث) یا با ${Eco.fmtShort(bFee)} راه بیا`;
+      if (policeAutoLeverT >= 5.0) {
+        policeAutoLeverT = 0;
+        Police.triggerPackupEscapeLever(threatCop, true);
+      }
+    } else {
+      policeAutoLeverT = 0;
+      pWarnEl.textContent = `👮 سرگرد رضا (آشنا) نزدیکه — با یه سیگار رایگان یا خرید کل آزادی راه میاد!`;
+    }
+  } else {
+    if (!nearCopWarn || !State.stallOut) policeAutoLeverT = 0;
   }
   for (let idx = 0; idx < 2; idx++) {
     const tagEl = idx === 0 ? $("cop-tag") : $("cop-tag-2");
@@ -15308,6 +15863,8 @@ function loop(now) {
         tip = "💡 بارت تمومه! روی 🛒 مولوی بزن، از «کبریت و پیپر» جنس پرسود بخر و برگرد بفروش";
       } else if (totalStock <= 4) {
         tip = "🛒 بارت داره تموم می‌شه! بزن روی «مولوی» و جنس‌های با سود بالاتر بیار";
+      } else if (Crowd.ready() && Crowd.queue.length >= 2) {
+        tip = "🔥 صف داره طولانی می‌شه اسمال آقا! سریع‌تر مشتری‌ها رو راه بنداز تا نرن";
       } else if (Crowd.ready() && idleTime > 5.5) {
         tip = "💰 مشتری جلوی بساطه! روی «بفروش» بزن تا سود بگیری";
       } else if (!State.conquered[0] && State.coins >= 1 && State.cash < Police.bribeCost(Police.list[0]) && idleTime > 7) {
@@ -15352,6 +15909,8 @@ function loop(now) {
     $("mark-lbl").textContent = !c.arrived
       ? ("🚶 " + c.name)
       : ((c.arch.key === "rush" ? "⚡ " : "🚬 ") + c.name);
+    const trackM = $("mark-pat-track");
+    if (trackM) trackM.style.display = c.arrived ? "block" : "none";
     const patLeft = clamp(1 - (c.patUsed || 0) / c.arch.patience, 0, 1);
     const fill = $("mark-pat-fill"); fill.style.width = (patLeft * 100) + "%";
     fill.style.background = patLeft > 0.5 ? "#1e9e54" : patLeft > 0.25 ? "#e09f1f" : "#d93b3b";
@@ -15366,7 +15925,7 @@ function loop(now) {
     const qEl = $("q-pat-" + qi);
     if (!qEl) continue;
     const qc = showQueueBars ? Crowd.queue[qi] : null;
-    if (!qc) { if (!qEl.hidden) qEl.hidden = true; continue; }
+    if (!qc || !qc.inQueueSpot) { if (!qEl.hidden) qEl.hidden = true; continue; }
     _vProj.copy(qc.m.position).setY(2.58).project(cam);
     const hideQ = _vProj.z > 1 || _vProj.x < -1.08 || _vProj.x > 1.08;
     if (qEl.hidden !== hideQ) qEl.hidden = hideQ;
