@@ -356,16 +356,18 @@ body.cinematic #quick-corner, body.cinematic #parrot-say, body.cinematic #rival-
   text-align: center; width: max-content; max-width: min(460px, 90vw); white-space: normal;
 }
 #kiosk-hud {
-  position: fixed; top: calc(82px + var(--safe-t)); left: 50%; transform: translateX(-50%);
-  z-index: 12; display: none; gap: 6px; flex-wrap: wrap; justify-content: center;
-  background: var(--glass); backdrop-filter: blur(12px);
-  border: 1px solid var(--border-warm); border-radius: 16px;
-  padding: 6px 12px; font-size: 11px; font-weight: 700; box-shadow: var(--shadow);
-  max-width: 92vw;
+  position: fixed; bottom: calc(114px + var(--safe-b)); left: 50%; transform: translateX(-50%);
+  z-index: 12; display: none; gap: 5px; flex-wrap: nowrap; align-items: center;
+  overflow-x: auto; scrollbar-width: none;
+  background: rgba(12, 18, 32, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-warm); border-radius: 99px;
+  padding: 4px 10px; font-size: 10.2px; font-weight: 700; box-shadow: var(--shadow);
+  max-width: calc(100vw - 20px);
 }
+#kiosk-hud::-webkit-scrollbar { display: none; }
 .kh-chip {
-  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
-  border-radius: 99px; background: rgba(255,255,255,0.08); color: var(--text);
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0;
+  border-radius: 99px; background: rgba(255,255,255,0.09); color: var(--text);
 }
 .kh-chip.low { background: rgba(227, 93, 91, 0.25); color: #ffb4b3; }
 
@@ -802,10 +804,10 @@ body.pop-open .say, body.pop-open #parrot-say, body.pop-open #rival-say, body.po
   opacity: 0 !important; pointer-events: none !important;
 }
 body.pop-open #pop::before {
-  content: "⏸ مکث"; position: fixed; top: calc(74px + var(--safe-t)); left: calc(12px + var(--safe-l)); transform: none;
-  font-size: 10px; font-weight: 800; color: rgba(245,239,227,0.78);
-  background: rgba(10,14,24,0.72); border: 1px solid rgba(255,255,255,0.18);
-  padding: 2px 9px; border-radius: 99px; letter-spacing: 0.3px; pointer-events: none; z-index: 24;
+  content: "⏸ مکث"; position: fixed; top: calc(4px + var(--safe-t)); left: 50%; transform: translateX(-50%);
+  font-size: 9.8px; font-weight: 800; color: rgba(255,246,225,0.92);
+  background: rgba(10,14,24,0.82); border: 1px solid rgba(240,184,84,0.42);
+  padding: 2px 10px; border-radius: 99px; letter-spacing: 0.3px; pointer-events: none; z-index: 45;
 }
 @media (max-width: 640px) {
   .hud-card, #obj-pill, .icon-btn, .dock-btn, .qc-btn, .act-btn, #stock-strip, #toast, #onboard-tip, #police-warn, #eco-flash {
@@ -2890,20 +2892,24 @@ body.mg-sell #bar-ctx .ctx-slot-l {
 .sale-meta-chip.hot { color: #ffd166; border-color: rgba(255,209,102,0.45); background: rgba(255,155,30,0.20); }
 .sale-meta-chip.fast { color: #7ae2ff; border-color: rgba(76,201,240,0.45); }
 
-/* 6-Column Flush Tile Grid: Row 1 = 3 Squares (span 2), Row 2 = Rectangular High Price right under Fair Price! */
+/* Fixed 2x2 Sale Grid (Zero Button Shifting: TR=Fair, TL=Discount, BR=High, BL=No) */
 .pop-grid.sale-tiles {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.pop-grid.sale-tiles.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 #box .opt-btn.tile-btn {
-  grid-column: span 2;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; min-height: 68px; padding: 6px 4px;
-  border-radius: 14px; font-size: 10.5px; line-height: 1.2;
+  grid-column: span 1;
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  gap: 7px; min-height: 54px; padding: 7px 8px;
+  border-radius: 14px; font-size: 10.8px; line-height: 1.2;
   background: rgba(22, 32, 54, 0.94); border: 1.5px solid rgba(255,255,255,0.15);
   position: relative; overflow: hidden;
 }
+#box .opt-btn.tile-btn .t-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 #box .opt-btn.tile-btn.g-span-2 { grid-column: span 2; }
 #box .opt-btn.tile-btn.g-span-3 { grid-column: span 3; min-height: 54px; flex-direction: row; gap: 6px; padding: 6px 8px; }
 #box .opt-btn.tile-btn.g-span-4 { grid-column: span 4; min-height: 54px; flex-direction: row; gap: 8px; padding: 6px 10px; }
@@ -2956,17 +2962,66 @@ body.mg-sell #bar-ctx .ctx-slot-l {
 #box .opt-btn.tile-blink       { animation: tileBlinkGold 1.45s ease-in-out infinite; }
 #box .opt-btn.tile-blink-amber { animation: tileBlinkAmber 1.45s ease-in-out 0.45s infinite; }
 
-/* Side-of-Face Comic/Cinematic Speech Bubble (NEVER covers character's face!) */
+/* Translucent Glassmorphic Center-Screen Dialogue Box with Soft Glow (Never covers face!) */
 #face-dialog-box {
   position: fixed; z-index: 30; pointer-events: auto; cursor: pointer;
-  max-width: min(215px, 47vw); min-width: 132px;
-  padding: 8px 11px; border-radius: 16px;
-  background: rgba(11, 17, 31, 0.92);
-  border: 1.5px solid rgba(240, 184, 84, 0.68);
-  box-shadow: 0 10px 26px rgba(0,0,0,0.56);
-  color: #fdf8ee; text-align: right; line-height: 1.52;
-  transition: left .16s ease, top .16s ease, opacity .18s ease;
+  left: 50% !important; transform: translateX(-50%);
+  width: min(310px, 84vw);
+  padding: 8px 13px; border-radius: 16px;
+  background: rgba(14, 21, 38, 0.42);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(240, 184, 84, 0.48);
+  box-shadow: 0 0 22px rgba(240, 184, 84, 0.28), 0 8px 22px rgba(0,0,0,0.34);
+  color: #fffaf0; text-align: center; line-height: 1.52;
+  transition: top .16s ease, opacity .18s ease;
 }
+#face-dialog-box::after { display: none !important; }
+@keyframes hubReceivePulse {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.24); box-shadow: 0 0 24px 6px rgba(240,184,84,0.85); }
+  70%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+#corner-hub-btn.hub-pop-pulse { animation: hubReceivePulse 0.62s cubic-bezier(.2,.9,.3,1); }
+.home-fly-ghost {
+  position: fixed; z-index: 60; pointer-events: none;
+  padding: 6px 12px; border-radius: 99px;
+  background: linear-gradient(135deg, #f0b854, #c98627);
+  color: #191104; font-weight: 900; font-size: 12px;
+  box-shadow: 0 0 18px rgba(240,184,84,0.85);
+}
+.sleep-tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+.sleep-tab {
+  flex: 1; padding: 6px 8px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06); color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.sleep-tab.active {
+  background: rgba(240,184,84,0.22); border-color: var(--gold); color: #fff4d6;
+}
+.sleep-compact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.sleep-mini {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 11px; padding: 6px 7px; display: flex; flex-direction: column; gap: 2px; text-align: center;
+}
+.sleep-mini span { font-size: 9.8px; color: var(--muted); white-space: nowrap; }
+.sleep-mini b { font-size: 12px; font-weight: 900; direction: ltr; }
+.sleep-mini.in b   { color: #ffd67a; }
+.sleep-mini.out b  { color: #ff8e8c; }
+.sleep-mini.net b  { color: #6ef2a8; }
+.sleep-mini.net.neg b { color: #ff8e8c; }
+.sleep-strip-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; border-radius: 11px; margin-top: 6px;
+  background: rgba(240,184,84,0.10); border: 1px solid rgba(240,184,84,0.32);
+  font-size: 11px; font-weight: 700; color: #fce8bd;
+}
+.br-map-wrap {
+  background: rgba(9,14,26,0.75); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px; padding: 6px; margin-bottom: 4px;
+}
+.br-map-svg { width: 100%; height: 116px; display: block; }
+.br-map-node { cursor: pointer; transition: transform .15s ease; }
 #face-dialog-box .fd-spk {
   font-size: 10px; font-weight: 900; color: var(--gold); margin-bottom: 2px;
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -3112,6 +3167,7 @@ body.mg-sell #bar-ctx .ctx-slot-l {
       <button id="corner-hub-btn" aria-label="منوی سریع" title="انبار، مولوی، صدا و منو"><i>☰</i><span class="hub-lbl">ابزار</span></button>
       <div id="corner-hub-pop" role="menu" aria-label="ابزارهای سریع">
         <button class="hub-item" id="hub-molavi"><i>🛒</i><span>مولوی</span></button>
+        <button class="hub-item" id="hub-home" style="display:none"><i>🏠</i><span>خونه</span></button>
         <button class="hub-item" id="hub-inv"><i>🎒</i><span>انبار</span></button>
         <button class="hub-item" id="hub-mute"><i>🔊</i><span>صدا</span></button>
         <button class="hub-item" id="hub-menu"><i>⏸️</i><span>منو</span></button>
@@ -3381,95 +3437,221 @@ const KIOSK_EQ = [
 
 const ENCOUNTERS = [
   {
-    id: "cat", icon: "🐈", female: false,
-    title: "گربه‌ی زخمی کنار بساط",
-    text: "یه گربه‌ی لاغر و زخمی پناه آورده زیر کارتن بساطت اسمال آقا و می‌لرزه. اگه براش غذا و پانسمان بگیری، از دخل امروزت کم می‌شه.",
-    yes: { label: "❤️ کمکش کن (۸۰ هزار)", cost: 80, rep: 8, fame: 6, fam: 3, effect: "cat", delayClock: 0.25, busyTitle: "🐈 پانسمان و غذادادن به گربه...", busySub: "رفتی غذا و باند گرفتی و زخم گربه رو بستی", msg: "گربه سیر شد و کنار بساط اسمال آقا لونه کرد 🐈" },
-    no:  { label: "✋ دکش کن بره", rep: -5, fame: -2, fam: 0, msg: "گربه لنگ‌لنگان رفت توی تاریکی" }
+    id: "student_brt", icon: "🚌", female: false, minDay: 1, minCash: 50,
+    title: "دانشجوی بی‌کرایه",
+    text: "دانشجویی دم ایستگاه بی‌آرتی: «اسمال آقا کارتم گم شده، ۵۰ هزار تومن کرایه می‌دی فردا دو برابر بیارم؟»",
+    yes: { label: "🤝 ۵۰ هزار بده", cost: 50, rep: 5, fame: 3, fam: 1, reward: 100, days: 1, msg: "تشکر کرد؛ فردا با دو رفیقش ۱۰۰ هزار برمی‌گردونه!" },
+    no:  { label: "✋ شرمنده پسر", rep: -3, fame: 0, fam: 0, msg: "با شرمندگی رفت سمت ایستگاه" }
   },
   {
-    id: "musician", icon: "🎸", female: false,
-    title: "نوازنده‌ی خیابانی",
-    text: "جوانی با سه‌تار/گیتار: «اسمال آقا، اجازه می‌دی نیم‌ساعت کنار بساطت بزنم؟ جمعیت جمع می‌شه برات!»",
-    yes: { label: "🎸 بزن پسر!", cost: 0, rep: 5, fame: 8, fam: 2, effect: "musician", msg: "صدای ساز پیچید؛ رهگذرها دور بساط جمع می‌شن 🎸" },
-    no:  { label: "✋ اینجا شلوغ نشه", rep: -2, fame: 0, fam: 0, msg: "سرشو انداخت پایین و رفت" }
+    id: "rookie_vendor", icon: "🎒", female: false, minDay: 1, minCash: 50,
+    title: "دست‌فروشِ میدون صادقیه",
+    text: "دست‌فروش تازه‌کاری از میدون صادقیه: «اسمال آقا جنسام تموم شده و پول برگشت به صادقیه ندارم، ۵۰ هزار قرض می‌دی؟»",
+    yes: { label: "🤝 ۵۰ هزار قرض بده", cost: 50, rep: 5, fame: 2, fam: 1, reward: 70, days: 1, msg: "دعای خیر کرد؛ فردا ۷۰ هزار با شیرینی میاره!" },
+    no:  { label: "✋ خودم لنگم", rep: -3, fame: -1, fam: 0, msg: "بی‌حوصله راه افتاد سمت صادقیه" }
   },
   {
-    id: "meds", icon: "💊", female: false, minDay: 4, minCash: 350,
-    title: "نسخه‌ی داروی مادر",
-    text: "مردی مستأصل با نسخه‌ی مچاله‌شده: «اسمال آقا داروخونه ۳۵۰ هزار تومن کم آورده... فقط آبروم نره.»",
-    yes: { label: "🤲 ۳۵۰ هزار بده", cost: 350, rep: 14, fame: 8, fam: 4, msg: "دستتو بوسید و دوید سمت داروخونه" },
-    no:  { label: "✋ خودم لنگ کرایه‌ام", rep: -4, fame: 0, fam: 0, msg: "با شرمندگی رو برگردوند" }
+    id: "hungry_kid", icon: "🥨", female: false, minDay: 1,
+    title: "بچه‌ی کار و فال حافظ",
+    text: "پسرک فال‌فروش با چشم‌های خسته کنار بساطت ایستاده: «عمو اسمال، یه سیب‌زمینی یا کیک می‌دی؟ از صبح چیزی نخوردم.»",
+    yes: { label: "❤️ مهمانش کن", cost: 0, rep: 7, fame: 4, fam: 5, msg: "با لبخند نشست کنار بساط و دلت گرم شد ❤️" },
+    no:  { label: "✋ الان شلوغه", rep: -6, fame: -2, fam: -3, msg: "سرشو انداخت پایین و رفت..." }
   },
   {
-    id: "smuggle_box", icon: "📦", female: false,
-    title: "بسته‌ی بی‌نام‌ونشان",
-    text: "غریبه‌ای با کاپشن تیره: «اسمال آقا این بسته رو تا فردا زیر بساطت نگه دار، یه میلیون نقد می‌دم. نپرس توش چیه.»",
-    yes: { label: "💵 قبول (ریسک بالا)", cost: 0, rep: -14, fame: 3, fam: -6, reward: 1000, days: 1, msg: "بسته سنگینه... فردا پولشو میاره، اگه گیر نیفتی" },
-    no:  { label: "✋ دنبال دردسر نیستم", rep: 6, fame: 2, fam: 2, msg: "زیر لب غر زد و محو شد" }
+    id: "thirsty_taxi", icon: "🚕", female: false, minDay: 1,
+    title: "راننده تاکسیِ تشنه",
+    text: "راننده تاکسی خطی: «اسمال آقا وسط این ترافیک گلوم خشک شده، یه چای داغ مهمونم می‌کنی؟ یه خبر خوب از بازار دارم!»",
+    yes: { label: "☕ چای مهمانش کن", cost: 0, rep: 4, fame: 3, fam: 1, effect: "hot_tip", msg: "🚕 سرنخ بازار داغ فردا رو بهت داد!" },
+    no:  { label: "✋ وقت ندارم", rep: -2, fame: 0, fam: 0, msg: "بوق زد و رفت توی ترافیک" }
   },
   {
-    id: "lost_child", icon: "🧕", female: true,
-    title: "مادرِ هراسان",
-    text: "زنی با اشک و نفس‌نفس: «آقا پسرم وسط جمعیت گم شده! بساطتو یه دقیقه ببند کمکم کن پیداش کنیم، تو رو خدا!»",
-    yes: { label: "❤️ کمکش کن (از فروش می‌افتی)", cost: 0, rep: 15, fame: 12, fam: 6, delayClock: 0.7, busyTitle: "🧕 گشتن دنبال پسرک گمشده...", busySub: "بساط رو بستی و با مادرش دور میدون و ایستگاه مترو رو گشتید", msg: "پسرک رو سالم کنار مترو پیدا کردید! همه از معرفت اسمال آقا می‌گن ❤️" },
-    no:  { label: "✋ نمی‌تونم بساط رو ول کنم", rep: -12, fame: -5, fam: -4, msg: "با گریه دوید توی جمعیت..." }
+    id: "lost_kitten", icon: "🐾", female: false, minDay: 1,
+    title: "بچه‌گربه‌ی گم‌شده",
+    text: "پسربچه‌ای با بغض: «عمو بچه‌گربه‌م همین دوروبرا قایم شده، کمکم می‌کنی ۲ دقیقه پیداش کنیم؟»",
+    yes: { label: "🐾 بگردیم پیداش کنیم", cost: 0, rep: 5, fame: 8, fam: 4, delayClock: 0.2, busyTitle: "🐾 گشتن دنبال بچه‌گربه...", busySub: "پشت شمشادها پیداش کردید!", msg: "بچه‌گربه پیدا شد و پسربچه از خوشحالی پرید بغلت!" },
+    no:  { label: "✋ بساط رو نمی‌تونم ول کنم", rep: -2, fame: 0, fam: 0, msg: "با بغض رفت سمت کوچه" }
   },
   {
-    id: "wallet", icon: "👛", female: false,
-    title: "کیف پولِ افتاده",
-    text: "کنار جدول یه کیف پول پیدا کردی؛ ۸۰۰ هزار تومن نقد توشه و کارت دانشجویی یه دختر شهرستانی.",
-    yes: { label: "😇 زنگ بزن برگردون", cost: 0, rep: 12, fame: 10, fam: 5, reward: 150, days: 1, delayClock: 0.35, busyTitle: "👛 پیدا کردن صاحب کیف پول...", busySub: "زنگ زدی و صبر کردی تا دانشجو خودش رو برسونه", msg: "دانشجو با اشک شوق کیفش رو گرفت و فردا شیرینی میاره" },
-    no:  { label: "💰 بردار برای شهریه سارا", cost: 0, rep: -16, fame: -4, fam: -5, reward: 800, days: 0, msg: "پول توی جیبت سنگینی می‌کنه..." }
+    id: "worker_lunch", icon: "👷", female: false, minDay: 2, minCash: 60,
+    title: "کارگرِ زحمتکش",
+    text: "کارگر ساختمانی با دست‌های خاکی: «اسمال آقا ۶۰ تومن پول ناهارم کم اومده، راه میای؟»",
+    yes: { label: "🤝 ۶۰ هزار بده", cost: 60, rep: 7, fame: 4, fam: 2, msg: "دعای خیر کرد و شد مشتری ثابت ۵ستاره‌ت!" },
+    no:  { label: "✋ ندارم داداش", rep: -4, fame: 0, fam: 0, msg: "با خجالت رو برگردوند" }
   },
   {
-    id: "landlord", icon: "🏠", female: false, minDay: 5, minCash: 750,
-    title: "صاحبخونه‌ی عصبانی",
-    text: "آقای رضایی جلوی بساطت پیداش شده: «اسمال آقا دو ماهه اجاره ندادی! یا الان ۹۰۰ تومن علی‌الحساب می‌دی یا تا سر ماه کلیدو تحویل بده.»",
-    yes: { label: "💵 ۹۰۰ هزار علی‌الحساب بده", cost: 900, rep: 5, fame: 2, fam: 8, msg: "آرامش به چشم‌های مریم برمی‌گرده" },
-    no:  { label: "⏳ تا آخر هفته مهلت بگیر", rep: -6, fame: 0, fam: -8, msg: "با اخم رفت؛ مریم امشب نگران می‌شه" }
+    id: "cold_passerby", icon: "🤧", female: true, minDay: 2,
+    title: "سرمامخورده‌ی خیابان",
+    text: "خانمی که سرما خورده: «ببخشید عمو، یه چای نبات یا دستمال دارید؟ حالم اصلاً خوب نیست.»",
+    yes: { label: "☕ کمکش کن", cost: 0, rep: 4, fame: 3, fam: 1, msg: "تشکر کرد و حالش جا اومد" },
+    no:  { label: "✋ ندارم خانم", rep: -2, fame: 0, fam: 0, msg: "با سرفه دور شد" }
   },
   {
-    id: "anniversary", icon: "🎂", female: true, minDay: 3, minCash: 220,
-    title: "سالگرد ازدواج",
-    text: "شیرینی‌فروشی سر خیابون بوی خامه می‌ده؛ یهو یادت افتاد امشب سالگرد ازدواجته با مریم.",
-    yes: { label: "🎂 جعبه شیرینی بخر (۲۰۰ هزار)", cost: 200, rep: 2, fame: 2, fam: 14, delayClock: 0.25, busyTitle: "🎂 خرید شیرینی سالگرد...", busySub: "رفتی سر خیابون جعبه شیرینی تازه برای مریم گرفتی", msg: "شیرینی سالگرد رو گرفتی؛ مریم امشب لبخندِ واقعی می‌زنه ❤️" },
-    no:  { label: "😔 الان وقتش نیست", rep: 0, fame: 0, fam: -10, msg: "سرت رو انداختی پایین..." }
+    id: "grandma_phone", icon: "👵", female: true, minDay: 2,
+    title: "مادربزرگِ بی‌حوصله",
+    text: "مادربزرگی با گوشی ساده: «پسرم چشمام نمی‌بینه، شماره‌ی پسرمو برام می‌گیری؟»",
+    yes: { label: "📱 شماره رو بگیر", cost: 0, rep: 6, fame: 3, fam: 3, msg: "دعای خیرش بدرقه‌ی کارت شد ❤️" },
+    no:  { label: "✋ سرم شلوغه", rep: -3, fame: 0, fam: 0, msg: "آه کشید و رفت" }
   },
   {
-    id: "soldier", icon: "🎒", female: false, minDay: 2, minCash: 150,
+    id: "cyclist_flat", icon: "🚲", female: false, minDay: 2, minCash: 70,
+    title: "دوچرخه‌سوارِ پنچرشده",
+    text: "پیک دوچرخه‌سوار: «اسمال آقا لاستیکم پنچر شده، ۷۰ هزار می‌دی فردا برات تو مولوی تخفیف جور کنم؟»",
+    yes: { label: "🤝 ۷۰ هزار بده", cost: 70, rep: 4, fame: 2, fam: 0, effect: "molavi_disc", msg: "🚲 برات ۱۵٪ تخفیف مولوی جور کرد!" },
+    no:  { label: "✋ شرمنده", rep: 0, fame: 0, fam: 0, msg: "دوچرخه‌شو هول داد و رفت" }
+  },
+  {
+    id: "cat", icon: "🐈", female: false, minDay: 2, minCash: 80,
+    title: "گربه‌ی زخمی زیر بساط",
+    text: "یه گربه‌ی لاغر و زخمی پناه آورده زیر بساطت و می‌لرزه. غذا و پانسمانش ۸۰ هزار می‌شه.",
+    yes: { label: "❤️ کمکش کن", cost: 80, rep: 8, fame: 6, fam: 3, effect: "cat", delayClock: 0.25, busyTitle: "🐈 پانسمان گربه...", busySub: "غذا و باند گرفتی و زخمش رو بستی", msg: "گربه سیر شد و کنار بساط اسمال آقا لونه کرد 🐈" },
+    no:  { label: "✋ دکش کن بره", rep: -5, fame: -2, fam: 0, msg: "گربه لنگ‌لنگان رفت" }
+  },
+  {
+    id: "musician", icon: "🎸", female: false, minDay: 2, minCash: 90,
+    title: "موزیسین خیابانی",
+    text: "نوازنده‌ی جوان: «اسمال آقا سیم گیتارم پاره شده (۹۰ هزار)، کمک کنی نیم‌ساعت کنار بساطت می‌زنم جمعیت جمع شه!»",
+    yes: { label: "🎸 کمکش کن بزنه", cost: 90, rep: 5, fame: 12, fam: 2, effect: "musician", msg: "صدای ساز پیچید؛ رهگذرها دور بساط جمع می‌شن 🎸" },
+    no:  { label: "✋ اینجا شلوغ نشه", rep: -2, fame: -3, fam: 0, msg: "رفت آن‌ور میدان" }
+  },
+  {
+    id: "homeless_coat", icon: "🧥", female: false, minDay: 3, minCash: 100,
+    title: "مردِ بی‌خانمان در سرما",
+    text: "مرد بی‌خانمانی با دست‌های یخ‌زده کنار بساطت ایستاده؛ یه دستکش و کاپشن کهنه ۱۰۰ هزار می‌شه.",
+    yes: { label: "❤️ براش بخر", cost: 100, rep: 10, fame: 4, fam: 6, msg: "اشک تو چشماش جمع شد و دلت آروم گرفت ❤️" },
+    no:  { label: "✋ الان نمی‌تونم", rep: -5, fame: 0, fam: 0, msg: "لرزان توی پیاده‌رو دور شد" }
+  },
+  {
+    id: "sweeper_tea", icon: "🧹", female: false, minDay: 3,
+    title: "رفتگرِ خسته‌ی شب",
+    text: "رفتگر محله وسط سرما ایستاده: «اسمال آقا یه چای داغ مهمونم می‌کنی؟ هوا استخون‌سوزه!»",
+    yes: { label: "☕ چای داغ بده", cost: 0, rep: 6, fame: 4, fam: 2, msg: "رفیقت شد؛ از این به بعد مأمور ببینه زودتر خبر می‌ده!" },
+    no:  { label: "✋ چای ندارم", rep: -5, fame: 0, fam: 0, msg: "جاروش رو برداشت و رفت" }
+  },
+  {
+    id: "arch_student", icon: "📐", female: true, minDay: 3,
+    title: "دخترِ دانشجوی معماری",
+    text: "دانشجوی معماری با رول نقشه: «عمو اسمال یه نخ و ۵ دقیقه گپ می‌زنی؟ دارم روی بافت این میدون کار می‌کنم.»",
+    yes: { label: "💬 هم‌صحبت شو", cost: 0, rep: 3, fame: 5, fam: 1, reward: 40, days: 0, msg: "انعام ۴۰ هزاری داد و کلی ازت تعریف کرد!" },
+    no:  { label: "✋ وقت ندارم", rep: 0, fame: 0, fam: 0, msg: "لبخند زد و رفت" }
+  },
+  {
+    id: "neighbor_bags", icon: "🛍️", female: true, minDay: 3,
+    title: "زنِ همسایه با کیسه‌های سنگین",
+    text: "همسایه‌ی محله با دو کیسه‌ی سنگین خرید: «سلام اسمال آقا، کمکم می‌کنی اینارو تا سر کوچه ببرم؟»",
+    yes: { label: "🤝 کمکش کن", cost: 0, rep: 6, fame: 3, fam: 12, delayClock: 0.25, busyTitle: "🛍️ کمک به همسایه...", busySub: "کیسه‌ها رو تا سر کوچه بردی", msg: "به مریم گفت چقدر آقایی! رابطه‌ی خونه گرم‌تر شد ❤️" },
+    no:  { label: "✋ بساط رو نمی‌شه ول کرد", rep: 0, fame: 0, fam: -2, msg: "خودش کیسه‌ها رو بلند کرد و رفت" }
+  },
+  {
+    id: "old_bookman", icon: "📚", female: false, minDay: 4, minCash: 120,
+    title: "پیرمردِ کتاب‌فروش",
+    text: "پیرمردی با یک کتاب چاپ قدیم: «اسمال آقا این کتاب ۱۲۰ هزار، دستم تنگه بخرش شاید به کارت اومد.»",
+    yes: { label: "📚 ۱۲۰ هزار بخر", cost: 120, rep: 4, fame: 3, fam: 1, reward: 350, days: 1, msg: "فردا یه کلکسیونر کتاب رو ۳۵۰ هزار ازت می‌خره!" },
+    no:  { label: "✋ اهل کتاب نیستم", rep: 0, fame: 0, fam: 0, msg: "کتاب رو گذاشت تو کیفش و رفت" }
+  },
+  {
+    id: "photographer", icon: "📷", female: true, minDay: 4,
+    title: "جوانِ عکاس",
+    text: "عکاس خیابانی: «اسمال آقا نور روی بساطت محشره! اجازه می‌دی برای مستند تهران ازت عکس بگیرم؟»",
+    yes: { label: "📷 بگیر دخترم!", cost: 0, rep: 4, fame: 14, fam: 2, msg: "عکست وایرال شد و مشتری‌های تازه سرازیر شدن ⭐" },
+    no:  { label: "✋ حوصله عکس ندارم", rep: 0, fame: 0, fam: 0, msg: "احترام گذاشت و رفت" }
+  },
+  {
+    id: "mother_meds", icon: "💊", female: true, minDay: 4, minCash: 150,
+    title: "مادرِ داروبه‌دست",
+    text: "مادری مضطرب با نسخه‌ی بچه‌ش: «اسمال آقا ۱۵۰ هزار برای داروی بچه‌م کم دارم... فقط آبروم نره.»",
+    yes: { label: "🤲 ۱۵۰ هزار بده", cost: 150, rep: 12, fame: 8, fam: 5, msg: "دعات کرد و به همسایه‌ها از مرام اسمال آقا گفت ❤️" },
+    no:  { label: "✋ خودم دستم تنگه", rep: -8, fame: -2, fam: -3, msg: "با بغض رو برگردوند و رفت..." }
+  },
+  {
+    id: "shop_neighbor", icon: "🏪", female: false, minDay: 4,
+    title: "صاحب‌مغازه‌ی کناری",
+    text: "مغازه‌دار کناری با اخم: «اسمال آقا بساطت جلوی ویترین منو گرفته! یه کم بکش اون‌ورتر.»",
+    yes: { label: "🤝 چشم، جابه‌جا می‌شم", cost: 0, rep: 5, fame: 2, fam: 0, msg: "صلح محله حفظ شد و احترامت بالا رفت" },
+    no:  { label: "😠 جای من همین‌جاست!", rep: -4, fame: 0, fam: 0, effect: "police_risk", msg: "تهدید کرد به مأمور زنگ می‌زنه!" }
+  },
+  {
+    id: "retired_cop", icon: "🎖️", female: false, minDay: 5,
+    title: "مأمورِ خوش‌اخلاقِ بازنشسته",
+    text: "سرهنگ بازنشسته: «اسمال آقا چه صفایی داره بساطت! یه چای می‌دی دو کلمه از قدیمای میدون بگیم؟»",
+    yes: { label: "☕ مهمانش کن", cost: 0, rep: 6, fame: 4, fam: 1, effect: "calm_cops", msg: "سفارشت رو به مأمورهای منطقه کرد! حساسیت پلیس کم شد" },
+    no:  { label: "✋ الان شلوغه", rep: 0, fame: 0, fam: 0, msg: "لبخند زد و رفت" }
+  },
+  {
+    id: "maryam_neighbor", icon: "👩", female: true, minDay: 5,
+    title: "پیغامِ خانم همسایه از مریم",
+    text: "خانم همسایه نفس‌نفس‌زنان اومده: «سلام اسمال آقا، مریم خانم گفت بگم شام آماده‌ست، امشب زودتر بیا خونه منتظرته!»",
+    yes: { label: "🏠 چشم، زودتر می‌رم خونه", cost: 0, rep: 2, fame: 0, fam: 15, msg: "❤️ مریم خیلی خوشحال شد؛ آرامش شبانه +۱۵" },
+    no:  { label: "✋ بگو کار دارم دیر میام", rep: 0, fame: 0, fam: -10, msg: "😔 خانم همسایه سر تکون داد؛ مریم امشب دلخور می‌شه" }
+  },
+  {
+    id: "lost_schoolboy", icon: "🧒", female: false, minDay: 5,
+    title: "پسرِ دبستانیِ گم‌شده",
+    text: "پسرک دبستانی با کوله‌پشتی گریه می‌کنه: «عمو مامانمو وسط جمعیت گم کردم!»",
+    yes: { label: "❤️ پیش بساط بنشون تا پیداش شه", cost: 0, rep: 15, fame: 12, fam: 8, delayClock: 0.45, busyTitle: "🧒 پیدا کردن مادر پسرک...", busySub: "کنار بساط نگهش داشتی تا مادرش پیداش کرد", msg: "مادرش با اشک شوق تشکر کرد! همه از مرام تو می‌گن ❤️" },
+    no:  { label: "✋ وقت ندارم عمو", rep: -15, fame: -5, fam: -4, msg: "پسرک با گریه توی جمعیت دور شد..." }
+  },
+  {
+    id: "forgetful_wallet", icon: "👛", female: false, minDay: 6,
+    title: "مشتریِ فراموش‌کار",
+    text: "مشتری کیف پولش رو روی بساطت جا گذاشته؛ ۳۰۰ هزار تومن نقد و کارت ملیش توشه.",
+    yes: { label: "😇 برگردون به صاحبش", cost: 0, rep: 15, fame: 10, fam: 5, reward: 150, days: 0, msg: "برگشت و ۱۵۰ هزار مژدگانی داد؛ آبروت رفت آسمون!" },
+    no:  { label: "💰 بردار برای خودت", cost: 0, rep: -20, fame: -5, fam: -4, reward: 300, days: 0, effect: "police_risk", msg: "۳۰۰ هزار برداشتی ولی آبروت ریخت و پلیس شکاک شد!" }
+  },
+  {
+    id: "groom_rush", icon: "💐", female: false, minDay: 6,
+    title: "مشتریِ عجولِ داماد",
+    text: "دامادی با کت‌وشلوار: «اسمال آقا برای رفیقام ۵ تا بسته سیگار و کیک یکجا می‌خوام، ۳۵۰ هزار سود نقد می‌دم!»",
+    yes: { label: "🤝 راهش بنداز", cost: 0, rep: 3, fame: 4, fam: 1, reward: 350, days: 0, msg: "💐 معامله‌ی شیرین! ۳۵۰ هزار سود سریع گرفتی" },
+    no:  { label: "✋ الان نمی‌رسم", rep: 0, fame: 0, fam: 0, msg: "با عجله سوار ماشین عروس شد و رفت" }
+  },
+  {
+    id: "snitch_offer", icon: "🕵️", female: false, minDay: 7,
+    title: "خبرچینِ مأمور",
+    text: "آدم مشکوکی زیر گوشِت: «اسمال آقا اسم یه دست‌فروش دیگه رو بگو، ۴۰۰ هزار نقد می‌دم!»",
+    yes: { label: "💵 ۴۰۰ هزار بگیر", cost: 0, rep: -18, fame: -8, fam: -5, reward: 400, days: 0, msg: "۴۰۰ هزار گرفتی ولی آبروت ریخت و آشناها سرد شدن..." },
+    no:  { label: "✋ من نامرد نیستم!", rep: 10, fame: 5, fam: 3, msg: "آبرو و احترامت بین کاسب‌ها دو برابر شد!" }
+  },
+  {
+    id: "soldier", icon: "🎒", female: false, minDay: 3, minCash: 500, onceOnly: true,
     title: "سربازِ جا مانده",
-    text: "سرباز جوانی دم ترمینال غرب: «اسمال آقا اتوبوسم رفت، ۱۲۰ تومن کم دارم برای بلیت بعدی.»",
-    yes: { label: "🤝 ۱۲۰ هزار بده", cost: 120, rep: 9, fame: 5, fam: 2, reward: 240, days: 3, msg: "شمارتو گرفت و گفت از مرخصی بعدی برمی‌گردونه" },
-    no:  { label: "✋ شرمنده داداش", rep: -3, fame: 0, fam: 0, msg: "کنار جدول نشست" }
+    text: "سرباز جوانی با کوله‌پشتی: «اسمال آقا اتوبوسم رفته، ۵۰۰ هزار تومن برای بلیت بعدی کم دارم... کمکم می‌کنی؟»",
+    yes: { label: "🤝 ۵۰۰ هزار بده", fixedCost: 500, rep: 8, fame: 5, fam: 2, coins: 2, effect: "soldier_prank", msg: "🎥 دوستش با دوربین اومد: «داشتیم برای پیجمون دوربین مخفی می‌گرفتیم! چون کمک کردی این ۲ تا سکه برای شما 🪙🪙»" },
+    no:  { label: "✋ شرمنده داداش", rep: -8, fame: -2, fam: 0, msg: "سرباز ناامید رفت و آبروت کم شد..." }
   },
   {
-    id: "student_shoes", icon: "🥾", female: false, minDay: 4, minCash: 450,
-    title: "مصاحبه‌ی کاری",
-    text: "جوونِ بیکاری با کفش پاره: «فردا اولین مصاحبه‌مه، ۴۵۰ تومن قرض می‌دی کفش بخرم؟ اگه قبول شم سه‌برابر جبران می‌کنم.»",
-    yes: { label: "❤️ ۴۵۰ هزار قرض بده", cost: 450, rep: 12, fame: 6, fam: 3, reward: 1200, days: 4, msg: "با امید رفت سمت خیابون ولیعصر" },
-    no:  { label: "✋ ریسکش زیاده", rep: -3, fame: 0, fam: 0, msg: "تشکر کرد و رفت" }
+    id: "lost_tourist", icon: "🌍", female: false, minDay: 4, zoneOnly: [0, 1, 2, 3],
+    title: "توریستِ گم‌شده در آزادی",
+    text: "توریستی با نقشه جلو میاد: «Excuse me! چطوری برم میدون انقلاب؟ خیلی گم شدم!»",
+    yes: { label: "🗺️ راهنماییش کن سمت انقلاب", cost: 0, rep: 5, fame: 6, fam: 1, rewardDollar: 200, msg: "🌍 کلی ذوق کرد و ۲۰۰ دلار (معادل ریالی امروز) انعام داد!" },
+    no:  { label: "✋ حوصله ندارم", rep: -1, fame: -2, fam: 0, msg: "با تعجب رفت سمت ایستگاه مترو" }
   },
   {
-    id: "documentary", icon: "🎥", female: true,
-    title: "مستندسازِ جوان",
-    text: "دختری با دوربین: «اسمال آقا، داریم مستندی درباره‌ی شب‌های آزادی می‌سازیم. حاضری ده دقیقه از زندگیت بگی؟»",
-    yes: { label: "🎥 آره، حرف دارم (⭐ شهرت +۱۵)", cost: 0, rep: 7, fame: 15, fam: 4, reward: 650, days: 2, delayClock: 0.4, busyTitle: "🎥 ضبط مستند شب‌های آزادی...", busySub: "جلوی دوربین از سختی‌ها و قصه‌ی بساطت گفتی", msg: "مستندت وایرال شد! آدم‌های بیشتری اسمال آقا رو می‌شناسن ⭐" },
-    no:  { label: "✋ حوصله دوربین ندارم", rep: 0, fame: 0, fam: 0, msg: "احترام گذاشت و رفت" }
+    id: "molavi_shady", icon: "🕶️", female: false, minDay: 8, minCash: 500,
+    title: "شریکِ مشکوک مولوی",
+    text: "دلالی با پالتوی تیره: «اسمال آقا ۵۰۰ هزار بده یه بار زیرزمینی بی‌فاکتور برات بیارم سودش کلانه!»",
+    yes: { label: "🕶️ قبول (ریسک پلیس بالا)", cost: 500, rep: -8, fame: 2, fam: -2, reward: 1150, days: 1, effect: "police_risk", msg: "سود کلان تو راهه ولی ریسک پلیس بالا رفت!" },
+    no:  { label: "✋ مال حروم نمی‌خوام", rep: 6, fame: 2, fam: 2, msg: "پوزخند زد و محو شد" }
   },
   {
-    id: "flower_girl", icon: "💐", female: true,
-    title: "دخترک گل‌فروش",
-    text: "توی سرمای شب فقط سه شاخه نرگس تو دستش مونده: «عمو اسمال، توروخدا اینارو بخر برم خونه، دستام یخ زده.»",
-    yes: { label: "💐 ۶۰ هزار بخر برای مریم", cost: 60, rep: 7, fame: 5, fam: 7, msg: "عطر نرگس پیچید توی بساطت 💐" },
-    no:  { label: "✋ الان پول خرد ندارم", rep: -4, fame: 0, fam: -2, msg: "لرزان به سمت ایستگاه رفت" }
+    id: "crashed_courier", icon: "🛵", female: false, minDay: 9, minCash: 700,
+    title: "پیک‌موتوریِ تصادف‌کرده",
+    text: "پیک‌موتوری با دست زخمی: «اسمال آقا سپرم شکسته و سفارشم ریخته زمین، ۷۰۰ هزار تومن خسارت لازم دارم...»",
+    yes: { label: "🤝 ۷۰۰ هزار کمکش کن", cost: 700, rep: 10, fame: 6, fam: 5, msg: "🛵 دعات کرد و یه بسته غذای گرم برای خونه بهت داد ❤️" },
+    no:  { label: "✋ خیلی زیاده داداش", rep: -5, fame: 0, fam: 0, msg: "آه کشید و موتورش رو بلند کرد" }
   },
   {
-    id: "delivery_errand", icon: "📦", female: false,
-    title: "امانتِ کاسبِ همسایه",
-    text: "حاج‌ناصرِ ساعت‌فروش: «اسمال آقا، کمردرد دارم نمی‌تونم برم تا سر خیابون این بسته رو بدم دست مشتریم. ۲۰ دقیقه وقت بذاری یه کار خیری بکنی، یه سکه‌ی طلا مژدگانی می‌دم!»",
-    yes: { label: "🤝 حتماً حاجی! (وقت می‌گیره · 🪙 ۱ سکه)", cost: 0, rep: 8, fame: 4, fam: 2, coins: 1, delayClock: 1.2, busyTitle: "📦 رساندن امانتی حاج‌ناصر...", busySub: "بسته رو بردی سر خیابون و سالم تحویل مشتری دادی", msg: "📦 امانتی رو سالم رسوندی! حاج‌ناصر یه سکه طلا کف دستت گذاشت 🪙" },
-    no:  { label: "✋ الان شلوغه نمی‌رسم", rep: 0, fame: 0, fam: 0, msg: "با لبخند رفت سراغ کس دیگه" }
+    id: "rival_arash_iranshahr", icon: "☕", female: false, minDay: 6, zoneOnly: [5],
+    title: "آرش · رقیبِ ایرانشهر",
+    text: "آرش با لبخند از بالا به پایین: «اسمال آقا ۱ میلیون نقد بگیر، امروز بساطتو از پارک ایرانشهر جمع کن برو!»",
+    yes: { label: "💵 ۱ میلیون بگیر (شهرت -۱۵)", cost: 0, rep: -10, fame: -15, fam: 0, reward: 1000, days: 0, msg: "پول رو گرفتی ولی اعتبارت توی ایرانشهر افتاد..." },
+    no:  { label: "🔥 عمراً! اینجا جای منه", rep: 6, fame: 10, fam: 2, msg: "آرش عصبانی شد و شهرتت توی ایرانشهر بالا رفت ⭐" }
+  },
+  {
+    id: "rival_saman_tajrish", icon: "☕", female: false, minDay: 6, zoneOnly: [4],
+    title: "سامان · رقیبِ تجریش",
+    text: "سامان (کافه‌دار تجریش) جلو میاد: «اسمال آقا ۱ میلیون نقد می‌دم، امروز تجریش رو خالی کن بذار کارمونو بکنیم!»",
+    yes: { label: "💵 ۱ میلیون بگیر (شهرت -۱۵)", cost: 0, rep: -10, fame: -15, fam: 0, reward: 1000, days: 0, msg: "پول رو گرفتی ولی شهرتت توی تجریش کم شد..." },
+    no:  { label: "🔥 من از میدون درنمی‌رم!", rep: 6, fame: 10, fam: 2, msg: "سامان اخم کرد و رفت؛ شهرتت توی تجریش رفت بالا ⭐" }
   }
 ];
 
@@ -4019,7 +4201,7 @@ function createFreshState() {
     up: {}, home: {}, cartGold: false, depositPaid: false, asgharOwned: false, tuitionPaid: false, tajGifts: {},
     hasCat: false, musicianUntil: 0, usedEnc: [], pendingCash: [],
     branches: [], // { side, x, z, r, staff: { name, f, xp, total, today, till, rate, boostDay, autoRestock } }
-    kioskOwned: false, kioskWelcomed: false, kioskInjasDone: false, kioskStock: {}, kioskEq: 0, kioskStaff: null, kioskAuto: true, kioskTill: 0,
+    kioskOwned: false, kioskWelcomed: false, kioskInjasDone: false, kioskStock: {}, kioskEq: 0, kioskStaff: null, kioskAuto: true, kioskTill: 0, dailyHistory: [], soldierDone: false, homeFlewDay: 0,
     wifeBlocked: false, loveDay: 0, homeChatDay: 0, saraDay: 0, molaviTrips: 0,
     itemSales: INITIAL_ITEMS.map(() => 0),
     schemaVersion: 12, claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
@@ -4074,6 +4256,9 @@ const Save = {
     }
     if (typeof State.kioskTill !== "number") State.kioskTill = 0;
     if (typeof State.kioskInjasDone !== "boolean") State.kioskInjasDone = false;
+    if (!Array.isArray(State.dailyHistory)) State.dailyHistory = [];
+    if (typeof State.soldierDone !== "boolean") State.soldierDone = false;
+    if (typeof State.homeFlewDay !== "number") State.homeFlewDay = 0;
     if (!Array.isArray(State.itemSales) || State.itemSales.length !== INITIAL_ITEMS.length) State.itemSales = fresh.itemSales;
     if (!State.claimedTasks || typeof State.claimedTasks !== "object") State.claimedTasks = {};
     if (!State.dollar || State.dollar < 1000) State.dollar = Math.round(INITIAL_DOLLAR * (State.inflation || 1));
@@ -4837,15 +5022,18 @@ const Director = {
   },
   spawnEncounter() {
     if (State.usedEnc.length >= ENCOUNTERS.length) State.usedEnc = [];
-    // Filter out expensive missions in early days / when player can't reasonably afford them!
     const affordable = ENCOUNTERS.filter(e =>
-      !(State.depositPaid && e.id === "landlord") &&
+      !(e.onceOnly && State.soldierDone) &&
+      (!e.zoneOnly || e.zoneOnly.includes(State.at)) &&
       (!e.minDay || State.day >= e.minDay) &&
-      (!e.minCash || State.cash >= infl(e.minCash) * 0.72)
+      (!e.minCash || State.cash >= (e.fixedCost ? e.fixedCost : infl(e.minCash)) * 0.70)
     );
     const unused = affordable.filter(e => !State.usedEnc.includes(e.id));
-    const pool = unused.length ? unused : (affordable.length ? affordable : ENCOUNTERS.filter(e => !e.minDay));
-    const chosen = pick(pool.length ? pool : ENCOUNTERS);
+    const pool = unused.length ? unused : (affordable.length ? affordable : ENCOUNTERS.filter(e => !e.onceOnly && !e.zoneOnly && (!e.minDay || e.minDay <= 2)));
+    const sorted = pool.slice().sort((a, b) => (a.minDay || 1) - (b.minDay || 1));
+    const topSlice = sorted.slice(0, Math.min(4, sorted.length));
+    const chosen = pick(topSlice.length ? topSlice : sorted);
+    if (chosen.id === "soldier") State.soldierDone = true;
     State.usedEnc.push(chosen.id);
     this.activeEnc = { data: chosen, ttl: 38 };
     scene.remove(guestMesh);
@@ -6216,7 +6404,7 @@ function buildRivalCoffeeZone(zoneIdx, x, z, rotY) {
     q.strokeStyle = "#f0b854"; q.lineWidth = 4; q.strokeRect(4, 4, 352, 80);
     q.fillStyle = "#fff8e8"; q.font = "bold 30px Vazirmatn, Tahoma, sans-serif";
     q.textAlign = "center"; q.direction = "rtl";
-    q.fillText("☕ کافه‌بساطِ آرش", 180, 42);
+    q.fillText(zoneIdx === 4 ? "☕ کافه‌بساطِ سامان" : "☕ کافه‌بساطِ آرش", 180, 42);
     q.fillStyle = "#ffd166"; q.font = "600 18px Vazirmatn, Tahoma, sans-serif";
     q.fillText("قهوه تخصصی · اسپرسو · سیگار", 180, 72);
   });
@@ -6272,7 +6460,7 @@ function talkToRival(zIdx) {
   const f = currentZoneFame(zIdx);
   const zName = ZONES[zIdx].name;
   UI.showPop({
-    title: "☕ آرش · کاسبِ رقیب (" + zName + ")",
+    title: (zIdx === 4 ? "☕ سامان" : "☕ آرش") + " · رقیب (" + zName + ")",
     badge: `⭐ شهرت تو اینجا: ${toFa(f)}٪ / ۸۰٪`,
     text: f < 45
       ? `آرش با لبخندِ از بالا به پایین اسپرسوش رو می‌چرخونه و به پاکت‌های سیگارش اشاره می‌کنه: «اسمال آقا، مردمِ ${zName} هم قهوه‌ی تخصصی‌شون رو از من می‌گیرن هم سیگارشون رو! شهرتت اینجا هنوز ${toFa(f)} درصده... عمراً به ۸۰ درصد برسی!»`
@@ -6394,6 +6582,69 @@ const RESIDENTS = [
 }));
 
 let residentPtr = 0;
+
+
+/* ── v32 Rich 30-Line Dialogue Banks per Familiarity & Reputation State (Zero Item Repetition!) ── */
+const SALE_LINES = {
+  lowRep: [
+    "زود راه بنداز، وقت ندارم.", "قیمتاتو منصفانه بگو عمو!", "شنیدم گرون می‌دی، راسته؟",
+    "عجله دارم، یه قیمت درست بگو.", "امیدوارم این دفعه راه بیای.", "توی این محله میگن سخت‌گیری!",
+    "فقط سریع حساب کن برم.", "بازار خرابه، هوای ما رو داشته باش.", "دیروز یکی می‌گفت گرون‌فروشی!",
+    "یه جوری حساب کن مشتریت شم.", "نکنه بخوای بندازی بهم؟", "خیلی معطل شدم، زود باش.",
+    "تازه اومدم پیشت، ببینم چجوری.", "پول خرد ندارم، دقیق بگو.", "این‌وریا میگن اخلاقت تنده!",
+    "قیمتت از بقیه بالاتره انگار.", "راه بیای بازم میام.", "اگه گرون بدی میرم اون‌ور.",
+    "یه ذره انصاف داشته باش عمو.", "خب چنده؟ کوتاه بگو.", "امروز حوصله چونه ندارم.",
+    "رقیبت اون‌ور خوش‌اخلاق‌تره!", "سریع بده برم دیرم شده.", "ببینم کار و بارت چطوره.",
+    "تو این شلوغی اعصابم خرده.", "قیمت منصفانه بده برم.", "همه جا گرونه، تو دیگه نکن.",
+    "فقط جنس خوب بده عمو.", "امتحان می‌کنم ببینم چطوریاست.", "حساب کن بریم، عجله دارم."
+  ],
+  stranger: [
+    "سلام عمو، خسته نباشی!", "سلام، چه خبر از بازار؟", "خدا قوت اسمال آقا!",
+    "سلام عمو، یه لحظه کارمو راه بنداز.", "عجب هواییه امروز، سلام!", "سلام، تازه بساطتو دیدم.",
+    "خسته نباشی، قیمتت چنده؟", "سلام عمو، سریع راه بنداز.", "چه بساط مرتبی داری!",
+    "سلام، امشب شلوغه میدون.", "خدا برکت بده، چقدر می‌شه؟", "سلام عمو، مشتری اولتم؟",
+    "یه لحظه وایسادم پیشت.", "سلام، کار و بار چطوره؟", "خسته نباشی مرد زحمتکش.",
+    "سلام عمو، بی‌زحمت حساب کن.", "چه بوی خوبی میاد از بساطت!", "سلام، از اون‌ور اومدم پیشت.",
+    "خدا قوت، این چنده؟", "سلام عمو، عجله دارم یه کم.", "سلام، امیدوارم جنسات تازه باشه.",
+    "خسته نباشی، دستت درد نکنه.", "سلام، تعریف بساطتو شنیدم.", "عمو یه لحظه می‌ایستی؟",
+    "سلام، هوا سرد شده نه؟", "خدا قوت، بی‌زحمت اینو بده.", "سلام عمو، چطوره اوضاع؟",
+    "چه جای خوبی بساط پهن کردی!", "سلام، سریع حساب کن برم.", "خسته نباشی، ممنون می‌شم."
+  ],
+  known: [
+    "سلام اسمال آقا! چطوری مرد؟", "مخلصیم اسمال آقا، خدا قوت!", "به به، اسمال آقای گل!",
+    "چاکریم عمو اسمال، کار و بار چطوره؟", "دوباره اومدم پیش خودت!", "فقط از تو خرید می‌کنم عمو.",
+    "سلام اسمال آقا، دمت گرم همیشه هستی!", "خدا به کسبت برکت بده عمو.", "امروز خیلی سرحالی اسمال آقا!",
+    "همیشه باانصافی، برای همین میام پیشت.", "سلام رفیق قدیمی! چطوری؟", "توی این محله لنگه نداری عمو.",
+    "اومدم یه سری بهت بزنم اسمال آقا.", "دستت سبکِ عمو، همیشه خیر می‌بینی.", "سلام، چه خبر از خونه و خانواده؟",
+    "با تو معامله کردن حال می‌ده!", "رفیقامم فرستادم پیشت اسمال آقا.", "سلام عمو، امروز چه شلوغه!",
+    "خدا قوت پهلون، چقدر می‌شه؟", "اسمال آقا، تو نباشی میدون سوت‌وکورِ!", "سلام، همیشه جنسات درجه یکه.",
+    "بیا که مشتری همیشگیت اومد!", "خسته نباشی عمو، خدا پشت‌وپناهت.", "اسمال آقا هر چی بگی قبوله!",
+    "سلام مرد باصفا، کارت درسته.", "اومدم پیش خودت، جای دیگه نمی‌رم.", "سلام عمو، امروزم بازار داغه؟",
+    "مخلص اسمال آقا، سریع ردیفش کن!", "خوش به حال محله که تو رو داره.", "سلام عمو، دلت شاد و جیبت پر!"
+  ],
+  loyal5: [
+    "اسمال آقا هر قیمتی بگی رو چشام!", "سلطان میدون! هر چی بگی قبوله!", "عمو اسمال ما که غریبه نیستیم، بزن بریم!",
+    "فدای مرامت اسمال آقا، حساب کن!", "اصلاً قیمت نمی‌پرسم، تو کاردرستی!", "رفیق شیش! فقط از خودت می‌خرم!",
+    "اسمال آقا تو بگو دو برابر، بازم می‌خرم!", "عشق منی عمو، هر چی صلاح می‌دونی!", "توی کل تهران فقط اسمال آقا!",
+    "دستت طلا عمو، چقدر بدم؟", "با تو چونه زدن حرومه اسمال آقا!", "همیشگی خودتی، ردیفش کن!",
+    "اسمال آقا اعتبار این میدونی!", "قربون معرفتت، حساب کن بریم.", "هر روز باید یه سر بیام پیشت!",
+    "عمو تو که هوای ما رو داری، ما هم هواتو داریم!", "اصلاً رقیباتو آدم حساب نمی‌کنم!", "فقط بساط اسمال آقا، تمام!",
+    "دمت گرم، هر چی بگی چشم!", "تو این شهر فقط به تو اعتماد دارم!", "سلام رفیق جونی، بزن بریم!",
+    "اسمال آقا کارت بیستِ بیسته!", "هر چی بگی روی چشم، حساب کن!", "ما که دیگه فامیل شدیم عمو!",
+    "به عشق خودت اومدم این‌ور میدون!", "خدا حفظت کنه اسمال آقا!", "چاکر مرامتم، هر چی بگی قبوله!",
+    "بدون تو این میدون صفا نداره!", "اصلاً تخفیف نمی‌خوام، نوش جونت!", "اسمال آقا تا آخرش مشتریتم!"
+  ]
+};
+function pickSaleDialogue(c) {
+  if (c.visits >= 5) return "«" + pick(SALE_LINES.loyal5) + "»";
+  if (State.rep < -10) return "«" + pick(SALE_LINES.lowRep) + "»";
+  if (c.known || c.visits >= 1) return "«" + pick(SALE_LINES.known) + "»";
+  return "«" + pick(SALE_LINES.stranger) + "»";
+}
+const RIVAL_TAUNT_LINES = [
+  "این پیرمردو نگاه کن!", "این طوطی چقد جیغ می‌زنه!", "این پیرمرد چقدر داد می‌زنه!",
+  "اه، چه سر و صدایی راه انداخته!", "بریم اون‌ور کافه خیلی باکلاس‌تره!", "بیا بریم، این بساط به درد نمی‌خوره!"
+];
 
 const Crowd = {
   list: [], waiting: null, lastBuyer: null, queue: [], qTimer: 4, popTimer: 0,
@@ -6522,6 +6773,8 @@ const Crowd = {
     AudioFX.tone(215, 0.22, 0.08, "triangle", 0, 0, 260);
     const cries = ["📣 بفرما پیش اسمال آقا!", "📣 سیگار و کبریت و چای تازه!", "📣 بیاید از اسمال آقا خرید کنید!"];
     UI.floatAt(me.position, pick(cries), "#f0b854", 0.25);
+    const tauntNpc = this.list.find(x => x !== this.waiting && !x.known && x.m.position.distanceTo(stall.position) < 15);
+    if (tauntNpc && R() < 0.45) UI.floatAt(tauntNpc.m.position, pick(RIVAL_TAUNT_LINES), "#ffb3b2", 0.35);
     const eligible = this.list.filter(x =>
       x !== this.waiting &&
       x !== this.lastBuyer &&
@@ -6786,54 +7039,49 @@ const Crowd = {
       0.04, 0.88
     );
 
-    const extras = [];
-    if (!isBundle && Math.floor(want.qty) >= 5 && (State.cartGold || State.fame >= 15 || c.loyal >= 1)) {
-      const boxPrice = Math.round(listPrice * 5 * 0.96);
-      extras.push({ tile: true, shape: "shp-squircle", ico: "📦", label: "باکس ۵تایی", sub: Eco.fmtShort(boxPrice), tileCls: "tile-box", fn: () => completeSale(boxPrice, false, 5) });
-    }
-    if (!isBundle && want.isCig) {
-      const stickPrice = Math.max(5, Math.round(want.sell / 16));
-      extras.push({ tile: true, shape: "shp-pill", ico: "🚬", label: "یه نخ", sub: Eco.fmtShort(stickPrice), tileCls: "tile-stick", fn: () => completeSale(stickPrice, true) });
-    }
-
-    // Flush 6-column layout: Row 1 = [به قیمت (2), تخفیف (2), ندارم (2)] | Row 2 = [قیمت بالا (rect right under به قیمت!)] + extras
-    const highSpan = extras.length === 1 ? 4 : 6;
+    const isMaxFamiliar = c.visits >= 5;
+    // Fixed 2x2 RTL Grid: [TR: به قیمت, TL: تخفیف, BR: قیمت بالا, BL: ندارم]
     const opts = [
-      { tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice) },
-      { tile: true, span: 2, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۱", tileCls: "tile-disc", fn: () => { addRep(1); completeSale(Math.round(listPrice * 0.92)); } },
-      { tile: true, span: 2, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => leave("مشتری رفت") },
       {
-        tile: true, span: highSpan, rect: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true,
+        fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice)
+      },
+      {
+        tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc",
         fn: () => {
-          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن تا گرون‌تر بخره!", "", 5.0, 0.36, 0.28, ok => {
+          addRep(2);
+          c.loyal = Math.min(5, (c.loyal || 0) + 1);
+          completeSale(Math.round(listPrice * 0.92));
+        }
+      },
+      {
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: isMaxFamiliar ? "+۱۸٪ ✓" : "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        fn: () => {
+          if (isMaxFamiliar) {
+            completeSale(Math.round(listPrice * 1.18));
+            return;
+          }
+          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
             if (ok) {
-              addRep(1); addFame(1);
+              c.loyal = Math.max(0, (c.loyal || 0) - 1);
+              c.boughtUntil = totalTime + 95;
               completeSale(Math.round(listPrice * 1.18));
             } else {
               if (Crowd.queue[0]) Crowd.queue[0].qTime += 5;
-              leave("😠 زیادی کشش دادی! مشتری شاکی شد رفت");
+              leave("😠 گرون گفتی! مشتری رفت سمت رقیب");
             }
           }, "sell");
         }
+      },
+      {
+        tile: true, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no",
+        fn: () => leave("مشتری رفت")
       }
     ];
-    if (extras.length === 1) {
-      extras[0].span = 2;
-      opts.push(extras[0]);
-    } else if (extras.length === 2) {
-      extras[0].span = 3; extras[0].rect = true;
-      extras[1].span = 3; extras[1].rect = true;
-      opts.push(extras[0], extras[1]);
-    }
 
-    const reqText = isBundle
-      ? bundleItems.map(bi => bi.icon + " " + bi.name).join(" + ")
-      : (want.icon + " " + want.name);
-    const saleLine = (infLine.trim() ? infLine.trim() + " " : "") + (isBundle
-      ? `«اسمال آقا، اینا رو با هم می‌خوام: ${reqText}»`
-      : `«اسمال آقا، ${reqText} داری؟»`);
+    const saleLine = pickSaleDialogue(c);
     UI.showPop({
-      title: c.name + (c.visits ? " · ⭐" + c.visits : ""),
+      title: c.name + (c.visits ? ` · ⭐${Math.min(5, c.visits)}/5` : ""),
       badge: archTag,
       reqBarHTML: saleReqHTML,
       sideBubble: saleLine,
@@ -6947,6 +7195,8 @@ const Crowd = {
           const pEl = $("parrot-say");
           if (pEl) pEl.textContent = pick(pLines);
           AudioFX.parrot();
+          const pTaunt = this.list.find(x => x !== this.waiting && !x.known && x.m.position.distanceTo(stall.position) < 16);
+          if (pTaunt && R() < 0.38) UI.floatAt(pTaunt.m.position, pick(RIVAL_TAUNT_LINES), "#ffb3b2", 0.35);
           UI.refreshActions();
         }
       }
@@ -8164,11 +8414,9 @@ function smartStaffRestock(staff, budget) {
 /* ── Underground Illegal Dealers (3 City Slots: Azadi, Tajrish, Iranshahr) ── */
 const dealerTimers = [14, 16, 12];
 function dealerBustChance(dl, slotIdx) {
-  const zIdx = DEALER_ZONES[slotIdx].zIdx;
-  const exp = (dl.visits || 0) + Math.floor((dl.xp || 0) / 4);
-  let base = exp >= 3 ? 0.04 : (exp >= 1 ? 0.14 : 0.30);
-  if (State.conquered[zIdx]) base *= 0.45; // Conquered zone = safer!
-  return clamp(base, 0.02, 0.35);
+  const exp = (dl.visits || 0) + Math.floor((dl.xp || 0) / 5);
+  let base = exp >= 5 ? 0.30 : (exp >= 2 ? 0.45 : 0.65);
+  return clamp(base, 0.30, 0.70);
 }
 function tickDealers(d) {
   if (!Array.isArray(State.dealers)) return;
@@ -8267,8 +8515,8 @@ function openDealerPicker(slotIdx) {
     } else {
       listHtml = cands.slice(0, 10).map((c, ci) => {
         const exp = c.visits;
-        const risk = exp >= 3 ? "کم (۴٪) ✅" : (exp >= 1 ? "متوسط (۱۴٪) ⚠️" : "بالا (۳۰٪) 🚨");
-        const expLbl = exp >= 3 ? "باتجربه" : (exp >= 1 ? "آشنا" : "تازه‌کار");
+        const risk = exp >= 5 ? "کم (۳۰٪) ⚠️" : (exp >= 2 ? "زیاد (۴۵٪) 🟠" : "خیلی بالا (۶۵٪) 🚨");
+        const expLbl = exp >= 5 ? "خیلی آشنا" : (exp >= 2 ? "آشنا" : "تازه‌کار");
         return `
           <div class="ph-card">
             <div class="ph-card-top">
@@ -8537,37 +8785,20 @@ const Kiosk = {
       });
     };
 
-    const extras = [];
-    if (curQty >= 5) {
-      const boxPrice = Math.round(listPrice * 5 * 0.96);
-      extras.push({ tile: true, shape: "shp-squircle", ico: "📦", label: "باکس ۵تایی", sub: Eco.fmtShort(boxPrice), tileCls: "tile-box", fn: () => this.completeKioskSale(boxPrice, false, 5) });
-    }
-    if (g.isCig) {
-      const stickPrice = Math.max(5, Math.round(listPrice / 16));
-      extras.push({ tile: true, shape: "shp-pill", ico: "🚬", label: "یه نخ", sub: Eco.fmtShort(stickPrice), tileCls: "tile-stick", fn: () => this.completeKioskSale(stickPrice, true) });
-    }
-    const highSpan = extras.length === 1 ? 4 : 6;
     const opts = [
-      { tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
-      { tile: true, span: 2, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۱", tileCls: "tile-disc", fn: () => { addRep(1); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
-      { tile: true, span: 2, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => this.dismissBuyer() },
+      { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
+      { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc", fn: () => { addRep(2); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
       {
-        tile: true, span: highSpan, rect: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
         fn: () => {
-          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن تا گرون‌تر بخره!", "", 5.0, 0.36, 0.28, ok => {
-            if (ok) { addRep(1); addFame(1); this.completeKioskSale(Math.round(listPrice * 1.18)); }
+          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
+            if (ok) { this.completeKioskSale(Math.round(listPrice * 1.18)); }
             else { UI.toast("😠 مشتری دکه شاکی شد رفت!"); this.dismissBuyer(); }
           }, "sell");
         }
-      }
+      },
+      { tile: true, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => this.dismissBuyer() }
     ];
-    if (extras.length === 1) {
-      extras[0].span = 2; opts.push(extras[0]);
-    } else if (extras.length === 2) {
-      extras[0].span = 3; extras[0].rect = true;
-      extras[1].span = 3; extras[1].rect = true;
-      opts.push(extras[0], extras[1]);
-    }
 
     UI.showPop({
       title: b.p.name, badge: "🏪 دکه ایرانشهر",
@@ -8863,7 +9094,7 @@ const Cutscene = {
     }
     if (sh.focusActor) {
       const awp = new THREE.Vector3(); sh.focusActor.getWorldPosition(awp);
-      if (!this.script.rivalDefeatZone || this.idx < this.script.shots.length - 1) {
+      if (!this.script.isKioskInjas && (!this.script.rivalDefeatZone || this.idx < this.script.shots.length - 1)) {
         const dy = Math.atan2(dollyPos.x - awp.x, dollyPos.z - awp.z) - sh.focusActor.rotation.y;
         sh.focusActor.rotation.y += Math.atan2(Math.sin(dy), Math.cos(dy)) * Math.min(1, dt * 8);
       }
@@ -8874,9 +9105,15 @@ const Cutscene = {
         me.visible = true;
         idleAnim(me, dt);
         if (Kiosk.injasAgent) {
-          idleAnim(Kiosk.injasAgent, dt);
-          if (sh.focusActor === Kiosk.injasAgent) {
-            Kiosk.injasAgent.arms[1].rotation.x = -0.34 + Math.sin(this.shotTime * 3.2) * 0.14;
+          // Keep Injas Agent & Esmaal Agha locked in natural eye contact (NEVER turning to camera!)
+          const ag = Kiosk.injasAgent;
+          const agToMe = Math.atan2(me.position.x - ag.position.x, me.position.z - ag.position.z);
+          const meToAg = Math.atan2(ag.position.x - me.position.x, ag.position.z - me.position.z);
+          ag.rotation.y += Math.atan2(Math.sin(agToMe - ag.rotation.y), Math.cos(agToMe - ag.rotation.y)) * Math.min(1, dt * 10);
+          me.rotation.y += Math.atan2(Math.sin(meToAg - me.rotation.y), Math.cos(meToAg - me.rotation.y)) * Math.min(1, dt * 10);
+          idleAnim(ag, dt);
+          if (sh.focusActor === ag) {
+            ag.arms[1].rotation.x = -0.34 + Math.sin(this.shotTime * 3.2) * 0.14;
           }
         }
       }
@@ -9202,9 +9439,9 @@ function goToZone(idx) {
     yaw = targetYaw = 0; me.rotation.y = Math.PI;
     stall.position.set(0, 0, TZ); stall.rotation.y = 0;
   } else {
-    // Place Esmaal Agha right near the edge of Azadi Square (close to the monument ring!)
-    const nearScale = (idx === 0) ? 0.96 : 1.04;
-    const stallScale = (idx === 0) ? 0.89 : 0.97;
+    // Place Esmaal Agha & stall further back from Azadi monument center for an open panoramic view!
+    const nearScale = (idx === 0) ? 1.28 : 1.24;
+    const stallScale = (idx === 0) ? 1.19 : 1.15;
     me.position.set(z.x * nearScale, 0, z.z * nearScale);
     yaw = targetYaw = Math.atan2(z.x, z.z) || 0;
     me.rotation.y = yaw + Math.PI;
@@ -9442,7 +9679,7 @@ function openTajrishShop() {
               <div class="prod-sell-line"><span>فروش: ${Eco.fmtShort(it.sell)}</span><b>+${Eco.fmtShort(it.sell - it.buy)}</b></div>
               <div class="prod-bulk">
                 <button class="prod-mini-btn" id="tj-l5" ${maxBuy < 5 ? "disabled" : ""}>+۵</button>
-                <button class="prod-mini-btn gold" id="tj-lm" ${maxBuy < 1 ? "disabled" : ""}>حداکثر${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
+                <button class="prod-mini-btn gold" id="tj-lm" ${maxBuy < 1 ? "disabled" : ""}>پر کن${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
               </div>
             </div>
             <div class="prod-card">
@@ -9628,7 +9865,7 @@ function get3DProductSVG(kind, key) {
         </svg>`;
       case 6: return make3DCigPackSVG("#495867", "#2b3640", "#dce4ed", "K");
       case 7: return make3DCigPackSVG("#1f4e8c", "#11305c", "#d9363e", "W");
-      case 8: return make3DCigPackSVG("#c83228", "#7d1912", "#f6f2e8", "M");
+      case 8: return make3DCigPackSVG("#d4a234", "#8a6414", "#fff6dc", "M");
       case 9: // جنس زیرزمینی - 3D Mysterious Purple-Black Briefcase / Box
         return `<svg class="prod-3d" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="44" cy="76" rx="28" ry="6" fill="rgba(16,22,36,0.26)"/>
@@ -9761,10 +9998,10 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
         <div class="prod-card${locked ? " locked" : ""}">
           <div class="prod-frame">
             ${locked
-              ? `<span class="prod-badge-tr lock">🔒 ${toFa(it.need)} فروش</span>`
-              : `<span class="prod-badge-tr${isHot ? " hot" : ""}">${isHot ? "🔥 " : "+"}${toFa(pct)}٪</span>`}
+              ? `<span class="prod-badge-tr lock">🔒 ${toFa(it.need)}</span>`
+              : (isHot ? `<span class="prod-badge-tr hot">🔥 داغ</span>` : "")}
             ${get3DProductSVG("item", id)}
-            ${locked ? "" : `<span class="prod-badge-br${qty <= 4 ? " low" : ""}">${qty === 0 ? "ناموجود" : `${toFa(qty)}/${toFa(cap)}`}</span>`}
+            ${locked || qty === 0 ? "" : `<span class="prod-badge-br">${toFa(qty)}/${toFa(cap)}</span>`}
             ${locked ? "" : `<button class="prod-plus-btn" data-b="${id}:1" ${maxBuy < 1 ? "disabled" : ""} title="خرید ۱ عدد">+</button>`}
           </div>
           <div class="prod-title" title="${it.name}">${it.name}</div>
@@ -9776,7 +10013,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
           ${locked ? "" : `
             <div class="prod-bulk">
               <button class="prod-mini-btn" data-b="${id}:5" ${maxBuy < 5 ? "disabled" : ""}>+۵</button>
-              <button class="prod-mini-btn gold" data-b="${id}:max" ${maxBuy < 1 ? "disabled" : ""}>حداکثر${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
+              <button class="prod-mini-btn gold" data-b="${id}:max" ${maxBuy < 1 ? "disabled" : ""}>پر کن${maxBuy > 0 ? ` (${toFa(maxBuy)})` : ""}</button>
             </div>`}
         </div>`;
     });
@@ -9983,6 +10220,41 @@ function openHomeShop() {
 }
 
 /* Home, Maryam & Sleep */
+
+function triggerHomeFlyToMenu() {
+  const hubBtn = $("corner-hub-btn");
+  if (!hubBtn) return;
+  const r2 = hubBtn.getBoundingClientRect();
+  const startX = 48, startY = window.innerHeight - 92;
+  const endX = r2.left + r2.width / 2, endY = r2.top + r2.height / 2;
+  const ctrlX = Math.min(startX, endX) + 95, ctrlY = (startY + endY) * 0.42;
+  const ghost = document.createElement("div");
+  ghost.className = "home-fly-ghost";
+  ghost.textContent = "🏠 خونه";
+  document.body.append(ghost);
+  const t0 = performance.now(), dur = 560;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    const x = (1 - e) * (1 - e) * startX + 2 * (1 - e) * e * ctrlX + e * e * endX;
+    const y = (1 - e) * (1 - e) * startY + 2 * (1 - e) * e * ctrlY + e * e * endY;
+    ghost.style.left = (x - 32) + "px";
+    ghost.style.top  = (y - 14) + "px";
+    ghost.style.transform = `scale(${1 - e * 0.55})`;
+    ghost.style.opacity = String(1 - e * 0.35);
+    if (p < 1) requestAnimationFrame(step);
+    else {
+      ghost.remove();
+      hubBtn.classList.remove("hub-pop-pulse");
+      void hubBtn.offsetWidth;
+      hubBtn.classList.add("hub-pop-pulse");
+      setTimeout(() => hubBtn.classList.remove("hub-pop-pulse"), 700);
+      UI.refreshActions();
+    }
+  };
+  requestAnimationFrame(step);
+}
+
 function goHome() {
   setTimeout(syncRivalVisibility, 0);
   if (inHome) return; if (inKiosk) Kiosk.leave();
@@ -10035,34 +10307,67 @@ function sleepNight() {
   const nextDollarPreview = Math.round(State.dollar * 1.05);
   const remDaysNext = Math.max(0, MAX_DAYS - (State.day + 1));
 
-  // Single unified instant card showing the entire day's summary ALL AT ONCE!
+  if (!Array.isArray(State.dailyHistory)) State.dailyHistory = [];
+  const todayRec = { day: State.day, earned: State.dayEarned, spent: State.daySpent, net: netToday, staff: staffSum, sales: State.sales };
+  const exIdx = State.dailyHistory.findIndex(x => x.day === State.day);
+  if (exIdx >= 0) State.dailyHistory[exIdx] = todayRec; else State.dailyHistory.push(todayRec);
+  if (State.dailyHistory.length > 30) State.dailyHistory.shift();
+
+  const last7 = State.dailyHistory.slice(-7);
+  const wkEarned = last7.reduce((a, x) => a + (x.earned || 0), 0);
+  const wkSpent  = last7.reduce((a, x) => a + (x.spent || 0), 0);
+  const wkNet    = last7.reduce((a, x) => a + (x.net || 0), 0);
+  const wkStaff  = last7.reduce((a, x) => a + (x.staff || 0), 0);
+
   UI.showCustomSheet(box => {
     UI.modalLocked = true;
     box.className = "solid-shop";
-    box.innerHTML = `
-      <div class="shop-chrome">
-        <div class="pop-hdr">
-          <h3 class="pop-title">🌙 خلاصه و جمع‌بندی روز ${toFa(State.day)}</h3>
-          <span class="pop-badge">فصل ${toFa(State.chapter)} · ${toFa(remDaysNext)} روز مانده</span>
+    let activeTab = "day";
+    const renderSleep = () => {
+      const bodyHTML = activeTab === "day"
+        ? `<div class="sleep-compact-grid">
+            <div class="sleep-mini in"><span>💰 دخل</span><b>+${Eco.fmtShort(State.dayEarned)}</b></div>
+            <div class="sleep-mini out"><span>🛒 خرج</span><b>-${Eco.fmtShort(State.daySpent)}</b></div>
+            <div class="sleep-mini net ${netToday < 0 ? "neg" : ""}"><span>📊 سود</span><b>${(netToday >= 0 ? "+" : "") + Eco.fmtShort(netToday)}</b></div>
+            <div class="sleep-mini out"><span>🧑‍🔧 شاگرد</span><b>-${Eco.fmtShort(staffSum)}</b></div>
+            <div class="sleep-mini in"><span>🫖 سماور</span><b>+${Eco.fmtShort(samovarSide)}</b></div>
+            <div class="sleep-mini in"><span>🎁 برگشتی</span><b>+${Eco.fmtShort(returns)}</b></div>
+          </div>
+          <div class="sleep-strip-bar">
+            <span>💵 موجودی: <b>${Eco.fmtShort(State.cash)}</b></span>
+            <span>📈 دلار فردا: <b>${formatDollarShort(nextDollarPreview)}</b></span>
+          </div>`
+        : `<div class="sleep-compact-grid">
+            <div class="sleep-mini in"><span>💰 دخل هفته</span><b>+${Eco.fmtShort(wkEarned)}</b></div>
+            <div class="sleep-mini out"><span>🛒 خرج هفته</span><b>-${Eco.fmtShort(wkSpent)}</b></div>
+            <div class="sleep-mini net ${wkNet < 0 ? "neg" : ""}"><span>📊 سود هفته</span><b>${(wkNet >= 0 ? "+" : "") + Eco.fmtShort(wkNet)}</b></div>
+          </div>
+          <div class="sleep-strip-bar">
+            <span>📅 ${toFa(last7.length)} روز اخیر</span>
+            <span style="color:#ff8e8c">🧑‍🔧 سهم شاگرد: ${Eco.fmtShort(wkStaff)}</span>
+          </div>`;
+      box.innerHTML = `
+        <div class="shop-chrome">
+          <div class="pop-hdr">
+            <h3 class="pop-title">🌙 جمع‌بندی روز ${toFa(State.day)}</h3>
+            <span class="pop-badge">ف${toFa(State.chapter)} · ${toFa(remDaysNext)} روز مانده</span>
+          </div>
         </div>
-      </div>
-      <div class="shop-scroll">
-        <div class="sleep-grid">
-          <div class="sleep-stat good"><span>💰 دخل کل امروز</span><b>+${Eco.fmtShort(State.dayEarned)}</b></div>
-          <div class="sleep-stat bad"><span>🛒 کل خرج امروز</span><b>-${Eco.fmtShort(State.daySpent)}</b></div>
-          <div class="sleep-stat ${netToday >= 0 ? "gold" : "bad"}"><span>📊 سود خالص امروز</span><b>${(netToday >= 0 ? "+" : "") + Eco.fmtShort(netToday)}</b></div>
-          <div class="sleep-stat"><span>🧑‍🔧 سهم شاگردها</span><b>${Eco.fmtShort(staffSum)}</b></div>
-          <div class="sleep-stat"><span>🫖 درآمد سماور چای</span><b>+${Eco.fmtShort(samovarSide)}</b></div>
-          <div class="sleep-stat"><span>🎁 پول‌های برگشتی</span><b>+${Eco.fmtShort(returns)}</b></div>
+        <div class="shop-scroll">
+          <div class="sleep-tabs">
+            <button class="sleep-tab${activeTab === "day" ? " active" : ""}" id="sl-t-day">📊 امروز</button>
+            <button class="sleep-tab${activeTab === "week" ? " active" : ""}" id="sl-t-week">📅 آمار هفتگی</button>
+          </div>
+          ${bodyHTML}
         </div>
-        <div class="ph-tip" style="margin:0">
-          💵 <b>موجودی فعلی:</b> ${Eco.fmt(State.cash)} · <b>دلار فردا:</b> ${formatDollarShort(nextDollarPreview)} (+۵٪ تورم روزانه)
-        </div>
-      </div>
-      <div class="shop-footer">
-        <button class="opt-btn primary" id="sleep-wake-btn">☀️ شروع صبح روز ${toFa(State.day + 1)}</button>
-      </div>`;
-    box.querySelector("#sleep-wake-btn").onclick = () => {
+        <div class="shop-footer">
+          <button class="opt-btn primary" id="sleep-wake-btn">☀️ شروع صبح روز ${toFa(State.day + 1)}</button>
+        </div>`;
+      box.querySelector("#sl-t-day").onclick = () => { AudioFX.click(); activeTab = "day"; renderSleep(); };
+      box.querySelector("#sl-t-week").onclick = () => { AudioFX.click(); activeTab = "week"; renderSleep(); };
+      box.querySelector("#sleep-wake-btn").onclick = wakeHandler;
+    };
+    const wakeHandler = () => {
       AudioFX.click(); Haptic.tap(); UI.closePop();
       nightPromptShown = false;
       if (State.day >= MAX_DAYS && !State.ended && (!State.depositPaid || !State.tuitionPaid)) {
@@ -10084,6 +10389,7 @@ function sleepNight() {
       if (unlockedIds.length > 1) State.hotItemIdx = pick(unlockedIds);
       goToZone(State.at); Story.checkProgress(); Save.write();
     };
+    renderSleep();
   });
 }
 
@@ -10092,6 +10398,50 @@ function phoneStatusHTML() {
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(((State.clock % 1) * 6) | 0) + "0";
   return `<div class="ph-status"><span>📶 4G ایرانسل</span><span>${hh}:${mm}</span><span>💵 ${formatDollarShort(State.dollar)}</span></div>`;
 }
+
+function openWalletApp() {
+  AudioFX.paper();
+  const hist = (State.dailyHistory || []).slice(-7);
+  const wkIn  = hist.reduce((a, x) => a + (x.earned || 0), 0) + State.dayEarned;
+  const wkOut = hist.reduce((a, x) => a + (x.spent || 0), 0) + State.daySpent;
+  const wkNet = wkIn - wkOut;
+  const pts = [...hist, { day: State.day, earned: State.dayEarned, spent: State.daySpent, net: State.dayEarned - State.daySpent }].slice(-7);
+  const maxV = Math.max(100, ...pts.map(p => Math.max(p.earned || 0, p.spent || 0, Math.abs(p.net || 0))));
+  const barsSVG = pts.map((p, i) => {
+    const x = 10 + i * 42;
+    const hIn = Math.max(4, Math.round(((p.earned || 0) / maxV) * 62));
+    const hOut = Math.max(4, Math.round(((p.spent || 0) / maxV) * 62));
+    return `
+      <rect x="${x}" y="${70 - hIn}" width="12" height="${hIn}" rx="3" fill="#ffd67a"/>
+      <rect x="${x + 14}" y="${70 - hOut}" width="12" height="${hOut}" rx="3" fill="#ff8e8c"/>
+      <text x="${x + 13}" y="84" text-anchor="middle" font-size="9" fill="#a9b2c7">ر${toFa(p.day)}</text>`;
+  }).join("");
+
+  UI.showCustomPhone(box => {
+    box.innerHTML = phoneStatusHTML() + `
+      <div class="pop-hdr">
+        <h3 class="pop-title">👛 کیف پول و آنالیز هفتگی</h3>
+        <button class="ph-chip-btn" style="flex:0;min-width:56px" id="wl-back">↩ گوشی</button>
+      </div>
+      <div class="sleep-compact-grid">
+        <div class="sleep-mini in"><span>💰 دخل هفته</span><b>+${Eco.fmtShort(wkIn)}</b></div>
+        <div class="sleep-mini out"><span>🛒 خرج هفته</span><b>-${Eco.fmtShort(wkOut)}</b></div>
+        <div class="sleep-mini net ${wkNet < 0 ? "neg" : ""}"><span>📊 سود خالص</span><b>${(wkNet >= 0 ? "+" : "") + Eco.fmtShort(wkNet)}</b></div>
+      </div>
+      <div class="fx-chart-box">
+        <div class="fx-chart-hdr"><span>نمودار ۷ روز اخیر (زرد: دخل · قرمز: خرج)</span><b>${Eco.fmtShort(State.cash)}</b></div>
+        <svg class="fx-svg" viewBox="0 0 305 90">${barsSVG}</svg>
+      </div>
+      <div class="sleep-strip-bar">
+        <span>🪙 سکه: <b>${toFa(State.coins)}</b></span>
+        <span>🎭 اینجاس: <b>${toFa(State.injasCoins || 0)}×۲</b></span>
+        <span>💵 دلار: <b>${formatDollarShort(State.dollar)}</b></span>
+      </div>
+      <div class="ph-home-bar"></div>`;
+    box.querySelector("#wl-back").onclick = () => { AudioFX.click(); openPhone(); };
+  });
+}
+
 function openProfileApp() {
   AudioFX.paper();
   const coinP = currentCoinSellPrice();
@@ -10460,6 +10810,10 @@ function openPhone() {
           <div class="ph-app-ico" style="background:linear-gradient(145deg,#e59f35,#a85e12)">🧑‍🔧${(State.branches.length + activeDealers) > 0 ? `<span class="ph-app-dot" style="background:#2ea866">${toFa(State.branches.length + activeDealers)}</span>` : ""}</div>
           <span class="ph-app-lbl">شاگردها</span>
         </button>
+        <button class="ph-app" id="ph-app-wallet">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#2ea866,#135933)">👛</div>
+          <span class="ph-app-lbl">کیف پول</span>
+        </button>
         <button class="ph-app" id="ph-app-market">
           <div class="ph-app-ico" style="background:linear-gradient(145deg,#d94848,#871b24)">📈</div>
           <span class="ph-app-lbl">بازار</span>
@@ -10497,6 +10851,7 @@ function openPhone() {
     box.querySelector("#ph-app-tasks").onclick = () => { AudioFX.click(); openTasksCenter(); };
     box.querySelector("#ph-app-map").onclick = () => { AudioFX.click(); openTerritoryMenu(); };
     box.querySelector("#ph-app-biz").onclick = () => { AudioFX.click(); openBranchesApp(); };
+    box.querySelector("#ph-app-wallet").onclick = () => { AudioFX.click(); openWalletApp(); };
     box.querySelector("#ph-app-market").onclick = () => { AudioFX.click(); openMarketPulse(); };
     box.querySelector("#ph-app-profile").onclick = () => { AudioFX.click(); openProfileApp(); };
     box.querySelector("#ph-app-story").onclick = () => { AudioFX.click(); Story.openJournal(); };
@@ -10525,119 +10880,132 @@ function openSaraCall() {
   });
 }
 
-function openBranchesApp() {
+function openBranchesApp(selRegion = "azadi") {
   UI.showCustomPhone(box => {
-    const totalToday = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0);
-    const openSide = openSideWithoutBranch();
+    let activeReg = selRegion;
+    const renderBr = () => {
+      const totalToday = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0);
+      const regNodes = [
+        { key: "azadi",     lbl: "آزادی",    x: 68,  y: 66, ico: "🏛️", dIdx: 0, sides: [0,1,2,3] },
+        { key: "tajrish",   lbl: "تجریش",    x: 150, y: 28, ico: "⛰️", dIdx: 1, sides: [4] },
+        { key: "iranshahr", lbl: "ایرانشهر", x: 232, y: 66, ico: "🌳", dIdx: 2, sides: [5] }
+      ];
+      const mapSVG = regNodes.map(n => {
+        const isSel = n.key === activeReg;
+        const cnt = State.branches.filter(b => n.sides.includes(b.side)).length + ((State.dealers && State.dealers[n.dIdx]) ? 1 : 0);
+        return `
+          <g class="br-map-node" data-reg="${n.key}" transform="translate(${n.x},${n.y})">
+            ${isSel ? `<circle r="21" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="3 2"></circle>` : ""}
+            <circle r="16" fill="${isSel ? "#244d8f" : "#18233a"}" stroke="${isSel ? "#ffd166" : "rgba(255,255,255,0.35)"}" stroke-width="1.8"></circle>
+            <text y="5" text-anchor="middle" font-size="13">${n.ico}</text>
+            ${cnt > 0 ? `<circle cx="12" cy="-12" r="7" fill="#2ea866"></circle><text x="12" y="-9" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="900">${cnt}</text>` : ""}
+            <text y="29" text-anchor="middle" font-size="10" fill="${isSel ? "#ffd166" : "#cfd8ec"}" font-weight="800">${n.lbl}</text>
+          </g>`;
+      }).join("");
 
-    let html = phoneStatusHTML() + `
-      <div class="pop-hdr">
-        <h3 class="pop-title">📊 شاگردهای اسمال آقا</h3>
-        <button class="ph-chip-btn" style="flex:0;min-width:60px" id="biz-back">↩ گوشی</button>
-      </div>
-      <div class="ph-kpi-row">
-        <div class="ph-kpi"><b>${State.branches.length}/6</b><span>منطقه شاگرددار</span></div>
-        <div class="ph-kpi"><b>${Eco.fmtShort(totalToday)}</b><span>دخل امروز</span></div>
-        <div class="ph-kpi"><b>${Story.claimedTotal()}/6</b><span>منطقه فتح‌شده</span></div>
-      </div>
-      <div class="ph-tip">🛒 <b>خرید هوشمند شاگردها:</b> هر شاگرد دخلش که به <b>۶ میلیون</b> رسید، <b>۴ میلیونش</b> رو هوشمندانه سیگار و خوراکی می‌خره و <b>۲ میلیون سود خالص</b> رو به حسابت می‌ریزه!<br>${
-        openSide >= 0
-          ? `🙋 <b>${ZONES[openSide].name}</b> فتح شده و خالیه! توی خیابون با G حضوری شاگرد بگیر.`
-          : `🏴 مناطق آزادی (۱ پلیس)، تجریش (۲ پلیس) و ایرانشهر (۲ پلیس) رو فتح کن و شاگرد بذار.`
-      }</div>`;
+      const curNode = regNodes.find(n => n.key === activeReg) || regNodes[0];
+      const regBranches = State.branches.map((b, idx) => ({ b, idx })).filter(x => curNode.sides.includes(x.b.side));
+      let listHtml = "";
+      regBranches.forEach(({ b, idx }) => {
+        const s = b.staff; if (!s) return;
+        const tillNow = s.till || 0;
+        const tillPct = Math.min(100, Math.round((tillNow / STAFF_TILL_TRIGGER) * 100));
+        const boosted = s.boostDay === State.day;
+        const autoOn = s.autoRestock !== false;
+        const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${idx + 1}`;
+        listHtml += `
+          <div class="ph-card" style="padding:8px 10px">
+            <div class="ph-card-top">
+              <span class="ph-card-title">📍 ${zName} · ${s.name} ${staffStars(s)}</span>
+              <span class="pop-badge">${Eco.fmtShort(s.today || 0)}</span>
+            </div>
+            <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
+            <div class="ph-actions">
+              <button class="ph-chip-btn ${autoOn ? "green" : ""}" data-auto="${idx}">🛒 خودکار: ${autoOn ? "✓" : "✕"}</button>
+              <button class="ph-chip-btn gold" data-boost="${idx}" ${boosted ? "disabled" : ""}>🎁 ۲۰۰K</button>
+              <button class="ph-chip-btn red" data-del="${idx}">📦 جمع</button>
+            </div>
+          </div>`;
+      });
+      if (!regBranches.length) {
+        listHtml += `<div class="ph-card-sub" style="text-align:center;padding:6px 0">شاگرد رسمی در ${curNode.lbl} نداری — محله رو فتح کن و حضوری شاگرد بگیر.</div>`;
+      }
 
-    State.branches.forEach((b, i) => {
-      const s = b.staff; if (!s) return;
-      const tillNow = s.till || 0;
-      const tillPct = Math.min(100, Math.round((tillNow / STAFF_TILL_TRIGGER) * 100));
-      const boosted = s.boostDay === State.day;
-      const autoOn = s.autoRestock !== false;
-      const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${i + 1}`;
-      html += `
-        <div class="ph-card">
-          <div class="ph-card-top">
-            <span class="ph-card-title">📍 ${zName} · ${s.name} ${staffStars(s)}</span>
-            <span class="pop-badge">${Eco.fmtShort(s.today || 0)}</span>
-          </div>
-          <div class="ph-card-sub">دخل چرخه خرید: <b>${Eco.fmtShort(tillNow)} / 6.0M T</b> · خرید خودکار: ${s.restocks || 0} بار · سرعت: هر ${staffGap(s).toFixed(1)}ث</div>
-          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
-          <div class="ph-actions">
-            <button class="ph-chip-btn ${autoOn ? "green" : ""}" data-auto="${i}">🛒 خرید خودکار: ${autoOn ? "روشن ✅" : "خاموش"}</button>
-            <button class="ph-chip-btn gold" data-boost="${i}" ${boosted ? "disabled" : ""}>🎁 پاداش ۲۰۰K</button>
-            <button class="ph-chip-btn red" data-del="${i}">📦 جمع کن</button>
-          </div>
-        </div>`;
-    });
-
-    // Underground Illegal Dealers Section (3 city slots: Azadi, Tajrish, Iranshahr)
-    html += `<div class="ph-tip" style="border-color:rgba(179,136,255,0.45);background:rgba(100,58,150,0.18)">🕶️ <b>شبکه فروش زیرزمینی (۳ منطقه):</b> فروشنده‌های غیرقانونی با خرید خودکار جنس زیرزمینی می‌فروشن. بی‌تجربه‌ها ممکنه دستگیر شن!</div>`;
-    DEALER_ZONES.forEach((dz, di) => {
+      const di = curNode.dIdx;
       const dl = (State.dealers || [])[di];
       const riskPct = dl ? Math.round(dealerBustChance(dl, di) * 100) : 0;
-      html += `
-        <div class="ph-card">
+      listHtml += `
+        <div class="ph-card" style="padding:8px 10px;border-color:rgba(179,136,255,0.38)">
           <div class="ph-card-top">
-            <span class="ph-card-title">🕶️ ${dz.name} ${dl ? "· " + dl.name : "· خالی"}</span>
-            <span class="pop-badge">${dl ? `ریسک ${toFa(riskPct)}٪ · ${Eco.fmtShort(dl.today || 0)}` : "بدون فروشنده"}</span>
+            <span class="ph-card-title">🕶️ زیرزمینی ${curNode.lbl} ${dl ? "· " + dl.name : ""}</span>
+            <span class="pop-badge">${dl ? `ریسک ${toFa(riskPct)}٪ · ${Eco.fmtShort(dl.today || 0)}` : "خالی"}</span>
           </div>
-          ${dl ? `<div class="ph-card-sub">دخل خرید خودکار: <b>${Eco.fmtShort(dl.till || 0)}</b> · تجربه: ${toFa(dl.xp || 0)} · خرید خودکار: ${toFa(dl.restocks || 0)} بار</div>` : ""}
           <div class="ph-actions">
             ${dl
-              ? `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خرید خودکار: ${dl.autoRestock !== false ? "روشن" : "خاموش"}</button>
+              ? `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خودکار: ${dl.autoRestock !== false ? "✓" : "✕"}</button>
                  <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`
-              : `<button class="ph-chip-btn gold" data-dpick="${di}">🕶️ استخدام فروشنده زیرزمینی</button>`}
+              : `<button class="ph-chip-btn gold" data-dpick="${di}">🕶️ استخدام زیرزمینی</button>`}
           </div>
         </div>`;
-    });
 
-    if (State.kioskOwned) {
-      const k = State.kioskStaff;
-      html += `
-        <div class="ph-card">
-          <div class="ph-card-top">
-            <span class="ph-card-title">🏪 دکه‌ی پارک ایرانشهر ${k ? "· " + k.name + " " + staffStars(k) : ""}</span>
-            <span class="pop-badge">${k ? Eco.fmtShort(k.today || 0) : "خودت"}</span>
-          </div>
-          <div class="ph-card-sub">دخل شارژ خودکار دکه: <b>${Eco.fmtShort(State.kioskTill || 0)}</b> (مدام قفسه‌ها رو پر می‌کنه و مازادش میاد حسابت)</div>
-          <div class="ph-actions">
-            ${k
-              ? `<button class="ph-chip-btn ${State.kioskAuto ? "green" : ""}" id="k-auto">🛵 سفارش خودکار: ${State.kioskAuto ? "روشن ✅" : "خاموش"}</button>
-                 <button class="ph-chip-btn red" id="k-fire">🚪 اخراج</button>`
-              : `<button class="ph-chip-btn gold" id="k-hire">🧑‍🔧 استخدام فروشنده دکه</button>`}
-          </div>
-        </div>`;
-    }
+      if (activeReg === "iranshahr" && State.kioskOwned) {
+        const k = State.kioskStaff;
+        listHtml += `
+          <div class="ph-card" style="padding:8px 10px">
+            <div class="ph-card-top">
+              <span class="ph-card-title">🏪 دکه ایرانشهر ${k ? "· " + k.name : ""}</span>
+              <span class="pop-badge">${k ? Eco.fmtShort(k.today || 0) : "خودت"}</span>
+            </div>
+            <div class="ph-actions">
+              ${k
+                ? `<button class="ph-chip-btn ${State.kioskAuto ? "green" : ""}" id="k-auto">🛵 خودکار: ${State.kioskAuto ? "✓" : "✕"}</button>
+                   <button class="ph-chip-btn red" id="k-fire">🚪 اخراج</button>`
+                : `<button class="ph-chip-btn gold" id="k-hire">🧑‍🔧 استخدام فروشنده دکه</button>`}
+            </div>
+          </div>`;
+      }
 
-    box.innerHTML = html;
-    box.querySelector("#biz-back").onclick = () => { AudioFX.click(); openPhone(); };
-    box.querySelectorAll("[data-auto]").forEach(btn => {
-      btn.onclick = () => {
-        const s = State.branches[+btn.dataset.auto].staff;
-        s.autoRestock = (s.autoRestock === false);
-        AudioFX.click(); openBranchesApp();
-      };
-    });
-    box.querySelectorAll("[data-boost]").forEach(btn => {
-      btn.onclick = () => {
-        const idx = +btn.dataset.boost;
-        if (Eco.pay(200)) { State.branches[idx].staff.boostDay = State.day; AudioFX.chime(); UI.toast("⚡ سرعت فروش شاگرد بیشتر شد!"); }
-        openBranchesApp();
-      };
-    });
-    box.querySelectorAll("[data-del]").forEach(btn => {
-      btn.onclick = () => { State.branches.splice(+btn.dataset.del, 1); rebuildBranches(); AudioFX.click(); openBranchesApp(); };
-    });
-    const kHire = box.querySelector("#k-hire");
-    if (kHire) kHire.onclick = () => { AudioFX.click(); openKioskStaffPicker(); };
-    const kAuto = box.querySelector("#k-auto");
-    if (kAuto) kAuto.onclick = () => { State.kioskAuto = !State.kioskAuto; AudioFX.click(); openBranchesApp(); };
-    const kFire = box.querySelector("#k-fire");
-    if (kFire) kFire.onclick = () => { State.kioskStaff = null; AudioFX.click(); openBranchesApp(); };
-    box.querySelectorAll("[data-dpick]").forEach(btn => { btn.onclick = () => { AudioFX.click(); openDealerPicker(+btn.dataset.dpick); }; });
-    box.querySelectorAll("[data-dauto]").forEach(btn => {
-      btn.onclick = () => { const dl = State.dealers[+btn.dataset.dauto]; if (dl) dl.autoRestock = (dl.autoRestock === false); AudioFX.click(); openBranchesApp(); };
-    });
-    box.querySelectorAll("[data-dfire]").forEach(btn => { btn.onclick = () => { State.dealers[+btn.dataset.dfire] = null; AudioFX.click(); Save.write(); openBranchesApp(); }; });
+      box.innerHTML = phoneStatusHTML() + `
+        <div class="pop-hdr">
+          <h3 class="pop-title">📊 مدیریت فروشنده‌ها</h3>
+          <button class="ph-chip-btn" style="flex:0;min-width:56px" id="biz-back">↩ گوشی</button>
+        </div>
+        <div class="sleep-strip-bar" style="margin-top:0">
+          <span>🧑‍🔧 ${State.branches.length}/6 شاگرد</span>
+          <span>🏴 ${Story.claimedTotal()}/6 فتح</span>
+          <span>💰 ${Eco.fmtShort(totalToday)}</span>
+        </div>
+        <div class="br-map-wrap">
+          <svg class="br-map-svg" viewBox="0 0 300 105">
+            <line x1="68" y1="66" x2="150" y2="28" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="150" y1="28" x2="232" y2="66" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="68" y1="66" x2="232" y2="66" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
+            ${mapSVG}
+          </svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">${listHtml}</div>`;
+
+      box.querySelector("#biz-back").onclick = () => { AudioFX.click(); openPhone(); };
+      box.querySelectorAll(".br-map-node").forEach(nd => {
+        nd.onclick = () => { AudioFX.click(); Haptic.tap(); activeReg = nd.dataset.reg; renderBr(); };
+      });
+      box.querySelectorAll("[data-auto]").forEach(btn => {
+        btn.onclick = () => { const s = State.branches[+btn.dataset.auto].staff; s.autoRestock = (s.autoRestock === false); AudioFX.click(); renderBr(); };
+      });
+      box.querySelectorAll("[data-boost]").forEach(btn => {
+        btn.onclick = () => { const idx = +btn.dataset.boost; if (Eco.pay(200)) { State.branches[idx].staff.boostDay = State.day; AudioFX.chime(); UI.toast("⚡ سرعت شاگرد بیشتر شد!"); } renderBr(); };
+      });
+      box.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = () => { State.branches.splice(+btn.dataset.del, 1); rebuildBranches(); AudioFX.click(); renderBr(); };
+      });
+      const kHire = box.querySelector("#k-hire"); if (kHire) kHire.onclick = () => { AudioFX.click(); openKioskStaffPicker(); };
+      const kAuto = box.querySelector("#k-auto"); if (kAuto) kAuto.onclick = () => { State.kioskAuto = !State.kioskAuto; AudioFX.click(); renderBr(); };
+      const kFire = box.querySelector("#k-fire"); if (kFire) kFire.onclick = () => { State.kioskStaff = null; AudioFX.click(); renderBr(); };
+      box.querySelectorAll("[data-dpick]").forEach(btn => { btn.onclick = () => { AudioFX.click(); openDealerPicker(+btn.dataset.dpick); }; });
+      box.querySelectorAll("[data-dauto]").forEach(btn => { btn.onclick = () => { const dl = State.dealers[+btn.dataset.dauto]; if (dl) dl.autoRestock = (dl.autoRestock === false); AudioFX.click(); renderBr(); }; });
+      box.querySelectorAll("[data-dfire]").forEach(btn => { btn.onclick = () => { State.dealers[+btn.dataset.dfire] = null; AudioFX.click(); Save.write(); renderBr(); }; });
+    };
+    renderBr();
   });
 }
 
@@ -10823,8 +11191,8 @@ const TimeSkip = {
 function openActiveEncounter() {
   if (!Director.activeEnc) return;
   const e = Director.activeEnc.data; focusTarget = guestMesh;
-  const dynCost = c => c.cost ? infl(c.cost) : 0;
-  const dynRew  = c => c.reward ? infl(c.reward) : 0;
+  const dynCost = c => c.fixedCost ? c.fixedCost : (c.cost ? infl(c.cost) : 0);
+  const dynRew  = c => c.rewardDollar ? Math.round((c.rewardDollar * State.dollar) / 1000) : (c.reward ? infl(c.reward) : 0);
   const applyChoiceOutcome = choice => {
     addRep(choice.rep || 0); addFame(choice.fame || 0); addFamily(choice.fam || 0);
     const rewNow = dynRew(choice);
@@ -10839,6 +11207,13 @@ function openActiveEncounter() {
     }
     if (choice.effect === "cat") { State.hasCat = true; catGroup.visible = true; AudioFX.chime(); }
     if (choice.effect === "musician") { State.musicianUntil = totalTime + 75; AudioFX.guitar(); }
+    if (choice.effect === "hot_tip") {
+      const idx = State.items.findIndex(x => x.qty >= 1 && !x.hot);
+      if (idx >= 0) { State.hotItemIdx = idx; State.hotUntilDay = State.day + 1; }
+    }
+    if (choice.effect === "molavi_disc") { State.molaviDiscUntil = totalTime + 120; }
+    if (choice.effect === "police_risk") { Police.witness(0.65, "گزارش مشکوک"); }
+    if (choice.effect === "calm_cops") { Police.inCurrentZone().forEach(p => { p.cool = Math.max(p.cool || 0, 45); }); }
     UI.toast(choice.msg); Save.write(); UI.refreshActions();
   };
   const resolve = choice => {
@@ -11172,7 +11547,7 @@ const CONTEXT_ACTIONS = [
   { id: "teaSw",  icon: "☕", label: "چای رفتگر",    key: "KeyU",  hint: "U",     prio: 2, fn: () => {
       const sw = askingSweeper(); if (sw) openSweeperTeaModal(sw);
     }, when: () => State.up.tea && !inMolavi && !inHome && !inKiosk && !!askingSweeper() },
-  { id: "home",   icon: "🏠", label: "خونه",         key: "KeyH",  hint: "H",     prio: 1, fn: goHome,                           when: () => !inMolavi && !inHome && (State.clock >= 21 || State.clock < 6.5) }
+  { id: "home",   icon: "🏠", label: "خونه",         key: "KeyH",  hint: "H",     prio: 2, fn: goHome,                           when: () => !inMolavi && !inHome && (State.clock >= 22.0 && State.clock < 22.25) }
 ];
 
 // Compact Left Popup Tools (Closed by default; only quick field utilities!)
@@ -11488,7 +11863,8 @@ const UI = {
     }
 
     // Update Unified Corner Hub Button (Molavi + Inventory + Sound + Menu + Help)
-    const hubWrap = $("corner-hub-wrap"), hubBtn = $("corner-hub-btn"), hubMol = $("hub-molavi"), hubInv = $("hub-inv");
+    const hubWrap = $("corner-hub-wrap"), hubBtn = $("corner-hub-btn"), hubMol = $("hub-molavi"), hubInv = $("hub-inv"), hubHome = $("hub-home");
+    if (hubHome) hubHome.style.display = (!inHome && (State.clock >= 22.25 || State.clock < 6.5)) ? "flex" : "none";
     const showMol = !inMolavi && !inHome && !inKiosk;
     if (hubWrap && hubBtn) {
       hubBtn.classList.toggle("guide-alert", lowStock && showMol && !hubBtn.classList.contains("amber-alert"));
@@ -11548,7 +11924,7 @@ const UI = {
         const others  = ctxActs.filter(a => a !== sellAct);
         const rightActs = [], leftActs = [];
         others.forEach((a, i) => {
-          if (a.id === "greet" || i % 2 === 1) leftActs.push(a);
+          if (a.id === "home" || a.id === "greet" || i % 2 === 1) leftActs.push(a);
           else rightActs.push(a);
         });
         slotR.replaceChildren(...rightActs.map(makeActBtn));
@@ -11785,6 +12161,10 @@ $("corner-hub-btn").onclick = e => {
   e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
   const pop = $("corner-hub-pop");
   if (pop) pop.classList.toggle("open");
+};
+if ($("hub-home")) $("hub-home").onclick = e => {
+  e.stopPropagation(); closeCornerHub(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  if (!UI.popOpen && !Cutscene.active && !inHome) goHome();
 };
 $("hub-molavi").onclick = e => {
   e.stopPropagation(); closeCornerHub(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
@@ -12258,7 +12638,20 @@ function loop(now) {
         });
       }
     } else {
+      const prevClock = State.clock;
       State.clock = nextClock;
+      if (prevClock < 22.0 && nextClock >= 22.0) {
+        UI.refreshActions();
+        if (State.day === 1 && !State.seenTut.home_22) {
+          State.seenTut.home_22 = true; Save.write();
+          AudioFX.guidePing();
+          UI.flashNews("🏠 ساعت ۱۰ تا ۱۰:۱۵ شبه! دکمه‌ی خونه چشمک می‌زنه — الان بری خونه مریم بیداره!", 6800, "snitch-warn-alert");
+        }
+      }
+      if (prevClock < 22.25 && nextClock >= 22.25 && State.homeFlewDay !== State.day) {
+        State.homeFlewDay = State.day;
+        triggerHomeFlyToMenu();
+      }
     }
   }
 
@@ -12345,11 +12738,11 @@ function loop(now) {
     fountainJet.scale.setScalar(0.88 + Math.sin(now * 0.018) * 0.14);
     parkJoggers.forEach(jg => {
       jg.m.visible = !inMolavi && !inHome && !inKiosk;
-      jg.t += d * 0.42;
+      jg.t += d * 0.11;
       const rx = PX + Math.cos(jg.t) * 18 + 4, rz = Math.sin(jg.t) * 16 + 2;
       jg.m.rotation.y = Math.atan2(rx - jg.m.position.x, rz - jg.m.position.z);
       jg.m.position.set(rx, 0, rz);
-      walkAnim(jg.m, d * 2.6);
+      walkAnim(jg.m, d * 1.45);
     });
   } else parkJoggers.forEach(jg => { jg.m.visible = false; });
 
@@ -12673,12 +13066,12 @@ function loop(now) {
     me.rotation.y = 0;
     idleAnim(me, d);
     if (shakeAnim > 0) { me.arms[1].rotation.x = -Math.sin(shakeAnim * Math.PI) * 1.1; }
-    targetYaw = clamp(targetYaw, -0.75, 0.75);
-    const orbitAng = 0.44 + yaw * 0.55 + Math.sin(totalTime * 0.42) * 0.14;
-    const rad = 5.45 + Math.cos(totalTime * 0.31) * 0.32;
-    const kCamY = 2.42 + Math.sin(totalTime * 0.55) * 0.14;
-    _kCam.set(KX + Math.sin(orbitAng) * rad, kCamY, 0.45 + Math.cos(orbitAng) * rad);
-    _kLook.set(KX + Math.sin(totalTime * 0.35) * 0.25, 1.42, 0.35);
+    targetYaw = clamp(targetYaw, -0.65, 0.65);
+    const orbitAng = 0.36 + yaw * 0.45 + Math.sin(totalTime * 0.35) * 0.08;
+    const rad = 4.65 + Math.cos(totalTime * 0.28) * 0.18;
+    const kCamY = 2.02 + Math.sin(totalTime * 0.42) * 0.06;
+    _kCam.set(KX + Math.sin(orbitAng) * rad, kCamY, 0.65 + Math.cos(orbitAng) * rad);
+    _kLook.set(KX + Math.sin(totalTime * 0.25) * 0.12, 1.34, 0.22);
     camPosCurr.lerp(_kCam, Math.min(1, realDt * 5.2));
     camLookCurr.lerp(_kLook, Math.min(1, realDt * 5.5));
     cam.position.copy(camPosCurr);
@@ -12797,30 +13190,17 @@ function loop(now) {
     }
   }
 
-  /* Side-of-Face Speech Bubble Positioning (ALWAYS beside face, NEVER covering face or overlapping bottom sheet!) */
+  /* Center-Screen Translucent Glass Dialogue Box (Cleanly above bottom sheet, NEVER covering character's face!) */
   const fdBox = $("face-dialog-box");
   if (fdBox) {
-    const showFd = UI._sideBubbleActive && UI.popOpen && !Cutscene.active && !!focusTarget;
+    const showFd = UI._sideBubbleActive && UI.popOpen && !Cutscene.active;
     fdBox.hidden = !showFd;
     if (showFd) {
-      const hw = new THREE.Vector3(); focusTarget.getWorldPosition(hw); hw.y += 1.72;
-      const pv = hw.project(cam);
-      const vw = cv.clientWidth, vh = cv.clientHeight;
-      const sx = ((pv.x + 1) / 2) * vw;
-      const sy = ((1 - pv.y) / 2) * vh;
-      const bw = fdBox.offsetWidth || 186;
-      const bh = fdBox.offsetHeight || 68;
+      const vh = cv.clientHeight;
+      const bh = fdBox.offsetHeight || 64;
       const sheetEl = $("box");
-      const sheetTop = sheetEl ? sheetEl.getBoundingClientRect().top : (vh * 0.62);
-      const putRight = sx < vw * 0.50;
-      const leftPx = putRight
-        ? clamp(sx + 54, 10, vw - bw - 10)
-        : clamp(sx - bw - 54, 10, vw - bw - 10);
-      const topPx = clamp(sy - bh * 0.52, 114, Math.max(118, sheetTop - bh - 12));
-      fdBox.style.left = leftPx + "px";
-      fdBox.style.top  = topPx + "px";
-      fdBox.classList.toggle("tail-left", putRight);
-      fdBox.classList.toggle("tail-right", !putRight);
+      const sheetTop = sheetEl ? sheetEl.getBoundingClientRect().top : (vh * 0.64);
+      fdBox.style.top = Math.max(108, sheetTop - bh - 14) + "px";
     }
   }
 
