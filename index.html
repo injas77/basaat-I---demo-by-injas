@@ -3433,6 +3433,143 @@ body.pop-open #pop::before {
   height: 100%; width: 100%; background: #1e9e54;
   transition: width .12s linear, background .22s ease;
 }
+
+/* ── v41 Polish: Compact Objectives Icon with Sideways Slide-Out Drawer + Clean Zero-Overlap Notifications ── */
+#obj-wrap {
+  align-items: flex-start !important;
+  max-width: min(380px, 92vw) !important;
+  pointer-events: none !important;
+}
+#obj-drawer-shell {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  pointer-events: auto;
+  max-width: 100%;
+}
+#obj-toggle-btn {
+  position: relative;
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  background: rgba(14, 20, 36, 0.84);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(240, 184, 84, 0.56);
+  color: var(--gold);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.44);
+  transition: transform .16s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  padding: 0;
+}
+#obj-toggle-btn:hover, #obj-toggle-btn:active {
+  border-color: #ffd97d;
+  background: rgba(26, 36, 62, 0.94);
+  transform: scale(1.05);
+}
+#obj-wrap.obj-open #obj-toggle-btn {
+  border-color: #ffd97d;
+  background: linear-gradient(135deg, rgba(240, 184, 84, 0.30), rgba(18, 25, 44, 0.95));
+  box-shadow: 0 0 16px rgba(240, 184, 84, 0.40), 0 6px 18px rgba(0, 0, 0, 0.48);
+}
+#obj-toggle-btn .ot-ico { font-size: 16px; line-height: 1; }
+#obj-toggle-btn .ot-dot {
+  position: absolute; top: -3px; left: -3px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ffd166; border: 1.5px solid #0c101b;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.9);
+  display: none;
+  animation: subtlePulse 1.1s infinite ease-in-out;
+}
+#obj-toggle-btn.has-ready .ot-dot { display: block; }
+
+#obj-drawer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 0;
+  opacity: 0;
+  margin-right: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(12px);
+  transition: max-width .28s cubic-bezier(.2,.9,.28,1), opacity .22s ease, transform .26s cubic-bezier(.2,.9,.28,1), margin-right .24s ease;
+}
+#obj-wrap.obj-open #obj-drawer {
+  max-width: min(320px, 78vw);
+  opacity: 1;
+  margin-right: 7px;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+#obj-drawer #obj-pill {
+  max-width: 100%;
+  padding: 4px 10px !important;
+  border-radius: 13px !important;
+  background: rgba(12, 18, 34, 0.92) !important;
+  border: 1px solid rgba(240, 184, 84, 0.56) !important;
+  gap: 6px !important;
+}
+#obj-drawer .obj-book-ico {
+  font-size: 11px; opacity: 0.8; flex-shrink: 0;
+}
+#obj-drawer #conquest-bar {
+  max-width: 100%;
+  justify-content: flex-start;
+  border-radius: 11px;
+  padding: 3px 9px;
+  font-size: 10px;
+}
+#obj-drawer #nowruz-bar {
+  width: 100% !important;
+  min-width: 140px;
+  max-width: 240px;
+  height: 4px !important;
+}
+@media (max-width: 640px) {
+  #obj-wrap {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    max-width: 100% !important;
+    margin-top: 2px !important;
+    align-items: flex-start !important;
+  }
+  #obj-toggle-btn { width: 34px; height: 34px; border-radius: 11px; }
+  #obj-toggle-btn .ot-ico { font-size: 15px; }
+  #obj-wrap.obj-open #obj-drawer { max-width: calc(100vw - 60px); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #obj-wrap {
+    order: 0 !important;
+    flex: 0 1 auto !important;
+    max-width: 44vw !important;
+    margin-top: 0 !important;
+  }
+  #obj-toggle-btn { width: 32px; height: 32px; border-radius: 10px; }
+  #obj-wrap.obj-open #obj-drawer { max-width: 38vw; }
+}
+
+/* Keep notifications strictly above center scene & popups; hide stray world floats when popup is open */
+#toast, #eco-flash {
+  z-index: 28 !important;
+}
+#onboard-tip {
+  z-index: 18 !important;
+}
+body.pop-open .flt,
+body.pop-open #onboard-tip,
+body.mg-open .flt {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.sale-meta-chip.ug {
+  color: #e9d5ff;
+  border-color: rgba(179, 136, 255, 0.58);
+  background: rgba(90, 42, 130, 0.42);
+}
 </style>
 </head>
 <body>
@@ -3477,12 +3614,21 @@ body.pop-open #pop::before {
   </div>
 
   <div id="obj-wrap">
-    <div id="obj-pill" title="دفترچه داستان اسمال آقا">
-      <span id="obj-chap">فصل 1</span>
-      <span id="obj-text">بساطت رو پهن کن</span>
+    <div id="obj-drawer-shell">
+      <button id="obj-toggle-btn" aria-label="اهداف بازی" title="اهداف بازی (باز و بسته کردن کشویی)">
+        <span class="ot-ico">🎯</span>
+        <span class="ot-dot" id="obj-ready-dot"></span>
+      </button>
+      <div id="obj-drawer" aria-hidden="true">
+        <div id="obj-pill" title="دفترچه داستان اسمال آقا">
+          <span id="obj-chap">فصل 1</span>
+          <span id="obj-text">بساطت رو پهن کن</span>
+          <span class="obj-book-ico">📖</span>
+        </div>
+        <div id="conquest-bar"></div>
+        <div id="nowruz-bar" title="پیشرفت هدف فعلی (بروز با تورم دلار)"><div id="nowruz-fill"></div></div>
+      </div>
     </div>
-    <div id="conquest-bar"></div>
-    <div id="nowruz-bar" title="پیشرفت هدف فعلی (بروز با تورم دلار)"><div id="nowruz-fill"></div></div>
     <div id="police-warn" role="alert" aria-live="assertive">👮 مأمور نزدیکه! بساط رو جمع کن</div>
   </div>
 
@@ -7434,7 +7580,8 @@ const Crowd = {
       }
     }
     const isBundle = bundleItems.length > 1;
-    const isParkHot = (State.at === 5 && bundleItems.some(it => it.hot));
+    const hasUnderground = bundleItems.some(it => it.hot);
+    const isParkHot = (State.at === 5 && hasUnderground);
     const isHotItem = bundleItems.some(it => State.items.indexOf(it) === State.hotItemIdx);
     const weatherPremium = weatherWet && bundleItems.some(it => it.baseBuy >= 70 || it.hot);
     const rawSum = bundleItems.reduce((sum, it) => {
@@ -7585,9 +7732,31 @@ const Crowd = {
       <div class="sale-req-meta">
         <span class="sale-meta-chip">🏷️ ${Eco.fmtShort(listPrice)}</span>
         ${!isBundle ? `<span class="sale-meta-chip">🎒 ${toFa(Math.floor(want.qty))}</span>` : ""}
+        ${hasUnderground ? `<span class="sale-meta-chip ug">🕶️ زیرزمینی</span>` : ""}
         ${isHotItem ? `<span class="sale-meta-chip hot">🔥</span>` : ""}
         ${quickBonus ? `<span class="sale-meta-chip fast">⚡</span>` : ""}
       </div>`;
+
+    // Selling underground goods to people ALWAYS triggers the challenging timing lever!
+    const executeSaleWithUndergroundCheck = (price, onBeforeComplete = null) => {
+      if (!hasUnderground) {
+        if (onBeforeComplete) onBeforeComplete();
+        completeSale(price);
+        return;
+      }
+      const ugW = 0.19;
+      const ugL = +(0.22 + R() * (0.56 - ugW)).toFixed(2);
+      MiniGame.startTiming("🕶️ جنس زیرزمینی! روی سبز «بفروش» رو بزن تا لو نری!", "", 4.0, ugL, ugW, ok => {
+        if (ok) {
+          if (onBeforeComplete) onBeforeComplete();
+          completeSale(price);
+        } else {
+          Haptic.warn();
+          Police.witness(0.92, "لو رفتن فروش جنس زیرزمینی");
+          leave("😬 دستت لرزید! مشتریِ زیرزمینی ترسید و رفت");
+        }
+      }, "sell", 1.44);
+    };
 
     const startBargain = offer => {
       focusTarget = c.m;
@@ -7599,13 +7768,13 @@ const Crowd = {
         opts: [
           {
             tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(offer), primary: true, blink: true,
-            fn: () => completeSale(offer)
+            fn: () => executeSaleWithUndergroundCheck(offer)
           },
           {
             tile: true, span: 2, shape: "shp-hex", ico: "💪", label: "همینه که هست", sub: Eco.fmtShort(listPrice), tileCls: "tile-high",
             fn: () => {
               const acceptOdds = clamp(0.40 + State.rep / 300 + (State.up.coat ? 0.12 : 0) - (rivalActiveHere ? 0.10 : 0), 0.12, 0.85);
-              if (R() < acceptOdds) completeSale(listPrice);
+              if (R() < acceptOdds) executeSaleWithUndergroundCheck(listPrice);
               else leave("«خیلی سخت‌گیری اسمال آقا!»");
             }
           },
@@ -7631,16 +7800,15 @@ const Crowd = {
     // Fixed 2x2 RTL Grid: [TR: به قیمت, TL: تخفیف, BR: قیمت بالا, BL: ندارم]
     const opts = [
       {
-        tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true,
-        fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice)
+        tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: hasUnderground ? (Eco.fmtShort(listPrice) + " · 🕶️") : Eco.fmtShort(listPrice), primary: true, blink: true,
+        fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : executeSaleWithUndergroundCheck(listPrice)
       },
       {
-        tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc",
-        fn: () => {
+        tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: hasUnderground ? "آبرو +۲ · 🕶️" : "آبرو +۲", tileCls: "tile-disc",
+        fn: () => executeSaleWithUndergroundCheck(Math.round(listPrice * 0.92), () => {
           addRep(2);
           c.loyal = Math.min(5, (c.loyal || 0) + 1);
-          completeSale(Math.round(listPrice * 0.92));
-        }
+        })
       },
       {
         tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: highSub, tileCls: "tile-high", blink: "amber",
@@ -7664,14 +7832,24 @@ const Crowd = {
             State.overpriceCounts[c.id] = cnt;
             return { cnt, boycotted: false };
           };
-          // ALWAYS require the overpricing timing lever — NEVER sell overpriced without the lever!
-          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, isFamiliar ? 0.34 : 0.36, isFamiliar ? 0.32 : 0.28, ok => {
-            // Familiar (> 4 buys / > 2 stars) OR zones without a rival -> overprice with lever & ZERO rival boycott!
+          // ALWAYS require the challenging overpricing lever — EVEN for very familiar customers!
+          const opW = hasUnderground ? 0.17 : (isFamiliar ? 0.21 : 0.19);
+          const opL = +(0.22 + R() * (0.56 - opW)).toFixed(2);
+          const opSpd = hasUnderground ? 1.48 : (isFamiliar ? 1.26 : 1.38);
+          const opDur = hasUnderground ? 3.9 : 4.2;
+          const opTitle = hasUnderground
+            ? "🕶️⚡ زیرزمینی + قیمت بالا! دقیق روی سبز «بفروش» رو بزن!"
+            : "⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!";
+          MiniGame.startTiming(opTitle, "", opDur, opL, opW, ok => {
+            // Familiar (>= 6 buys / 3 stars) OR zones without a rival -> overprice with lever & ZERO rival boycott!
             if (isFamiliar || !rivalStillHere) {
               if (ok) {
                 completeSale(Math.round(listPrice * 1.18));
               } else {
-                leave(isFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 گرون گفتی! مشتری نخرید و رفت");
+                if (hasUnderground) Police.witness(0.88, "لو رفتن فروش زیرزمینی");
+                leave(hasUnderground
+                  ? "😬 دستت لرزید! مشتری زیرزمینی ترسید و رفت"
+                  : (isFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 گرون گفتی! مشتری نخرید و رفت"));
               }
               scheduleOverpriceTut(c.m);
               return;
@@ -7684,6 +7862,7 @@ const Crowd = {
                 UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
               }
             } else {
+              if (hasUnderground) Police.witness(0.88, "لو رفتن فروش زیرزمینی");
               if (Crowd.queue[0]) Crowd.queue[0].patUsed = (Crowd.queue[0].patUsed || 0) + 3;
               Save.write();
               leave(st.boycotted
@@ -7691,7 +7870,7 @@ const Crowd = {
                 : "😠 گرون گفتی! مشتری نخرید و رفت");
             }
             scheduleOverpriceTut(c.m);
-          }, "sell");
+          }, "sell", opSpd);
         }
       },
       {
@@ -8426,8 +8605,28 @@ const Police = {
     }
     if (isBust && !isFamiliarCop) {
       opts.push({
-        label: "🏃 جمع کن فرار کن (ضبط نصف بار)", danger: true,
-        fn: () => { addRep(3, "زیر بار رشوه نرفتی"); this.seize(); State.stallOut = stall.visible = false; Crowd.clearQueue(); UI.toast("📦 بساط رو جمع کردی — جای خلوت‌تر پهن کن"); }
+        label: "🏃 جمع کن فرار کن (اهرم فرار!)", danger: true,
+        fn: () => {
+          slowMoT = 4.2;
+          const escW = 0.17;
+          const escL = +(0.22 + R() * (0.56 - escW)).toFixed(2);
+          MiniGame.startTiming("🚨 فرار از دست مأمور! دقیق روی سبز «جمع کردن بساط» رو بزن!", "", 3.8, escL, escW, (ok) => {
+            slowMoT = 0;
+            addRep(3, "زیر بار رشوه نرفتی");
+            State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
+            if (ok) {
+              Haptic.success();
+              UI.toast("🏃⚡ محشر فرار کردی! بارت سالم موند و زیر بار رشوه نرفتی!");
+            } else {
+              Haptic.warn();
+              this.seize();
+              UI.toast("👮 دیر جنبیدی! نصف بارت ضبط شد اما در رفتی...");
+            }
+            Save.write();
+            UI.refreshActions();
+            UI.updateStockStrip();
+          }, "stall", 1.52);
+        }
       });
     } else {
       opts.push({ label: isFamiliarCop ? "👋 فعلاً مخلصیم سرگرد" : "فعلاً بیخیال", fn: () => { if (isFamiliarCop) p.cool = Math.max(p.cool, 16); } });
@@ -9509,8 +9708,10 @@ const Kiosk = {
       {
         tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: kHighSub, tileCls: "tile-high", blink: "amber",
         fn: () => {
-          // ALWAYS require the overpricing timing lever — NEVER sell overpriced without the lever!
-          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, kFamiliar ? 0.34 : 0.36, kFamiliar ? 0.32 : 0.28, ok => {
+          // ALWAYS require the challenging overpricing timing lever — EVEN for very familiar customers!
+          const kOpW = kFamiliar ? 0.21 : 0.19;
+          const kOpL = +(0.22 + R() * (0.56 - kOpW)).toFixed(2);
+          MiniGame.startTiming("⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!", "", 4.2, kOpL, kOpW, ok => {
             if (kFamiliar || !kRivalStillHere) {
               if (ok) this.completeKioskSale(Math.round(listPrice * 1.18));
               else { UI.toast(kFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 مشتری دکه نخرید و رفت"); this.dismissBuyer(); }
@@ -9538,7 +9739,7 @@ const Kiosk = {
               this.dismissBuyer();
             }
             scheduleOverpriceTut(b.m);
-          }, "sell");
+          }, "sell", kFamiliar ? 1.26 : 1.38);
         }
       },
       { tile: true, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => this.dismissBuyer() }
@@ -10147,7 +10348,8 @@ const Story = {
 /* ═══════════════════════════════════════════════════════════════════════
    11. TRAVEL (PARK FOUNTAIN SPAWN!), VISUAL MOLAVI, TAJRISH SHOPS, HOME & PHONE
    ═══════════════════════════════════════════════════════════════════════ */
-function closeCornerHub() { const p = $("corner-hub-pop"); if (p) p.classList.remove("open"); }
+function closeObjDrawer() { const ow = $("obj-wrap"), od = $("obj-drawer"); if (ow) ow.classList.remove("obj-open"); if (od) od.setAttribute("aria-hidden", "true"); if (typeof syncTopNotificationLane === "function") setTimeout(syncTopNotificationLane, 280); }
+function closeCornerHub() { const p = $("corner-hub-pop"); if (p) p.classList.remove("open"); closeObjDrawer(); }
 let _amberAlertTimer = null;
 function triggerNoStockAlert() {
   AudioFX.lowStockAlert(); Haptic.warn();
@@ -12290,25 +12492,28 @@ function toggleStall() {
   if (State.stallOut) {
     // Always pack up when stall is out (never accidentally re-spread if player walked away!)
     const closeCop = (typeof Police !== "undefined" && Police.list)
-      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 12.0 || p.m.position.distanceTo(me.position) < 12.0))
+      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 15.0 || p.m.position.distanceTo(me.position) < 15.0))
       : null;
-    if (closeCop && zoneGraceT <= 0) {
-      slowMoT = 5.4;
-      MiniGame.startTiming("⚡ پلیس نزدیکه! روی سبز دوباره «جمع کردن بساط» رو بزن", "", 5.4, 0.36, 0.28, (ok) => {
+    if (closeCop) {
+      slowMoT = 4.4;
+      const copW = 0.19;
+      const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
+      MiniGame.startTiming("🚨 پلیس نزدیکه! روی سبز «جمع کردن بساط» رو بزن!", "", 4.2, copL, copW, (ok) => {
         slowMoT = 0;
         State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         if (ok) {
           Haptic.success();
-          UI.toast("👌 تمیز و بی‌ریزش جمع کردی!");
+          UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و در رفتی!");
         } else {
           Haptic.warn();
           const it = State.items.find(x => Math.floor(x.qty) > 0);
-          if (it) it.qty = Math.max(0, it.qty - 1);
-          UI.toast("😅 هول شدی، یه بسته از بارت افتاد!");
+          if (it) it.qty = Math.max(0, it.qty - Math.min(2, Math.floor(it.qty)));
+          UI.toast("😅 هول شدی! موقع فرار بخشی از بارت ریخت!");
         }
+        Save.write();
         UI.refreshActions();
         UI.updateStockStrip();
-      }, "stall");
+      }, "stall", 1.45);
       return;
     }
     State.stallOut = stall.visible = false;
@@ -12365,8 +12570,8 @@ const FIXED_ACTIONS = [
 // Contextual Interaction Row (Dedicated row above Fixed Bar so permanent buttons NEVER move!)
 const CONTEXT_ACTIONS = [
   { id: "serve",  icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => (MiniGame.active && MiniGame.externalBtn === "sell") ? MiniGame.finishTiming() : Crowd.serve(), when: () => (MiniGame.active && MiniGame.externalBtn === "sell") || Crowd.ready() },
-  { id: "kserve", icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.openSaleModal(),      when: () => inKiosk && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
-  { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
+  { id: "kserve", icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.openSaleModal(),      when: () => inKiosk && !(MiniGame.active && MiniGame.externalBtn === "sell") && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
+  { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !(MiniGame.active && MiniGame.externalBtn === "sell") && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
   { id: "kstaff", icon: "🧑‍🔧", label: "استخدام فروشنده", key: "KeyG", hint: "G", prio: 2, fn: openKioskStaffPicker, when: () => inKiosk && !State.kioskStaff },
   { id: "injas",  icon: "🎭", label: "ناشناس",       key: "KeyV",  hint: "V",     prio: 4, fn: () => InjasStranger.talk(),       when: () => InjasStranger.active && !inMolavi && !inHome && !inKiosk },
   { id: "enc",    icon: "❗", label: "گوش کن",       key: "KeyV",  hint: "V",     prio: 3, fn: openActiveEncounter,              when: () => !!Director.activeEnc && !inMolavi && !inHome && !inKiosk },
@@ -12395,13 +12600,20 @@ function syncTopNotificationLane() {
   const objW = $("obj-wrap");
   const statC = $("status-card");
   const radW = $("radar-wrap");
+  const objOpen = !!(objW && objW.classList.contains("obj-open"));
+  const pWarn = $("police-warn");
+  const pWarnVis = !!(pWarn && pWarn.style.display && pWarn.style.display !== "none");
   let maxBot = 0;
-  [objW, statC, radW].forEach(el => {
+  // Measure only the top HUD bar (and expanded objectives drawer / police warning if open!) so notifications hug the top edge cleanly above the character!
+  const targets = [statC, radW];
+  if (objOpen && objW) targets.push(objW);
+  if (pWarnVis && pWarn) targets.push(pWarn);
+  targets.forEach(el => {
     if (!el) return;
     const r = el.getBoundingClientRect();
     if (r.height > 0 && r.bottom > maxBot) maxBot = r.bottom;
   });
-  const targetTop = Math.round(clamp(maxBot > 40 ? maxBot + 8 : 156, 60, Math.max(120, window.innerHeight * 0.42)));
+  const targetTop = Math.round(clamp(maxBot > 40 ? maxBot + 6 : 92, 56, Math.max(120, window.innerHeight * 0.36)));
   if (Math.abs(targetTop - _lastNotifTopPx) >= 2) {
     _lastNotifTopPx = targetTop;
     document.documentElement.style.setProperty("--notif-top", targetTop + "px");
@@ -12825,6 +13037,8 @@ const UI = {
             : (claimableT > 0 ? `<span class="dock-badge" style="background:#2ea866">${toFa(claimableT)}</span>` : ""));
       phFab.innerHTML = `${phBadge}<i>📱</i><span>${ringing ? "زنگ!" : "گوشی"}</span>`;
     }
+    const objToggle = $("obj-toggle-btn");
+    if (objToggle) objToggle.classList.toggle("has-ready", readyGoalCnt > 0 || claimableT > 0);
 
     const makeActBtn = (a) => {
       const b = document.createElement("button");
@@ -13038,7 +13252,20 @@ const UI = {
   }
 };
 
-$("obj-pill").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) Story.openJournal(); };
+$("obj-toggle-btn").onclick = e => {
+  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
+  if (UI.popOpen || Cutscene.active) return;
+  const ow = $("obj-wrap"), od = $("obj-drawer");
+  if (!ow) return;
+  const opened = ow.classList.toggle("obj-open");
+  if (od) od.setAttribute("aria-hidden", opened ? "false" : "true");
+  syncTopNotificationLane();
+  setTimeout(syncTopNotificationLane, 290);
+};
+$("obj-pill").onclick = e => {
+  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap();
+  if (!UI.popOpen && !Cutscene.active) { closeObjDrawer(); Story.openJournal(); }
+};
 $("stock-strip").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
 $("onboard-tip").onclick = e => { e.stopPropagation(); if (performance.now() - ($("onboard-tip")._swipedAt || 0) < 350) return; hintDismissUntil = performance.now() + 40000; $("onboard-tip").style.display = "none"; lastActionSig = ""; UI.refreshActions(); };
 $("btn-help").onclick = () => { AudioFX.init(); if (!Cutscene.active) openHelpCenter(); };
@@ -13182,7 +13409,13 @@ $("hub-help").onclick = e => {
 };
 document.addEventListener("pointerdown", e => {
   const wrap = $("corner-hub-wrap"), pop = $("corner-hub-pop");
-  if (pop && pop.classList.contains("open") && wrap && !wrap.contains(e.target)) closeCornerHub();
+  if (pop && pop.classList.contains("open") && wrap && !wrap.contains(e.target)) {
+    pop.classList.remove("open");
+  }
+  const ow = $("obj-wrap"), sh = $("obj-drawer-shell");
+  if (ow && ow.classList.contains("obj-open") && sh && !sh.contains(e.target)) {
+    closeObjDrawer();
+  }
 });
 
 
@@ -13454,14 +13687,14 @@ let lastFrame = performance.now();
 
 /* ── v20 Ultra-Smooth 60fps Progressive-Acceleration R-Y-G MiniGame Controller ── */
 const MiniGame = {
-  active: false, mode: "", externalBtn: "", startTs: 0, lastTs: 0, dur: 5, phase: 0, pos: 0, zL: 0.36, zW: 0.28,
+  active: false, mode: "", externalBtn: "", startTs: 0, lastTs: 0, dur: 5, phase: 0, pos: 0, zL: 0.36, zW: 0.28, speedMult: 1.0,
   cb: null, seq: [], step: 0, _trackW: 280, _needleEl: null, _trackEl: null, _timerFillEl: null,
-  startTiming(title, btnText, dur, zL, zW, cb, externalBtn = "") {
+  startTiming(title, btnText, dur, zL, zW, cb, externalBtn = "", speedMult = 1.0) {
     this.active = true; this.mode = "timing";
     this.externalBtn = externalBtn === true ? "stall" : (externalBtn || "");
     const now = performance.now();
     this.startTs = now; this.lastTs = now; this.dur = dur; this.phase = 0; this.pos = 0.03;
-    this.zL = zL; this.zW = zW; this.cb = cb;
+    this.zL = zL; this.zW = zW; this.speedMult = speedMult || 1.0; this.cb = cb;
     const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns");
     if (!bar) { cb(true); this.active = false; return; }
     this._trackEl = track;
@@ -13532,7 +13765,7 @@ const MiniGame = {
     if (this.mode === "timing") {
       // Gentle start (~1.8 rad/s) that smoothly accelerates on each back-and-forth pass (encouraging early hits!)
       const passes = this.phase / Math.PI;
-      const omega = Math.min(5.6, 1.82 + passes * 0.62);
+      const omega = Math.min(6.6, (1.92 + passes * 0.68) * (this.speedMult || 1.0));
       this.phase += omega * dt;
       this.pos = 0.03 + 0.94 * (0.5 - 0.5 * Math.cos(this.phase));
       if (this._needleEl) {
