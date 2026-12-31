@@ -4352,6 +4352,50 @@ body.hub-paused::before {
 .notif-time { font-size: 9.6px; color: var(--muted); white-space: nowrap; }
 .notif-desc { font-size: 10.8px; color: #cfd8ec; line-height: 1.48; }
 
+
+/* ── v50 Final Polish: Zero-Lag Mobile Compositor + Rich Floating Sale/Profit Numbers ── */
+@media (pointer: coarse) {
+  .hud-card, #obj-pill, #obj-toggle-btn, #obj-wrap.obj-open #obj-drawer,
+  #toast, #eco-flash, #onboard-tip, #police-warn, #stock-strip, #kiosk-hud,
+  .act-btn, .dock-btn, .icon-btn, #btn-phone-fab, #btn-behind-fab, #corner-hub-btn,
+  #corner-hub-pop, #face-dialog-box, .say {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .hud-card, #toast, #eco-flash, #onboard-tip, #corner-hub-pop {
+    background: rgba(12, 18, 34, 0.93) !important;
+  }
+  #face-dialog-box {
+    background: rgba(12, 18, 34, 0.84) !important;
+  }
+}
+.flt.flt-sale {
+  font-size: 16.5px !important;
+  font-weight: 900 !important;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(10, 16, 28, 0.72);
+  border: 1px solid rgba(110, 242, 168, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  animation: floatUpSale 1.48s cubic-bezier(.18,.82,.22,1) forwards !important;
+}
+.flt.flt-profit {
+  font-size: 13.8px !important;
+  font-weight: 900 !important;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(24, 18, 6, 0.80);
+  border: 1px solid rgba(255, 214, 102, 0.68);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
+  animation: floatUpSale 1.62s cubic-bezier(.18,.82,.22,1) forwards !important;
+}
+@keyframes floatUpSale {
+  0%   { opacity: 0; transform: translate(-50%, -18%) scale(0.76); }
+  16%  { opacity: 1; transform: translate(-50%, -56%) scale(1.12); }
+  72%  { opacity: 1; transform: translate(-50%, -118%) scale(1.0); }
+  100% { opacity: 0; transform: translate(-50%, -165%) scale(0.92); }
+}
+
 </style>
 </head>
 <body>
@@ -6061,14 +6105,13 @@ const AudioFX = {
   santurPluck(freq, delay, vol = 0.048, dur = 1.15, pan = 0) {
     if (State.muted || !this.ctx || !this.musicFilter) return;
     const t = this.ctx.currentTime + delay;
-    const p = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+    const p = (!isTouch && this.ctx.createStereoPanner) ? this.ctx.createStereoPanner() : null;
     const dest = p ? (p.pan.value = clamp(pan, -0.75, 0.75), p.connect(this.musicFilter), p) : this.musicFilter;
-    // Fundamental warm triangle + singing octave sine shimmer
-    [
-      { f: freq, type: "triangle", v: vol, d: dur },
-      { f: freq * 2.002, type: "sine", v: vol * 0.36, d: dur * 0.58 },
-      { f: freq * 3.0, type: "sine", v: vol * 0.09, d: dur * 0.28 }
-    ].forEach(h => {
+    // Fundamental warm triangle + singing octave sine shimmer (leaner on mobile to prevent audio crackle!)
+    const harmonics = isTouch
+      ? [{ f: freq, type: "triangle", v: vol, d: dur }, { f: freq * 2.0, type: "sine", v: vol * 0.30, d: dur * 0.50 }]
+      : [{ f: freq, type: "triangle", v: vol, d: dur }, { f: freq * 2.002, type: "sine", v: vol * 0.36, d: dur * 0.58 }, { f: freq * 3.0, type: "sine", v: vol * 0.09, d: dur * 0.28 }];
+    harmonics.forEach(h => {
       const o = this.ctx.createOscillator(), g = this.ctx.createGain();
       o.type = h.type; o.frequency.setValueAtTime(h.f, t);
       g.gain.setValueAtTime(0.0001, t);
@@ -6146,7 +6189,7 @@ const AudioFX = {
       [7, 6, 4, 5, 4, 2]
     ];
     const playBar = () => {
-      if (State.muted || !this.ctx || this.ctx.state !== "running" || !this.musicFilter) return;
+      if (tabHidden || State.muted || !this.ctx || this.ctx.state !== "running" || !this.musicFilter) return;
       const now = this.ctx.currentTime;
       const isNight = State.clock >= 19.5 || State.clock < 6.5;
       const mode = inHome ? "home" : (inMolavi ? "molavi" : (State.at === 5 || inKiosk ? "park" : (isNight ? "streetNight" : "streetDay")));
@@ -6239,44 +6282,36 @@ const AudioFX = {
   },
   _lastVoiceAt: 0,
   voiceChatter(profile = "male", seed = 0) {
-    // Expressive cartoon fast-talk gibberish (100% pure waveforms, zero noise, distinct per character!)
-    if (State.muted || !this.ctx || !this.master) return;
+    // Ultra-clean single-oscillator smooth voice chirp (eliminates mobile audio buffer underrun / crackling!)
+    if (tabHidden || State.muted || !this.ctx || this.ctx.state !== "running" || !this.master) return;
     const nowMs = performance.now();
-    if (nowMs - this._lastVoiceAt < 64) return;
+    if (nowMs - this._lastVoiceAt < (isTouch ? 105 : 78)) return;
     this._lastVoiceAt = nowMs;
     const PROFILES = {
-      esmaal: { base: 195, span: 68, wave: "triangle", mod: 1.18, vol: 0.055 },
-      injas:  { base: 158, span: 55, wave: "triangle", mod: 0.92, vol: 0.058 },
-      rival:  { base: 228, span: 75, wave: "sine",     mod: 1.24, vol: 0.052 },
-      female: { base: 345, span: 115, wave: "sine",    mod: 1.26, vol: 0.050 },
-      male:   { base: 215, span: 78, wave: "triangle", mod: 1.16, vol: 0.052 },
-      cop:    { base: 142, span: 44, wave: "triangle", mod: 0.88, vol: 0.058 },
-      oldman: { base: 235, span: 58, wave: "sine",     mod: 0.95, vol: 0.050 },
-      kid:    { base: 430, span: 120, wave: "sine",    mod: 1.32, vol: 0.048 }
+      esmaal: { base: 195, span: 62, wave: "triangle", mod: 1.15, vol: 0.052 },
+      injas:  { base: 158, span: 50, wave: "triangle", mod: 0.92, vol: 0.054 },
+      rival:  { base: 228, span: 68, wave: "sine",     mod: 1.20, vol: 0.048 },
+      female: { base: 345, span: 98, wave: "sine",     mod: 1.22, vol: 0.046 },
+      male:   { base: 215, span: 72, wave: "triangle", mod: 1.14, vol: 0.048 },
+      cop:    { base: 142, span: 42, wave: "triangle", mod: 0.88, vol: 0.054 },
+      oldman: { base: 235, span: 54, wave: "sine",     mod: 0.95, vol: 0.048 },
+      kid:    { base: 430, span: 105, wave: "sine",    mod: 1.28, vol: 0.045 }
     };
     const pr = PROFILES[profile] || PROFILES.male;
-    const shift = ((Math.abs(seed) % 7) - 3) * 11;
+    const shift = ((Math.abs(seed) % 7) - 3) * 10;
     const f1 = Math.max(95, pr.base + shift + (Math.random() * pr.span));
-    const f2 = Math.max(90, f1 * (pr.mod + (Math.random() - 0.5) * 0.24));
-    const dur = 0.046 + Math.random() * 0.022;
-    const t = this.ctx.currentTime;
+    const f2 = Math.max(90, f1 * (pr.mod + (Math.random() - 0.5) * 0.20));
+    const dur = 0.052 + Math.random() * 0.018;
+    const t = this.ctx.currentTime + 0.004;
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-    const o2 = this.ctx.createOscillator(), g2 = this.ctx.createGain();
-    o.type = pr.wave; o2.type = "sine";
+    o.type = pr.wave;
     o.frequency.setValueAtTime(f1, t);
     o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    o2.frequency.setValueAtTime(f1 * 1.5, t);
-    o2.frequency.exponentialRampToValueAtTime(f2 * 1.5, t + dur);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(pr.vol, t + 0.009);
+    g.gain.linearRampToValueAtTime(pr.vol, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-    g2.gain.setValueAtTime(0.0001, t);
-    g2.gain.linearRampToValueAtTime(pr.vol * 0.32, t + 0.008);
-    g2.gain.exponentialRampToValueAtTime(0.0005, t + dur * 0.85);
     o.connect(g).connect(this.master);
-    o2.connect(g2).connect(this.master);
-    o.start(t); o.stop(t + dur + 0.015);
-    o2.start(t); o2.stop(t + dur + 0.015);
+    o.start(t); o.stop(t + dur + 0.012);
   },
   guidePing() {
     this.tone(587.33, 0.14, 0.07, "sine", 0, 0);
@@ -6648,11 +6683,11 @@ try {
 ren.domElement.id = "game-canvas";
 ren.setClearColor(0x000000, 0);
 document.body.prepend(ren.domElement);
-const MAX_DPR = Math.min(devicePixelRatio || 1, isTouch ? 1.75 : 2.0);
+const MAX_DPR = Math.min(devicePixelRatio || 1, isTouch ? 1.40 : 2.0);
 let activeDpr = MAX_DPR;
 ren.setPixelRatio(activeDpr);
 ren.shadowMap.enabled = true;
-ren.shadowMap.type = THREE.PCFSoftShadowMap;
+ren.shadowMap.type = isTouch ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 if (isTouch) { ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true; }
 function requestShadowRefresh() { if (isTouch && ren && ren.shadowMap) ren.shadowMap.needsUpdate = true; }
 function disposeObject3D(obj) {
@@ -6682,7 +6717,7 @@ const hemi = new THREE.HemisphereLight(0xbdd4f5, 0x453528, 0.72);
 const sun = new THREE.DirectionalLight(0xffd8a8, 1.32);
 sun.position.set(28, 36, 18);
 sun.castShadow = true;
-sun.shadow.mapSize.set(isTouch ? 1024 : 2048, isTouch ? 1024 : 2048);
+sun.shadow.mapSize.set(isTouch ? 768 : 2048, isTouch ? 768 : 2048);
 Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 6, far: 92 });
 sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.bias = -0.0005;
@@ -7486,6 +7521,12 @@ for (let i = 0; i < 12; i++) {
 cyl(0.08, 0.09, 0.32, mat(0xbfc7cf, 0.22, 0.85), 0.78, 1.03, 0.24, stall);
 box(0.38, 0.10, 0.28, MAT_GLASS, -0.68, 0.92, 0.28, stall);
 cyl(0.18, 0.14, 0.50, mat(0x7c858e, 0.5, 0.4), 1.32, 0.25, 0, stall);
+const stallFxMat = new THREE.MeshBasicMaterial({ color: 0x4ec986, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+const stallFxRing = new THREE.Mesh(new THREE.RingGeometry(1.16, 1.66, 28), stallFxMat);
+stallFxRing.rotation.x = -Math.PI / 2;
+stallFxRing.position.set(0, 0.06, 0);
+stallFxRing.visible = false;
+stall.add(stallFxRing);
 scene.add(stall);
 
 const catGroup = new THREE.Group();
@@ -7772,15 +7813,18 @@ const maryamSleepBlanket = new THREE.Group();
   scene.add(maryamSleepBlanket);
 }
 const wifeMesh = createPerson(0x8a3e6e, 0x2c2536, 0x24160e, true, { id: 103 });
-// Extra warm home styling for Maryam: golden headband, delicate shawl collar & warm rosy cheeks
+// Clean, warm home styling for Maryam: neat hair bun, ear-to-ear headband (zero forehead clipping!) & subtle rosy cheeks
 {
-  const hb = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.016, 8, 22, Math.PI * 1.05), mat(0xe8b85a, 0.4, 0.35));
-  hb.position.set(0, 1.88, -0.02); hb.rotation.y = Math.PI / 2; hb.rotation.z = -0.18; wifeMesh.add(hb);
-  const shawl = new THREE.Mesh(GEO.cyl, mat(0xd8a8b8, 0.85));
-  shawl.scale.set(0.215, 0.11, 0.165); shawl.position.set(0, 1.44, 0); wifeMesh.add(shawl);
-  for (const cx of [-0.095, 0.095]) {
-    const ch = new THREE.Mesh(GEO.sphereS, mat(0xe88d90, 0.8));
-    ch.scale.set(0.032, 0.020, 0.016); ch.position.set(cx, 1.755, 0.182); wifeMesh.add(ch);
+  // Properly oriented ear-to-ear soft fabric hairband hugging the crown of her hair
+  const hb = new THREE.Mesh(new THREE.TorusGeometry(0.192, 0.014, 8, 22, Math.PI), mat(0xd8a8b8, 0.65, 0.15));
+  hb.position.set(0, 1.86, -0.02); hb.rotation.set(-0.28, 0, 0); wifeMesh.add(hb);
+  // Neat low hair bun at the back of her head
+  const bun = new THREE.Mesh(GEO.sphereS, mat(0x24160e, 0.88));
+  bun.scale.set(0.088, 0.078, 0.078); bun.position.set(0, 1.78, -0.22); wifeMesh.add(bun);
+  // Delicate warm rosy cheeks
+  for (const cx of [-0.092, 0.092]) {
+    const ch = new THREE.Mesh(GEO.sphereS, mat(0xe88d90, 0.82));
+    ch.scale.set(0.028, 0.017, 0.014); ch.position.set(cx, 1.755, 0.182); wifeMesh.add(ch);
   }
 }
 function buildHomeBedroom() {
@@ -7923,10 +7967,10 @@ function positionMaryam(t) {
     maryamSleepBlanket.position.y = 0.81 + breathe * 1.2;
   } else {
     maryamSleepBlanket.visible = false;
-    wifeMesh.position.set(HX + 2.45, -0.18, 0.25);
-    wifeMesh.rotation.set(0, -0.55 + Math.sin(t * 0.7) * 0.08, 0);
-    wifeMesh.legs.forEach(l => l.rotation.x = -1.45);
-    wifeMesh.arms[0].rotation.x = -0.65; wifeMesh.arms[1].rotation.x = -0.55 + Math.sin(t * 1.4) * 0.06;
+    wifeMesh.position.set(HX + 2.45, -0.26, 0.30);
+    wifeMesh.rotation.set(0, -0.52 + Math.sin(t * 0.7) * 0.07, 0);
+    wifeMesh.legs.forEach(l => l.rotation.x = -1.02);
+    wifeMesh.arms[0].rotation.x = -0.52; wifeMesh.arms[1].rotation.x = -0.46 + Math.sin(t * 1.3) * 0.05;
   }
 }
 
@@ -8381,7 +8425,35 @@ let kioskReturnZone = 5, hotContraband = false;
 let guestMesh = createPerson(0xc84b5c, 0x30475e, undefined, false);
 guestMesh.visible = false;
 let kidMesh = null;
-let stallBounce = 0, shakeAnim = 0, saleStreak = 0, streakTimer = 0;
+let stallBounce = 0, stallGlowT = 0, stallRejectT = 0, stallBaseX = 0, stallBaseZ = 0, shakeAnim = 0, saleStreak = 0, streakTimer = 0;
+function triggerStallSaleMotion(earned, netProfit, extraTag = "") {
+  stallBounce = 1.0;
+  stallGlowT = 0.85;
+  const emit = () => {
+    if (!stall || !stall.visible) return;
+    UI.floatAt(stall.position, `💰 +${Eco.fmtShort(earned)}`, "#6ef2a8", 0.35, "flt-sale");
+    if (netProfit > 0) {
+      setTimeout(() => {
+        if (stall && stall.visible) UI.floatAt(stall.position, `📈 سود +${Eco.fmtShort(netProfit)}`, "#ffd666", 0.88, "flt-profit");
+      }, 170);
+    }
+    if (extraTag) {
+      setTimeout(() => {
+        if (stall && stall.visible) UI.floatAt(stall.position, extraTag, "#4cc9f0", 1.28, "flt-profit");
+      }, 320);
+    }
+  };
+  // Short delay lets camera glide back from portrait close-up so floating sale/profit numbers ALWAYS appear clearly above the stall!
+  if (focusBlend > 0.35) setTimeout(emit, 190);
+  else emit();
+}
+function triggerStallRejectFX() {
+  stallRejectT = 0.85;
+  stallBaseX = stall.position.x;
+  stallBaseZ = stall.position.z;
+  Haptic.warn();
+  AudioFX.tone(195, 0.14, 0.055, "triangle", 0, 0, 138);
+}
 function resetSaleStreak() { saleStreak = 0; streakTimer = 0; if (typeof UI !== "undefined" && UI.updateHUD) UI.updateHUD(); }
 
 function isRushHour() { return (State.clock >= 17 && State.clock < 20) || Director.waveUntil > totalTime; }
@@ -8390,13 +8462,113 @@ function sideOf(pos) {
   if (pos.z > 200) return 4;
   return Math.abs(pos.x) > Math.abs(pos.z) ? (pos.x > 0 ? 1 : 3) : (pos.z > 0 ? 0 : 2);
 }
-function isBlocked(x, z) {
+function isBlocked(x, z, includeStalls = false) {
   if (State.at < 4 && Math.abs(x) < 14.5 && Math.abs(z) < 4.8) return true;
+  if (State.at === 5 && Math.hypot(x - (PX + 4), z - 2) < 4.8) return true;
   if (State.at >= 4 && typeof RIVAL_VENDORS !== "undefined") {
     const rv = RIVAL_VENDORS[State.at];
     if (rv && rv.grp && rv.grp.visible && Math.hypot(x - rv.x, z - rv.z) < 1.85) return true;
   }
-  return COLLIDERS.some(([cx, cz, w, d]) => Math.abs(x - cx) < w / 2 + 0.45 && Math.abs(z - cz) < d / 2 + 0.45);
+  if (includeStalls) {
+    if (State.stallOut && stall && stall.visible && Math.hypot(x - stall.position.x, z - stall.position.z) < 1.25) return true;
+    if (typeof branchMeshes !== "undefined") {
+      for (let bi = 0; bi < branchMeshes.length; bi++) {
+        const bm = branchMeshes[bi];
+        if (bm && bm.s && bm.s.visible && Math.hypot(x - bm.s.position.x, z - bm.s.position.z) < 1.25) return true;
+      }
+    }
+  }
+  for (let i = 0; i < COLLIDERS.length; i++) {
+    const c = COLLIDERS[i];
+    if (Math.abs(x - c[0]) < c[2] * 0.5 + 0.48 && Math.abs(z - c[1]) < c[3] * 0.5 + 0.48) return true;
+  }
+  return false;
+}
+function pushOutOfObstacles(pos, includeStalls = true) {
+  // Shortest-axis AABB exit so NPCs NEVER get pushed back into benches or trapped oscillating!
+  if (State.at < 4 && Math.abs(pos.x) < 14.6 && Math.abs(pos.z) < 4.9) {
+    const ox = 14.6 - Math.abs(pos.x), oz = 4.9 - Math.abs(pos.z);
+    if (ox < oz) pos.x = pos.x >= 0 ? 14.7 : -14.7;
+    else pos.z = pos.z >= 0 ? 5.0 : -5.0;
+  }
+  if (State.at === 5) {
+    const fx = pos.x - (PX + 4), fz = pos.z - 2, fd = Math.hypot(fx, fz);
+    if (fd < 4.95 && fd > 0.001) { pos.x = PX + 4 + (fx / fd) * 5.05; pos.z = 2 + (fz / fd) * 5.05; }
+  }
+  if (State.at >= 4 && typeof RIVAL_VENDORS !== "undefined") {
+    const rv = RIVAL_VENDORS[State.at];
+    if (rv && rv.grp && rv.grp.visible) {
+      const rx = pos.x - rv.x, rz = pos.z - rv.z, rd = Math.hypot(rx, rz);
+      if (rd < 1.95 && rd > 0.001) { pos.x = rv.x + (rx / rd) * 2.02; pos.z = rv.z + (rz / rd) * 2.02; }
+    }
+  }
+  for (let i = 0; i < COLLIDERS.length; i++) {
+    const c = COLLIDERS[i];
+    const hw = c[2] * 0.5 + 0.52, hd = c[3] * 0.5 + 0.52;
+    const dx = pos.x - c[0], dz = pos.z - c[1];
+    if (Math.abs(dx) < hw && Math.abs(dz) < hd) {
+      const penX = hw - Math.abs(dx), penZ = hd - Math.abs(dz);
+      if (penX < penZ) pos.x = c[0] + (dx >= 0 ? hw + 0.06 : -hw - 0.06);
+      else pos.z = c[1] + (dz >= 0 ? hd + 0.06 : -hd - 0.06);
+    }
+  }
+  if (includeStalls) {
+    if (State.stallOut && stall && stall.visible) {
+      const sx = pos.x - stall.position.x, sz = pos.z - stall.position.z, sd = Math.hypot(sx, sz);
+      if (sd < 1.28 && sd > 0.001) { pos.x = stall.position.x + (sx / sd) * 1.32; pos.z = stall.position.z + (sz / sd) * 1.32; }
+    }
+    if (typeof branchMeshes !== "undefined") {
+      for (let bi = 0; bi < branchMeshes.length; bi++) {
+        const bm = branchMeshes[bi];
+        if (!bm || !bm.s || !bm.s.visible) continue;
+        const bx = pos.x - bm.s.position.x, bz = pos.z - bm.s.position.z, bd = Math.hypot(bx, bz);
+        if (bd < 1.28 && bd > 0.001) { pos.x = bm.s.position.x + (bx / bd) * 1.32; pos.z = bm.s.position.z + (bz / bd) * 1.32; }
+      }
+    }
+  }
+}
+function steerMoveNPC(c, tx, tz, spd, d) {
+  const p = c.m.position;
+  const dx = tx - p.x, dz = tz - p.z;
+  const dist = Math.hypot(dx, dz);
+  if (dist <= 0.01) return false;
+  let dirX = dx / dist, dirZ = dz / dist;
+  const step = Math.min(dist, spd * d);
+  const look = Math.max(0.75, step * 2.5);
+  let nx = p.x + dirX * step, nz = p.z + dirZ * step;
+  if (isBlocked(p.x + dirX * look, p.z + dirZ * look, true) || isBlocked(nx, nz, true)) {
+    // Try smooth left & right tangential detours around benches/stalls/trees!
+    const pref = (c.detourSide || (c.id % 2 ? 1 : -1));
+    const angles = [0.62 * pref, -0.62 * pref, 1.18 * pref, -1.18 * pref, 1.55 * pref, -1.55 * pref];
+    let steered = false;
+    for (let ai = 0; ai < angles.length; ai++) {
+      const a = angles[ai], ca = Math.cos(a), sa = Math.sin(a);
+      const rx = dirX * ca - dirZ * sa;
+      const rz = dirX * sa + dirZ * ca;
+      if (!isBlocked(p.x + rx * look, p.z + rz * look, true) && !isBlocked(p.x + rx * step, p.z + rz * step, true)) {
+        dirX = rx; dirZ = rz;
+        nx = p.x + rx * step; nz = p.z + rz * step;
+        c.detourSide = a >= 0 ? 1 : -1;
+        steered = true;
+        break;
+      }
+    }
+    if (!steered) {
+      if (!isBlocked(nx, p.z, true)) nz = p.z;
+      else if (!isBlocked(p.x, nz, true)) nx = p.x;
+      else {
+        pushOutOfObstacles(p, true);
+        return false;
+      }
+    }
+  }
+  p.x = nx; p.z = nz;
+  pushOutOfObstacles(p, true);
+  const desiredY = Math.atan2(dirX, dirZ);
+  const diffY = Math.atan2(Math.sin(desiredY - c.m.rotation.y), Math.cos(desiredY - c.m.rotation.y));
+  c.m.rotation.y += diffY * Math.min(1, d * 10);
+  walkAnim(c.m, d * spd);
+  return true;
 }
 function turnToward(mesh, target, rate = 0.16) {
   const a = Math.atan2(target.x - mesh.position.x, target.z - mesh.position.z) - mesh.rotation.y;
@@ -8569,7 +8741,8 @@ const Crowd = {
     if (c.postEatProp) c.postEatProp.visible = false;
     if (c.postSmoke) c.postSmoke.forEach(sp => { sp.visible = false; });
     if (c.m && c.m.arms && c.m.arms[1]) c.m.arms[1].rotation.z = 0;
-    c.act = null; c.actT = 0; c.didFlash = false;
+    if (c.branchIdx != null && typeof branchMeshes !== "undefined" && branchMeshes[c.branchIdx] && branchMeshes[c.branchIdx].buyer === c) branchMeshes[c.branchIdx].buyer = null;
+    c.branchIdx = null; c.act = null; c.actT = 0; c.didFlash = false;
     c.postAct = null; c.postActT = 0;
   },
   placeInCurrentZone(c) {
@@ -8604,7 +8777,13 @@ const Crowd = {
     const r = (State.at === 4 ? [9, 14, 19, 23] : [17, 25, 30, 34])[c.lane] + ((c.id % 3) - 1) * 0.6;
     const step = c.leaving ? 0.95 : 0.38;
     const a = Math.atan2(p.z - zOff, p.x) + (c.lane % 2 ? -step : step);
-    c.tx = Math.cos(a) * r; c.tz = Math.sin(a) * r + zOff;
+    let tx = Math.cos(a) * r, tz = Math.sin(a) * r + zOff;
+    for (let tries = 0; tries < 5 && isBlocked(tx, tz, true); tries++) {
+      const a2 = a + (tries + 1) * 0.28 * (c.lane % 2 ? -1 : 1);
+      tx = Math.cos(a2) * (r + (tries % 2 ? 1.8 : -1.4));
+      tz = Math.sin(a2) * (r + (tries % 2 ? 1.8 : -1.4)) + zOff;
+    }
+    c.tx = tx; c.tz = tz;
     c.leaving = false;
   },
   reset() { this.clearQueue(); this.list.forEach(c => { this.releaseAction(c); scene.remove(c.m); }); this.list = []; },
@@ -8687,7 +8866,10 @@ const Crowd = {
         this.aim(c);
       } else {
         c.wait = 24;
+        c.leaving = true;
+        this.aim(c);
         resetSaleStreak();
+        triggerStallRejectFX();
       }
       UI.toast(msg); UI.refreshActions();
     };
@@ -8765,7 +8947,12 @@ const Crowd = {
       const suitTip = State.up.suit ? 1.08 : 1;
       const tipMult = (quickBonus ? c.arch.tip : (c.tour ? 1.16 : 1)) * suitTip;
       const earned = Math.round(finalPrice * tipMult);
-      Eco.addCash(earned, stall.position);
+      const costBasis = isBundle
+        ? bundleItems.reduce((s, bi) => s + (bi.buy || 0), 0)
+        : Math.round((want.buy || 0) * (isStick ? 0.05 : soldUnits));
+      const netProfit = Math.max(0, earned - costBasis);
+      Eco.addCash(earned);
+      triggerStallSaleMotion(earned, netProfit, isHotItem ? "🔥 بازار داغ!" : (quickBonus ? "⚡ انعام سرعت!" : ""));
       State.sales += soldUnits;
       if (!skipFamiliarGain) { c.visits++; c.loyal = Math.min(3, c.loyal + 1); }
       if (!c.known) {
@@ -9100,7 +9287,7 @@ const Crowd = {
         this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.inQueueSpot = false; c.wait = 22;
         resetSaleStreak();
         logIntel("queueLeft", 1);
-        UI.floatAt(c.m.position, "😤 صبرم تو صف تموم شد!", "#ff8e8c", 0.35);
+        UI.floatAt(c.m.position, "😤 صبرم تو صف تموم شد!", "#ff8e8c", 0.35); triggerStallRejectFX();
         UI.toast(c.name + ": «صف خیلی کند بود اسمال آقا، رفتم!»");
       }
     }
@@ -9202,7 +9389,7 @@ const Crowd = {
           if (c.patUsed >= c.arch.patience) {
             this.waiting = null; c.arrived = false; c.patUsed = 0; c.qTime = 0; c.wait = 24; resetSaleStreak();
             logIntel("queueLeft", 1);
-            UI.floatAt(c.m.position, "😤 صبرم تموم شد!", "#ff8e8c", 0.35);
+            UI.floatAt(c.m.position, "😤 صبرم تموم شد!", "#ff8e8c", 0.35); triggerStallRejectFX();
             UI.toast(c.name + " منتظر موند و رفت"); UI.refreshActions();
           }
         }
@@ -9215,35 +9402,7 @@ const Crowd = {
       c.actCooldown = Math.max(0, (c.actCooldown || 0) - d);
       if (!fix.has(c) && weatherWet && c.act) this.releaseAction(c);
 
-      // Smart separation & obstacle avoidance so NPCs never clip fountains, stalls, buildings, or stack
-      if (!fix.has(c) && !c.act) {
-        let sepX = 0, sepZ = 0;
-        for (let j = 0; j < this.list.length; j++) {
-          if (j === idx) continue;
-          const o = this.list[j];
-          const dx = p.x - o.m.position.x, dz = p.z - o.m.position.z;
-          const d2 = dx * dx + dz * dz;
-          if (d2 > 0.0001 && d2 < 1.35) {
-            const dist = Math.sqrt(d2);
-            const push = (1.16 - dist) * 0.45;
-            sepX += (dx / dist) * push;
-            sepZ += (dz / dist) * push;
-          }
-        }
-        if (sepX || sepZ) {
-          const nx = p.x + sepX * d * 5, nz = p.z + sepZ * d * 5;
-          if (!isBlocked(nx, nz)) { p.x = nx; p.z = nz; }
-        }
-      }
-      if (State.at === 5) {
-        const dfx = p.x - PX, dfz = p.z - 0;
-        const dF = Math.hypot(dfx, dfz);
-        if (dF < 5.2 && dF > 0.001) { p.x = PX + (dfx / dF) * 5.2; p.z = (dfz / dF) * 5.2; }
-      }
-      if (isBlocked(p.x, p.z)) {
-        const ang = Math.atan2(p.z, p.x);
-        p.x += Math.cos(ang) * d * 2.4; p.z += Math.sin(ang) * d * 2.4;
-      }
+      // Handle bench sitting first (seated NPCs intentionally overlap bench seat, then exit cleanly in front!)
       if (!fix.has(c) && c.act === "sit" && c.bench) {
         c.actT -= d;
         p.set(c.bench.x, -0.34, c.bench.z);
@@ -9252,12 +9411,49 @@ const Crowd = {
         c.m.arms[0].rotation.x = -0.25 + Math.sin(totalTime * 1.4 + c.id) * 0.10;
         c.m.arms[1].rotation.x = -0.22 + Math.cos(totalTime * 1.2 + c.id) * 0.09;
         if (c.actT <= 0) {
+          const exitX = c.bench.x, exitZ = c.bench.z + 1.18;
           this.releaseAction(c);
-          p.z += 0.72;
-          c.actCooldown = 16 + R() * 14;
+          p.set(exitX, 0, exitZ);
+          pushOutOfObstacles(p, true);
+          c.actCooldown = 18 + R() * 16;
           this.aim(c);
         }
         continue;
+      }
+      // Branch customer shopping state (handled smoothly by branch stalls so players SEE customers buying from staff!)
+      if (!fix.has(c) && c.branchIdx != null) {
+        continue;
+      }
+      // Universal smooth personal-space separation for ALL walking & queued NPCs (nobody walks inside another person!)
+      if (!c.act) {
+        let sepX = 0, sepZ = 0;
+        for (let j = 0; j < this.list.length; j++) {
+          if (j === idx) continue;
+          const o = this.list[j];
+          if (o.act === "sit") continue;
+          const dx = p.x - o.m.position.x, dz = p.z - o.m.position.z;
+          const d2 = dx * dx + dz * dz;
+          if (d2 > 0.0001 && d2 < 1.05) {
+            const dd = Math.sqrt(d2);
+            const push = (1.02 - dd) * 0.65;
+            sepX += (dx / dd) * push;
+            sepZ += (dz / dd) * push;
+          }
+        }
+        // Also respect Esmaal Agha's personal space
+        const mdx = p.x - me.position.x, mdz = p.z - me.position.z;
+        const md2 = mdx * mdx + mdz * mdz;
+        if (md2 > 0.0001 && md2 < 0.85) {
+          const md = Math.sqrt(md2);
+          const mp = (0.92 - md) * 0.6;
+          sepX += (mdx / md) * mp;
+          sepZ += (mdz / md) * mp;
+        }
+        if (sepX || sepZ) {
+          const nx = p.x + sepX * d * 4.5, nz = p.z + sepZ * d * 4.5;
+          if (!isBlocked(nx, nz, true)) { p.x = nx; p.z = nz; }
+        }
+        pushOutOfObstacles(p, true);
       }
       if (!fix.has(c) && c.act === "photo") {
         c.actT -= d;
@@ -9319,8 +9515,8 @@ const Crowd = {
       const dist = Math.hypot(dx, dz);
       if (dist > 0.42) {
         const spd = (c === this.waiting && !c.arrived) ? Math.max(c.v, 2.35) : c.v;
-        p.x += (dx / dist) * spd * d; p.z += (dz / dist) * spd * d;
-        c.m.rotation.y = Math.atan2(dx, dz); walkAnim(c.m, d * spd);
+        const moved = steerMoveNPC(c, c.tx, c.tz, spd, d);
+        if (!moved && !fix.has(c)) this.aim(c);
       } else {
         if (fix.has(c)) { idleAnim(c.m, d); turnToward(c.m, stall.position, 0.18); if (c.nodT > 0) { c.nodT = Math.max(0, c.nodT - d); c.m.position.y = Math.abs(Math.sin(c.nodT * 9)) * 0.05; } else c.m.position.y = 0; }
         else this.aim(c);
@@ -9375,19 +9571,16 @@ const Crowd = {
         }
       }
 
-      if ((frameCount & 1) === 0 && !fix.has(c) && c.ghost <= 0) {
-        for (let j = idx + 1; j < this.list.length; j++) {
-          const o = this.list[j]; if (o.ghost > 0) continue;
-          const sx = p.x - o.m.position.x, sz = p.z - o.m.position.z;
-          const l = Math.hypot(sx, sz) || 0.01;
-          if (l < 1.25) { const push = (1.25 - l) / l * 0.35; p.x += sx * push; p.z += sz * push; }
-        }
+      if (!c.act && dist > 0.65) {
         c.stuckT += d;
-        if (c.stuckT > 1.2) {
-          if (c.lastPos && p.distanceTo(c.lastPos) < c.v * 0.4) {
-            c.lane = (c.lane + 1) % 4; c.prevNode = null; this.aim(c); c.ghost = 2.0;
+        if (c.stuckT > 1.5) {
+          if (c.lastPos && p.distanceTo(c.lastPos) < 0.32) {
+            c.detourSide = -(c.detourSide || 1);
+            pushOutOfObstacles(p, true);
+            if (!fix.has(c)) { c.lane = (c.lane + 1) % 4; c.prevNode = null; this.aim(c); }
           }
-          c.lastPos = p.clone(); c.stuckT = 0;
+          if (!c.lastPos) c.lastPos = p.clone(); else c.lastPos.copy(p);
+          c.stuckT = 0;
         }
       }
     }
@@ -9552,7 +9745,7 @@ const Police = {
       fovCone.rotation.x = -Math.PI / 2;
       fovCone.position.set(0, 0.045, 0.25);
       m.add(fovCone);
-      return { m, fovCone, fovMat, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.35 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 6 : 0, harassing: false, mustEscapeLever: false };
+      return { m, fovCone, fovMat, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.45 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 14 : 9, patrolLapWait: sp.id === 0 ? 15 : 11, harassing: false, mustEscapeLever: false };
     });
   },
   inCurrentZone() {
@@ -9604,28 +9797,27 @@ const Police = {
       }
       if (vis) walkAnim(p.m, d * 1.4);
 
+      if (p.patrolLapWait > 0) p.patrolLapWait = Math.max(0, p.patrolLapWait - d);
+      const readyToBust = (p.cool <= 0 && (p.patrolLapWait || 0) <= 0);
       const isUnsafeHere = vis && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL;
-      if (p.fovCone) p.fovCone.visible = isUnsafeHere && p.cool <= 0;
+      if (p.fovCone) p.fovCone.visible = isUnsafeHere && readyToBust;
       if (!State.stallOut || p.bribes >= SIDE_BRIBE_GOAL || p.zone !== State.at) { p.harassing = false; p.mustEscapeLever = false; }
-      const seesTarget = isUnsafeHere && State.stallOut && p.cool <= 0 && (this.isInVision(p, stall.position) || this.isInVision(p, me.position));
+      const seesTarget = isUnsafeHere && State.stallOut && readyToBust && (this.isInVision(p, stall.position) || this.isInVision(p, me.position));
       if (p.fovMat) {
         p.fovMat.opacity = (seesTarget || p.harassing) ? 0.30 : 0.14;
         p.fovMat.color.setHex((seesTarget || p.harassing) ? 0xff3b30 : 0xff7e47);
       }
-      // Proactive field-of-view sight & bust for ALL unbribed officers (including Azadi South Officer 0!)
-      if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
+      // After initial patrol sweep, ANY unbribed officer (including Azadi South Officer 0) confronts open stalls in FOV!
+      if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && readyToBust) {
         const dCopStall = p.m.position.distanceTo(stall.position);
         const dCopMe = p.m.position.distanceTo(me.position);
         if (seesTarget) p.harassing = true;
-        if (dCopStall < 6.8 || (seesTarget && (dCopStall < 9.2 || dCopMe < 7.8))) {
+        if (dCopStall < 7.2 || (seesTarget && (dCopStall < 9.8 || dCopMe < 8.4))) {
           policeAutoLeverT = 0;
+          p.harassing = false;
+          p.cool = 28;
           AudioFX.whistle(); Haptic.warn();
-          if (this.shouldTriggerPackupLever(p)) {
-            this.triggerPackupEscapeLever(p, true);
-          } else {
-            p.cool = 22;
-            this.openBribeModal(p, p.i === 0 ? "جلوی چشمم بساط پهن کردی اسمال آقا!" : "بساط بدون مجوز توی دید مأمور!", true, false);
-          }
+          this.openBribeModal(p, "", true, false);
         }
       }
     }
@@ -9709,44 +9901,35 @@ const Police = {
     cop.harassing = true;
     slowMoT = 4.6;
     const isFirst = cop.i === 0;
-    const copW = autoTriggered ? (isFirst ? 0.22 : 0.18) : (isFirst ? 0.24 : 0.20);
+    const copW = isFirst ? 0.25 : 0.21;
     const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
-    const title = autoTriggered
-      ? "🚨 مأمور دیدت! سریع روی ناحیه‌ی سبز «جمع کردن بساط» رو بزن!"
-      : "🚨 پلیس حواسش بهته! دقیق روی ناحیه‌ی سبز «جمع کردن بساط» رو بزن!";
-    MiniGame.startTiming(title, "", 5.6, copL, copW, (ok) => {
+    const title = "🏃🚨 برای فرار، دقیق روی ناحیه‌ی سبز «جمع کردن بساط» رو بزن!";
+    MiniGame.startTiming(title, "", 5.8, copL, copW, (ok) => {
       slowMoT = 0;
       policeAutoLeverT = 0;
+      cop.harassing = false;
+      cop.mustEscapeLever = false;
       if (ok) {
         State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         logIntel("copEscapes", 1);
-        cop.harassing = false;
-        cop.mustEscapeLever = false;
-        cop.cool = Math.max(cop.cool || 0, 22);
+        cop.cool = Math.max(cop.cool || 0, 28);
         Haptic.success();
-        const bp = zoneBribeProgress(State.at);
-        const bribeNudge = bp.done < bp.goal ? " (برای فتح ضلع، با مأمور راه بیا!)" : "";
-        UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و فرار کردی!" + bribeNudge);
+        UI.toast("🏃⚡ تمیز و سریع بساط رو جمع کردی و فرار کردی!");
       } else {
-        // Failed! Stall does NOT pack up -> 2 small items spill & police keeps harassing you!
+        // Failed escape lever -> Police confiscates stall & takes HALF your stock cleanly (ZERO infinite repeat loop!)
         triggerLeverFailRedEdge();
         Haptic.warn(); AudioFX.whistle();
         logIntel("copBusts", 1);
-        const spilledTxt = this.spillOnPackFail();
-        cop.harassing = true;
-        cop.mustEscapeLever = true;
-        cop.cool = 4.5;
-        UI.toast(spilledTxt ? `😅 نتونستی جمع کنی! ${spilledTxt} ریخت زمین و مأمور هنوز بالاسرته!` : "😅 نتونستی بساط رو جمع کنی! مأمور هنوز بهت گیر داده!");
-        setTimeout(() => {
-          if (!UI.popOpen && !Cutscene.active && State.stallOut) {
-            this.openBribeModal(cop, spilledTxt ? `ریختن ${spilledTxt} هنگام جمع‌کردن بساط!` : "نتونستی به موقع بساطت رو جمع کنی!", true, false);
-          }
-        }, 320);
+        State.stallOut = stall.visible = false;
+        Crowd.clearQueue();
+        AudioFX.stallToggle(false);
+        cop.cool = 36;
+        this.seize();
       }
       Save.write();
       UI.refreshActions();
       UI.updateStockStrip();
-    }, "stall", autoTriggered ? (isFirst ? 1.08 : 1.18) : (isFirst ? 1.04 : 1.12));
+    }, "stall", isFirst ? 1.02 : 1.10);
   },
   openBribeModal(p, reason, isBust, noEscapeOpt = false) {
     focusTarget = p.m;
@@ -9777,16 +9960,16 @@ const Police = {
     } else if (isFamiliarCop) {
       if (!State.cop0IntroDone) {
         State.cop0IntroDone = true;
-        sideLine = "«اسمال آقا هم‌محلی‌ایم ولی تا امن نشم جلوی چشمم بساط پهن کنی گیر می‌دم! راه بیا یا یه پاکت تعارف کن.»";
+        sideLine = "«ببین اسمال آقا، من خودم سیگاری‌ام کمتر اذیتت می‌کنم؛ ولی بقیه‌ی مأمورها فقط پول رو می‌شناسن!»";
       } else {
         sideLine = isBust
-          ? "«اسمال آقا باز جلوی چشمم بساط باز کردی! چیکار می‌کنی؟»"
-          : `«سلام اسمال آقا! ${toFa(left)} مرحله تا امن شدن ${ZONES[p.zone].name} مونده.»`;
+          ? "«اسمال آقا باز جلوی چشمم بساط پهن کردی! یا راه بیا یا سریع جمع کن.»"
+          : `«چطوری اسمال آقا؟ ${toFa(left)} مرحله دیگه مونده تا ضلع اول کاملاً امن شه.»`;
       }
     } else {
       sideLine = isBust
-        ? `«مجوز بساط اسمال آقا؟ (${reason})»`
-        : `«${toFa(left)} مرحله تا امن شدن ${ZONES[p.zone].name} — چیکار می‌کنی؟»`;
+        ? "«مجوز بساط کجاست اسمال آقا؟ اینجا بی‌هماهنگی نمی‌تونی بفروشی!»"
+        : `«${toFa(left)} مرحله تا امن شدن ${ZONES[p.zone].name} مونده — حرفت چیه؟»`;
     }
 
     const pipsHtml = [0, 1, 2].map(i => `<span class="cop-pip${i < p.bribes ? " on" : ""}"></span>`).join("");
@@ -9941,35 +10124,16 @@ ${diffText}`,
     }
     if (isBust && !noEscapeOpt) {
       opts.push({
-        tile: true,
+        tile: true, rect: !isFamiliarCop, span2: !isFamiliarCop,
         shape: "shp-hex", ico: "🏃",
         label: "جمع کن و فرار",
-        sub: "شانسی",
+        sub: "اهرم دقت",
         tileCls: "tile-high",
         blink: "amber",
         fn: () => {
           setTimeout(() => Police.triggerPackupEscapeLever(p, false), 60);
         }
       });
-      if (!isFamiliarCop) {
-        opts.push({
-          tile: true,
-          shape: "shp-stop", ico: "📦",
-          label: "قبول جریمه",
-          sub: "نصف بار · آبرو +۲",
-          tileCls: "tile-no",
-          fn: () => { p.harassing = false; p.mustEscapeLever = false; p.cool = 24; this.seize(); addRep(2); }
-        });
-      } else {
-        opts.push({
-          tile: true,
-          shape: "shp-pill", ico: "⏳",
-          label: "فعلاً صبر کن",
-          sub: "حواسش هست",
-          tileCls: "tile-stick",
-          fn: () => { p.harassing = true; p.cool = 5.0; UI.toast("👮 سرگرد رضا هنوز حواسش به بساطته! یا راه بیا یا سریع جمع کن"); }
-        });
-      }
     } else if (isBust && noEscapeOpt && !isFamiliarCop) {
       opts.push({
         tile: true, rect: true, span2: true,
@@ -9997,15 +10161,17 @@ ${diffText}`,
       sideBubble: sideLine,
       voice: "cop",
       voiceSeed: p.i,
-      moral: isBust && !isFamiliarCop,
+      moral: !!isBust,
       instant: true,
       opts
     });
   },
   seize() {
     State.items.forEach(i => { i.qty = Math.floor(i.qty / 2); });
-    UI.floatAt(stall.position, "👮 نصف بار ضبط شد!", "#ff7b7b");
-    UI.toast("نصف جنس‌های بساطت ضبط شد..."); Save.write();
+    UI.floatAt(stall.position, "👮 بساط جمع شد · نصف بار ضبط!", "#ff7b7b", 0.4, "flt-sale");
+    UI.toast("🚨 مأمور بساطت رو جمع کرد و نصف جنس‌هات رو ضبط کرد!");
+    NotifLog.push("🚨", "ضبط بساط توسط مأمور", "نصف موجودی بساطت ضبط شد — می‌تونی دوباره بساط پهن کنی یا از مولوی بار بیاری.", "molavi", true);
+    Save.write();
   }
 };
 
@@ -10594,7 +10760,7 @@ function rebuildBranches() {
       p.position.set(b.x + Math.sin(b.r) * 1.15, 0, b.z + Math.cos(b.r) * 1.15);
       p.rotation.y = b.r + Math.PI;
     }
-    return { s, p, timer: 8 + R() * 6, restockWarnT: 0 };
+    return { s, p, timer: 8 + R() * 6, restockWarnT: 0, buyer: null, handT: 0, bounce: 0 };
   });
 }
 let asgharRefillT = 0, asgharIncomeT = 0;
@@ -10967,13 +11133,59 @@ function tickBranches(d) {
     }
   }
 
+  const canSeeBranches = !inMolavi && !inHome && !inKiosk;
   branchMeshes.forEach((o, i) => {
     const b = State.branches[i]; if (!b || !b.staff) return;
+    const isVisHere = canSeeBranches && o.s && o.s.visible;
     if (typeof b.staff.till !== "number") b.staff.till = 0;
     if (typeof b.staff.morale !== "number") b.staff.morale = 75;
     if ((b.staff.boostRem || 0) > 0) b.staff.boostRem = Math.max(0, b.staff.boostRem - d);
     if ((b.staff.effortRem || 0) > 0) b.staff.effortRem = Math.max(0, b.staff.effortRem - d);
     if ((b.staff.pushCool || 0) > 0) b.staff.pushCool = Math.max(0, b.staff.pushCool - d);
+
+    // Visual living apprentice animation + real street customer walking up to buy from your apprentice!
+    if (o.bounce > 0 && o.s) {
+      o.bounce = Math.max(0, o.bounce - d * 4.2);
+      const bb = Math.sin(o.bounce * Math.PI) * 0.11;
+      o.s.scale.set(1 + bb * 0.5, 1 + bb, 1 + bb * 0.5);
+    } else if (o.s) {
+      o.s.scale.set(1, 1, 1);
+    }
+    if (o.p && isVisHere) {
+      idleAnim(o.p, d);
+      if (o.handT > 0) {
+        o.handT = Math.max(0, o.handT - d * 2.4);
+        o.p.arms[1].rotation.x = -Math.sin(o.handT * Math.PI) * 1.15;
+      }
+    }
+    // Validate active branch buyer
+    if (o.buyer && (!isVisHere || !Crowd.list.includes(o.buyer) || o.buyer === Crowd.waiting || Crowd.queue.includes(o.buyer))) {
+      if (o.buyer) o.buyer.branchIdx = null;
+      o.buyer = null;
+    }
+    // Recruit a visible nearby passerby to walk up to the apprentice's stall ~4.5s before each sale!
+    if (isVisHere && !o.buyer && o.timer <= 4.8 && State.items.some(x => x.qty >= 1 && !x.hot)) {
+      const frontX = b.x - Math.sin(b.r) * 1.52, frontZ = b.z - Math.cos(b.r) * 1.52;
+      const cand = Crowd.list
+        .filter(c => c !== Crowd.waiting && !Crowd.queue.includes(c) && !c.act && c.branchIdx == null && totalTime > (c.boughtUntil || 0) && Math.hypot(c.m.position.x - frontX, c.m.position.z - frontZ) < 18)
+        .sort((a, c2) => Math.hypot(a.m.position.x - frontX, a.m.position.z - frontZ) - Math.hypot(c2.m.position.x - frontX, c2.m.position.z - frontZ))[0];
+      if (cand) {
+        o.buyer = cand;
+        cand.branchIdx = i;
+      }
+    }
+    if (isVisHere && o.buyer) {
+      const frontX = b.x - Math.sin(b.r) * 1.52, frontZ = b.z - Math.cos(b.r) * 1.52;
+      const bp = o.buyer.m.position;
+      const bd = Math.hypot(frontX - bp.x, frontZ - bp.z);
+      if (bd > 0.45) {
+        steerMoveNPC(o.buyer, frontX, frontZ, Math.max(o.buyer.v, 2.0), d);
+      } else {
+        idleAnim(o.buyer.m, d);
+        turnToward(o.buyer.m, o.s.position, 0.2);
+      }
+    }
+
     o.timer -= d; if (o.restockWarnT > 0) o.restockWarnT -= d;
     if (o.timer > 0) return;
     o.timer = staffGap(b.staff);
@@ -11021,6 +11233,19 @@ function tickBranches(d) {
       }
     } else {
       Eco.addCash(got);
+    }
+    o.handT = 0.85;
+    o.bounce = 0.95;
+    if (isVisHere && o.s && o.s.position.distanceTo(me.position) < 34) {
+      UI.floatAt(o.s.position, `🧑‍🔧 +${Eco.fmtShort(got)}`, "#6ef2a8", 0.45, "flt-sale");
+    }
+    if (o.buyer) {
+      const bc = o.buyer;
+      bc.branchIdx = null;
+      bc.boughtUntil = totalTime + 26;
+      bc.leaving = true;
+      Crowd.aim(bc);
+      o.buyer = null;
     }
     AudioFX.tone(1560, 0.14, 0.032, "sine");
   });
@@ -11474,7 +11699,7 @@ const Cutscene = {
   },
   loadShot(i, snap = false) {
     const sh = this.script.shots[i]; if (!sh) { this.finish(); return; }
-    this.idx = i; this.shotTime = 0; this.fullText = sh.text; this.charIdx = 0; this.typeTimer = 0;
+    this.idx = i; this.shotTime = 0; this.fullText = sh.text; this._fullChars = Array.from(sh.text || ""); this.charIdx = 0; this.typeTimer = 0;
     if (snap) {
       this.camPos.set(...sh.from); this.camLook.set(...sh.look);
       this.blendFromPos.copy(this.camPos); this.blendFromLook.copy(this.camLook);
@@ -11563,12 +11788,13 @@ const Cutscene = {
     if (!this.active || !this.script) return;
     const sh = this.script.shots[this.idx]; if (!sh) return;
     this.shotTime += dt;
-    if (this.charIdx < this.fullText.length) {
-      this.typeTimer += dt * 36;
-      const n = Math.min(this.fullText.length, Math.floor(this.typeTimer));
+    const _csChars = this._fullChars || (this._fullChars = Array.from(this.fullText || ""));
+    if (this.charIdx < _csChars.length) {
+      this.typeTimer += dt * 42;
+      const n = Math.min(_csChars.length, Math.floor(this.typeTimer));
       if (n !== this.charIdx) {
-        const ch = this.fullText[n - 1] || "";
-        this.charIdx = n; $("cine-text").textContent = this.fullText.slice(0, n);
+        const ch = _csChars[n - 1] || "";
+        this.charIdx = n; $("cine-text").textContent = _csChars.slice(0, n).join("");
         if (ch.trim() && ch !== "·" && ch !== ".") {
           const spk = sh.speaker || "";
           const vProf = sh.voice || (spk.includes("اسمال") ? "esmaal" : (spk.includes("آرش") ? "rival" : (spk.includes("اینجاس") || spk.includes("ناشناس") ? "injas" : (spk.includes("پلیس") ? "cop" : (spk.includes("مریم") || spk.includes("سارا") ? "female" : "male")))));
@@ -11998,13 +12224,15 @@ function hideAllFloatingTags() {
 function goToZone(idx) {
   inMolavi = false; inHome = false; inKiosk = false;
   State.at = idx; walkGoal = null; walkRing.visible = false;
-  zoneGraceT = (idx === 0 && State.day === 1 && State.sales < 2) ? 7.5 : 5.0;
+  zoneGraceT = (idx === 0 && State.day === 1 && State.sales < 2) ? 14.0 : 9.0;
   if (typeof Police !== "undefined" && Array.isArray(Police.list)) {
     Police.list.forEach((p, pi) => {
       if (p.zone === idx && p.m) {
-        // Place officer at the far end of patrol away from player spawn!
-        p.t = (pi === 0 ? 1.55 : 1.45);
-        p.cool = Math.max(p.cool || 0, (idx === 0 && State.day === 1) ? 6 : 4);
+        // Place officer at the far end of patrol so they complete one full sweep before confronting player!
+        p.t = (pi === 0 ? 1.45 : 1.35);
+        p.patrolLapWait = (idx === 0 && State.day === 1) ? 16.0 : 12.0;
+        p.cool = Math.max(p.cool || 0, 10);
+        p.harassing = false;
       }
     });
   }
@@ -14481,22 +14709,17 @@ function toggleStall() {
   if (State.stallOut) {
     // Always pack up when stall is out (never accidentally re-spread if player walked away!)
     const closeCop = (typeof Police !== "undefined" && Police.list)
-      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && (p.harassing || (p.cool <= 0 && (Police.isInVision(p, stall.position) || Police.isInVision(p, me.position)))))
+      ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && (p.patrolLapWait || 0) <= 0 && p.cool <= 0 && (p.harassing || Police.isInVision(p, stall.position) || Police.isInVision(p, me.position)))
       : null;
     if (closeCop) {
-      if (Police.shouldTriggerPackupLever(closeCop)) {
-        Police.triggerPackupEscapeLever(closeCop, false);
-        return;
-      }
-      // Clean quick escape without timing bar this time!
       State.stallOut = stall.visible = false;
       Crowd.clearQueue();
       AudioFX.stallToggle(false);
       closeCop.harassing = false;
       closeCop.mustEscapeLever = false;
-      closeCop.cool = Math.max(closeCop.cool || 0, 18);
+      closeCop.cool = Math.max(closeCop.cool || 0, 22);
       policeAutoLeverT = 0;
-      UI.toast("📦 سریع بساط رو جمع کردی و از جلوی مأمور رد شدی!");
+      UI.toast("📦 به موقع بساطت رو جمع کردی و مأمور کاری نداشت!");
       UI.refreshActions();
       UI.updateStockStrip();
       return;
@@ -14821,12 +15044,20 @@ const UI = {
   flashNews(msg, dur = 5600, extraCls = "") {
     BannerQueue.push("news", msg, dur, extraCls);
   },
-  floatAt(worldPos, text, color = "#6ef2a8", yExtra = 0) {
-    const v = worldPos.clone().setY(2.2 + yExtra).project(cam);
+  floatAt(worldPos, text, color = "#6ef2a8", yExtra = 0, extraCls = "") {
+    if (!worldPos) return;
+    const v = _vProj.copy(worldPos).setY(2.2 + yExtra).project(cam);
     if (v.z > 1) return;
-    const el = document.createElement("div"); el.className = "flt"; el.textContent = text; el.style.color = color;
-    el.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; el.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
-    document.body.append(el); setTimeout(() => el.remove(), 1450);
+    const el = document.createElement("div");
+    el.className = "flt" + (extraCls ? (" " + extraCls) : "");
+    el.textContent = text;
+    el.style.color = color;
+    const lx = clamp(((v.x + 1) / 2) * _cvW, 74, _cvW - 74);
+    const ty = clamp(((1 - v.y) / 2) * _cvH, 108, _cvH - 120);
+    el.style.left = lx.toFixed(1) + "px";
+    el.style.top = ty.toFixed(1) + "px";
+    document.body.append(el);
+    setTimeout(() => el.remove(), extraCls ? 1680 : 1450);
   },
   injectTopClose(box) {
     const hdr = box.querySelector(".pop-hdr");
@@ -14856,6 +15087,7 @@ const UI = {
   _choiceGuardTimer: null,
   _advanceDialogue: null,
   _stopType() {
+    this._bodyTypeState = null;
     if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; }
     if (this._choiceGuardTimer) { clearTimeout(this._choiceGuardTimer); this._choiceGuardTimer = null; }
     this._advanceDialogue = null;
@@ -14875,10 +15107,48 @@ const UI = {
     return chunks.length ? chunks : [clean];
   },
   _sideBubbleActive: false,
-  _sideBubbleTimer: null,
+  _sideBubbleState: null,
+  _bodyTypeState: null,
+  tickTypewriters(dt) {
+    const safeDt = Math.min(0.08, Math.max(0.008, dt || 0.016));
+    if (this._sideBubbleState) {
+      const st = this._sideBubbleState;
+      st.acc += safeDt * 48;
+      const nextN = Math.min(st.chars.length, Math.floor(st.acc));
+      if (nextN > st.idx) {
+        st.idx = nextN;
+        if (st.el) st.el.textContent = st.chars.slice(0, nextN).join("");
+        const ch = st.chars[nextN - 1] || "";
+        if (ch.trim() && ch !== "·" && ch !== ".") AudioFX.voiceChatter(st.voice, st.seed);
+      }
+      if (st.idx >= st.chars.length) {
+        if (st.el) st.el.textContent = st.full;
+        this._sideBubbleState = null;
+      }
+    }
+    if (this._bodyTypeState) {
+      const bt = this._bodyTypeState;
+      bt.acc += safeDt * bt.cps;
+      const nextN = Math.min(bt.chars.length, Math.floor(bt.acc));
+      if (nextN > bt.idx) {
+        bt.idx = nextN;
+        if (bt.el) bt.el.textContent = bt.chars.slice(0, nextN).join("");
+        if (bt.voice) {
+          const ch = bt.chars[nextN - 1] || "";
+          if (ch.trim() && ch !== "·" && ch !== ".") AudioFX.voiceChatter(bt.voice, bt.seed);
+        }
+      }
+      if (bt.idx >= bt.chars.length) {
+        const doneCb = bt.onDone;
+        if (bt.el) bt.el.textContent = bt.full;
+        this._bodyTypeState = null;
+        if (doneCb) doneCb();
+      }
+    }
+  },
   hideSideBubble() {
     this._sideBubbleActive = false;
-    if (this._sideBubbleTimer) { clearInterval(this._sideBubbleTimer); this._sideBubbleTimer = null; }
+    this._sideBubbleState = null;
     const fd = $("face-dialog-box");
     if (fd) fd.hidden = true;
   },
@@ -14890,19 +15160,13 @@ const UI = {
     if (spkEl) spkEl.textContent = speaker || "";
     if (txtEl) txtEl.textContent = "";
     fd.hidden = false;
-    let ci = 0;
+    const chars = Array.from(String(fullText));
     const finish = () => {
-      if (this._sideBubbleTimer) { clearInterval(this._sideBubbleTimer); this._sideBubbleTimer = null; }
+      this._sideBubbleState = null;
       if (txtEl) txtEl.textContent = fullText;
     };
     fd.onclick = e => { e.stopPropagation(); finish(); };
-    this._sideBubbleTimer = setInterval(() => {
-      ci += 2;
-      if (ci >= fullText.length) { finish(); return; }
-      if (txtEl) txtEl.textContent = fullText.slice(0, ci);
-      const ch = fullText[ci - 1] || "";
-      if (ch.trim()) AudioFX.voiceChatter(voice, voiceSeed);
-    }, 34);
+    this._sideBubbleState = { el: txtEl, chars, full: fullText, idx: 0, acc: 0, voice, seed: voiceSeed };
   },
   showPop({ title, famHTML = "", badge = "", badgeDanger = false, snitchAlert = "", topStripHTML = "", text = "", pages = null, metaStrip = "", reqBarHTML = "", sideBubble = "", voice = "male", voiceSeed = 0, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
@@ -15010,41 +15274,27 @@ const UI = {
         nextBtn.textContent = pIdx >= pageList.length - 1 ? "ادامه ◀" : `بعدی (${toFa(pIdx + 1)}/${toFa(pageList.length)}) ◀`;
         grid.style.display = "none";
         p.textContent = "";
-        this._typeTimer = setInterval(() => {
-          cIdx += 6;
-          if (cIdx >= full.length) { finishChunk(); return; }
-          p.textContent = full.slice(0, cIdx);
-        }, 12);
+        this._bodyTypeState = { el: p, chars: Array.from(full), full, idx: 0, acc: 0, cps: 130, voice: "", seed: 0, onDone: finishChunk };
       };
       const advance = (e) => {
         if (e) { e.preventDefault(); e.stopPropagation(); }
         AudioFX.click();
-        if (typing) { finishChunk(); return; }
+        if (typing) { this._bodyTypeState = null; finishChunk(); return; }
         if (pIdx < pageList.length - 1) { pIdx++; startChunk(); }
       };
       this._advanceDialogue = advance;
       p.onclick = advance; nextBtn.onclick = advance;
       startChunk();
     } else if (hasSingleType) {
-      // Minimal fast single-page reveal: choices appear IMMEDIATELY, ZERO extra 'Next' click required!
+      // Minimal fast single-page reveal: choices appear IMMEDIATELY, rAF-driven & zero stall!
       const full = pageList[0];
       const p = document.createElement("p"); p.className = "pop-body minimal-body"; box.append(p);
       box.append(grid);
-      choicesUnlockAt = performance.now() + 180;
-      let cIdx = 0;
+      choicesUnlockAt = performance.now() + 160;
       p.textContent = "";
-      this._typeTimer = setInterval(() => {
-        cIdx += 3;
-        if (cIdx >= full.length) {
-          clearInterval(this._typeTimer); this._typeTimer = null;
-          p.textContent = full;
-          return;
-        }
-        p.textContent = full.slice(0, cIdx);
-        AudioFX.voiceChatter(voice, voiceSeed);
-      }, 28);
+      this._bodyTypeState = { el: p, chars: Array.from(full), full, idx: 0, acc: 0, cps: 72, voice, seed: voiceSeed, onDone: null };
       p.onclick = () => {
-        if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; p.textContent = full; }
+        if (this._bodyTypeState) { this._bodyTypeState = null; p.textContent = full; }
       };
     } else {
       const displayTxt = pageList[0] || text;
@@ -15089,7 +15339,7 @@ const UI = {
     const totalQtyNow = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
     const lowStock = totalQtyNow <= 4;
     const idleGuide = idleTime > 9 && !inMolavi && !inHome && !inKiosk && !Crowd.ready();
-    const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && (c.harassing || (c.cool <= 0 && (Police.isInVision(c, me.position) || Police.isInVision(c, stall.position)))));
+    const copThreatNow = Police.inCurrentZone().some(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && (c.patrolLapWait || 0) <= 0 && c.cool <= 0 && (c.harassing || Police.isInVision(c, me.position) || Police.isInVision(c, stall.position)));
     const awayWithCustomer = !inMolavi && !inHome && !inKiosk && State.stallOut && Crowd.ready() && me.position.distanceTo(stall.position) > 3.2;
     const lateNightHome = !inMolavi && !inHome && !inKiosk && State.clock >= 3.0 && State.clock < 6.8;
     const mgStall = (typeof MiniGame !== "undefined" && MiniGame.active && MiniGame.externalBtn === "stall") ? 1 : 0;
@@ -15276,7 +15526,6 @@ const UI = {
     }
 
     this.updateStockStrip();
-    syncTopNotificationLane();
     this._setTxt("zone-tag", inHome ? "خانه" : inMolavi ? "بازار مولوی" : inKiosk ? "دکه ایرانشهر" : ZONES[State.at].zoneLabel);
 
     const nowR = performance.now();
@@ -15403,7 +15652,7 @@ $("dock-fab").onclick = e => {
   e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
   if (!UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk) enterMolavi();
 };
-$("cash-val").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); $("status-card").classList.toggle("meters-open"); };
+$("cash-val").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); $("status-card").classList.toggle("meters-open"); syncTopNotificationLane(); setTimeout(syncTopNotificationLane, 220); };
 $("btn-inv-fab").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
 $("btn-phone-fab").onclick = () => {
   AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
@@ -15941,12 +16190,12 @@ function loop(now) {
     if (loop._fpsAcc >= 2.2) {
       const avgFps = loop._fpsN / loop._fpsAcc;
       let nextDpr = activeDpr;
-      if (avgFps < 29 && activeDpr > 1.25) nextDpr = Math.max(1.25, +(activeDpr - 0.18).toFixed(2));
-      else if (avgFps > 51 && activeDpr < MAX_DPR) nextDpr = Math.min(MAX_DPR, +(activeDpr + 0.12).toFixed(2));
+      if (avgFps < 34 && activeDpr > 1.0) nextDpr = Math.max(1.0, +(activeDpr - 0.16).toFixed(2));
+      else if (avgFps > 54 && activeDpr < MAX_DPR) nextDpr = Math.min(MAX_DPR, +(activeDpr + 0.10).toFixed(2));
       if (nextDpr !== activeDpr) { activeDpr = nextDpr; ren.setPixelRatio(activeDpr); }
       loop._fpsAcc = 0; loop._fpsN = 0;
     }
-    if (frameCount % 2 === 0) ren.shadowMap.needsUpdate = true;
+    if (frameCount % 4 === 0) ren.shadowMap.needsUpdate = true;
   }
 
   const hubMenuOpen = !!($("corner-hub-pop") && $("corner-hub-pop").classList.contains("open"));
@@ -15971,6 +16220,7 @@ function loop(now) {
   const wantMg = !!MiniGame.active;
   if (wantMg !== _lastMgOpenCls) { _lastMgOpenCls = wantMg; document.body.classList.toggle("mg-open", wantMg); }
   if (!fullPaused) MiniGame.tick();
+  UI.tickTypewriters(realDt);
   if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
   // Smooth, natural joystick vector & knob interpolation
   if (isTouch) {
@@ -16274,10 +16524,34 @@ function loop(now) {
   wifeMesh.visible = inHome;
 
   if (stallBounce > 0) {
-    stallBounce = Math.max(0, stallBounce - realDt * 4.5);
+    stallBounce = Math.max(0, stallBounce - realDt * 3.8);
     const b = Math.sin(stallBounce * Math.PI) * 0.12;
     stall.scale.set(1 + b * 0.5, 1 + b, 1 + b * 0.5);
   } else stall.scale.set(1, 1, 1);
+  if (stallRejectT > 0 && State.stallOut) {
+    stallRejectT = Math.max(0, stallRejectT - realDt * 1.35);
+    const shakeAmp = stallRejectT * 0.085;
+    stall.position.x = stallBaseX + Math.sin(now * 0.068) * shakeAmp;
+    stall.position.z = stallBaseZ + Math.cos(now * 0.052) * shakeAmp * 0.65;
+    stallFxRing.visible = true;
+    stallFxMat.color.setHex(Math.sin(now * 0.045) > 0 ? 0xff4242 : 0xff9f1c);
+    stallFxMat.opacity = Math.min(0.85, stallRejectT * 0.95);
+    stallFxRing.scale.setScalar(1.0 + Math.sin(now * 0.05) * 0.09);
+    if (stallRejectT <= 0) {
+      stall.position.x = stallBaseX;
+      stall.position.z = stallBaseZ;
+      stallFxRing.visible = false;
+    }
+  } else if (stallGlowT > 0 && State.stallOut) {
+    stallGlowT = Math.max(0, stallGlowT - realDt * 1.45);
+    stallFxRing.visible = true;
+    stallFxMat.color.setHex(0x4ec986);
+    stallFxMat.opacity = Math.min(0.72, Math.sin(stallGlowT * Math.PI) * 0.78);
+    stallFxRing.scale.setScalar(0.95 + (1 - stallGlowT) * 0.28);
+    if (stallGlowT <= 0) stallFxRing.visible = false;
+  } else if (stallFxRing.visible) {
+    stallFxRing.visible = false;
+  }
   if (shakeAnim > 0) { shakeAnim = Math.max(0, shakeAnim - realDt * 2.8); me.arms[1].rotation.x = -Math.sin(shakeAnim * Math.PI) * 1.1; }
 
   catGroup.visible = State.hasCat && State.stallOut && !inMolavi && !inHome && !inKiosk;
@@ -16640,7 +16914,7 @@ function loop(now) {
   // Police Proximity Edge + Floating 3-Pip Trust Badges (Supports 1 cop in Azadi, 2 cops in Tajrish & Iranshahr!)
   const zoneCops = Police.inCurrentZone();
   const threatCop = zoneCops
-    .filter(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && (c.harassing || (c.cool <= 0 && (Police.isInVision(c, me.position) || Police.isInVision(c, stall.position)))))
+    .filter(c => State.stallOut && c.bribes < SIDE_BRIBE_GOAL && (c.patrolLapWait || 0) <= 0 && c.cool <= 0 && (c.harassing || Police.isInVision(c, me.position) || Police.isInVision(c, stall.position)))
     .sort((a, b) => a.m.position.distanceTo(me.position) - b.m.position.distanceTo(me.position))[0] || null;
   const curCop = threatCop || zoneCops[0] || null;
   const nearCopWarn = !!threatCop;
@@ -16654,24 +16928,21 @@ function loop(now) {
     threatCop.harassing = true;
     const bFee = Police.bribeCost(threatCop);
     const isFam = threatCop.i === 0;
-    const autoLimit = isFam ? 7.0 : 5.0;
+    const autoLimit = isFam ? 6.5 : 4.5;
     if (State.stallOut) {
       policeAutoLeverT += realDt;
       const remSec = Math.max(1, Math.ceil(autoLimit - policeAutoLeverT));
       pWarnEl.textContent = isFam
-        ? `👮 سرگرد رضا دیدت! سریع بساط جمع کن (${toFa(remSec)}ث) یا با سیگار/شیرینی راه بیا`
+        ? `👮 سرگرد رضا دیدت! بساط رو جمع کن (${toFa(remSec)}ث) یا باهاش راه بیا`
         : (State.cash < bFee
-            ? `👮 پلیس دیدت! سریع بساط جمع کن (${toFa(remSec)}ث)`
-            : `👮 پلیس دیدت! بساط جمع کن (${toFa(remSec)}ث) یا با ${Eco.fmtShort(bFee)} راه بیا`);
+            ? `👮 مأمور دیدت! سریع بساط جمع کن (${toFa(remSec)}ث)`
+            : `👮 مأمور دیدت! بساط جمع کن (${toFa(remSec)}ث) یا با ${Eco.fmtShort(bFee)} راه بیا`);
       if (policeAutoLeverT >= autoLimit) {
         policeAutoLeverT = 0;
-        if (Police.shouldTriggerPackupLever(threatCop)) {
-          Police.triggerPackupEscapeLever(threatCop, true);
-        } else {
-          threatCop.cool = 24;
-          AudioFX.whistle(); Haptic.warn();
-          Police.openBribeModal(threatCop, threatCop.i === 0 ? "سلام اسمال آقا!" : "تعلل در جمع‌کردن بساط!", true, false);
-        }
+        threatCop.harassing = false;
+        threatCop.cool = 28;
+        AudioFX.whistle(); Haptic.warn();
+        Police.openBribeModal(threatCop, "", true, false);
       }
     }
   } else {
