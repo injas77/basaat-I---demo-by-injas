@@ -3577,6 +3577,99 @@ body.mg-open .flt {
   border-color: rgba(179, 136, 255, 0.58);
   background: rgba(90, 42, 130, 0.42);
 }
+
+/* ── v43 Polish: Red Lever-Fail Vignette, Smooth Cutscene Entry, Minimal Branch Sheet & Clean Queue Bars ── */
+#danger-edge.lever-fail {
+  box-shadow: inset 0 0 115px rgba(235, 48, 56, 0.78) !important;
+  animation: leverFailFlash 1.05s cubic-bezier(.2,.8,.2,1) forwards !important;
+}
+@keyframes leverFailFlash {
+  0%   { box-shadow: inset 0 0 12px rgba(235, 48, 56, 0.0); }
+  22%  { box-shadow: inset 0 0 120px rgba(235, 48, 56, 0.82); }
+  100% { box-shadow: inset 0 0 0 rgba(235, 48, 56, 0.0); }
+}
+
+/* Smooth Cinematic Cutscene Fade-In (Zero abrupt pop!) */
+#cutscene #cine-meta,
+#cutscene #cine-sub-box {
+  opacity: 0;
+  transition: opacity .48s ease, transform .48s cubic-bezier(.2,.85,.25,1);
+}
+#cutscene #cine-sub-box:not(.side-bubble) {
+  transform: translateX(-50%) translateY(14px);
+}
+#cutscene.active.cine-ready #cine-meta { opacity: 1; }
+#cutscene.active.cine-ready #cine-sub-box { opacity: 1; }
+#cutscene.active.cine-ready #cine-sub-box:not(.side-bubble) {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Queue Patience Bar Only (NO "صف 1 / صف 2" text above heads!) */
+.q-pat-tag {
+  padding: 3px 5px !important;
+  gap: 0 !important;
+  border-radius: 99px !important;
+}
+.q-pat-lbl { display: none !important; }
+.q-pat-track { width: 42px !important; height: 4.5px !important; }
+
+/* Minimal Pro Branch Stall Inspector Sheet */
+#box.branch-sheet {
+  width: min(352px, 94vw);
+  padding: 12px 13px 13px;
+  border-radius: 22px;
+  background: rgba(12, 18, 34, 0.90);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 2px solid var(--gold);
+  gap: 9px;
+}
+.brq-kpi-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.brq-kpi {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px; padding: 7px 6px; text-align: center;
+}
+.brq-kpi b { display: block; font-size: 12.2px; font-weight: 900; color: var(--gold); direction: ltr; }
+.brq-kpi span { font-size: 9.8px; color: var(--muted); font-weight: 600; }
+.brq-prog-wrap {
+  display: flex; flex-direction: column; gap: 4px;
+  background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 13px; padding: 7px 10px;
+}
+.brq-prog-top {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10.6px; font-weight: 700; color: #dbe4f6;
+}
+.brq-morale-pill {
+  font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+  background: rgba(78, 201, 134, 0.18); color: #8cf2ba; border: 1px solid rgba(78, 201, 134, 0.42);
+}
+.brq-morale-pill.mid { background: rgba(240, 184, 84, 0.18); color: #ffe08a; border-color: rgba(240, 184, 84, 0.45); }
+.brq-morale-pill.low { background: rgba(227, 93, 91, 0.22); color: #ffb4b3; border-color: rgba(227, 93, 91, 0.48); }
+.brq-act-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+}
+.brq-btn {
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 13px;
+  background: rgba(30, 42, 68, 0.88); color: #f6f1e6;
+  padding: 9px 8px; font-family: inherit; font-size: 11.4px; font-weight: 800;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transition: transform .13s ease, border-color .16s ease, background .16s ease;
+}
+.brq-btn small { font-size: 9.6px; font-weight: 600; opacity: 0.82; }
+.brq-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(44, 60, 96, 0.96); transform: translateY(-1px); }
+.brq-btn:active:not(:disabled) { transform: scale(0.96); }
+.brq-btn.gold { background: linear-gradient(135deg, #f0b854, #cc8624); color: #191003; border-color: rgba(255,234,175,0.65); }
+.brq-btn.push { background: linear-gradient(135deg, rgba(76, 201, 240, 0.24), rgba(29, 78, 137, 0.52)); border-color: rgba(76, 201, 240, 0.55); color: #e2f7ff; }
+.brq-btn.collect { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(46, 168, 102, 0.34), rgba(22, 92, 54, 0.58)); border-color: rgba(94, 232, 156, 0.62); color: #e5ffef; }
+.brq-btn:disabled { opacity: 0.44; cursor: not-allowed; }
+.brq-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.brq-foot .ph-chip-btn { padding: 6px 8px; font-size: 10.6px; }
 </style>
 </head>
 <body>
@@ -4550,42 +4643,64 @@ function buildTutorialCutscene(id, ctx = {}) {
   }
 
   if (id === "tut_overprice") {
-    const sx = inKiosk ? KX : stall.position.x;
-    const sz = inKiosk ? 0.2 : stall.position.z;
-    const rv = (!inKiosk && typeof RIVAL_VENDORS !== "undefined") ? RIVAL_VENDORS[State.at] : null;
+    const zIdx = inKiosk ? 5 : State.at;
+    const zLbl = zIdx === 4 ? "تجریش" : "پارک هنرمندان (ایرانشهر)";
+    const rv = (!inKiosk && typeof RIVAL_VENDORS !== "undefined") ? RIVAL_VENDORS[zIdx] : null;
     const hasRivalShot = !!(rv && rv.grp && rv.grp.visible);
-    const shot1 = inKiosk
-      ? { from: [KX - 2.6, 2.25, 2.9], to: [KX - 1.4, 1.95, 2.1], look: [KX, 1.45, -0.3] }
-      : { from: [sx + 4.4, 2.65, sz + 4.8], to: [sx + 2.5, 2.05, sz + 3.1], look: [sx, 1.25, sz] };
+    const shot1 = hasRivalShot
+      ? { from: [rv.x + 5.8, 3.3, rv.z + 6.0], to: [rv.x + 3.0, 2.25, rv.z + 3.4], look: [rv.x, 1.4, rv.z] }
+      : (inKiosk
+          ? { from: [KX - 2.6, 2.25, 2.9], to: [KX - 1.4, 1.95, 2.1], look: [KX, 1.45, -0.3] }
+          : { from: [px + 4.4, 2.65, pz + 4.8], to: [px + 2.5, 2.05, pz + 3.1], look: [px, 1.35, pz] });
     const shot2 = (ctx.actor && !inKiosk)
       ? frontCam(4.2, 2.55, 2.15, 1.72, 1.48)
       : (inKiosk
           ? { from: [KX + 2.4, 2.15, 2.7], to: [KX + 1.2, 1.88, 2.0], look: [KX, 1.42, 0.2] }
           : { from: [px - 4.2, 2.5, pz + 4.5], to: [px - 2.4, 2.0, pz + 2.9], look: [px, 1.38, pz] });
-    const shot3 = hasRivalShot
-      ? { from: [rv.x + 5.6, 3.2, rv.z + 5.8], to: [rv.x + 3.0, 2.25, rv.z + 3.4], look: [rv.x, 1.4, rv.z] }
-      : (inKiosk
-          ? { from: [KX + 0.2, 2.5, 4.1], to: [KX - 0.4, 2.1, 3.0], look: [KX, 1.35, 0.0] }
-          : { from: [zx + 18, 9.8, zz + 28], to: [zx + 11, 7.6, zz + 22], look: [zx, 5.2, zz] });
     return {
-      tag: "⚡ قانون گران‌فروشی",
+      tag: "☕ قانون رقیب در " + zLbl,
       isTut: true,
       shots: [
         {
           ...shot1,
-          speaker: "⚡ اهرم گران‌فروشی (+۱۸٪)",
-          text: "ایول اسمال آقا! هر وقت «قیمت بالا» رو بزنی اهرم فروش میاد بالا؛ بدون اهرم گرون‌فروشی نمی‌شه و باید روی ناحیه‌ی سبز بزنی!"
+          speaker: "☕ اینجا رقیب داری اسمال آقا!",
+          text: `توی ${zLbl} بساط رقیب بغل دستته! به هر مشتریِ غیرآشنا فقط ۳ بار می‌تونی قیمت بالا بدی — بار سوم (چه بخره چه نخره) می‌ره سراغ رقیبت و ۳ روز دیگه پیشت نمیاد!`
         },
         {
           ...shot2,
-          speaker: "⭐ قانون آشنایی نیم‌ستاره",
-          text: "هر بار خرید نیم‌ستاره (۰٫۵⭐) به مشتری می‌ده؛ با ۶ بار خرید (۳ ستاره) «آشنا» می‌شه و می‌تونی با اهرم بی‌دردسر بهش گرون بفروشی!"
+          speaker: "⭐ مشتری آشنا (۳ ستاره)",
+          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره (۶ خرید) برسه «آشنا» می‌شه و می‌تونی با اهرم بدون خطر رفتن پیش رقیب بهش گرون بفروشی.",
+          tip: "در تجریش و ایرانشهر، شمارنده‌ی ۳ بار گرون‌فروشی غریبه‌ها بالای کارت فروش میاد و روی ۲/۳ هشدار قرمز می‌ده."
+        }
+      ]
+    };
+  }
+
+  if (id === "tut_lever_fail") {
+    const sx = inKiosk ? KX : stall.position.x;
+    const sz = inKiosk ? 0.2 : stall.position.z;
+    const shot1 = (ctx.actor && !inKiosk)
+      ? frontCam(4.1, 2.45, 2.10, 1.72, 1.48)
+      : (inKiosk
+          ? { from: [KX - 2.4, 2.15, 2.8], to: [KX - 1.2, 1.90, 2.0], look: [KX, 1.42, 0.0] }
+          : { from: [sx + 4.2, 2.55, sz + 4.5], to: [sx + 2.3, 1.98, sz + 2.9], look: [sx, 1.3, sz] });
+    const shot2 = inKiosk
+      ? { from: [KX + 2.2, 2.1, 2.7], to: [KX + 1.0, 1.85, 2.0], look: [KX, 1.4, -0.1] }
+      : { from: [px - 3.8, 2.35, pz + 4.1], to: [px - 2.1, 1.92, pz + 2.6], look: [px, 1.38, pz] };
+    return {
+      tag: "⚡ خطای اهرم فروش",
+      isTut: true,
+      shots: [
+        {
+          ...shot1,
+          speaker: "😠 مشتری دلخور شد!",
+          text: "اسمال آقا! هر وقت توی اهرم فروش (گران‌فروشی یا جنس زیرزمینی) بیرونِ ناحیه‌ی سبز بزنی، لبه صفحه قرمز می‌شه و اون مشتری با گلایه می‌ره."
         },
         {
-          ...shot3,
-          speaker: "☕ قانون ۳ بار و بساط رقیب",
-          text: "تو جاهایی که بساط رقیب نیست (مثل آزادی) به همه با اهرم گرون بفروش؛ اما جایی که رقیب هست برای هر غیرآشنا (چه بخره چه نخره) فقط ۳ بار مهلت داری — بار سوم می‌ره پیش رقیب و ۳ روز نمیاد!",
-          tip: "شمارنده‌ی ۳ بار گرون‌فروشیِ هر غریبه بالای پاپ‌آپ خودش میاد و روی ۲/۳ هشدار قرمز می‌ده."
+          ...shot2,
+          speaker: "📅 ۱ روز قهرِ مشتری",
+          text: "اون شخص به مدت ۱ روز کامل دیگه ازت خرید نمی‌کنه! قبل از اینکه اهرم سرعت بگیره (توی ۲ دور اول) دقیق روی سبز بزن.",
+          tip: "اگر اهرم فروش خطا بره، اون مشتری تا فردا (۱ روز) ازت خرید نمی‌کنه!"
         }
       ]
     };
@@ -4779,7 +4894,8 @@ function createFreshState() {
     zoneRep:  [0, 0, 0, 0, 0, 0], // Independent reputation per district (-100..100)!
     rivalDefeated: { 4: false, 5: false }, // Defeat classy coffee rival at >=80% fame in Tajrish & Iranshahr!
     rivalClearedRem: { 4: 0, 5: 0 },       // Police-cleared rival countdown (26s = 1 game hour)!
-    boycottUntilDay: {},                   // Overpriced customers boycott stall for 3 days!
+    boycottUntilDay: {},                   // Overpriced customers boycott stall for 3 days (Tajrish/Iranshahr rival)!
+    leverBoycottUntilDay: {},              // Failed sale-lever customers boycott for 1 day (all zones)!
     overpriceCounts: {},                   // Track per-person overpricing strikes (3rd strike -> rival boycott)!
     lastEncDay: 0,                         // Strictly 1 side mission encounter per day!
     conquered: [false, false, false, false, false, false], // All 6 zones (4 Azadi + Tajrish + Iranshahr)!
@@ -4795,7 +4911,7 @@ function createFreshState() {
     itemSales: INITIAL_ITEMS.map(() => 0),
     schemaVersion: 12, claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
     cop0IntroDone: false, cop0FreeTreats: 0, molaviDiscUntil: 0, dockCollapsed: true,
-    injasCoins: 0, injasGiftReceived: false, injasDay7Called: false, spotTourDone: false, ctrlGuideDone: false,
+    injasCoins: 0, injasGiftReceived: false, injasDay7Called: false, injasCallCount: 0, lastInjasCallDay: 0, spotTourDone: false, ctrlGuideDone: false,
     dealers: [null, null, null],
     kidStage: 0, kidDay: 0, dadState: "idle", dadNextDay: 5, teaSweeperDay: {},
     dq: { day: 0, round: 0, type: "", target: 0, count: 0, base: 0, done: false, story: "" },
@@ -4860,6 +4976,8 @@ const Save = {
     if (typeof State.injasCoins !== "number") State.injasCoins = 0;
     if (typeof State.injasGiftReceived !== "boolean") State.injasGiftReceived = false;
     if (typeof State.injasDay7Called !== "boolean") State.injasDay7Called = false;
+    if (typeof State.injasCallCount !== "number") State.injasCallCount = State.injasDay7Called ? 1 : 0;
+    if (typeof State.lastInjasCallDay !== "number") State.lastInjasCallDay = State.injasDay7Called ? 7 : 0;
     if (!Array.isArray(State.dealers) || State.dealers.length !== 3) State.dealers = [null, null, null];
     if (typeof State._repFrac !== "number") State._repFrac = 0;
     if (typeof State._fameFrac !== "number") State._fameFrac = 0;
@@ -4879,6 +4997,7 @@ const Save = {
     }
     if (!State.rivalClearedRem || typeof State.rivalClearedRem !== "object") State.rivalClearedRem = { 4: 0, 5: 0 };
     if (!State.boycottUntilDay || typeof State.boycottUntilDay !== "object") State.boycottUntilDay = {};
+    if (!State.leverBoycottUntilDay || typeof State.leverBoycottUntilDay !== "object") State.leverBoycottUntilDay = {};
     if (!State.overpriceCounts || typeof State.overpriceCounts !== "object") State.overpriceCounts = {};
     if (typeof State.lastEncDay !== "number") State.lastEncDay = 0;
     const curZ = clamp(State.at || 0, 0, 5);
@@ -4975,12 +5094,56 @@ function buildFamBadgeHTML(visits, isAlly = false) {
   return `<span class="fam-chip" title="پیشرفت آشنایی تا ۳ ستاره (${toFa(v)} از ۶ خرید)"><span class="fc-star">⭐</span><span class="fc-num">${fmtStarNumFa(st)}/۳</span><span class="fc-bar"><i style="width:${pct}%"></i></span></span>`;
 }
 function scheduleOverpriceTut(actorMesh = null) {
+  const zCheck = inKiosk ? 5 : State.at;
+  // ONLY for Tajrish (4) and Iranshahr Park (5) where the rival exists!
+  if (zCheck < 4 || !isRivalStillUndefeated(zCheck)) return;
   if (!gameStarted || !State.tutEnabled || (State.seenTut && State.seenTut.tut_overprice)) return;
   setTimeout(() => {
+    const zNow = inKiosk ? 5 : State.at;
+    if (zNow < 4 || !isRivalStillUndefeated(zNow)) return;
     if (!gameStarted || !State.tutEnabled || (State.seenTut && State.seenTut.tut_overprice)) return;
     const ctx = actorMesh ? { pos: actorMesh.position.clone(), actor: actorMesh } : {};
     triggerTut("tut_overprice", ctx);
-  }, 480);
+  }, 620);
+}
+const LEVER_FAIL_COMPLAINTS = [
+  "«این چه قیمتیه عمو؟ امروز دیگه ازت نمی‌خرم!»",
+  "«انصاف هم خوب چیزیه! تا فردا سمت بساطت نمیام!»",
+  "«خوشم نیومد اسمال آقا، یه روز دیگه هم ازت خرید نمی‌کنم!»",
+  "«خیلی گرون گرفتی! امروز دیگه مشتریت نیستم!»"
+];
+const LEVER_FAIL_UG_COMPLAINTS = [
+  "«دستت می‌لرزه عمو، خطرناکه! امروز دیگه پیشت نمیام!»",
+  "«اینجوری که همه می‌فهمن! تا فردا ازت جنس نمی‌گیرم!»",
+  "«حواست نیست اسمال آقا، امروز دیگه ازت خرید نمی‌کنم!»"
+];
+let _leverFailEdgeTimer = null;
+function triggerLeverFailRedEdge() {
+  const de = $("danger-edge");
+  if (!de) return;
+  de.classList.remove("lever-fail");
+  void de.offsetWidth;
+  de.classList.add("lever-fail");
+  if (_leverFailEdgeTimer) clearTimeout(_leverFailEdgeTimer);
+  _leverFailEdgeTimer = setTimeout(() => { if ($("danger-edge")) $("danger-edge").classList.remove("lever-fail"); }, 1120);
+}
+function handleSaleLeverFail(personId, personName, actorMesh = null, isUnderground = false, rivalBoycotted = false) {
+  triggerLeverFailRedEdge();
+  AudioFX.alert(); Haptic.warn();
+  if (!State.leverBoycottUntilDay) State.leverBoycottUntilDay = {};
+  State.leverBoycottUntilDay[personId] = Math.max(State.leverBoycottUntilDay[personId] || 0, State.day + 1);
+  Save.write();
+  if (!rivalBoycotted && gameStarted && State.tutEnabled && (!State.seenTut || !State.seenTut.tut_lever_fail)) {
+    setTimeout(() => {
+      if (!gameStarted || !State.tutEnabled || (State.seenTut && State.seenTut.tut_lever_fail) || UI.popOpen || Cutscene.active) return;
+      const ctx = actorMesh ? { pos: actorMesh.position.clone(), actor: actorMesh } : {};
+      triggerTut("tut_lever_fail", ctx);
+    }, 680);
+  }
+  const quote = pick(isUnderground ? LEVER_FAIL_UG_COMPLAINTS : LEVER_FAIL_COMPLAINTS);
+  return rivalBoycotted
+    ? `😠 بار سوم گرون‌فروشی! ${personName} تا ۳ روز رفت پیش بساط رقیب!`
+    : `😠 ${personName}: ${quote}`;
 }
 function buildOverpriceStripHTML(strikes, isFamiliar, rivalStillHere) {
   if (isFamiliar || !rivalStillHere) return "";
@@ -4994,8 +5157,14 @@ function buildOverpriceStripHTML(strikes, isFamiliar, rivalStillHere) {
   return `<div class="op-meter-bar ${cls}"><span class="op-left"><span class="op-ico">${ico}</span><span>${label}</span></span><span class="op-right"><span class="op-segs">${segs}</span><span class="op-cnt">${toFa(s)}/۳</span></span></div>`;
 }
 function isBoycotting(personId) {
-  if (!isRivalStillUndefeated(State ? State.at : 0)) return false;
-  return !!(State && State.boycottUntilDay && State.boycottUntilDay[personId] && State.day < State.boycottUntilDay[personId]);
+  if (!State) return false;
+  // 1-day personal boycott after failing a sale timing lever (applies in ALL zones!)
+  if (State.leverBoycottUntilDay && State.leverBoycottUntilDay[personId] && State.day < State.leverBoycottUntilDay[personId]) {
+    return true;
+  }
+  // 3-day rival boycott ONLY in Tajrish (4) & Iranshahr Park (5) while the rival is undefeated!
+  if (!isRivalStillUndefeated(State.at || 0)) return false;
+  return !!(State.boycottUntilDay && State.boycottUntilDay[personId] && State.day < State.boycottUntilDay[personId]);
 }
 function activeBoycottCount() {
   if (!State || !State.boycottUntilDay || !isRivalStillUndefeated(State.at)) return 0;
@@ -6243,6 +6412,20 @@ function createPerson(coat, legs, hair = 0x26180f, isFemale = R() < 0.45, opts =
     tunic.position.set(0, 0.72, 0);
     tunic.castShadow = true;
     g.add(tunic);
+  } else if (opts.isEsmaal) {
+    // Esmaal Agha: neat dignified salt-and-pepper hair (always visible in clear weather) + weather-reactive warm cap!
+    sBall(0.205, hair, 0, 1.905, -0.048, g, 1.03, 0.72, 0.96);
+    sBall(0.185, hair, 0, 1.81, -0.10, g, 1.02, 0.66, 0.70);
+    box(0.112, 0.030, 0.034, hair, 0, 1.705, 0.192, g, false); // Signature Esmaal Agha mustache
+    const wHat = new THREE.Group();
+    const hatCol = 0x9b2226;
+    sBall(0.218, hatCol, 0, 1.935, -0.015, wHat, 1.04, 0.72, 1.05);
+    box(0.21, 0.026, 0.155, 0x78171b, 0, 1.93, 0.195, wHat, false);
+    const band = new THREE.Mesh(GEO.cyl, mat(0x2b2d42, 0.75));
+    band.scale.set(0.212, 0.034, 0.212); band.position.set(0, 1.93, -0.01); wHat.add(band);
+    wHat.visible = false; // Shown ONLY in rainy/snowy weather outdoors!
+    g.add(wHat);
+    g.userData.weatherHat = wHat;
   } else {
     const st = old && id % 2 ? 3 : id % 3;
     if (st === 0) sBall(0.205, hair, 0, 1.905, -0.052, g, 1.02, 0.72, 0.96);
@@ -6257,7 +6440,7 @@ function createPerson(coat, legs, hair = 0x26180f, isFemale = R() < 0.45, opts =
       // Classic older hairline (receding cleanly on sides/back)
       sBall(0.195, hair, 0, 1.83, -0.085, g, 1.05, 0.62, 0.85);
     }
-    // Neat mustache for Esmaal Agha & older men (no face clipping!)
+    // Neat mustache for older men (no face clipping!)
     if (old || id % 5 === 1) {
       box(0.105, 0.028, 0.032, hair, 0, 1.705, 0.192, g, false);
     }
@@ -6667,7 +6850,7 @@ const musicianMesh = createPerson(0x6d3b47, 0x262626, 0x1a120b, false);
 })(musicianMesh);
 musicianMesh.visible = false;
 
-const me = createPerson(0x283244, 0x45423c, 0xc2c0ba, false, { age: 58 }); // Esmaal Agha!
+const me = createPerson(0x283244, 0x45423c, 0xc2c0ba, false, { id: 0, age: 58, isEsmaal: true }); // Esmaal Agha!
 const handProp = new THREE.Group();
 me.arms[1].add(handProp);
 const smokePuffs = Array.from({ length: 6 }, () => {
@@ -6792,7 +6975,7 @@ function buildMolaviBazaar() {
     for (let c = 0; c < 9; c++) box(0.42, 0.36, 0.36, [0xc1121f, 0x1d3557, 0xd4a438, 0xf1ece1, 0x2b2d42][(row * 3 + c) % 5], MX - 2.2 + c * 0.55, 1.14 + row * 0.72, -8.3);
   }
   const asghar = createPerson(0x3b4a5c, 0x222222, 0xb8b6b0, false); asghar.position.set(MX, 0, -7.2);
-  makeSign("دخانیات اصغر آقا", "#123f36", MX, 4.2, -8.65, 0, 5.8, "عمده‌فروشی سیگار و خرید سکه");
+  window.asgharSignMesh = makeSign("دخانیات اصغر آقا", "#123f36", MX, 4.2, -8.65, 0, 5.8, "عمده‌فروشی سیگار و خرید سکه");
   const pad0 = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.86, 20), new THREE.MeshBasicMaterial({ color: 0xf0b854, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
   pad0.rotation.x = -Math.PI / 2; pad0.position.set(MX, 0.05, -4.6); scene.add(pad0);
   const hitMat = new THREE.MeshBasicMaterial({ visible: false });
@@ -6825,25 +7008,69 @@ function buildMolaviBazaar() {
 }
 buildMolaviBazaar();
 
-/* ── 4) HOME BEDROOM, DETAILED BED & MARYAM ── */
-const homeBedBase = box(2.8, 0.46, 3.2, MAT_DARKWOOD, HX - 2.4, 0.23, -2.35);
-const homeQuilt   = box(2.68, 0.26, 2.15, mat(0x8e2c3a, 0.88), HX - 2.4, 0.64, -1.85);
-const wifeMesh = createPerson(0x7b3b6b, 0x2d2a32, 0x1c120c, true, { id: 102 });
+/* ── 4) COZY TEHRAN HOME BEDROOM, DETAILED BED & UPGRADED MARYAM ── */
+const homeBedBase = box(2.86, 0.44, 3.24, MAT_DARKWOOD, HX - 2.4, 0.22, -2.35);
+const homeQuilt   = box(2.68, 0.14, 2.10, mat(0x962f40, 0.88), HX - 2.4, 0.67, -1.78);
+// Cozy contoured sleep blanket draped neatly over Maryam when she sleeps (ZERO sinking/clipping!)
+const maryamSleepBlanket = new THREE.Group();
+{
+  const bMat = mat(0xa6384a, 0.90);
+  const bTrim = mat(0xf6eee0, 0.92);
+  const dome = new THREE.Mesh(GEO.cyl, bMat);
+  dome.rotation.x = Math.PI / 2;
+  dome.scale.set(0.46, 1.38, 0.26);
+  dome.position.set(0, 0.02, 0.0);
+  maryamSleepBlanket.add(dome);
+  const fold = new THREE.Mesh(GEO.cyl, bTrim);
+  fold.rotation.z = Math.PI / 2;
+  fold.scale.set(0.11, 0.86, 0.13);
+  fold.position.set(0, 0.13, -0.67);
+  maryamSleepBlanket.add(fold);
+  maryamSleepBlanket.position.set(HX - 3.02, 0.78, -2.26);
+  maryamSleepBlanket.visible = false;
+  scene.add(maryamSleepBlanket);
+}
+const wifeMesh = createPerson(0x8a3e6e, 0x2c2536, 0x24160e, true, { id: 103 });
+// Extra warm home styling for Maryam: golden headband, delicate shawl collar & warm rosy cheeks
+{
+  const hb = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.016, 8, 22, Math.PI * 1.05), mat(0xe8b85a, 0.4, 0.35));
+  hb.position.set(0, 1.88, -0.02); hb.rotation.y = Math.PI / 2; hb.rotation.z = -0.18; wifeMesh.add(hb);
+  const shawl = new THREE.Mesh(GEO.cyl, mat(0xd8a8b8, 0.85));
+  shawl.scale.set(0.215, 0.11, 0.165); shawl.position.set(0, 1.44, 0); wifeMesh.add(shawl);
+  for (const cx of [-0.095, 0.095]) {
+    const ch = new THREE.Mesh(GEO.sphereS, mat(0xe88d90, 0.8));
+    ch.scale.set(0.032, 0.020, 0.016); ch.position.set(cx, 1.755, 0.182); wifeMesh.add(ch);
+  }
+}
 function buildHomeBedroom() {
-  groundPlane(9.6, 9.6, MAT_WOOD, HX, 0.0, 0);
-  groundPlane(4.8, 4.2, MAT_RUG, HX + 0.9, 0.016, 0.4);
-  box(9.6, 4.0, 0.22, MAT_PLASTER, HX, 2.0, -4.4, scene, false);
-  box(0.22, 4.0, 9.6, MAT_PLASTER, HX - 4.7, 2.0, 0, scene, false);
-  box(0.22, 4.0, 9.6, MAT_PLASTER, HX + 4.7, 2.0, 0, scene, false);
-  box(9.4, 0.16, 0.28, MAT_DARKWOOD, HX, 0.08, -4.3, scene, false);
+  groundPlane(10.0, 10.6, MAT_WOOD, HX, 0.0, 0.2);
+  groundPlane(5.2, 4.4, MAT_RUG, HX + 0.7, 0.016, 0.55);
 
+  // Full enclosed warm walls + plaster ceiling + wooden crown molding (ZERO dark void above walls!)
+  box(10.0, 4.8, 0.24, MAT_PLASTER, HX, 2.4, -4.45, scene, false);
+  box(0.24, 4.8, 10.6, MAT_PLASTER, HX - 4.85, 2.4, 0.2, scene, false);
+  box(0.24, 4.8, 10.6, MAT_PLASTER, HX + 4.85, 2.4, 0.2, scene, false);
+  // Warm accent wainscoting panel behind headboard
+  box(4.6, 1.65, 0.06, mat(0xccb89e, 0.88), HX - 2.4, 0.90, -4.30, scene, false);
+  // Ceiling & warm wooden roof beams + central hanging pendant lamp
+  box(10.0, 0.18, 10.6, mat(0xede4d3, 0.92), HX, 4.65, 0.2, scene, false);
+  for (const bz of [-3.2, -0.4, 2.4]) box(9.7, 0.16, 0.22, MAT_DARKWOOD, HX, 4.50, bz, scene, false);
+  box(9.7, 0.16, 0.26, MAT_DARKWOOD, HX, 0.08, -4.32, scene, false);
+  box(9.7, 0.14, 0.20, MAT_DARKWOOD, HX, 4.45, -4.32, scene, false);
+  // Central warm Persian pendant lamp
+  cyl(0.02, 0.02, 0.95, MAT_BRASS, HX, 4.08, -0.6, scene, false);
+  cyl(0.18, 0.34, 0.26, mat(0xf6dfaa, 0.45), HX, 3.55, -0.6, scene, false);
+  ball(0.12, LAMP_BULB_MAT, HX, 3.45, -0.6, scene, false);
+  addGlow(HX, 3.42, -0.6, 2.2);
+
+  // Night Tehran window with brass curtain rod, full matching curtains on BOTH sides & window sill plant
   const nightWinTex = makeTex(256, 192, q => {
     const g = q.createLinearGradient(0, 0, 0, 192);
-    g.addColorStop(0, "#0b142c"); g.addColorStop(0.7, "#1a2a4e"); g.addColorStop(1, "#3b2c40");
+    g.addColorStop(0, "#0b142c"); g.addColorStop(0.65, "#1a2a4e"); g.addColorStop(1, "#3b2c40");
     q.fillStyle = g; q.fillRect(0, 0, 256, 192);
     q.fillStyle = "#fff4cc"; q.beginPath(); q.arc(195, 42, 16, 0, 7); q.fill();
     q.fillStyle = "#0f1934"; q.beginPath(); q.arc(202, 38, 14, 0, 7); q.fill();
-    for (let i = 0; i < 24; i++) { q.fillStyle = "#fff"; q.fillRect((i * 43) % 240, (i * 29) % 100, 2, 2); }
+    for (let i = 0; i < 28; i++) { q.fillStyle = "#fff"; q.fillRect((i * 43) % 240, (i * 29) % 100, 2, 2); }
     q.fillStyle = "#0b0e18";
     for (let i = 0; i < 9; i++) {
       const bh = 35 + (i % 4) * 18; q.fillRect(i * 30, 192 - bh, 26, bh);
@@ -6851,44 +7078,77 @@ function buildHomeBedroom() {
       q.fillStyle = "#0b0e18";
     }
   });
-  const winPane = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.5), new THREE.MeshBasicMaterial({ map: nightWinTex }));
-  winPane.position.set(HX + 1.5, 2.35, -4.24); scene.add(winPane);
-  box(2.4, 0.1, 0.14, MAT_DARKWOOD, HX + 1.5, 3.12, -4.22, scene, false);
-  box(2.4, 0.1, 0.18, MAT_DARKWOOD, HX + 1.5, 1.58, -4.20, scene, false);
-  box(0.42, 1.85, 0.14, mat(0x7c2938, 0.9), HX + 0.35, 2.28, -4.18, scene, false);
-  box(0.42, 1.85, 0.14, mat(0x7c2938, 0.9), HX + 2.65, 2.28, -4.18, scene, false);
+  const winPane = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.56), new THREE.MeshBasicMaterial({ map: nightWinTex }));
+  winPane.position.set(HX + 1.55, 2.38, -4.28); scene.add(winPane);
+  // Window mullions + frame
+  box(0.05, 1.58, 0.08, MAT_DARKWOOD, HX + 1.55, 2.38, -4.25, scene, false);
+  box(2.24, 0.05, 0.08, MAT_DARKWOOD, HX + 1.55, 2.38, -4.25, scene, false);
+  box(2.55, 0.10, 0.16, MAT_DARKWOOD, HX + 1.55, 3.20, -4.22, scene, false);
+  box(2.60, 0.11, 0.24, MAT_DARKWOOD, HX + 1.55, 1.56, -4.18, scene, false);
+  cyl(0.025, 0.025, 3.05, MAT_BRASS, HX + 1.55, 3.30, -4.16, scene, false).rotation.z = Math.PI / 2;
+  // Soft draped curtains on BOTH left and right sides of the window
+  for (const cx of [0.32, 2.78]) {
+    box(0.46, 2.18, 0.14, mat(0x7c2938, 0.88), HX + cx, 2.22, -4.16, scene, false);
+    box(0.48, 0.07, 0.17, MAT_GOLD, HX + cx, 1.92, -4.15, scene, false);
+  }
+  // Cute potted succulent on window sill
+  cyl(0.09, 0.07, 0.14, mat(0xb8623d, 0.85), HX + 1.55, 1.68, -4.15, scene, false);
+  ball(0.11, mat(0x3a7d44, 0.88), HX + 1.55, 1.80, -4.15, scene, false);
 
+  // Warm framed family portrait above the bed
   const famTex = makeTex(192, 144, q => {
-    q.fillStyle = "#2b3a55"; q.fillRect(0, 0, 192, 144);
-    q.strokeStyle = "#d9a94e"; q.lineWidth = 10; q.strokeRect(5, 5, 182, 134);
-    [[64, 62, "#e8b48a", "#283244"], [126, 66, "#f0c39a", "#7b3b6b"], [96, 82, "#f0c39a", "#3a86ff"]].forEach(([x, y, sk, ct]) => {
-      q.fillStyle = ct; q.beginPath(); q.arc(x, y + 48, 26, Math.PI, 0); q.fill();
-      q.fillStyle = sk; q.beginPath(); q.arc(x, y, 16, 0, 7); q.fill();
+    q.fillStyle = "#21314d"; q.fillRect(0, 0, 192, 144);
+    q.strokeStyle = "#f2e7d0"; q.lineWidth = 14; q.strokeRect(7, 7, 178, 130);
+    q.strokeStyle = "#c9963c"; q.lineWidth = 6; q.strokeRect(3, 3, 186, 138);
+    [[62, 64, "#e8b48a", "#283244"], [130, 66, "#f0c39a", "#8a3e6e"], [96, 82, "#f0c39a", "#3a86ff"]].forEach(([x, y, sk, ct]) => {
+      q.fillStyle = ct; q.beginPath(); q.arc(x, y + 44, 24, Math.PI, 0); q.fill();
+      q.fillStyle = sk; q.beginPath(); q.arc(x, y, 15, 0, 7); q.fill();
     });
   });
-  const famFrame = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.08), new THREE.MeshBasicMaterial({ map: famTex }));
-  famFrame.position.set(HX - 2.4, 2.45, -4.25); scene.add(famFrame);
+  const famFrame = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 1.14), new THREE.MeshBasicMaterial({ map: famTex }));
+  famFrame.position.set(HX - 2.4, 2.52, -4.28); scene.add(famFrame);
 
-  box(2.92, 1.38, 0.16, MAT_DARKWOOD, HX - 2.4, 0.92, -4.02);
-  box(2.96, 0.08, 0.22, MAT_BRASS, HX - 2.4, 1.63, -4.02);
-  box(2.64, 0.24, 3.04, mat(0xf5efe2, 0.92), HX - 2.4, 0.56, -2.35);
-  box(2.68, 0.28, 0.36, mat(0xfaf6ee, 0.9), HX - 2.4, 0.65, -3.02);
-  for (const px of [-3.05, -1.75]) { ellipsoid(0.52, 0.16, 0.34, mat(0xfdf9f0, 0.92), HX + px, 0.78, -3.55); }
+  // Bed headboard, crisp mattress, folded top sheet & plump pillows
+  box(2.96, 1.44, 0.16, MAT_DARKWOOD, HX - 2.4, 0.94, -4.02);
+  box(2.74, 0.72, 0.08, mat(0x6b4531, 0.78), HX - 2.4, 1.12, -3.93, scene, false);
+  box(3.00, 0.08, 0.22, MAT_BRASS, HX - 2.4, 1.68, -4.02);
+  box(2.66, 0.22, 3.06, mat(0xf6f0e4, 0.92), HX - 2.4, 0.54, -2.35);
+  box(2.70, 0.15, 0.34, mat(0xfdfaf4, 0.90), HX - 2.4, 0.67, -2.96);
+  // Warm decorative woven throw at foot of bed
+  box(2.72, 0.16, 0.52, mat(0xc9963c, 0.88), HX - 2.4, 0.68, -0.92, scene, false);
+  for (const px of [-3.02, -1.78]) { ellipsoid(0.54, 0.13, 0.32, mat(0xfdf9f0, 0.92), HX + px, 0.73, -3.54); }
   for (const nx of [-4.22, -0.58]) {
-    box(0.62, 0.62, 0.56, MAT_DARKWOOD, HX + nx, 0.31, -3.65);
+    box(0.64, 0.62, 0.56, MAT_DARKWOOD, HX + nx, 0.31, -3.65);
+    box(0.52, 0.16, 0.04, mat(0x6b4531, 0.7), HX + nx, 0.42, -3.36, scene, false);
     cyl(0.06, 0.08, 0.24, MAT_BRASS, HX + nx, 0.74, -3.65, scene, false);
-    cyl(0.14, 0.22, 0.26, mat(0xffe7b3, 0.5), HX + nx, 0.98, -3.65, scene, false);
+    cyl(0.14, 0.23, 0.26, mat(0xffe7b3, 0.5), HX + nx, 0.98, -3.65, scene, false);
     addGlow(HX + nx, 1.0, -3.65, 1.35);
   }
-  box(1.15, 0.42, 1.05, mat(0x3a4f63, 0.9), HX + 2.45, 0.24, 0.2);
-  box(1.15, 0.85, 0.22, mat(0x3a4f63, 0.9), HX + 2.45, 0.72, -0.25);
-  box(0.18, 0.58, 1.05, mat(0x2e4052, 0.9), HX + 1.88, 0.45, 0.2);
-  box(0.18, 0.58, 1.05, mat(0x2e4052, 0.9), HX + 3.02, 0.45, 0.2);
-  cyl(0.42, 0.42, 0.06, MAT_DARKWOOD, HX + 1.35, 0.52, 0.75);
-  cyl(0.05, 0.07, 0.50, MAT_DARKWOOD, HX + 1.35, 0.25, 0.75);
-  cyl(0.06, 0.05, 0.11, mat(0xf6f1e6, 0.2), HX + 1.35, 0.60, 0.75, scene, false);
+  // Small stacked books on right nightstand
+  box(0.24, 0.06, 0.18, mat(0x1d4e89, 0.8), HX - 0.62, 0.65, -3.48, scene, false);
+  box(0.22, 0.05, 0.16, mat(0xa6384a, 0.8), HX - 0.60, 0.70, -3.48, scene, false).rotation.y = 0.18;
 
-  /* Home warm lighting powered by pooled dynamic zone light */
+  // Tall leafy corner potted plant for a cozy lived-in home feel
+  cyl(0.24, 0.18, 0.42, mat(0xa35634, 0.85), HX + 3.95, 0.21, -3.65, scene, false);
+  cyl(0.04, 0.05, 0.88, MAT_DARKWOOD, HX + 3.95, 0.72, -3.65, scene, false);
+  for (let li = 0; li < 5; li++) {
+    const la = (li / 5) * Math.PI * 2;
+    ellipsoid(0.28, 0.22, 0.28, mat(li % 2 ? 0x3b7a44 : 0x2d6336, 0.86), HX + 3.95 + Math.cos(la) * 0.20, 1.18 + (li % 2) * 0.18, -3.65 + Math.sin(la) * 0.20, scene, false);
+  }
+
+  // Cozy armchair, cushions & tea table with Persian tea tray + two tea glasses
+  box(1.18, 0.42, 1.06, mat(0x3a4f63, 0.9), HX + 2.45, 0.24, 0.2);
+  box(1.18, 0.88, 0.22, mat(0x3a4f63, 0.9), HX + 2.45, 0.73, -0.25);
+  box(0.18, 0.60, 1.06, mat(0x2e4052, 0.9), HX + 1.87, 0.46, 0.2);
+  box(0.18, 0.60, 1.06, mat(0x2e4052, 0.9), HX + 3.03, 0.46, 0.2);
+  ellipsoid(0.28, 0.22, 0.12, mat(0xc9963c, 0.88), HX + 2.68, 0.62, -0.05, scene, false);
+  cyl(0.46, 0.46, 0.06, MAT_DARKWOOD, HX + 1.32, 0.52, 0.75);
+  cyl(0.05, 0.07, 0.50, MAT_DARKWOOD, HX + 1.32, 0.25, 0.75);
+  cyl(0.24, 0.24, 0.02, MAT_BRASS, HX + 1.32, 0.56, 0.75, scene, false);
+  for (const tx of [-0.08, 0.08]) {
+    cyl(0.042, 0.034, 0.10, MAT_GLASS, HX + 1.32 + tx, 0.62, 0.75, scene, false);
+    cyl(0.035, 0.028, 0.068, mat(0x9b2c1a, 0.25), HX + 1.32 + tx, 0.61, 0.75, scene, false);
+  }
 }
 buildHomeBedroom();
 
@@ -6897,26 +7157,35 @@ function furnishHome(k) {
   if (homeBuilt[k]) return; homeBuilt[k] = true;
   const hb = (w, h, d, m, x, y, z) => box(w, h, d, m, HX + x, y, z);
   const fn = {
-    stove:   () => { hb(1.0, 0.9, 0.8, mat(0xe6e8eb, 0.35, 0.2), 3.9, 0.45, -3.6); hb(0.84, 0.06, 0.62, 0x222222, 3.9, 0.93, -3.6); },
-    fridge:  () => { hb(1.0, 2.05, 0.9, mat(0xeaf0f4, 0.28, 0.3), 2.7, 1.02, -3.6); hb(0.06, 0.65, 0.06, MAT_BRASS, 2.3, 1.3, -3.12); },
-    heater:  () => { hb(1.0, 0.75, 0.36, mat(0xb54b28, 0.4, 0.3), 4.2, 0.38, -1.4); addGlow(HX + 4.0, 0.5, -1.4, 1.5); },
-    samovar: () => { cyl(0.22, 0.20, 0.48, MAT_BRASS, HX + 1.4, 0.96, -3.6); hb(0.8, 0.7, 0.6, MAT_DARKWOOD, 1.4, 0.35, -3.6); },
-    bed:     () => { homeQuilt.material = mat(0x214a6e, 0.86); },
-    closet:  () => { hb(0.85, 2.45, 1.75, MAT_DARKWOOD, -4.1, 1.22, 1.1); hb(0.06, 0.35, 0.06, MAT_BRASS, -3.64, 1.25, 0.95); },
-    mirror:  () => { hb(0.06, 1.7, 0.95, MAT_GLASS, 4.42, 1.65, 0.9); hb(0.08, 1.78, 1.02, MAT_BRASS, 4.46, 1.65, 0.9); },
+    stove:   () => { hb(1.0, 0.9, 0.8, mat(0xe6e8eb, 0.35, 0.2), 3.9, 0.45, -2.5); hb(0.84, 0.06, 0.62, 0x222222, 3.9, 0.93, -2.5); },
+    fridge:  () => { hb(1.0, 2.05, 0.9, mat(0xeaf0f4, 0.28, 0.3), 2.7, 1.02, -3.55); hb(0.06, 0.65, 0.06, MAT_BRASS, 2.3, 1.3, -3.07); },
+    heater:  () => { hb(1.0, 0.75, 0.36, mat(0xb54b28, 0.4, 0.3), 4.2, 0.38, -1.2); addGlow(HX + 4.0, 0.5, -1.2, 1.5); },
+    samovar: () => { cyl(0.22, 0.20, 0.48, MAT_BRASS, HX + 1.4, 0.96, -3.55); hb(0.8, 0.7, 0.6, MAT_DARKWOOD, 1.4, 0.35, -3.55); },
+    bed:     () => { homeQuilt.material = mat(0x214a6e, 0.86); maryamSleepBlanket.children[0].material = mat(0x26547c, 0.88); },
+    closet:  () => { hb(0.85, 2.45, 1.75, MAT_DARKWOOD, -4.25, 1.22, 1.1); hb(0.06, 0.35, 0.06, MAT_BRASS, -3.78, 1.25, 0.95); },
+    mirror:  () => { hb(0.06, 1.7, 0.95, MAT_GLASS, 4.58, 1.65, 0.9); hb(0.08, 1.78, 1.02, MAT_BRASS, 4.62, 1.65, 0.9); },
     rug:     () => { hb(2.2, 0.03, 1.6, MAT_RUG, -2.4, 0.04, 1.1); },
-    tv:      () => { hb(1.65, 0.95, 0.08, mat(0x11141c, 0.25, 0.4), 4.28, 1.45, 2.3).rotation.y = Math.PI / 2; hb(0.55, 0.58, 1.85, MAT_DARKWOOD, 4.18, 0.29, 2.3); }
+    tv:      () => { hb(1.65, 0.95, 0.08, mat(0x11141c, 0.25, 0.4), 4.52, 1.45, 2.3).rotation.y = Math.PI / 2; hb(0.55, 0.58, 1.85, MAT_DARKWOOD, 4.38, 0.29, 2.3); }
   };
   if (fn[k]) fn[k]();
 }
 function positionMaryam(t) {
   const lateNight = State.clock >= 23.5 || State.clock < 6.5;
   if (lateNight) {
-    wifeMesh.position.set(HX - 3.05, 0.72, -2.05); wifeMesh.rotation.set(-Math.PI / 2, 0, 0);
-    wifeMesh.legs.forEach(l => l.rotation.x = 0); wifeMesh.arms.forEach(a => a.rotation.x = 0);
+    // Lying cleanly ON TOP of the mattress & pillow (head at z ≈ -3.52, y ≈ 0.88 — ZERO bed clipping!)
+    const breathe = Math.sin(t * 1.6) * 0.010;
+    wifeMesh.position.set(HX - 3.02, 0.86 + breathe, -1.74);
+    wifeMesh.rotation.set(-Math.PI / 2, 0, 0);
+    wifeMesh.legs.forEach(l => l.rotation.x = 0.04);
+    wifeMesh.arms[0].rotation.x = -0.10; wifeMesh.arms[1].rotation.x = -0.10;
+    maryamSleepBlanket.visible = true;
+    maryamSleepBlanket.position.y = 0.81 + breathe * 1.2;
   } else {
-    wifeMesh.position.set(HX + 2.45, -0.22, 0.25); wifeMesh.rotation.set(0, -0.55 + Math.sin(t * 0.7) * 0.08, 0);
-    wifeMesh.legs.forEach(l => l.rotation.x = -1.45); wifeMesh.arms[0].rotation.x = -0.65; wifeMesh.arms[1].rotation.x = -0.55 + Math.sin(t * 1.4) * 0.06;
+    maryamSleepBlanket.visible = false;
+    wifeMesh.position.set(HX + 2.45, -0.18, 0.25);
+    wifeMesh.rotation.set(0, -0.55 + Math.sin(t * 0.7) * 0.08, 0);
+    wifeMesh.legs.forEach(l => l.rotation.x = -1.45);
+    wifeMesh.arms[0].rotation.x = -0.65; wifeMesh.arms[1].rotation.x = -0.55 + Math.sin(t * 1.4) * 0.06;
   }
 }
 
@@ -7870,18 +8139,18 @@ const Crowd = {
         completeSale(price);
         return;
       }
-      const ugW = 0.19;
+      const ugW = 0.20;
       const ugL = +(0.22 + R() * (0.56 - ugW)).toFixed(2);
-      MiniGame.startTiming("🕶️ جنس زیرزمینی! روی سبز «بفروش» رو بزن تا لو نری!", "", 4.0, ugL, ugW, ok => {
+      MiniGame.startTiming("🕶️ جنس زیرزمینی! روی سبز «بفروش» رو بزن تا لو نری!", "", 6.0, ugL, ugW, ok => {
         if (ok) {
           if (onBeforeComplete) onBeforeComplete();
           completeSale(price);
         } else {
-          Haptic.warn();
+          const failMsg = handleSaleLeverFail(c.id, c.name, c.m, true, false);
           Police.witness(0.92, "لو رفتن فروش جنس زیرزمینی");
-          leave("😬 دستت لرزید! مشتریِ زیرزمینی ترسید و رفت");
+          leave(failMsg);
         }
-      }, "sell", 1.44);
+      }, "sell", 1.16);
     };
 
     const startBargain = offer => {
@@ -7959,10 +8228,10 @@ const Crowd = {
             return { cnt, boycotted: false };
           };
           // ALWAYS require the challenging overpricing lever — EVEN for very familiar customers!
-          const opW = hasUnderground ? 0.17 : (isFamiliar ? 0.21 : 0.19);
+          const opW = hasUnderground ? 0.18 : (isFamiliar ? 0.22 : 0.20);
           const opL = +(0.22 + R() * (0.56 - opW)).toFixed(2);
-          const opSpd = hasUnderground ? 1.48 : (isFamiliar ? 1.26 : 1.38);
-          const opDur = hasUnderground ? 3.9 : 4.2;
+          const opSpd = hasUnderground ? 1.20 : (isFamiliar ? 1.04 : 1.12);
+          const opDur = hasUnderground ? 5.8 : 6.4;
           const opTitle = hasUnderground
             ? "🕶️⚡ زیرزمینی + قیمت بالا! دقیق روی سبز «بفروش» رو بزن!"
             : "⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!";
@@ -7972,15 +8241,14 @@ const Crowd = {
               if (ok) {
                 completeSale(Math.round(listPrice * 1.18));
               } else {
+                const failMsg = handleSaleLeverFail(c.id, c.name, c.m, hasUnderground, false);
                 if (hasUnderground) Police.witness(0.88, "لو رفتن فروش زیرزمینی");
-                leave(hasUnderground
-                  ? "😬 دستت لرزید! مشتری زیرزمینی ترسید و رفت"
-                  : (isFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 گرون گفتی! مشتری نخرید و رفت"));
+                leave(failMsg);
               }
-              scheduleOverpriceTut(c.m);
+              if (rivalStillHere) scheduleOverpriceTut(c.m);
               return;
             }
-            // Zones with an undefeated rival & unfamiliar customer: BOTH buy & fail count toward the 3-strike limit!
+            // Tajrish & Iranshahr (undefeated rival) & unfamiliar customer: BOTH buy & fail count toward the 3-strike limit!
             const st = applyOverpriceStrike();
             if (ok) {
               completeSale(Math.round(listPrice * 1.18));
@@ -7988,12 +8256,11 @@ const Crowd = {
                 UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
               }
             } else {
+              const failMsg = handleSaleLeverFail(c.id, c.name, c.m, hasUnderground, st.boycotted);
               if (hasUnderground) Police.witness(0.88, "لو رفتن فروش زیرزمینی");
               if (Crowd.queue[0]) Crowd.queue[0].patUsed = (Crowd.queue[0].patUsed || 0) + 3;
               Save.write();
-              leave(st.boycotted
-                ? `😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش بساط رقیب!`
-                : "😠 گرون گفتی! مشتری نخرید و رفت");
+              leave(failMsg);
             }
             scheduleOverpriceTut(c.m);
           }, "sell", opSpd);
@@ -8736,7 +9003,7 @@ const Police = {
           slowMoT = 4.2;
           const escW = 0.17;
           const escL = +(0.22 + R() * (0.56 - escW)).toFixed(2);
-          MiniGame.startTiming("🚨 فرار از دست مأمور! دقیق روی سبز «جمع کردن بساط» رو بزن!", "", 3.8, escL, escW, (ok) => {
+          MiniGame.startTiming("🚨 فرار از دست مأمور! دقیق روی سبز «جمع کردن بساط» رو بزن!", "", 5.6, escL, escW, (ok) => {
             slowMoT = 0;
             addRep(3, "زیر بار رشوه نرفتی");
             State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
@@ -8751,7 +9018,7 @@ const Police = {
             Save.write();
             UI.refreshActions();
             UI.updateStockStrip();
-          }, "stall", 1.52);
+          }, "stall", 1.18);
         }
       });
     } else {
@@ -9363,8 +9630,136 @@ function rebuildBranches() {
   });
 }
 let asgharRefillT = 0, asgharIncomeT = 0;
+
+function nearOwnBranch() {
+  if (inMolavi || inHome || inKiosk || !State.branches.length) return null;
+  let best = null, bestD = 5.6;
+  State.branches.forEach((b, idx) => {
+    const o = branchMeshes[idx];
+    if (!o || !o.s || !o.s.visible) return;
+    const d = Math.hypot(me.position.x - b.x, me.position.z - b.z);
+    if (d < bestD) { bestD = d; best = { b, idx, o }; }
+  });
+  return best;
+}
+
+function openBranchQuickModal(idx) {
+  const b = State.branches[idx];
+  const o = branchMeshes[idx];
+  if (!b || !b.staff) return;
+  const s = b.staff;
+  if (typeof s.morale !== "number") s.morale = 75;
+  if (typeof s.till !== "number") s.till = 0;
+  if (o && o.p) focusTarget = o.p;
+  AudioFX.paper();
+
+  UI.showCustomSheet(box => {
+    box.className = "branch-sheet";
+    const render = () => {
+      const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${toFa(idx + 1)}`;
+      const tillNow = s.till || 0;
+      const tillPct = Math.min(100, Math.round((tillNow / STAFF_TILL_TRIGGER) * 100));
+      const boostRem = s.boostRem || 0;
+      const effortRem = s.effortRem || 0;
+      const pushCool = s.pushCool || 0;
+      const boosted = boostRem > 0;
+      const pushed = effortRem > 0;
+      const boostMins = Math.max(1, Math.ceil((boostRem / ONE_GAME_HOUR_SEC) * 60));
+      const pushMins = Math.max(1, Math.ceil((effortRem / ONE_GAME_HOUR_SEC) * 60));
+      const morale = clamp(Math.round(s.morale), 0, 100);
+      const mMeta = morale >= 65 ? { cls: "", txt: "🔥 پرانرژی" } : (morale >= 35 ? { cls: "mid", txt: "🙂 معمولی" } : { cls: "low", txt: "😮‍💨 خسته" });
+      const bonusCost = 200;
+      const autoOn = s.autoRestock !== false;
+      const paceSec = staffGap(s).toFixed(1);
+
+      box.innerHTML = `
+        <div class="pop-hdr">
+          <h3 class="pop-title">🏪 ${s.name} ${staffStars(s)}</h3>
+          <span class="pop-badge">📍 ${zName}</span>
+        </div>
+        <div class="brq-kpi-row">
+          <div class="brq-kpi"><b>${Eco.fmtShort(s.today || 0)}</b><span>درآمد امروز</span></div>
+          <div class="brq-kpi"><b>${Eco.fmtShort(s.total || 0)}</b><span>کل درآمد</span></div>
+          <div class="brq-kpi"><b>${toFa(s.xp || 0)}</b><span>فروش ثبت‌شده</span></div>
+        </div>
+        <div class="brq-prog-wrap">
+          <div class="brq-prog-top">
+            <span>💰 دخل: <b>${Eco.fmtShort(tillNow)}</b> / ۶M · سرعت هر ${toFa(paceSec)}ث</span>
+            <span class="brq-morale-pill ${mMeta.cls}">${mMeta.txt} ${toFa(morale)}٪</span>
+          </div>
+          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
+        </div>
+        <div class="brq-act-grid">
+          <button class="brq-btn gold" id="brq-bonus" ${(boosted || State.cash < bonusCost) ? "disabled" : ""}>
+            <span>${boosted ? `⚡ پاداش فعال (${toFa(boostMins)}د)` : "🎁 پاداش بده"}</span>
+            <small>${boosted ? "+۲۲٪ فروش · سرحال" : "۲۰۰K · روحیه +۲۵ · سرعت↑"}</small>
+          </button>
+          <button class="brq-btn push" id="brq-push" ${(pushed || pushCool > 0) ? "disabled" : ""}>
+            <span>${pushed ? `💪 تلاش بیشتر (${toFa(pushMins)}د)` : "📣 بیشتر تلاش کن!"}</span>
+            <small>${pushed ? "+۱۲٪ سرعت و فروش" : (pushCool > 0 ? "کمی بعد دوباره بگو" : "رایگان · سرعت↑ · روحیه -۱۲")}</small>
+          </button>
+          ${tillNow > 0 ? `<button class="brq-btn collect" id="brq-collect"><span>💵 برداشت دخل فعلی (+${Eco.fmtShort(tillNow)})</span></button>` : ""}
+        </div>
+        <div class="brq-foot">
+          <button class="ph-chip-btn ${autoOn ? "green" : ""}" id="brq-auto">🛒 خرید خودکار: ${autoOn ? "روشن" : "خاموش"}</button>
+          <button class="ph-chip-btn" id="brq-all">📱 همه شعبه‌ها</button>
+        </div>`;
+      UI.injectTopClose(box);
+
+      const bBonus = box.querySelector("#brq-bonus");
+      if (bBonus) bBonus.onclick = () => {
+        if (!Eco.pay(bonusCost)) return;
+        s.morale = clamp((s.morale || 75) + 25, 0, 100);
+        s.boostRem = ONE_GAME_HOUR_SEC * 2;
+        AudioFX.chime(); Haptic.success();
+        UI.toast(`🎁 پاداش دادی! ${s.name}: «دمت گرم اسمال آقا، الان می‌ترکونم!»`);
+        Save.write(); render();
+      };
+      const bPush = box.querySelector("#brq-push");
+      if (bPush) bPush.onclick = () => {
+        if ((s.morale || 75) < 25) {
+          AudioFX.alert(); Haptic.warn();
+          UI.toast(`😮‍💨 ${s.name}: «خیلی خسته‌م اسمال آقا... یه پاداش کوچیک بده جون بگیرم!»`);
+          return;
+        }
+        s.morale = clamp((s.morale || 75) - 12, 10, 100);
+        s.effortRem = ONE_GAME_HOUR_SEC * 1.5;
+        s.pushCool = 55;
+        AudioFX.click(); Haptic.tap();
+        UI.toast(`📣 به ${s.name} تذکر دادی بیشتر تلاش کنه! سرعت فروشش بالا رفت.`);
+        Save.write(); render();
+      };
+      const bCol = box.querySelector("#brq-collect");
+      if (bCol) bCol.onclick = () => {
+        const amt = s.till || 0;
+        if (amt <= 0) return;
+        s.till = 0;
+        Eco.addCash(amt, o && o.s ? o.s.position : me.position);
+        AudioFX.chime(); Haptic.success();
+        UI.toast(`💵 ${Eco.fmtShort(amt)} از دخل ${s.name} برداشتی!`);
+        Save.write(); render();
+      };
+      const bAuto = box.querySelector("#brq-auto");
+      if (bAuto) bAuto.onclick = () => {
+        s.autoRestock = (s.autoRestock === false);
+        AudioFX.click(); Save.write(); render();
+      };
+      const bAll = box.querySelector("#brq-all");
+      if (bAll) bAll.onclick = () => {
+        AudioFX.click();
+        const reg = b.side === 4 ? "tajrish" : (b.side === 5 ? "iranshahr" : "azadi");
+        openBranchesApp(reg, "official");
+      };
+    };
+    render();
+  });
+}
+
 function staffGap(s) {
-  return Math.max(6.2, 13.5 - Math.min(s.xp || 0, 30) * 0.18 - ((s.boostRem || 0) > 0 ? 1.5 : 0) - (State.cartGold ? 1.2 : 0));
+  const bonusFast = (s.boostRem || 0) > 0 ? 2.0 : 0;
+  const pushFast  = (s.effortRem || 0) > 0 ? 1.6 : 0;
+  const moraleAdj = (typeof s.morale === "number" && s.morale < 30) ? 1.8 : 0;
+  return Math.max(5.2, 13.5 - Math.min(s.xp || 0, 30) * 0.18 - bonusFast - pushFast - (State.cartGold ? 1.2 : 0) + moraleAdj);
 }
 function staffStars(s) { return "⭐".repeat(1 + Math.min(4, ((s.xp || 0) / 8) | 0)); }
 
@@ -9605,7 +10000,10 @@ function tickBranches(d) {
   branchMeshes.forEach((o, i) => {
     const b = State.branches[i]; if (!b || !b.staff) return;
     if (typeof b.staff.till !== "number") b.staff.till = 0;
+    if (typeof b.staff.morale !== "number") b.staff.morale = 75;
     if ((b.staff.boostRem || 0) > 0) b.staff.boostRem = Math.max(0, b.staff.boostRem - d);
+    if ((b.staff.effortRem || 0) > 0) b.staff.effortRem = Math.max(0, b.staff.effortRem - d);
+    if ((b.staff.pushCool || 0) > 0) b.staff.pushCool = Math.max(0, b.staff.pushCool - d);
     o.timer -= d; if (o.restockWarnT > 0) o.restockWarnT -= d;
     if (o.timer > 0) return;
     o.timer = staffGap(b.staff);
@@ -9633,7 +10031,7 @@ function tickBranches(d) {
     const bundleMax = Math.min(Math.floor(w.qty), 1 + Math.min(2, ((b.staff.xp || 0) / 10) | 0) + (State.cartGold ? 1 : 0) + (b.side >= 4 ? 1 : 0));
     const soldQty = Math.max(1, Math.min(Math.floor(w.qty), 1 + ((R() * bundleMax) | 0)));
     w.qty -= soldQty;
-    const bonusMult = (b.staff.boostRem || 0) > 0 ? 1.20 : 1.0;
+    const bonusMult = ((b.staff.boostRem || 0) > 0 ? 1.22 : 1.0) * ((b.staff.effortRem || 0) > 0 ? 1.12 : 1.0);
     const got = Math.round(w.sell * soldQty * (1 - (b.staff.rate || 0.08)) * bonusMult);
     State.sales += soldQty;
     b.staff.xp = (b.staff.xp || 0) + 1;
@@ -9835,13 +10233,17 @@ const Kiosk = {
         tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: kHighSub, tileCls: "tile-high", blink: "amber",
         fn: () => {
           // ALWAYS require the challenging overpricing timing lever — EVEN for very familiar customers!
-          const kOpW = kFamiliar ? 0.21 : 0.19;
+          const kOpW = kFamiliar ? 0.22 : 0.20;
           const kOpL = +(0.22 + R() * (0.56 - kOpW)).toFixed(2);
-          MiniGame.startTiming("⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!", "", 4.2, kOpL, kOpW, ok => {
+          MiniGame.startTiming("⚡ اهرم گران‌فروشی! دقیق روی سبز «بفروش» رو بزن!", "", 6.4, kOpL, kOpW, ok => {
             if (kFamiliar || !kRivalStillHere) {
               if (ok) this.completeKioskSale(Math.round(listPrice * 1.18));
-              else { UI.toast(kFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 مشتری دکه نخرید و رفت"); this.dismissBuyer(); }
-              scheduleOverpriceTut(b.m);
+              else {
+                const failMsg = handleSaleLeverFail(b.p.id, b.p.name, b.m, false, false);
+                UI.toast(failMsg);
+                this.dismissBuyer();
+              }
+              if (kRivalStillHere) scheduleOverpriceTut(b.m);
               return;
             }
             if (!State.overpriceCounts) State.overpriceCounts = {};
@@ -9858,14 +10260,13 @@ const Kiosk = {
               this.completeKioskSale(Math.round(listPrice * 1.18));
               if (boycotted) UI.toast(`😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
             } else {
+              const failMsg = handleSaleLeverFail(b.p.id, b.p.name, b.m, false, boycotted);
               Save.write();
-              UI.toast(boycotted
-                ? `😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش بساط رقیب!`
-                : "😠 مشتری دکه نخرید و رفت");
+              UI.toast(failMsg, 3400);
               this.dismissBuyer();
             }
             scheduleOverpriceTut(b.m);
-          }, "sell", kFamiliar ? 1.26 : 1.38);
+          }, "sell", kFamiliar ? 1.04 : 1.12);
         }
       },
       { tile: true, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => this.dismissBuyer() }
@@ -10056,16 +10457,33 @@ Kiosk.init();
    ═══════════════════════════════════════════════════════════════════════ */
 const Cutscene = {
   active: false, script: null, idx: 0, shotTime: 0, charIdx: 0, fullText: "", typeTimer: 0,
-  camPos: new THREE.Vector3(), camLook: new THREE.Vector3(), onDone: null, queue: [], pendingTips: [],
+  camPos: new THREE.Vector3(), camLook: new THREE.Vector3(),
+  blendFromPos: new THREE.Vector3(), blendFromLook: new THREE.Vector3(), blendDur: 0.85,
+  onDone: null, queue: [], pendingTips: [],
   _startNow(scriptData, onDone = null) {
     this.script = scriptData; this.active = true; this.idx = 0; this.onDone = onDone; this.pendingTips = [];
     UI.closePop(); document.body.classList.add("cinematic");
     const el = $("cutscene");
     el.classList.toggle("tut-mode", !!scriptData.isTut);
     el.classList.toggle("no-buttons", !!scriptData.noButtons);
+    el.classList.remove("cine-ready");
     el.classList.add("active");
+    requestAnimationFrame(() => { if (this.active && $("cutscene")) $("cutscene").classList.add("cine-ready"); });
     $("cine-tag").textContent = this.script.tag || "";
-    this.loadShot(0, true); AudioFX.cineChord();
+    // Smooth continuous camera glide from live gameplay camera into Shot 0 (ZERO jump-cut!)
+    const sh0 = scriptData.shots && scriptData.shots[0];
+    const farDist = sh0 ? cam.position.distanceTo(new THREE.Vector3(...sh0.from)) : 0;
+    const isFreshIntro = !gameStarted || farDist > 120;
+    if (isFreshIntro && sh0) {
+      this.camPos.set(...sh0.from); this.camLook.set(...sh0.look);
+      this.blendFromPos.copy(this.camPos); this.blendFromLook.copy(this.camLook);
+      this.blendDur = 0.01;
+    } else {
+      this.camPos.copy(cam.position); this.camLook.copy(camLookCurr);
+      this.blendFromPos.copy(cam.position); this.blendFromLook.copy(camLookCurr);
+      this.blendDur = 0.92;
+    }
+    this.loadShot(0, false); AudioFX.cineChord();
   },
   play(id, onDone = null) {
     const run = () => this._startNow(buildCutscene(id), onDone);
@@ -10082,7 +10500,14 @@ const Cutscene = {
   loadShot(i, snap = false) {
     const sh = this.script.shots[i]; if (!sh) { this.finish(); return; }
     this.idx = i; this.shotTime = 0; this.fullText = sh.text; this.charIdx = 0; this.typeTimer = 0;
-    if (snap) { this.camPos.set(...sh.from); this.camLook.set(...sh.look); }
+    if (snap) {
+      this.camPos.set(...sh.from); this.camLook.set(...sh.look);
+      this.blendFromPos.copy(this.camPos); this.blendFromLook.copy(this.camLook);
+      this.blendDur = 0.01;
+    } else if (i > 0) {
+      this.blendFromPos.copy(this.camPos); this.blendFromLook.copy(this.camLook);
+      this.blendDur = 0.72;
+    }
     $("cine-speaker").textContent = sh.speaker || "";
     $("cine-text").textContent = "";
     const stepEl = $("cine-step");
@@ -10125,9 +10550,12 @@ const Cutscene = {
       return;
     }
     document.body.classList.remove("cinematic");
-    $("cutscene").classList.remove("active", "tut-mode", "no-buttons");
+    $("cutscene").classList.remove("active", "cine-ready", "tut-mode", "no-buttons");
     const sb = $("cine-sub-box");
     if (sb) { sb.classList.remove("side-bubble", "tail-left", "tail-right"); sb.style.left = "50%"; sb.style.top = ""; }
+    // Hand off final cutscene camera pose to gameplay camera for a silky return glide (ZERO jump-cut!)
+    camPosCurr.copy(this.camPos);
+    camLookCurr.copy(this.camLook);
     targetYaw = yaw;
     if (this.script && this.script.isTut) tutCooldown = 50;
     UI.refreshActions();
@@ -10196,17 +10624,17 @@ const Cutscene = {
           }
         }
       }
-      if (State.stallOut && stall.visible && !inMolavi && !inHome && !inKiosk) {
-        const abx = dollyPos.x - awp.x, abz = dollyPos.z - awp.z, len2 = abx * abx + abz * abz || 1;
-        const t = clamp(((stall.position.x - awp.x) * abx + (stall.position.z - awp.z) * abz) / len2, 0, 1);
-        const cx = awp.x + abx * t, cz = awp.z + abz * t;
-        if (Math.hypot(stall.position.x - cx, stall.position.z - cz) < 2.25) {
-          stall.visible = false; _focusHidden.push(stall);
-        }
-      }
+      // Keep Esmaal Agha's stall always visible during cutscenes too (zero pop-out!)
     }
-    this.camPos.lerp(dollyPos, Math.min(1, dt * 2.4));
-    this.camLook.lerp(tLook, Math.min(1, dt * 2.6));
+    if (this.shotTime < this.blendDur) {
+      const u = clamp(this.shotTime / Math.max(0.01, this.blendDur), 0, 1);
+      const ease = u * u * (3 - 2 * u); // Smoothstep ease-in-out glide (no snap!)
+      this.camPos.copy(this.blendFromPos).lerp(dollyPos, ease);
+      this.camLook.copy(this.blendFromLook).lerp(tLook, ease);
+    } else {
+      this.camPos.lerp(dollyPos, Math.min(1, dt * 2.4));
+      this.camLook.lerp(tLook, Math.min(1, dt * 2.6));
+    }
     cam.position.copy(this.camPos); cam.lookAt(this.camLook);
     // Position cinematic side-of-face speech bubble BESIDE speaker's head (NEVER covering face!)
     if (sh.bubbleMode && sh.focusActor) {
@@ -10230,7 +10658,7 @@ const Cutscene = {
     }
   }
 };
-const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch", "tut_overprice"]);
+const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch", "tut_overprice", "tut_lever_fail"]);
 function triggerTut(id, ctx = {}, onDone = null) {
   if (!gameStarted || !State.tutEnabled || State.seenTut[id]) { if (onDone) onDone(); return; }
   if (!IMMEDIATE_TUTS.has(id) && tutCooldown > 0) { if (onDone) onDone(); return; }
@@ -10252,17 +10680,39 @@ function payDepositGoal() {
   Story.checkProgress(); Save.write();
 }
 
+function syncAsgharShopIdentity() {
+  const owned = !!(State && State.asgharOwned);
+  const title = owned ? "دخانیات اسمال آقا" : "دخانیات اصغر آقا";
+  const sub   = owned ? "عمده‌فروشی سیگار · مالک: اسمال آقا" : "عمده‌فروشی سیگار و خرید سکه";
+  const bg    = owned ? "#14304a" : "#123f36";
+  if (MOLAVI_SECS && MOLAVI_SECS[0]) MOLAVI_SECS[0].name = title;
+  if (window.asgharSignMesh && window.asgharSignMesh.material) {
+    const newMap = makeTex(420, 124, q => {
+      q.fillStyle = bg; q.fillRect(0, 0, 420, 124);
+      q.strokeStyle = owned ? "#ffd166" : "rgba(246,204,116,0.68)"; q.lineWidth = owned ? 6 : 4; q.strokeRect(4, 4, 412, 116);
+      q.fillStyle = "#fff8e8"; q.font = "bold 38px Vazirmatn, Tahoma, sans-serif";
+      q.textAlign = "center"; q.direction = "rtl";
+      q.fillText(title, 210, 58);
+      q.fillStyle = "#ffd98a"; q.font = "600 21px Vazirmatn, Tahoma, sans-serif";
+      q.fillText(sub, 210, 100);
+    });
+    if (window.asgharSignMesh.material.map) { try { window.asgharSignMesh.material.map.dispose(); } catch {} }
+    window.asgharSignMesh.material.map = newMap;
+    window.asgharSignMesh.material.needsUpdate = true;
+  }
+}
 function buyAsgharShop() {
-  if (State.asgharOwned) { UI.toast("🏢 مغازه‌ی اصغر آقا مال خودته!"); return; }
+  if (State.asgharOwned) { UI.toast("🏢 دخانیات اسمال آقا مال خودته!"); return; }
   const cost = currentAsgharShopCost();
   if (!Eco.pay(cost)) return;
   State.asgharOwned = true;
+  syncAsgharShopIdentity();
   syncPricesToDollar();
   State.items.forEach(it => { if (it.isCig && !it.hot && State.sales >= it.need) it.qty = Eco.cap(); });
-  addFame(20, "مالک عمده‌فروشی دخانیات مولوی");
+  addFame(20, "مالک دخانیات اسمال آقا در مولوی");
   addRep(10);
   AudioFX.chime();
-  UI.flashNews("🏢 مغازه مولوی مال تو شد! سیگار نیم‌بها + اتومات");
+  UI.flashNews("🏢 تابلو عوض شد: «دخانیات اسمال آقا»! سیگار نیم‌بها + شارژ اتومات");
   Story.checkProgress(); Save.write();
 }
 
@@ -11137,7 +11587,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
     box.innerHTML = `
       <div class="shop-chrome">
         <div class="pop-hdr">
-          <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "عمده‌فروشی اسمال آقا 🏢" : sec.name}</h3>
+          <h3 class="pop-title">${sec.icon} ${isTobacco && State.asgharOwned ? "دخانیات اسمال آقا 🏢" : sec.name}</h3>
           <span class="pop-badge">${Eco.fmtShort(State.cash)} · ظرف ${toFa(cap)}</span>
         </div>
         ${molaviTabsHTML(sec)}
@@ -11210,7 +11660,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
           ? "\n💡 البته اگر الان اوایل بازی سر خرید پلیس اول گیر افتادی، فروش ۱ سکه برای رد کردن پلیس و باز کردن ضلع اول کاملاً منطقیه!"
           : "";
         UI.showPop({
-          title: "🪙 فروش سکه پیش اصغر آقا",
+          title: State.asgharOwned ? "🪙 فروش سکه در دخانیات اسمال آقا" : "🪙 فروش سکه پیش اصغر آقا",
           badge: "روز " + State.day + " / 30",
           text: `ارزش امروز هر سکه ${Eco.fmt(coinP)} هست؛ ولی هر روز با تورم دلار خیلی گرون‌تر می‌شه (تا روز ۲۵–۳۰ حدود ۲۰۰ میلیون)!${earlyPoliceHint}`,
           opts: [
@@ -11355,8 +11805,11 @@ function goHome() {
   requestShadowRefresh();
   UI.toast(late ? "🏠 مریم خوابیده؛ سمت تخت برو" : "🏠 خوش اومدی! با مریم گپ بزن یا بخواب");
   UI.refreshActions();
-  if (State.day >= 7 && !State.injasDay7Called) {
-    State.injasDay7Called = true;
+  const shouldInjasCall = (State.day >= 1) && (State.lastInjasCallDay !== State.day) && ((State.day % 2 === 1) || (State.day === 7 && !State.injasDay7Called));
+  if (shouldInjasCall) {
+    State.lastInjasCallDay = State.day;
+    State.injasCallCount = (State.injasCallCount || 0) + 1;
+    if (State.day === 7) State.injasDay7Called = true;
     Save.write();
     setTimeout(() => {
       if (inHome && !UI.popOpen && !Cutscene.active) {
@@ -11714,13 +12167,100 @@ function stopCallTimer() {
   if (activeCallInterval) { clearInterval(activeCallInterval); activeCallInterval = null; }
 }
 
+
+function getInjasStoryCoaching() {
+  const totalQty = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
+  const azClaimed = Story.claimedAzadi();
+  const openSide = openSideWithoutBranch();
+
+  if (totalQty <= 5) {
+    return "اول صبح قبل هر کاری یه سر برو بازار مولوی و بارت رو پُر کن؛ بساط خالی مشتری رو فراری می‌ده. جنسای پرفروش مثل کبریت و سیگارهای بازشده رو همیشه آماده نگه دار.";
+  }
+  if (!State.conquered[0]) {
+    const bp0 = zoneBribeProgress(0);
+    const kn0 = knownCountInZone(0);
+    if (bp0.done < bp0.goal) {
+      return `توی ضلع اول آزادی فعلاً با مأمور بساز (${toFa(bp0.done)} از ${toFa(bp0.goal)}) تا خیالت از ضبط بار راحت شه. هر وقت مأمور نزدیک شد و پول نداشتی، دقیق روی ناحیه‌ی سبز اهرم فرار بزن تا بارت نریزه.`;
+    }
+    return `امنیت ضلع اولت جوره؛ الان تمرکزت رو بذار روی مشتری ثابت جمع کردن (${toFa(kn0)} از ${toFa(SIDE_KNOWN_GOAL)} آشنا). هر ۶ بار خرید یک مشتری می‌شه ۳ ستاره‌ی آشنا؛ با تخفیف و رفتار خوب زودتر بهت وفادار می‌شن.`;
+  }
+  if (openSide >= 0) {
+    const zN = ZONES[openSide] ? ZONES[openSide].name : "منطقه‌ی فتح‌شده";
+    return `حالا که ${zN} رو فتح کردی، توی خیابان دنبال کارجوهای کوله‌آبی (🎒) بگرد و حضوری استخدامش کن تا بساط اونجا بدون حضور تو برات پول بسازه؛ گاهی هم سر بزن و بهش پاداش بده تا پرسرعت کار کنه.`;
+  }
+  if (azClaimed < 4) {
+    return `تا الان ${toFa(azClaimed)} ضلع میدان آزادی رو فتح کردی؛ خیلی خوبه! حواست به خبرچین‌ها (اونایی که عینک دودی و کلاه تیره دارن) باشه؛ جلوشون اصلاً گرون‌فروشی یا فروش زیرزمینی نکن. ضلع‌های بعدی آزادی رو ببندی، مسیر تجریش برات باز می‌شه.`;
+  }
+  if (State.open[4] && !(State.rivalDefeated && State.rivalDefeated[4])) {
+    const tf = currentZoneFame(4);
+    return `توی میدان تجریش حواست به کافه‌بساطِ سامان باشه! فعلاً شهرتت اونجا ${toFa(tf)} درصده و برای شکستش باید به ۸۰٪ برسی. به غریبه‌های تجریش بیش از ۳ بار گرون نفروش وگرنه می‌رن پیش رقیبت؛ مشتری‌ها رو ۳ ستاره کن و با تخفیف آبرو جمع کن.`;
+  }
+  if (State.open[5] && !(State.rivalDefeated && State.rivalDefeated[5])) {
+    const pf = currentZoneFame(5);
+    return `پارک هنرمندان (ایرانشهر) بازارِ طلای توئه! شهرتت اونجا الان ${toFa(pf)} درصده. مشتری‌های پارک دنبال جنس زیرزمینی‌ان ولی اهرمش حساسه — توی ۲ دور اول دقیق روی سبز بزن و مراقب رقیبِ پارک (آرش) باش.`;
+  }
+  if (State.conquered[5] && !State.kioskOwned) {
+    return `پارک هنرمندان رو بردی اسمال آقا! قدم بزرگ بعدی خرید «دکه‌ی کافه ایرانشهر» هست (${Eco.fmtShort(currentKioskCost())})؛ دکه درآمد ثابت و بی‌دردسر بهت می‌ده و دیگه نگران مأمور نیستی.`;
+  }
+  if (!State.asgharOwned) {
+    return `اگه بتونی «مغازه‌ی دخانیات اصغر آقا» تو مولوی رو بخری (${Eco.fmtShort(currentAsgharShopCost())})، تابلوش می‌شه «دخانیات اسمال آقا»، سیگارها برات نصف قیمت می‌شن و سود عمده‌فروشی مستقیم میاد حسابت!`;
+  }
+  if (!State.depositPaid) {
+    return `الان وقت جمع کردن ۵۰ میلیون پول پیش صاحبخونه‌ست تا خیال مریم از سقف بالای سرتون راحت شه. نرخ دلار هر روز بالا می‌ره، اما پول پیش ثابته؛ با درآمد شعبه‌ها و دکه خیلی سریع می‌رسی بهش.`;
+  }
+  if (!State.tuitionPaid) {
+    return `فقط یه قدم بزرگ تا آرامش کامل مونده: شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())})! به خاطر تورم دلار هر روز عددش تغییر می‌کنه؛ سکه‌هات رو هوشمندانه نگه دار و شعبه‌هات رو با پاداش فعال نگه دار تا قبل روز ۳۰ تمومش کنی.`;
+  }
+  return "کاری کردی کارستون اسمال آقا! از یه بساط کوچک زیر برج آزادی به همه‌ی اهدافت رسیدی. هر وقت خواستی می‌تونی توی شهر بچرخی، به شعبه‌هات سر بزنی و از نتیجه‌ی زحمتت لذت ببری.";
+}
+
+function buildInjasNightCallData() {
+  const callNum = (State.injasCallCount || 0);
+  const advice = getInjasStoryCoaching();
+  const isDay7 = State.day === 7;
+  if (callNum === 1) {
+    return {
+      isEarlyMystery: true,
+      esmaalAsk: "«الو؟ شما کی هستی؟ شماره‌ی منو از کجا آوردی و چرا این وقت شب زنگ زدی؟»",
+      injasReply: "«نیاز نیست دنبال این باشی من کی‌ام اسمال آقا... فقط می‌دونم برای شهریه‌ی سارا و پول پیش خونه داری می‌جنگی و می‌خوام کمکت کنم روی پای خودت وایسی.»",
+      advice
+    };
+  }
+  if (callNum === 2) {
+    return {
+      isEarlyMystery: true,
+      esmaalAsk: "«دوباره تویی؟ بگو ببینم بالاخره کی هستی و از کجا از حال و روز من و خونواده‌م خبر داری؟»",
+      injasReply: "«اسم و نشون من مهم نیست مرد؛ مهم اینه که تو این شهر تنها نمونی و به پول پیش خونه و آینده‌ی دخترت برسی. به این نکته‌ای که می‌گم خوب گوش کن...»",
+      advice
+    };
+  }
+  if (isDay7) {
+    return {
+      isEarlyMystery: false,
+      opener: "«خسته نباشی اسمال آقا! یه هفته‌ی سخت رو با غیرت پشت سر گذاشتی. اصلاً ناامید نشو و با همین انرژی ادامه بده — تو از پس شهریه‌ی سارا و پول پیش خونه برمیای!»",
+      advice
+    };
+  }
+  const openers = [
+    "«خسته نباشی اسمال آقا، می‌بینم که دست از تلاش برنمی‌داری!»",
+    "«شب بخیر مردِ زحمتکش؛ یه لحظه خواستم قبل خوابت یه نکته‌ی مهم بهت بگم.»",
+    "«آفرین به پشتکارت اسمال آقا! بذار ببینیم قدم بعدی چی باشه بهتره...»"
+  ];
+  return {
+    isEarlyMystery: false,
+    opener: openers[(callNum + State.day) % openers.length],
+    advice
+  };
+}
+
 function openIncomingMaryamCall(caller = "maryam") {
   stopCallTimer();
   const isInjas = (caller === "injas");
   const isSara = (caller === "sara");
   const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
+  const injasData = isInjas ? buildInjasNightCallData() : null;
   const line = isInjas
-    ? "خوب تا اینجا دووم آوردی اسمال آقا! اون سکه‌ای که اول بازی بهت دادم خیلی کمکت کرد. امیدوارم بتونی هم پول شهریه‌ی دخترت رو جور کنی هم پول پیش خونه‌ت رو!"
+    ? (injasData.isEarlyMystery ? injasData.injasReply : injasData.opener)
     : (isSara ? SARA_CALLS[tone] : pick(WIFE_CALLS[tone]));
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
   const openedAt = performance.now();
@@ -11818,9 +12358,24 @@ function openIncomingMaryamCall(caller = "maryam") {
       track.onlostpointercapture = finishSlide;
     };
 
-    const renderActiveCall = () => {
+    const renderActiveCall = (injasStep = 0) => {
       let secs = 1;
       const saraGiftCost = infl(500);
+      let callBodyHTML = `<div class="call-msg-card">«${line}»</div>`;
+      let primaryBtnHTML = `<button class="opt-btn primary" style="width:100%;padding:11px" id="btn-call-end">${isSara ? "❤️ امیدش بده و خداحافظی کن (+۷ خانه · +۳ آبرو)" : "❤️ دلداریش بده و خداحافظی کن (+۷ خانه · +۲ آبرو)"}</button>`;
+      if (isInjas && injasData) {
+        if (injasData.isEarlyMystery && injasStep === 0) {
+          callBodyHTML = `
+            <div class="call-msg-card" style="background:rgba(240,184,84,0.12);border-color:rgba(240,184,84,0.36);font-size:12px"><b>اسمال آقا:</b> ${injasData.esmaalAsk}</div>
+            <div class="call-msg-card" style="margin-top:6px"><b>اینجاس:</b> ${injasData.injasReply}</div>`;
+          primaryBtnHTML = `<button class="opt-btn primary" style="width:100%;padding:11px" id="btn-injas-next">🎧 خب بگو چیکار کنم بهتره؟</button>`;
+        } else {
+          callBodyHTML = `
+            ${(!injasData.isEarlyMystery && injasData.opener) ? `<div class="call-msg-card" style="font-size:12.2px">${injasData.opener}</div>` : ""}
+            <div class="call-msg-card" style="margin-top:6px;background:rgba(229,9,20,0.12);border-color:rgba(255,107,129,0.42)"><b>💡 راهنمای اینجاس:</b> «${injasData.advice}»</div>`;
+          primaryBtnHTML = `<button class="opt-btn primary" style="width:100%;padding:11px" id="btn-call-end">🙏 دستت درد نکنه، حواسم هست!</button>`;
+        }
+      }
       box.innerHTML = `
         <div class="ph-notch">
           <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
@@ -11828,13 +12383,13 @@ function openIncomingMaryamCall(caller = "maryam") {
           <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
         </div>
         <div class="call-hero">
-          <div class="call-avatar" style="width:68px;height:68px;font-size:32px;${isInjas ? "background:#09090b;border-color:#e50914" : ""}">${isInjas ? `<img src="${INJAS_LOGO_URI}" style="width:40px;height:40px;object-fit:contain" alt="اینجاس">` : (isSara ? "👩‍🎓" : "👩")}</div>
-          <h3 class="call-name" style="font-size:18px">${isInjas ? "اینجاس" : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
+          <div class="call-avatar" style="width:64px;height:64px;font-size:30px;${isInjas ? "background:#09090b;border-color:#e50914" : ""}">${isInjas ? `<img src="${INJAS_LOGO_URI}" style="width:38px;height:38px;object-fit:contain" alt="اینجاس">` : (isSara ? "👩‍🎓" : "👩")}</div>
+          <h3 class="call-name" style="font-size:17px">${isInjas ? (injasData && injasData.isEarlyMystery && injasStep === 0 ? "تماس ناشناس (اینجاس)" : "اینجاس") : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
           <div class="call-sub">در حال مکالمه...</div>
         </div>
-        <div class="call-msg-card">«${line}»</div>
+        ${callBodyHTML}
         <div class="call-btn-row" style="margin-top:6px;flex-direction:column;gap:7px">
-          <button class="opt-btn primary" style="width:100%;padding:11px" id="btn-call-end">${isInjas ? "🙏 خیلی ممنونم از لطفت، دمت گرم!" : (isSara ? "❤️ امیدش بده و خداحافظی کن (+۷ خانه · +۳ آبرو)" : "❤️ دلداریش بده و خداحافظی کن (+۷ خانه · +۲ آبرو)")}</button>
+          ${primaryBtnHTML}
           ${isSara ? `<button class="opt-btn" style="width:100%;padding:10px" id="btn-sara-gift" ${State.cash < saraGiftCost ? "disabled" : ""}>💵 ${Eco.fmtShort(saraGiftCost)} براش بفرست (+۱۲ خانه · +۵ آبرو)</button>` : ""}
         </div>
         <div class="ph-home-bar"></div>`;
@@ -11844,10 +12399,13 @@ function openIncomingMaryamCall(caller = "maryam") {
         const el = box.querySelector("#call-dur");
         if (el) el.textContent = "🟢 00:" + String(secs).padStart(2, "0");
       }, 1000);
-      box.querySelector("#btn-call-end").onclick = () => {
+      const nextBtn = box.querySelector("#btn-injas-next");
+      if (nextBtn) nextBtn.onclick = () => { AudioFX.click(); Haptic.tap(); renderActiveCall(1); };
+      const endBtn = box.querySelector("#btn-call-end");
+      if (endBtn) endBtn.onclick = () => {
         stopCallTimer(); AudioFX.click(); Haptic.tap();
         if (isInjas) {
-          UI.toast("🙏 از اینجاس تشکر کردی — پرقدرت ادامه بده اسمال آقا!");
+          UI.toast("🙏 حرفای اینجاس رو گوش دادی — پرانرژی ادامه بده اسمال آقا!");
         } else {
           addFamily(7, isSara ? "حرف زدن با سارا" : "صحبت گرم با مریم"); addRep(isSara ? 3 : 2);
         }
@@ -12626,7 +13184,7 @@ function toggleStall() {
       slowMoT = 4.4;
       const copW = 0.19;
       const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
-      MiniGame.startTiming("🚨 پلیس نزدیکه! روی سبز «جمع کردن بساط» رو بزن!", "", 4.2, copL, copW, (ok) => {
+      MiniGame.startTiming("🚨 پلیس نزدیکه! روی سبز «جمع کردن بساط» رو بزن!", "", 5.8, copL, copW, (ok) => {
         slowMoT = 0;
         State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         if (ok) {
@@ -12641,7 +13199,7 @@ function toggleStall() {
         Save.write();
         UI.refreshActions();
         UI.updateStockStrip();
-      }, "stall", 1.45);
+      }, "stall", 1.14);
       return;
     }
     State.stallOut = stall.visible = false;
@@ -12707,6 +13265,7 @@ const CONTEXT_ACTIONS = [
   { id: "kid",    icon: "🧒", label: "پسرک",         key: "KeyY",  hint: "Y",     prio: 3, fn: talkKidBeat,                      when: () => !!kidMesh && !inMolavi && !inHome && !inKiosk && kidMesh.position.distanceTo(me.position) < 6 },
   { id: "tjshop", icon: "🛍️", label: "مغازه تجریش",  key: "KeyB",  hint: "B",     prio: 2, fn: openTajrishShop,                  when: () => !!nearTajrishShop() },
   { id: "kenter", icon: "🏪", label: "ورود دکه",     key: "KeyB",  hint: "B",     prio: 2, fn: () => Kiosk.enter(5),             when: () => !inKiosk && !inMolavi && State.kioskOwned && me.position.distanceTo(new THREE.Vector3(PX - 38.3, 0, 0)) < 6.0 },
+  { id: "branch", icon: "🏪", label: "مدیریت بساط",  key: "KeyU",  hint: "U",     prio: 2, fn: () => { const nb = nearOwnBranch(); if (nb) openBranchQuickModal(nb.idx); }, when: () => !inMolavi && !inHome && !inKiosk && !!nearOwnBranch() },
   { id: "cop",    icon: "👮", label: () => { const o = Police.nearOfficer(); return (o && o.bribes >= SIDE_BRIBE_GOAL) ? "جمع‌کردن رقیب" : "راه بیا"; }, key: "KeyP", hint: "P", prio: 2, fn: () => Police.approachOfficer(), when: () => !!Police.nearOfficer() },
   { id: "greet",  icon: "👋", label: "سلام",         key: "KeyG",  hint: "G",     prio: 1, fn: () => greetOrHireCitizen(nearCitizen() || nearJobSeeker()), when: () => !inMolavi && !inHome && !inKiosk && !!(nearCitizen() || nearJobSeeker()) },
   { id: "kids",   icon: "⚽", label: "بچه‌ها",        key: "KeyK",  hint: "K",     prio: 0, fn: () => Kids.talk(),                when: () => Kids.near() },
@@ -13687,6 +14246,16 @@ function tapTargets() {
       list.push([rv.vendor, () => talkToRival(zIdx)]);
     }
   });
+  if (!inMolavi && !inHome && !inKiosk && State.branches.length) {
+    State.branches.forEach((b, idx) => {
+      const o = branchMeshes[idx];
+      if (!o || !o.s || !o.s.visible) return;
+      if (Math.hypot(b.x - me.position.x, b.z - me.position.z) < 12.0) {
+        list.push([o.s, () => openBranchQuickModal(idx)]);
+        if (o.p) list.push([o.p, () => openBranchQuickModal(idx)]);
+      }
+    });
+  }
   return list;
 }
 
@@ -13922,9 +14491,11 @@ const MiniGame = {
     const remFrac = clamp(1 - elapsed / this.dur, 0, 1);
     if (this._timerFillEl) this._timerFillEl.style.transform = `scaleX(${remFrac.toFixed(4)})`;
     if (this.mode === "timing") {
-      // Gentle start (~1.8 rad/s) that smoothly accelerates on each back-and-forth pass (encouraging early hits!)
-      const passes = this.phase / Math.PI;
-      const omega = Math.min(6.6, (1.92 + passes * 0.68) * (this.speedMult || 1.0));
+      // Steady rhythmic pace for 2 full back-and-forth rounds (4 * PI), then ramps up noticeably!
+      const spd = this.speedMult || 1.0;
+      const baseOmega = 2.85 * spd;
+      const extraHalfPasses = Math.max(0, (this.phase - Math.PI * 4) / Math.PI);
+      const omega = Math.min(7.8, baseOmega + extraHalfPasses * 1.15 * spd);
       this.phase += omega * dt;
       this.pos = 0.03 + 0.94 * (0.5 - 0.5 * Math.cos(this.phase));
       if (this._needleEl) {
@@ -14442,6 +15013,7 @@ function loop(now) {
     }
   }
   weatherPts.visible = !inMolavi && !inHome && weatherWet;
+  if (me.userData && me.userData.weatherHat) me.userData.weatherHat.visible = !inMolavi && !inHome && !inKiosk && weatherWet;
   if (weatherPts.visible) {
     weatherPts.material.map = weatherSnow ? FLAKE_TEX : DROP_TEX; weatherPts.material.size = weatherSnow ? 0.24 : 0.48;
     weatherPts.position.copy(me.position);
@@ -14516,8 +15088,9 @@ function loop(now) {
     _camBase.set(p.x + Math.sin(yaw) * rg.dist + Math.cos(yaw) * rg.side, rg.height, p.z + Math.cos(yaw) * rg.dist - Math.sin(yaw) * rg.side);
     _camLook.set(p.x - Math.sin(yaw) * rg.lookDist + Math.cos(yaw) * (rg.side * 0.75), rg.lookY, p.z - Math.cos(yaw) * rg.lookDist - Math.sin(yaw) * (rg.side * 0.75));
     if (inHome) {
-      _camBase.x = clamp(_camBase.x, HX - 4.1, HX + 4.1);
-      _camBase.z = clamp(_camBase.z, -3.8, 7.0);
+      _camBase.x = clamp(_camBase.x, HX - 4.0, HX + 4.0);
+      _camBase.y = Math.min(_camBase.y, 3.35);
+      _camBase.z = clamp(_camBase.z, -3.5, 4.9);
     } else if (inMolavi) {
       _camBase.x = clamp(_camBase.x, MX - 8.1, MX + 8.1);
       _camBase.z = Math.max(_camBase.z, -8.3);
@@ -14540,9 +15113,10 @@ function loop(now) {
       const fp = new THREE.Vector3();
       focusTarget.getWorldPosition(fp);
       const h = focusTarget.scale.y || 1;
-      const camDist = 2.05 * h + 0.48;
-      const camY = Math.max(1.26, 1.56 * h + 0.06);
-      const lookY = Math.max(0.88, 1.24 * h);
+      const isStallCustomerFocus = (!inMolavi && !inHome && !inKiosk && State.stallOut && Crowd.waiting && focusTarget === Crowd.waiting.m);
+      const camDist = isStallCustomerFocus ? 2.15 : (2.05 * h + 0.48);
+      const camY = isStallCustomerFocus ? Math.max(1.66, 1.68 * h) : Math.max(1.26, 1.56 * h + 0.06);
+      const lookY = isStallCustomerFocus ? Math.max(1.18, 1.32 * h) : Math.max(0.88, 1.24 * h);
 
       // Lock stable dead-front camera direction once per focus target (using world forward direction!)
       if (_focusLastObj !== focusTarget) {
@@ -14586,12 +15160,7 @@ function loop(now) {
       };
       if (me.visible) { me.visible = false; _focusHidden.push(me); }
       if (!inMolavi && !inHome && !inKiosk) {
-        if (State.stallOut) {
-          hideIfBlocking(stall, 2.35);
-          if (!stall.visible && catGroup.visible) { catGroup.visible = false; _focusHidden.push(catGroup); }
-          if (!stall.visible && musicianMesh.visible) { musicianMesh.visible = false; _focusHidden.push(musicianMesh); }
-        }
-        // Hide any bystander crowd NPCs standing between camera and focused character
+        // NEVER hide Esmaal Agha's stall during sales or talks! Keep stall solid & visible while framing customer over counter!
         for (let ci = 0; ci < Crowd.list.length; ci++) {
           const cm = Crowd.list[ci].m;
           if (cm !== focusTarget) hideIfBlocking(cm, 1.35);
@@ -14804,9 +15373,6 @@ function loop(now) {
     if (!hideQ) {
       const qLeft = clamp(1 - (qc.patUsed || 0) / qc.arch.patience, 0, 1);
       const qFill = qEl.querySelector(".q-pat-fill");
-      const qLbl = qEl.querySelector(".q-pat-lbl");
-      const lblTxt = (qc.arch.key === "rush" ? "⚡ " : "⏳ ") + "صف " + toFa(qi + 2);
-      if (qLbl && qLbl._t !== lblTxt) { qLbl._t = lblTxt; qLbl.textContent = lblTxt; }
       if (qFill) {
         qFill.style.width = (qLeft * 100).toFixed(1) + "%";
         qFill.style.background = qLeft > 0.5 ? "#1e9e54" : qLeft > 0.25 ? "#e09f1f" : "#d93b3b";
@@ -14877,6 +15443,7 @@ function bootWorldFromState() {
   Object.keys(State.up).forEach(k => { if (State.up[k]) applyUpgradeVisual(k); });
   Object.keys(State.home).forEach(k => { if (State.home[k]) furnishHome(k); });
   if (State.cartGold) paintGoldCart();
+  syncAsgharShopIdentity();
   if (State.branches.length) rebuildBranches();
   catGroup.visible = State.hasCat;
   AudioFX.setMute(!!State.muted);
