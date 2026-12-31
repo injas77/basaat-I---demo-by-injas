@@ -85,7 +85,8 @@ body::after {
 body.cinematic #hud, body.cinematic #bar, body.cinematic #dock, body.cinematic #joy,
 body.cinematic #police-warn, body.cinematic #onboard-tip, body.cinematic #cop-tag, body.cinematic #cop-tag-2,
 body.cinematic #stock-strip, body.cinematic #seeker-tag, body.cinematic #eco-flash,
-body.cinematic #quick-corner, body.cinematic #parrot-say, body.cinematic #rival-say {
+body.cinematic #quick-corner, body.cinematic #parrot-say, body.cinematic #rival-say,
+body.cinematic .q-pat-tag {
   opacity: 0 !important; pointer-events: none !important; transform: translateY(-8px);
 }
 .hud-col { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
@@ -3283,6 +3284,30 @@ body.pop-open #pop::before {
 }
 .op-dot.on { background: #ffd166; border-color: #ffe8a3; box-shadow: 0 0 6px rgba(255, 209, 102, 0.6); }
 .op-meter-bar.danger .op-dot.on { background: #ff6b6b; border-color: #ffb8b8; box-shadow: 0 0 8px rgba(255, 107, 107, 0.85); }
+
+/* ── v39 Polish: Live Queue Patience Pills for Every Customer Waiting in Line ── */
+.q-pat-tag {
+  z-index: 7; pointer-events: none;
+  background: rgba(12, 18, 32, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f4efe6; font-size: 9.8px; font-weight: 800;
+  padding: 3px 7px 4px; border-radius: 99px;
+  display: flex; flex-direction: column; align-items: center; gap: 2.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+.q-pat-tag.low {
+  border-color: rgba(255, 107, 107, 0.82);
+  background: rgba(78, 16, 22, 0.90);
+  animation: opWarnPulse 0.7s infinite alternate ease-in-out;
+}
+.q-pat-track {
+  width: 48px; height: 4px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.20); overflow: hidden;
+}
+.q-pat-fill {
+  height: 100%; width: 100%; background: #1e9e54;
+  transition: width .12s linear, background .22s ease;
+}
 </style>
 </head>
 <body>
@@ -3399,6 +3424,12 @@ body.pop-open #pop::before {
   <span id="mark-lbl">🚬 مشتری</span>
   <div id="mark-pat-track"><div id="mark-pat-fill"></div></div>
 </div>
+<div id="q-pat-0" class="say q-pat-tag" hidden><span class="q-pat-lbl">صف ۲</span><div class="q-pat-track"><div class="q-pat-fill"></div></div></div>
+<div id="q-pat-1" class="say q-pat-tag" hidden><span class="q-pat-lbl">صف ۳</span><div class="q-pat-track"><div class="q-pat-fill"></div></div></div>
+<div id="q-pat-2" class="say q-pat-tag" hidden><span class="q-pat-lbl">صف ۴</span><div class="q-pat-track"><div class="q-pat-fill"></div></div></div>
+<div id="q-pat-3" class="say q-pat-tag" hidden><span class="q-pat-lbl">صف ۵</span><div class="q-pat-track"><div class="q-pat-fill"></div></div></div>
+<div id="q-pat-4" class="say q-pat-tag" hidden><span class="q-pat-lbl">صف ۶</span><div class="q-pat-track"><div class="q-pat-fill"></div></div></div>
+<div id="q-pat-5" class="say q-pat-tag" hidden><span class="q-pat-lbl">صف ۷</span><div class="q-pat-track"><div class="q-pat-fill"></div></div></div>
 <div id="joy-zone" aria-label="ناحیه حرکت جوی‌استیک"></div>
 <div id="joy"><i></i></div>
 
@@ -4240,6 +4271,48 @@ function buildTutorialCutscene(id, ctx = {}) {
     };
   }
 
+  if (id === "tut_overprice") {
+    const sx = inKiosk ? KX : stall.position.x;
+    const sz = inKiosk ? 0.2 : stall.position.z;
+    const rv = (!inKiosk && typeof RIVAL_VENDORS !== "undefined") ? RIVAL_VENDORS[State.at] : null;
+    const hasRivalShot = !!(rv && rv.grp && rv.grp.visible);
+    const shot1 = inKiosk
+      ? { from: [KX - 2.6, 2.25, 2.9], to: [KX - 1.4, 1.95, 2.1], look: [KX, 1.45, -0.3] }
+      : { from: [sx + 4.4, 2.65, sz + 4.8], to: [sx + 2.5, 2.05, sz + 3.1], look: [sx, 1.25, sz] };
+    const shot2 = (ctx.actor && !inKiosk)
+      ? frontCam(4.2, 2.55, 2.15, 1.72, 1.48)
+      : (inKiosk
+          ? { from: [KX + 2.4, 2.15, 2.7], to: [KX + 1.2, 1.88, 2.0], look: [KX, 1.42, 0.2] }
+          : { from: [px - 4.2, 2.5, pz + 4.5], to: [px - 2.4, 2.0, pz + 2.9], look: [px, 1.38, pz] });
+    const shot3 = hasRivalShot
+      ? { from: [rv.x + 5.6, 3.2, rv.z + 5.8], to: [rv.x + 3.0, 2.25, rv.z + 3.4], look: [rv.x, 1.4, rv.z] }
+      : (inKiosk
+          ? { from: [KX + 0.2, 2.5, 4.1], to: [KX - 0.4, 2.1, 3.0], look: [KX, 1.35, 0.0] }
+          : { from: [zx + 18, 9.8, zz + 28], to: [zx + 11, 7.6, zz + 22], look: [zx, 5.2, zz] });
+    return {
+      tag: "⚡ قانون گران‌فروشی",
+      isTut: true,
+      shots: [
+        {
+          ...shot1,
+          speaker: "⚡ اهرم گران‌فروشی (+۱۸٪)",
+          text: "ایول اسمال آقا! هر وقت «قیمت بالا» رو بزنی اهرم فروش میاد بالا؛ بدون اهرم گرون‌فروشی نمی‌شه و باید روی ناحیه‌ی سبز بزنی!"
+        },
+        {
+          ...shot2,
+          speaker: "⭐ قانون آشنایی نیم‌ستاره",
+          text: "هر بار خرید نیم‌ستاره (۰٫۵⭐) به مشتری می‌ده؛ بالای ۴ بار خرید (بیش از ۲ ستاره) «آشنا» می‌شه و می‌تونی با اهرم بی‌دردسر بهش گرون بفروشی!"
+        },
+        {
+          ...shot3,
+          speaker: "☕ قانون ۳ بار و بساط رقیب",
+          text: "تو جاهایی که بساط رقیب نیست (مثل آزادی) به همه با اهرم گرون بفروش؛ اما جایی که رقیب هست برای هر غیرآشنا (چه بخره چه نخره) فقط ۳ بار مهلت داری — بار سوم می‌ره پیش رقیب و ۳ روز نمیاد!",
+          tip: "شمارنده‌ی ۳ بار گرون‌فروشیِ هر غریبه بالای پاپ‌آپ خودش میاد و روی ۲/۳ هشدار قرمز می‌ده."
+        }
+      ]
+    };
+  }
+
   if (id === "tut_police") {
     const zName = (ctx.side !== undefined && ZONES[ctx.side]) ? ZONES[ctx.side].name : "آزادی";
     return {
@@ -4597,6 +4670,26 @@ function isRivalStillUndefeated(zIdx = (State ? State.at : 0)) {
   if (zIdx < 4) return false;
   if (!State || !State.rivalDefeated) return true;
   return !State.rivalDefeated[zIdx];
+}
+function familiarityStars(visits) {
+  // Each purchase grants 0.5 star (up to 5 stars = 10 purchases). Above 4 buys (> 2 stars) = Familiar!
+  return Math.min(5, Math.round((visits || 0) * 5) / 10);
+}
+function fmtStarsFa(visits) {
+  const st = familiarityStars(visits);
+  const whole = Math.floor(st);
+  return (st % 1 === 0 ? toFa(whole) : (toFa(whole) + "٫۵")) + "/۵";
+}
+function isFamiliarCustomer(visits, isAlly = false) {
+  return !!isAlly || (visits || 0) > 4;
+}
+function scheduleOverpriceTut(actorMesh = null) {
+  if (!gameStarted || !State.tutEnabled || (State.seenTut && State.seenTut.tut_overprice)) return;
+  setTimeout(() => {
+    if (!gameStarted || !State.tutEnabled || (State.seenTut && State.seenTut.tut_overprice)) return;
+    const ctx = actorMesh ? { pos: actorMesh.position.clone(), actor: actorMesh } : {};
+    triggerTut("tut_overprice", ctx);
+  }, 480);
 }
 function buildOverpriceStripHTML(strikes, isFamiliar, rivalStillHere) {
   if (isFamiliar || !rivalStillHere) return "";
@@ -6987,7 +7080,7 @@ const SALE_LINES = {
   ]
 };
 function pickSaleDialogue(c) {
-  if (c.visits >= 5) return "«" + pick(SALE_LINES.loyal5) + "»";
+  if ((c.visits || 0) > 4) return "«" + pick(SALE_LINES.loyal5) + "»";
   if (State.rep < -10) return "«" + pick(SALE_LINES.lowRep) + "»";
   if (c.known || c.visits >= 1) return "«" + pick(SALE_LINES.known) + "»";
   return "«" + pick(SALE_LINES.stranger) + "»";
@@ -7093,11 +7186,12 @@ const Crowd = {
     c.leaving = false;
   },
   reset() { this.clearQueue(); this.list.forEach(c => { this.releaseAction(c); scene.remove(c.m); }); this.list = []; },
-  assignWaiting(c) {
+  assignWaiting(c, preservePat = false) {
     if (!c) return;
     this.releaseAction(c);
     this.waiting = c;
-    c.wait = 0; c.patUsed = 0; c.qTime = 0; c.approachT = 0; c.leaving = false;
+    c.wait = 0; c.approachT = 0; c.leaving = false;
+    if (!preservePat) { c.patUsed = 0; c.qTime = 0; }
     c.arrived = c.m.position.distanceTo(stall.position) < 3.5;
   },
   enqueue(c) {
@@ -7212,7 +7306,7 @@ const Crowd = {
     }, 0);
     const listPrice = isBundle ? Math.round(rawSum * 1.06) : rawSum;
     const quickBonus = (c.arch.key === "rush" && c.patUsed < 7);
-    const archTag = isBundle ? `🛍️ سبد ${toFa(bundleItems.length)}تایی` : (isAlly ? "🚕 آشنای کاسب" : ((c.visits || 0) >= 2 ? "⭐ آشنا" : (c.known ? "👋 کم‌آشنا" : c.arch.label)));
+    const archTag = isBundle ? `🛍️ سبد ${toFa(bundleItems.length)}تایی` : (isAlly ? "🚕 آشنای کاسب" : (isFamiliarCustomer(c.visits, false) ? "⭐ آشنا" : ((c.visits || 0) > 0 ? "👋 نیم‌آشنا" : c.arch.label)));
     const infLine = isSnitch ? "" : (isParkHot ? "«اینجا پارک هنرمندانه، جنس زیرزمینی اصل می‌خوام — بیشتر می‌دم!»\n" : weatherPremium
       ? (weatherSnow ? "«توی این برف جایی گیر نمیاد، بیشتر می‌دم عمو!»\n" : "«زیر این بارون کارمو راه بنداز، بیشتر می‌دم!»\n")
       : (State.inflation >= 1.08 ? pick(["«با این تورم یه کم راه بیا عمو!»", "«دلار باز رفت بالا...»"]) + "\n" : ""));
@@ -7390,12 +7484,11 @@ const Crowd = {
       0.04, 0.88
     );
 
-    const isFamiliar = (c.visits || 0) >= 2 || isAlly;
-    const isMaxFamiliar = (c.visits || 0) >= 5;
+    const isFamiliar = isFamiliarCustomer(c.visits, isAlly);
     const rivalStillHere = isRivalStillUndefeated(State.at);
     const prevStrikes = (State.overpriceCounts && State.overpriceCounts[c.id]) || 0;
     const overpriceTopHTML = buildOverpriceStripHTML(prevStrikes, isFamiliar, rivalStillHere);
-    const highSub = isMaxFamiliar ? "+۱۸٪ ✓" : (isFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪");
+    const highSub = isFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪";
     // Fixed 2x2 RTL Grid: [TR: به قیمت, TL: تخفیف, BR: قیمت بالا, BL: ندارم]
     const opts = [
       {
@@ -7432,34 +7525,33 @@ const Crowd = {
             State.overpriceCounts[c.id] = cnt;
             return { cnt, boycotted: false };
           };
-          if (isMaxFamiliar) {
-            completeSale(Math.round(listPrice * 1.18));
-            return;
-          }
-          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
-            // Acquaintances OR Azadi (no rival vendor!) -> overprice smoothly with ZERO rival boycott!
+          // ALWAYS require the overpricing timing lever — NEVER sell overpriced without the lever!
+          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, isFamiliar ? 0.34 : 0.36, isFamiliar ? 0.32 : 0.28, ok => {
+            // Familiar (> 4 buys / > 2 stars) OR zones without a rival -> overprice with lever & ZERO rival boycott!
             if (isFamiliar || !rivalStillHere) {
               if (ok) {
                 completeSale(Math.round(listPrice * 1.18));
               } else {
                 leave(isFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 گرون گفتی! مشتری نخرید و رفت");
               }
+              scheduleOverpriceTut(c.m);
               return;
             }
-            // Tajrish / Iranshahr with undefeated rival & unfamiliar customer: 3rd overprice triggers 3-day rival boycott!
+            // Zones with an undefeated rival & unfamiliar customer: BOTH buy & fail count toward the 3-strike limit!
             const st = applyOverpriceStrike();
             if (ok) {
-              completeSale(Math.round(listPrice * 1.18), false, 1, true);
+              completeSale(Math.round(listPrice * 1.18));
               if (st.boycotted) {
-                UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش رقیب!`, 3400);
+                UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
               }
             } else {
-              if (Crowd.queue[0]) Crowd.queue[0].qTime += 5;
+              if (Crowd.queue[0]) Crowd.queue[0].patUsed = (Crowd.queue[0].patUsed || 0) + 3;
               Save.write();
               leave(st.boycotted
-                ? `😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش رقیب!`
+                ? `😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش بساط رقیب!`
                 : "😠 گرون گفتی! مشتری نخرید و رفت");
             }
+            scheduleOverpriceTut(c.m);
           }, "sell");
         }
       },
@@ -7472,7 +7564,7 @@ const Crowd = {
     const saleLine = pickSaleDialogue(c);
     if (!isFamiliar && rivalStillHere && prevStrikes >= 2) { Haptic.warn(); }
     UI.showPop({
-      title: c.name + (c.visits ? ` · ⭐${Math.min(5, c.visits)}/5` : ""),
+      title: c.name + (c.visits ? ` · ⭐${fmtStarsFa(c.visits)}` : ""),
       badge: archTag,
       topStripHTML: overpriceTopHTML,
       reqBarHTML: saleReqHTML,
@@ -7502,16 +7594,17 @@ const Crowd = {
     if (this.queue.length > 1) {
       this.queue.sort((a, b) => a.m.position.distanceTo(sPos) - b.m.position.distanceTo(sPos));
     }
-    // BUG FIX #1: If waiting customer hasn't arrived yet and someone in queue is already at/much closer to stall, swap immediately!
+    const pausePatience = Cutscene.active || MiniGame.active || SpotlightTour.active || ControlsMotionGuide.active;
+    // BUG FIX #1: If waiting customer hasn't arrived yet and someone in queue is already at/much closer to stall, swap immediately while preserving patience!
     if (this.waiting && State.stallOut && !this.waiting.arrived && this.queue.length) {
       const wDist = this.waiting.m.position.distanceTo(sPos);
       const q0 = this.queue[0];
       const qDist = q0.m.position.distanceTo(sPos);
       if (qDist < 3.5 || (wDist > 4.2 && qDist + 1.5 < wDist)) {
         const farOne = this.waiting;
-        farOne.arrived = false; farOne.patUsed = 0;
+        farOne.arrived = false;
         this.queue[0] = farOne;
-        this.assignWaiting(q0);
+        this.assignWaiting(q0, true);
         UI.refreshActions();
       }
     }
@@ -7524,30 +7617,30 @@ const Crowd = {
       );
       if (rightHere) {
         const farOne = this.waiting;
-        farOne.arrived = false; farOne.patUsed = 0;
+        farOne.arrived = false;
         this.queue.unshift(farOne);
-        this.assignWaiting(rightHere);
+        this.assignWaiting(rightHere, false);
         UI.refreshActions();
       }
     }
 
-    // Queue patience drains for EVERY person waiting in line (including further back in the queue!), not just the front person!
+    // Queue patience starts IMMEDIATELY upon entering the queue (for EVERY queued customer, NOT waiting for their turn!)
     for (let i = this.queue.length - 1; i >= 0; i--) {
       const c = this.queue[i];
-      if (!State.stallOut) { this.queue.splice(i, 1); c.qTime = 0; c.wait = 16; continue; }
-      const dToStall = c.m.position.distanceTo(sPos);
-      if (dToStall < 18.0) c.qTime += d * (weatherWet ? 1.18 : 1.0);
-      if (c.qTime >= c.arch.patience) {
-        this.queue.splice(i, 1); c.qTime = 0; c.wait = 22;
-        UI.floatAt(c.m.position, "😤 خیلی تو صف موندم!", "#ff8e8c", 0.35);
+      if (!State.stallOut) { this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.wait = 16; continue; }
+      if (!pausePatience) {
+        c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.12 : 0.88);
+        c.qTime = c.patUsed;
+      }
+      if (c.patUsed >= c.arch.patience) {
+        this.queue.splice(i, 1); c.patUsed = 0; c.qTime = 0; c.wait = 22;
+        UI.floatAt(c.m.position, "😤 صبرم تو صف تموم شد!", "#ff8e8c", 0.35);
         UI.toast(c.name + ": «صف خیلی کند بود اسمال آقا، رفتم!»");
       }
     }
     if (!this.waiting && this.queue.length && State.stallOut) {
       const next = this.queue.shift();
-      const carryPat = Math.min(next.arch.patience * 0.55, (next.qTime || 0) * 0.55);
-      this.assignWaiting(next);
-      next.patUsed = carryPat;
+      this.assignWaiting(next, true);
       UI.refreshActions();
     }
     this.qTimer -= d;
@@ -7622,16 +7715,19 @@ const Crowd = {
         if (!c.arrived) {
           c.approachT = (c.approachT || 0) + d;
           if (dStall < 3.5) {
-            // BUG FIX #2: Patience starts ONLY NOW once customer is near the stall!
-            c.arrived = true; c.patUsed = 0; UI.refreshActions();
+            // Keep existing queue patience intact when stepping up to the counter!
+            c.arrived = true; UI.refreshActions();
           } else if (c.approachT > 22) {
             // Safety release if path was somehow blocked
-            this.waiting = null; c.wait = 18; c.approachT = 0; UI.refreshActions();
+            this.waiting = null; c.wait = 18; c.approachT = 0; c.patUsed = 0; c.qTime = 0; UI.refreshActions();
           }
-        } else {
-          c.patUsed += d * (weatherWet ? 1.22 : 1.0);
+        }
+        if (this.waiting === c && !pausePatience && !UI.popOpen) {
+          c.patUsed = (c.patUsed || 0) + d * (weatherWet ? 1.20 : 1.0);
+          c.qTime = c.patUsed;
           if (c.patUsed >= c.arch.patience) {
-            this.waiting = null; c.arrived = false; c.patUsed = 0; c.wait = 24; saleStreak = 0; streakTimer = 0;
+            this.waiting = null; c.arrived = false; c.patUsed = 0; c.qTime = 0; c.wait = 24; saleStreak = 0; streakTimer = 0;
+            UI.floatAt(c.m.position, "😤 صبرم تموم شد!", "#ff8e8c", 0.35);
             UI.toast(c.name + " منتظر موند و رفت"); UI.refreshActions();
           }
         }
@@ -9262,26 +9358,23 @@ const Kiosk = {
     };
 
     const kVisits = (State.ppl && State.ppl[b.p.id] && State.ppl[b.p.id][0]) || 0;
-    const kFamiliar = kVisits >= 2;
-    const kMaxFamiliar = kVisits >= 5;
+    const kFamiliar = isFamiliarCustomer(kVisits, false);
     const kRivalStillHere = isRivalStillUndefeated(5);
     const kPrevStrikes = (State.overpriceCounts && State.overpriceCounts[b.p.id]) || 0;
     const kOverpriceTopHTML = buildOverpriceStripHTML(kPrevStrikes, kFamiliar, kRivalStillHere);
-    const kHighSub = kMaxFamiliar ? "+۱۸٪ ✓" : (kFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪");
+    const kHighSub = kFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪";
     const opts = [
       { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
       { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc", fn: () => { addRep(2); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
       {
         tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: kHighSub, tileCls: "tile-high", blink: "amber",
         fn: () => {
-          if (kMaxFamiliar) {
-            this.completeKioskSale(Math.round(listPrice * 1.18));
-            return;
-          }
-          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
+          // ALWAYS require the overpricing timing lever — NEVER sell overpriced without the lever!
+          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, kFamiliar ? 0.34 : 0.36, kFamiliar ? 0.32 : 0.28, ok => {
             if (kFamiliar || !kRivalStillHere) {
               if (ok) this.completeKioskSale(Math.round(listPrice * 1.18));
               else { UI.toast(kFamiliar ? "😅 آشنا بود، فقط این دفعه نخرید" : "😠 مشتری دکه نخرید و رفت"); this.dismissBuyer(); }
+              scheduleOverpriceTut(b.m);
               return;
             }
             if (!State.overpriceCounts) State.overpriceCounts = {};
@@ -9295,15 +9388,16 @@ const Kiosk = {
               State.overpriceCounts[b.p.id] = cnt;
             }
             if (ok) {
-              this.completeKioskSale(Math.round(listPrice * 1.18), false, 1, true);
-              if (boycotted) UI.toast(`😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش رقیب!`, 3400);
+              this.completeKioskSale(Math.round(listPrice * 1.18));
+              if (boycotted) UI.toast(`😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
             } else {
               Save.write();
               UI.toast(boycotted
-                ? `😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش رقیب!`
+                ? `😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش بساط رقیب!`
                 : "😠 مشتری دکه نخرید و رفت");
               this.dismissBuyer();
             }
+            scheduleOverpriceTut(b.m);
           }, "sell");
         }
       },
@@ -9312,7 +9406,7 @@ const Kiosk = {
 
     if (!kFamiliar && kRivalStillHere && kPrevStrikes >= 2) { Haptic.warn(); }
     UI.showPop({
-      title: b.p.name + (kVisits ? ` · ⭐${Math.min(5, kVisits)}/5` : ""), badge: kFamiliar ? "⭐ آشنا · دکه" : "🏪 دکه ایرانشهر",
+      title: b.p.name + (kVisits ? ` · ⭐${fmtStarsFa(kVisits)}` : ""), badge: kFamiliar ? "⭐ آشنا · دکه" : "🏪 دکه ایرانشهر",
       topStripHTML: kOverpriceTopHTML,
       reqBarHTML: reqHTML,
       sideBubble: `«${weatherWet ? "تو این هوا فقط دکه‌ی تو می‌چسبه!" : b.line} ${gTitle} داری؟»`,
@@ -9667,7 +9761,7 @@ const Cutscene = {
     }
   }
 };
-const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch"]);
+const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch", "tut_overprice"]);
 function triggerTut(id, ctx = {}, onDone = null) {
   if (!gameStarted || !State.tutEnabled || State.seenTut[id]) { if (onDone) onDone(); return; }
   if (!IMMEDIATE_TUTS.has(id) && tutCooldown > 0) { if (onDone) onDone(); return; }
@@ -9927,7 +10021,7 @@ function triggerNoStockAlert() {
 }
 function hideAllFloatingTags() {
   closeCornerHub();
-  ["mark", "seeker-tag", "injas-tag", "cop-tag", "cop-tag-2", "parrot-say", "rival-say"].forEach(id => {
+  ["mark", "seeker-tag", "injas-tag", "cop-tag", "cop-tag-2", "parrot-say", "rival-say", "q-pat-0", "q-pat-1", "q-pat-2", "q-pat-3", "q-pat-4", "q-pat-5"].forEach(id => {
     const el = $(id); if (el) el.hidden = true;
   });
   const pw = $("police-warn"); if (pw) pw.style.display = "none";
@@ -14047,7 +14141,7 @@ function loop(now) {
     tipEl.style.display = "none";
   }
 
-  // Customer Marker + Patience Bar (drains ONLY after customer arrives at stall!)
+  // Customer Marker + Live Patience Bar (drains from the moment they enter the queue!)
   const markEl = $("mark");
   const showMark = Crowd.waiting && !UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk;
   markEl.hidden = !showMark;
@@ -14055,15 +14149,40 @@ function loop(now) {
     const c = Crowd.waiting;
     markEl.classList.remove("snitch-mark");
     $("mark-lbl").textContent = !c.arrived
-      ? ("🚶 " + c.name + " (در راه)")
+      ? ("🚶 " + c.name)
       : ((c.arch.key === "rush" ? "⚡ " : "🚬 ") + c.name);
-    const patLeft = c.arrived ? clamp(1 - c.patUsed / c.arch.patience, 0, 1) : 1;
+    const patLeft = clamp(1 - (c.patUsed || 0) / c.arch.patience, 0, 1);
     const fill = $("mark-pat-fill"); fill.style.width = (patLeft * 100) + "%";
-    fill.style.background = !c.arrived ? "#4cc9f0" : (patLeft > 0.5 ? "#1e9e54" : patLeft > 0.25 ? "#e09f1f" : "#d93b3b");
+    fill.style.background = patLeft > 0.5 ? "#1e9e54" : patLeft > 0.25 ? "#e09f1f" : "#d93b3b";
     _vProj.copy(c.m.position).setY(2.68).project(cam);
     const hideM = _vProj.z > 1;
     if (markEl.hidden !== hideM) markEl.hidden = hideM;
     if (!hideM) { markEl.style.left = (((_vProj.x + 1) * 0.5) * _cvW).toFixed(1) + "px"; markEl.style.top = (((1 - _vProj.y) * 0.5) * _cvH).toFixed(1) + "px"; }
+  }
+  // Live Floating Patience Bars for EVERY Customer Waiting in Queue!
+  const showQueueBars = !UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk && State.stallOut;
+  for (let qi = 0; qi < 6; qi++) {
+    const qEl = $("q-pat-" + qi);
+    if (!qEl) continue;
+    const qc = showQueueBars ? Crowd.queue[qi] : null;
+    if (!qc) { if (!qEl.hidden) qEl.hidden = true; continue; }
+    _vProj.copy(qc.m.position).setY(2.58).project(cam);
+    const hideQ = _vProj.z > 1 || _vProj.x < -1.08 || _vProj.x > 1.08;
+    if (qEl.hidden !== hideQ) qEl.hidden = hideQ;
+    if (!hideQ) {
+      const qLeft = clamp(1 - (qc.patUsed || 0) / qc.arch.patience, 0, 1);
+      const qFill = qEl.querySelector(".q-pat-fill");
+      const qLbl = qEl.querySelector(".q-pat-lbl");
+      const lblTxt = (qc.arch.key === "rush" ? "⚡ " : "⏳ ") + "صف " + toFa(qi + 2);
+      if (qLbl && qLbl._t !== lblTxt) { qLbl._t = lblTxt; qLbl.textContent = lblTxt; }
+      if (qFill) {
+        qFill.style.width = (qLeft * 100).toFixed(1) + "%";
+        qFill.style.background = qLeft > 0.5 ? "#1e9e54" : qLeft > 0.25 ? "#e09f1f" : "#d93b3b";
+      }
+      qEl.classList.toggle("low", qLeft <= 0.28);
+      qEl.style.left = (((_vProj.x + 1) * 0.5) * _cvW).toFixed(1) + "px";
+      qEl.style.top  = (((1 - _vProj.y) * 0.5) * _cvH).toFixed(1) + "px";
+    }
   }
 
   // First-Encounter Interactive Tutorial Cutscene Triggers (Paced smoothly with tutCooldown!)
