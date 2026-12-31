@@ -3209,81 +3209,206 @@ body.pop-open #pop::before {
   background: rgba(156, 32, 38, 0.22) !important;
 }
 
-/* ── v38 Polish: Conflict-Free Notification Lane (ZERO Stretching!) + Top-of-Popup Overprice Meter ── */
+/* ── v40 Polish: Dynamic Top-Below-HUD Swipeable Notification Lane + Sleek Familiarity & Glowing Overprice Meter ── */
 #toast, #eco-flash, #onboard-tip {
-  top: auto !important;
-  bottom: calc(110px + var(--safe-b)) !important;
+  --swipe-x: 0px;
+  top: var(--notif-top, calc(164px + var(--safe-t))) !important;
+  bottom: auto !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   padding: 6px 14px !important;
-  font-size: 11.6px !important;
-  border-radius: 14px !important;
-  max-width: min(350px, 88vw) !important;
-  line-height: 1.45 !important;
+  font-size: 11.4px !important;
+  border-radius: 99px !important;
+  max-width: min(352px, 88vw) !important;
+  line-height: 1.42 !important;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+  transition: opacity .22s ease, transform .26s cubic-bezier(.2,.9,.3,1), top .18s ease !important;
 }
-#toast {
+#toast, #eco-flash {
+  transform: translateX(calc(-50% + var(--swipe-x))) translateY(-10px) scale(0.96) !important;
+  pointer-events: none;
   border-width: 1px !important;
+}
+#toast.show, #eco-flash.show {
+  transform: translateX(calc(-50% + var(--swipe-x))) translateY(0) scale(1) !important;
+  opacity: 1;
+  pointer-events: auto !important;
+  cursor: grab;
+}
+#onboard-tip {
+  transform: translateX(calc(-50% + var(--swipe-x))) !important;
+  padding-left: 26px !important;
+  border-radius: 16px !important;
+  cursor: grab;
+}
+#toast.dragging, #eco-flash.dragging, #onboard-tip.dragging {
+  transition: none !important;
+  cursor: grabbing !important;
+}
+#toast.swiped-left, #eco-flash.swiped-left, #onboard-tip.swiped-left {
+  transform: translateX(calc(-50% - 115vw)) translateY(0) scale(0.94) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), opacity .20s ease !important;
+}
+#toast.swiped-right, #eco-flash.swiped-right, #onboard-tip.swiped-right {
+  transform: translateX(calc(-50% + 115vw)) translateY(0) scale(0.94) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), opacity .20s ease !important;
 }
 #eco-flash.snitch-warn-alert {
   padding: 7px 14px !important;
-  font-size: 11.8px !important;
-  line-height: 1.5 !important;
+  font-size: 11.6px !important;
+  line-height: 1.48 !important;
+  border-radius: 16px !important;
   height: auto !important;
 }
 @media (max-width: 640px) {
   #toast, #eco-flash, #onboard-tip {
-    top: auto !important;
-    bottom: calc(186px + var(--safe-b)) !important;
+    top: var(--notif-top, calc(168px + var(--safe-t))) !important;
+    bottom: auto !important;
     height: auto !important;
-    max-width: min(340px, 88vw) !important;
+    max-width: min(344px, 90vw) !important;
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   #toast, #eco-flash, #onboard-tip {
-    top: calc(58px + var(--safe-t)) !important;
+    top: var(--notif-top, calc(62px + var(--safe-t))) !important;
     bottom: auto !important;
     height: auto !important;
     max-width: 58vw !important;
-    font-size: 11px !important;
-    padding: 4px 11px !important;
+    font-size: 10.8px !important;
+    padding: 4px 12px !important;
   }
 }
 
-/* Top-of-Popup Overpricing Strike Meter & Almost-Full Warning */
+/* Redesigned Familiarity Star Counter Badge inside Sale Popup Header */
+.fam-chip {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  padding: 3px 9px 3px 8px; border-radius: 99px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e9effc; font-size: 10.6px; font-weight: 800; line-height: 1;
+  white-space: nowrap;
+}
+.fam-chip .fc-star { font-size: 11.5px; line-height: 1; filter: drop-shadow(0 0 4px rgba(255, 209, 102, 0.5)); }
+.fam-chip .fc-num { direction: ltr; font-variant-numeric: tabular-nums; }
+.fam-chip .fc-bar {
+  width: 28px; height: 4px; border-radius: 99px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.16); display: inline-block;
+}
+.fam-chip .fc-bar i {
+  display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #f0b854, #ffe28a);
+}
+.fam-chip.familiar {
+  background: linear-gradient(135deg, rgba(240, 184, 84, 0.28), rgba(201, 134, 39, 0.16));
+  border-color: rgba(255, 214, 112, 0.72);
+  color: #fff2c4;
+  box-shadow: 0 0 12px rgba(240, 184, 84, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Redesigned Top-of-Popup Overpricing Strike Meter + Radiant Warning Glow */
 .op-meter-bar {
+  position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 5px 10px; border-radius: 11px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 11px; border-radius: 13px;
+  background: linear-gradient(135deg, rgba(22, 32, 56, 0.88), rgba(14, 21, 38, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11px; font-weight: 800; color: #dbe5fa;
+  line-height: 1.3;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.op-meter-bar .op-left {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.op-meter-bar .op-ico {
+  width: 20px; height: 20px; border-radius: 7px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.op-meter-bar .op-right {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; direction: ltr;
+}
+.op-segs {
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.op-seg {
+  width: 14px; height: 6px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: all .22s ease;
+}
+.op-cnt {
+  font-size: 10.5px; font-weight: 900; padding: 2px 6px; border-radius: 99px;
+  background: rgba(0, 0, 0, 0.34); color: #dce5f8;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 11px; font-weight: 700; color: #dbe3f5;
-  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 .op-meter-bar.mid {
-  background: rgba(240, 184, 84, 0.14);
-  border-color: rgba(240, 184, 84, 0.45);
-  color: #ffe6a8;
+  background: linear-gradient(135deg, rgba(240, 184, 84, 0.20), rgba(140, 92, 20, 0.18));
+  border-color: rgba(245, 195, 96, 0.56);
+  color: #ffebb8;
 }
+.op-meter-bar.mid .op-ico { background: rgba(240, 184, 84, 0.24); }
+.op-meter-bar.mid .op-seg.on {
+  background: linear-gradient(90deg, #f59e0b, #ffd166);
+  border-color: #ffe8a3;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.72);
+}
+.op-meter-bar.mid .op-cnt { color: #ffe59e; border-color: rgba(240, 184, 84, 0.45); }
+
 .op-meter-bar.danger {
-  background: linear-gradient(135deg, rgba(196, 36, 44, 0.34), rgba(145, 72, 12, 0.30));
-  border: 1.5px solid rgba(255, 118, 102, 0.85);
-  color: #ffe5df;
-  animation: opWarnPulse 0.95s infinite alternate ease-in-out;
+  background: linear-gradient(135deg, rgba(210, 32, 46, 0.42), rgba(135, 36, 18, 0.44));
+  border: 1.5px solid rgba(255, 110, 98, 0.94);
+  color: #fff0ec;
+  animation: opWarnGlow 0.9s infinite alternate ease-in-out;
+}
+.op-meter-bar.danger::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 22%, rgba(255, 196, 160, 0.26) 50%, transparent 78%);
+  transform: translateX(-100%);
+  animation: opSheen 2.1s infinite ease-in-out;
+}
+.op-meter-bar.danger .op-ico {
+  background: rgba(255, 86, 86, 0.34);
+  box-shadow: 0 0 10px rgba(255, 92, 92, 0.65);
+}
+.op-meter-bar.danger .op-seg.on {
+  background: linear-gradient(90deg, #ff4d4d, #ff8f6b);
+  border-color: #ffd0c4;
+  box-shadow: 0 0 10px rgba(255, 86, 86, 0.92);
+}
+.op-meter-bar.danger .op-cnt {
+  background: rgba(220, 38, 38, 0.48);
+  border-color: rgba(255, 168, 158, 0.72);
+  color: #fff;
+}
+@keyframes opWarnGlow {
+  from {
+    box-shadow: 0 0 8px 1px rgba(255, 76, 76, 0.34), inset 0 0 10px rgba(255, 96, 72, 0.22);
+    border-color: rgba(255, 110, 98, 0.80);
+  }
+  to {
+    box-shadow: 0 0 22px 5px rgba(255, 82, 72, 0.78), 0 0 36px 2px rgba(255, 168, 76, 0.34), inset 0 0 16px rgba(255, 118, 96, 0.38);
+    border-color: #ffd1a6;
+  }
+}
+@keyframes opSheen {
+  0%   { transform: translateX(-120%); }
+  60%  { transform: translateX(130%); }
+  100% { transform: translateX(130%); }
 }
 @keyframes opWarnPulse {
-  from { box-shadow: 0 0 0 0 rgba(255, 92, 92, 0.15); }
-  to   { box-shadow: 0 0 14px 2px rgba(255, 118, 102, 0.48); }
+  from { box-shadow: 0 0 0 0 rgba(255, 92, 92, 0.18); }
+  to   { box-shadow: 0 0 14px 2px rgba(255, 118, 102, 0.56); }
 }
-.op-dots {
-  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; direction: ltr;
-}
-.op-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-}
-.op-dot.on { background: #ffd166; border-color: #ffe8a3; box-shadow: 0 0 6px rgba(255, 209, 102, 0.6); }
-.op-meter-bar.danger .op-dot.on { background: #ff6b6b; border-color: #ffb8b8; box-shadow: 0 0 8px rgba(255, 107, 107, 0.85); }
 
 /* ── v39 Polish: Live Queue Patience Pills for Every Customer Waiting in Line ── */
 .q-pat-tag {
@@ -4301,7 +4426,7 @@ function buildTutorialCutscene(id, ctx = {}) {
         {
           ...shot2,
           speaker: "⭐ قانون آشنایی نیم‌ستاره",
-          text: "هر بار خرید نیم‌ستاره (۰٫۵⭐) به مشتری می‌ده؛ بالای ۴ بار خرید (بیش از ۲ ستاره) «آشنا» می‌شه و می‌تونی با اهرم بی‌دردسر بهش گرون بفروشی!"
+          text: "هر بار خرید نیم‌ستاره (۰٫۵⭐) به مشتری می‌ده؛ با ۶ بار خرید (۳ ستاره) «آشنا» می‌شه و می‌تونی با اهرم بی‌دردسر بهش گرون بفروشی!"
         },
         {
           ...shot3,
@@ -4671,17 +4796,30 @@ function isRivalStillUndefeated(zIdx = (State ? State.at : 0)) {
   if (!State || !State.rivalDefeated) return true;
   return !State.rivalDefeated[zIdx];
 }
+const FAMILIAR_PURCHASES_GOAL = 6; // 6 purchases x 0.5 star = 3.0 full stars!
 function familiarityStars(visits) {
-  // Each purchase grants 0.5 star (up to 5 stars = 10 purchases). Above 4 buys (> 2 stars) = Familiar!
+  // Each purchase grants 0.5 star (up to 5 stars = 10 purchases). 6 buys (3 stars) = Familiar!
   return Math.min(5, Math.round((visits || 0) * 5) / 10);
 }
-function fmtStarsFa(visits) {
-  const st = familiarityStars(visits);
+function fmtStarNumFa(st) {
   const whole = Math.floor(st);
-  return (st % 1 === 0 ? toFa(whole) : (toFa(whole) + "٫۵")) + "/۵";
+  return st % 1 === 0 ? toFa(whole) : (toFa(whole) + "٫۵");
+}
+function fmtStarsFa(visits) {
+  return fmtStarNumFa(familiarityStars(visits)) + "/۵";
 }
 function isFamiliarCustomer(visits, isAlly = false) {
-  return !!isAlly || (visits || 0) > 4;
+  return !!isAlly || (visits || 0) >= FAMILIAR_PURCHASES_GOAL;
+}
+function buildFamBadgeHTML(visits, isAlly = false) {
+  const v = visits || 0;
+  const st = familiarityStars(v);
+  if (isFamiliarCustomer(v, isAlly)) {
+    const numTxt = v > 0 ? fmtStarsFa(v) : "آشنا";
+    return `<span class="fam-chip familiar" title="مشتری آشنا (۳+ ستاره)"><span class="fc-star">⭐</span><span class="fc-num">${numTxt}</span></span>`;
+  }
+  const pct = Math.round(clamp(v / FAMILIAR_PURCHASES_GOAL, 0, 1) * 100);
+  return `<span class="fam-chip" title="پیشرفت آشنایی تا ۳ ستاره (${toFa(v)} از ۶ خرید)"><span class="fc-star">⭐</span><span class="fc-num">${fmtStarNumFa(st)}/۳</span><span class="fc-bar"><i style="width:${pct}%"></i></span></span>`;
 }
 function scheduleOverpriceTut(actorMesh = null) {
   if (!gameStarted || !State.tutEnabled || (State.seenTut && State.seenTut.tut_overprice)) return;
@@ -4695,11 +4833,12 @@ function buildOverpriceStripHTML(strikes, isFamiliar, rivalStillHere) {
   if (isFamiliar || !rivalStillHere) return "";
   const s = clamp(strikes || 0, 0, 2);
   const cls = s >= 2 ? "danger" : (s === 1 ? "mid" : "");
-  const dots = [0, 1, 2].map(i => `<span class="op-dot${i < s ? " on" : ""}"></span>`).join("");
+  const ico = s >= 2 ? "⚠️" : "⚡";
   const label = s >= 2
-    ? `⚠️ هشدار گرون‌فروشی (${toFa(s)}/۳): بار بعدی می‌ره پیش رقیب!`
-    : `⚡ شمارنده گرون‌فروشی این مشتری: ${toFa(s)} از ۳`;
-  return `<div class="op-meter-bar ${cls}"><span>${label}</span><span class="op-dots">${dots}</span></div>`;
+    ? "آخرین مهلت گران‌فروشی! بار بعد رقیب"
+    : "مهلت گران‌فروشی این مشتری";
+  const segs = [0, 1, 2].map(i => `<span class="op-seg${i < s ? " on" : ""}"></span>`).join("");
+  return `<div class="op-meter-bar ${cls}"><span class="op-left"><span class="op-ico">${ico}</span><span>${label}</span></span><span class="op-right"><span class="op-segs">${segs}</span><span class="op-cnt">${toFa(s)}/۳</span></span></div>`;
 }
 function isBoycotting(personId) {
   if (!isRivalStillUndefeated(State ? State.at : 0)) return false;
@@ -7080,7 +7219,7 @@ const SALE_LINES = {
   ]
 };
 function pickSaleDialogue(c) {
-  if ((c.visits || 0) > 4) return "«" + pick(SALE_LINES.loyal5) + "»";
+  if ((c.visits || 0) >= FAMILIAR_PURCHASES_GOAL) return "«" + pick(SALE_LINES.loyal5) + "»";
   if (State.rep < -10) return "«" + pick(SALE_LINES.lowRep) + "»";
   if (c.known || c.visits >= 1) return "«" + pick(SALE_LINES.known) + "»";
   return "«" + pick(SALE_LINES.stranger) + "»";
@@ -7564,7 +7703,8 @@ const Crowd = {
     const saleLine = pickSaleDialogue(c);
     if (!isFamiliar && rivalStillHere && prevStrikes >= 2) { Haptic.warn(); }
     UI.showPop({
-      title: c.name + (c.visits ? ` · ⭐${fmtStarsFa(c.visits)}` : ""),
+      title: c.name,
+      famHTML: buildFamBadgeHTML(c.visits, isAlly),
       badge: archTag,
       topStripHTML: overpriceTopHTML,
       reqBarHTML: saleReqHTML,
@@ -9406,7 +9546,9 @@ const Kiosk = {
 
     if (!kFamiliar && kRivalStillHere && kPrevStrikes >= 2) { Haptic.warn(); }
     UI.showPop({
-      title: b.p.name + (kVisits ? ` · ⭐${fmtStarsFa(kVisits)}` : ""), badge: kFamiliar ? "⭐ آشنا · دکه" : "🏪 دکه ایرانشهر",
+      title: b.p.name,
+      famHTML: buildFamBadgeHTML(kVisits, false),
+      badge: kFamiliar ? "⭐ آشنا · دکه" : "🏪 دکه ایرانشهر",
       topStripHTML: kOverpriceTopHTML,
       reqBarHTML: reqHTML,
       sideBubble: `«${weatherWet ? "تو این هوا فقط دکه‌ی تو می‌چسبه!" : b.line} ${gTitle} داری؟»`,
@@ -12248,28 +12390,117 @@ const DOCK_TOOLS = [
 ];
 
 let lastGuidePingKey = "";
+let _lastNotifTopPx = -1;
+function syncTopNotificationLane() {
+  const objW = $("obj-wrap");
+  const statC = $("status-card");
+  const radW = $("radar-wrap");
+  let maxBot = 0;
+  [objW, statC, radW].forEach(el => {
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > maxBot) maxBot = r.bottom;
+  });
+  const targetTop = Math.round(clamp(maxBot > 40 ? maxBot + 8 : 156, 60, Math.max(120, window.innerHeight * 0.42)));
+  if (Math.abs(targetTop - _lastNotifTopPx) >= 2) {
+    _lastNotifTopPx = targetTop;
+    document.documentElement.style.setProperty("--notif-top", targetTop + "px");
+  }
+}
+function resetBannerSwipeState(el) {
+  if (!el) return;
+  el.classList.remove("dragging", "swiped-left", "swiped-right");
+  el.style.setProperty("--swipe-x", "0px");
+  el.style.opacity = "";
+}
+function attachSwipeDismiss(el, onDismiss) {
+  if (!el || el._swipeBound) return;
+  el._swipeBound = true;
+  let activePid = null, startX = 0, startY = 0, dx = 0, startT = 0, moved = false;
+  el.addEventListener("pointerdown", e => {
+    if (e.button && e.button !== 0) return;
+    e.stopPropagation();
+    activePid = e.pointerId;
+    startX = e.clientX; startY = e.clientY; dx = 0; startT = performance.now(); moved = false;
+    el.classList.add("dragging");
+    try { el.setPointerCapture(e.pointerId); } catch {}
+  });
+  el.addEventListener("pointermove", e => {
+    if (activePid !== e.pointerId) return;
+    e.stopPropagation();
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 6 || Math.abs(e.clientY - startY) > 6) moved = true;
+    el.style.setProperty("--swipe-x", dx.toFixed(1) + "px");
+    el.style.opacity = String(clamp(1 - Math.abs(dx) / 170, 0.18, 1));
+  });
+  const endDrag = e => {
+    if (activePid !== e.pointerId) return;
+    e.stopPropagation();
+    activePid = null;
+    try { el.releasePointerCapture(e.pointerId); } catch {}
+    el.classList.remove("dragging");
+    const dt = Math.max(16, performance.now() - startT);
+    const vel = Math.abs(dx) / dt;
+    if (Math.abs(dx) > 48 || (vel > 0.34 && Math.abs(dx) > 18)) {
+      el._swipedAt = performance.now();
+      el.style.opacity = "";
+      el.classList.add(dx < 0 ? "swiped-left" : "swiped-right");
+      Haptic.tap();
+      setTimeout(() => {
+        if (onDismiss) onDismiss();
+        resetBannerSwipeState(el);
+      }, 210);
+    } else {
+      el.style.setProperty("--swipe-x", "0px");
+      el.style.opacity = "";
+    }
+  };
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", endDrag);
+}
 const BannerQueue = {
   active: null,
   push(type, msg, dur, extraCls = "") {
     const now = performance.now();
     if (type === "toast" && this.active && this.active.type === "news" && now < this.active.until) return;
+    syncTopNotificationLane();
     this.active = { type, msg, until: now + dur };
-    $("toast").classList.remove("show");
-    const ecoEl = $("eco-flash");
-    ecoEl.classList.remove("show", "snitch-warn-alert");
-    const target = $(type === "news" ? "eco-flash" : "toast");
+    const tEl = $("toast"), ecoEl = $("eco-flash");
+    tEl.classList.remove("show"); resetBannerSwipeState(tEl);
+    ecoEl.classList.remove("show", "snitch-warn-alert"); resetBannerSwipeState(ecoEl);
+    const target = type === "news" ? ecoEl : tEl;
     target.textContent = msg;
     if (extraCls && type === "news") target.classList.add(extraCls);
     target.classList.add("show");
     if (type === "news") flashTimer = this.active.until;
     else toastTimer = this.active.until;
   },
+  dismiss(type) {
+    if (type === "news") {
+      flashTimer = 0;
+      $("eco-flash").classList.remove("show", "snitch-warn-alert");
+      if (this.active && this.active.type === "news") this.active = null;
+    } else {
+      toastTimer = 0;
+      $("toast").classList.remove("show");
+      if (this.active && this.active.type === "toast") this.active = null;
+    }
+  },
   clearForPolice() {
-    $("toast").classList.remove("show");
-    $("eco-flash").classList.remove("show", "snitch-warn-alert");
+    this.dismiss("toast");
+    this.dismiss("news");
     $("onboard-tip").style.display = "none";
   }
 };
+attachSwipeDismiss($("toast"), () => BannerQueue.dismiss("toast"));
+attachSwipeDismiss($("eco-flash"), () => BannerQueue.dismiss("news"));
+attachSwipeDismiss($("onboard-tip"), () => {
+  hintDismissUntil = performance.now() + 40000;
+  $("onboard-tip").style.display = "none";
+  lastActionSig = "";
+  UI.refreshActions();
+});
+window.addEventListener("resize", () => setTimeout(syncTopNotificationLane, 60));
 const UI = {
   popOpen: false, modalLocked: false,
   toast(msg, dur = 4000) {
@@ -12361,7 +12592,7 @@ const UI = {
       if (ch.trim()) AudioFX.voiceChatter(voice, voiceSeed);
     }, 34);
   },
-  showPop({ title, badge = "", badgeDanger = false, snitchAlert = "", topStripHTML = "", text = "", pages = null, metaStrip = "", reqBarHTML = "", sideBubble = "", voice = "male", voiceSeed = 0, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
+  showPop({ title, famHTML = "", badge = "", badgeDanger = false, snitchAlert = "", topStripHTML = "", text = "", pages = null, metaStrip = "", reqBarHTML = "", sideBubble = "", voice = "male", voiceSeed = 0, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
     this.hideSideBubble();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
@@ -12374,6 +12605,7 @@ const UI = {
       hdr.append(im);
     }
     const h = document.createElement("h3"); h.className = "pop-title"; h.textContent = title; hdr.append(h);
+    if (famHTML) { const fw = document.createElement("span"); fw.innerHTML = famHTML; if (fw.firstElementChild) hdr.append(fw.firstElementChild); }
     if (badge) { const b = document.createElement("span"); b.className = "pop-badge" + (badgeDanger ? " danger-badge" : ""); b.textContent = badge; hdr.append(b); }
     box.append(hdr);
     if (!moral) this.injectTopClose(box);
@@ -12713,6 +12945,7 @@ const UI = {
     }
 
     this.updateStockStrip();
+    syncTopNotificationLane();
     this._setTxt("zone-tag", inHome ? "خانه" : inMolavi ? "بازار مولوی" : inKiosk ? "دکه ایرانشهر" : ZONES[State.at].zoneLabel);
 
     const nowR = performance.now();
@@ -12807,7 +13040,7 @@ const UI = {
 
 $("obj-pill").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) Story.openJournal(); };
 $("stock-strip").onclick = () => { AudioFX.init(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
-$("onboard-tip").onclick = () => { hintDismissUntil = performance.now() + 40000; $("onboard-tip").style.display = "none"; lastActionSig = ""; UI.refreshActions(); };
+$("onboard-tip").onclick = e => { e.stopPropagation(); if (performance.now() - ($("onboard-tip")._swipedAt || 0) < 350) return; hintDismissUntil = performance.now() + 40000; $("onboard-tip").style.display = "none"; lastActionSig = ""; UI.refreshActions(); };
 $("btn-help").onclick = () => { AudioFX.init(); if (!Cutscene.active) openHelpCenter(); };
 $("dollar-pill").onclick = () => { AudioFX.init(); if (!Cutscene.active) openMarketPulse(); };
 $("btn-mute").onclick = () => { AudioFX.init(); Haptic.tap(); AudioFX.setMute(!State.muted); };
@@ -14220,8 +14453,8 @@ function loop(now) {
     }
   }
 
-  if (now > toastTimer) $("toast").classList.remove("show");
-  if (now > flashTimer) $("eco-flash").classList.remove("show", "snitch-warn-alert");
+  if (now > toastTimer && $("toast").classList.contains("show") && !$("toast").classList.contains("dragging")) { $("toast").classList.remove("show"); resetBannerSwipeState($("toast")); }
+  if (now > flashTimer && $("eco-flash").classList.contains("show") && !$("eco-flash").classList.contains("dragging")) { $("eco-flash").classList.remove("show", "snitch-warn-alert"); resetBannerSwipeState($("eco-flash")); }
   if ((autoSaveT += realDt) > 15) { autoSaveT = 0; Save.write(); }
 
   if (now - _lastHudAt >= 165) {
