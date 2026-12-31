@@ -4078,6 +4078,168 @@ body.hub-paused::before {
   }
 }
 
+
+/* ── v48 Final Polish: Exact In-Game Timing Bar in Cutscenes + Zero-Overlap Right HUD Stack + Clean Tip Close Gutter ── */
+#cine-visual-demo {
+  margin: 4px auto 9px !important;
+  padding: 10px 14px 9px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(15, 22, 42, 0.96), rgba(9, 13, 25, 0.98)) !important;
+  border: 1.5px solid rgba(240, 184, 84, 0.72) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.70), inset 0 1px 0 rgba(255,255,255,0.14) !important;
+  width: min(330px, 84vw) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cine-demo-title {
+  font-size: 11.4px;
+  font-weight: 900;
+  color: #ffe9b3;
+  text-align: center;
+  line-height: 1.35;
+}
+.cine-demo-track {
+  position: relative !important;
+  width: 100% !important;
+  height: 24px !important;
+  border-radius: 99px !important;
+  overflow: visible !important;
+  background: linear-gradient(90deg,
+    #b81d2a 0%, #e03e36 16%,
+    #f0b83a 27%, #ffd166 36%,
+    #f0b83a 64%, #e03e36 84%, #b81d2a 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+}
+.cine-demo-green {
+  position: absolute !important;
+  top: 0 !important; bottom: 0 !important;
+  left: 38% !important; width: 24% !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, #27ae60 0%, #3ee888 50%, #27ae60 100%) !important;
+  border-left: 2px solid #e6fff0 !important;
+  border-right: 2px solid #e6fff0 !important;
+  box-shadow: 0 0 16px rgba(62, 232, 136, 0.65) !important;
+}
+.cine-demo-green::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 3px; bottom: 3px;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.68);
+  border-radius: 2px;
+}
+.cine-demo-needle {
+  position: absolute !important;
+  top: -4px !important; bottom: -4px !important;
+  left: 4% !important;
+  width: 11px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid #fff !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe399 55%, #e5a12e 100%) !important;
+  box-shadow: 0 0 14px rgba(255, 214, 102, 0.92), 0 3px 8px rgba(0, 0, 0, 0.6) !important;
+  animation: cineDemoSweepV48 2.2s ease-in-out infinite alternate !important;
+}
+@keyframes cineDemoSweepV48 {
+  0%   { left: 3%; background: linear-gradient(180deg, #ffffff 0%, #ffb3b3 55%, #e53935 100%); box-shadow: 0 0 14px rgba(255, 82, 82, 0.92); }
+  25%  { left: 24%; background: linear-gradient(180deg, #ffffff 0%, #ffe699 55%, #f59f00 100%); box-shadow: 0 0 15px rgba(255, 200, 60, 0.95); }
+  48%  { left: 48%; background: linear-gradient(180deg, #ffffff 0%, #98ffd0 55%, #2ecc71 100%); box-shadow: 0 0 20px rgba(78, 255, 165, 1); }
+  52%  { left: 48%; background: linear-gradient(180deg, #ffffff 0%, #98ffd0 55%, #2ecc71 100%); box-shadow: 0 0 20px rgba(78, 255, 165, 1); }
+  75%  { left: 72%; background: linear-gradient(180deg, #ffffff 0%, #ffe699 55%, #f59f00 100%); box-shadow: 0 0 15px rgba(255, 200, 60, 0.95); }
+  100% { left: 93%; background: linear-gradient(180deg, #ffffff 0%, #ffb3b3 55%, #e53935 100%); box-shadow: 0 0 14px rgba(255, 82, 82, 0.92); }
+}
+.cine-demo-timer {
+  width: 100%; height: 4px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12); overflow: hidden;
+}
+.cine-demo-timer-fill {
+  height: 100%; width: 72%;
+  background: linear-gradient(90deg, #4ec986, #ffd166);
+  border-radius: 99px;
+  margin-right: auto;
+}
+.cine-demo-btn-row {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.cine-demo-btn-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 11px; border-radius: 99px;
+  font-size: 10.6px; font-weight: 900; color: #fff;
+  background: linear-gradient(180deg, rgba(46, 204, 113, 0.96), rgba(20, 118, 64, 0.98));
+  border: 1.5px solid #6ef2a8;
+  box-shadow: 0 0 12px rgba(78, 240, 152, 0.55);
+}
+
+/* Clean Right-Side Vertical Stack: 🎯 Objectives ABOVE, 📱 Phone & 📦 Behind-Stall CLEANLY LOWER (ZERO Overlap!) */
+#obj-wrap {
+  top: var(--obj-top, calc(134px + var(--safe-t))) !important;
+  right: calc(14px + var(--safe-r)) !important;
+  left: auto !important;
+  z-index: 17 !important;
+}
+#side-fabs-row {
+  top: calc(134px + var(--safe-t)) !important;
+  left: calc(14px + var(--safe-l)) !important;
+  right: calc(14px + var(--safe-r)) !important;
+  z-index: 14 !important;
+}
+#right-fabs-group {
+  margin-top: var(--rfabs-offset, 48px) !important;
+  gap: 7px !important;
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #obj-wrap {
+    top: var(--obj-top, calc(84px + var(--safe-t))) !important;
+    right: calc(8px + var(--safe-r)) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+  #obj-toggle-btn {
+    width: 36px !important; height: 36px !important; border-radius: 12px !important;
+  }
+  #side-fabs-row {
+    top: calc(104px + var(--safe-t)) !important;
+    left: calc(8px + var(--safe-l)) !important;
+    right: calc(8px + var(--safe-r)) !important;
+  }
+  #right-fabs-group {
+    margin-top: var(--rfabs-offset, 28px) !important;
+    gap: 7px !important;
+  }
+  #btn-phone-fab, #btn-behind-fab, #corner-hub-btn {
+    width: 48px !important; height: 48px !important; border-radius: 13px !important;
+  }
+  #btn-phone-fab span, #btn-behind-fab span, #corner-hub-btn span.hub-lbl {
+    font-size: 8.4px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #obj-wrap {
+    top: calc(4px + var(--safe-t)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: 44vw !important;
+  }
+  #side-fabs-row {
+    top: calc(72px + var(--safe-t)) !important;
+  }
+  #right-fabs-group {
+    margin-top: 0 !important;
+  }
+}
+
+/* Dedicated Left Close-Icon Gutter on #onboard-tip so ✕ NEVER touches Persian text! */
+#onboard-tip {
+  padding: 6px 14px 6px 32px !important;
+}
+#onboard-tip::after {
+  left: 11px !important;
+  font-size: 11px !important;
+  opacity: 0.78 !important;
+}
+
 </style>
 </head>
 <body>
@@ -9253,7 +9415,7 @@ const Police = {
       box(0.09, 0.09, 0.04, 0xffd23f, 0.12, 1.34, 0.19, m);
       ball(0.055, sp.id === 0 ? 0x4ec986 : (sp.sub === 1 ? 0xff9f1c : 0x3b8cff), 0, 2.18, 0, m, false);
       // Start Azadi South officer far away on his patrol arc so he NEVER bothers player at game start!
-      return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.55 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 18 : 0, harassing: false };
+      return { m, i: sp.id, zone: sp.zone, sub: sp.sub, tag: sp.tag, bribes: State.policeBribes[sp.id] || 0, t: sp.id === 0 ? 1.55 : (sp.sub * Math.PI + R() * 2.5), cool: sp.id === 0 ? 18 : 0, harassing: false, mustEscapeLever: false };
     });
   },
   inCurrentZone() {
@@ -9305,7 +9467,7 @@ const Police = {
       }
       if (vis) walkAnim(p.m, d * 1.4);
 
-      if (!State.stallOut || p.bribes >= SIDE_BRIBE_GOAL || p.zone !== State.at) p.harassing = false;
+      if (!State.stallOut || p.bribes >= SIDE_BRIBE_GOAL || p.zone !== State.at) { p.harassing = false; p.mustEscapeLever = false; }
       // Proactive patrol sight & bust (ALL unbribed officers including Officer 0 actively confront open stalls!)
       if (out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.cool <= 0) {
         const dCopStall = p.m.position.distanceTo(stall.position);
@@ -9314,7 +9476,12 @@ const Police = {
         if (dCopStall < 6.6 || (p.harassing && dCopMe < 5.6)) {
           policeAutoLeverT = 0;
           AudioFX.whistle(); Haptic.warn();
-          this.triggerPackupEscapeLever(p, true);
+          if (this.shouldTriggerPackupLever(p)) {
+            this.triggerPackupEscapeLever(p, true);
+          } else {
+            p.cool = 24;
+            this.openBribeModal(p, p.i === 0 ? "سلام اسمال آقا!" : "بساط بدون مجوز!", true, false);
+          }
         }
       }
     }
@@ -9341,6 +9508,20 @@ const Police = {
         return;
       }
     }
+  },
+  _packupSinceLever: 0,
+  _nextPackupLeverAt: 3,
+  shouldTriggerPackupLever(cop) {
+    if (cop && cop.mustEscapeLever) return true;
+    this._packupSinceLever = (this._packupSinceLever || 0) + 1;
+    // Non-uniform random cadence (~1 in 3 or 4 pack-ups, occasionally 2 or 5 so it never feels robotic or spammy!)
+    const hit = this._packupSinceLever >= (this._nextPackupLeverAt || 3) || (this._packupSinceLever >= 2 && R() < 0.22);
+    if (hit) {
+      this._packupSinceLever = 0;
+      this._nextPackupLeverAt = pick([2, 3, 3, 4, 4, 5]);
+      return true;
+    }
+    return false;
   },
   spillOnPackFail() {
     const target = 2;
@@ -9384,6 +9565,7 @@ const Police = {
         State.stallOut = stall.visible = false; Crowd.clearQueue(); AudioFX.stallToggle(false);
         logIntel("copEscapes", 1);
         cop.harassing = false;
+        cop.mustEscapeLever = false;
         cop.cool = Math.max(cop.cool || 0, 22);
         Haptic.success();
         const bp = zoneBribeProgress(State.at);
@@ -9396,6 +9578,7 @@ const Police = {
         logIntel("copBusts", 1);
         const spilledTxt = this.spillOnPackFail();
         cop.harassing = true;
+        cop.mustEscapeLever = true;
         cop.cool = 4.5;
         UI.toast(spilledTxt ? `😅 نتونستی جمع کنی! ${spilledTxt} ریخت زمین و مأمور هنوز بالاسرته!` : "😅 نتونستی بساط رو جمع کنی! مأمور هنوز بهت گیر داده!");
         setTimeout(() => {
@@ -9456,7 +9639,7 @@ const Police = {
         fn: () => {
           if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
           logIntel("copBribes", 1);
-          addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.harassing = false; p.cool = 28;
+          addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.harassing = false; p.mustEscapeLever = false; p.cool = 28;
           if (p.bribes >= SIDE_BRIBE_GOAL) {
             AudioFX.chime();
             UI.toast(`🤝 ${p.tag} امن شد! دیگه کاریت نداره`);
@@ -9497,6 +9680,7 @@ const Police = {
           freeSmokeItem.qty = Math.max(0, freeSmokeItem.qty - 1);
           State.cop0FreeTreats = (State.cop0FreeTreats || 0) + 1;
           p.harassing = false;
+          p.mustEscapeLever = false;
           p.cool = 65;
           if (p.bribes < SIDE_BRIBE_GOAL - 1 && State.cop0FreeTreats % 2 === 1) {
             p.bribes++; State.policeBribes[0] = p.bribes;
@@ -9555,7 +9739,7 @@ const Police = {
                     State.coins -= 2;
                     [0, 1, 2, 3].forEach(idx => {
                       State.policeBribes[idx] = SIDE_BRIBE_GOAL;
-                      if (Police.list[idx]) { Police.list[idx].bribes = SIDE_BRIBE_GOAL; Police.list[idx].harassing = false; Police.list[idx].cool = 30; }
+                      if (Police.list[idx]) { Police.list[idx].bribes = SIDE_BRIBE_GOAL; Police.list[idx].harassing = false; Police.list[idx].mustEscapeLever = false; Police.list[idx].cool = 30; }
                       checkSideConquest(idx);
                     });
                     AudioFX.chime(); Haptic.success();
@@ -11094,9 +11278,10 @@ const Cutscene = {
     if (demoEl) {
       if (sh.demo === "timingBar") {
         demoEl.innerHTML = `
-          <div class="cine-demo-top"><span>🎯 ناحیه‌ی سبز</span><span>⏱️ ۲ دور اول آرومه</span></div>
+          <div class="cine-demo-title">🎯 دقیق روی ناحیه‌ی سبز دکمه رو بزن!</div>
           <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
-          <div class="cine-demo-cap">👆 هر وقت عقربه رسید روی سبز، دکمه رو بزن!</div>`;
+          <div class="cine-demo-timer"><div class="cine-demo-timer-fill"></div></div>
+          <div class="cine-demo-btn-row"><span class="cine-demo-btn-pill">💰 بفروش / 📦 جمع کن</span></div>`;
         demoEl.hidden = false;
       } else {
         demoEl.innerHTML = "";
@@ -11135,6 +11320,9 @@ const Cutscene = {
   },
   finish() {
     this.active = false;
+    if (_focusHidden.length) { for (let hi = 0; hi < _focusHidden.length; hi++) _focusHidden[hi].visible = true; _focusHidden.length = 0; }
+    if (typeof me !== "undefined" && me) me.visible = true;
+    if (!inMolavi && !inHome && !inKiosk && typeof stall !== "undefined" && stall) stall.visible = !!State.stallOut;
     const cb = this.onDone; this.onDone = null;
     const tipsToShow = this.pendingTips.slice(); this.pendingTips = [];
     if (this.queue.length > 0) {
@@ -11201,7 +11389,10 @@ const Cutscene = {
         sh.focusActor.rotation.y += Math.atan2(Math.sin(dy), Math.cos(dy)) * Math.min(1, dt * 8);
       }
       if (!this.script.isKioskInjas && !this.script.rivalDefeatZone && me.visible && me !== sh.focusActor) {
-        me.visible = false; _focusHidden.push(me);
+        const mePosCs = new THREE.Vector3(); me.getWorldPosition(mePosCs);
+        if (dollyPos.distanceTo(mePosCs) < 1.15) {
+          me.visible = false; _focusHidden.push(me);
+        }
       }
       if (this.script.isKioskInjas) {
         me.visible = true;
@@ -14004,7 +14195,21 @@ function toggleStall() {
       ? Police.list.find(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && (p.harassing || (p.cool <= 0 && (p.m.position.distanceTo(stall.position) < 16.0 || p.m.position.distanceTo(me.position) < 16.0))))
       : null;
     if (closeCop) {
-      Police.triggerPackupEscapeLever(closeCop, false);
+      if (Police.shouldTriggerPackupLever(closeCop)) {
+        Police.triggerPackupEscapeLever(closeCop, false);
+        return;
+      }
+      // Clean quick escape without timing bar this time!
+      State.stallOut = stall.visible = false;
+      Crowd.clearQueue();
+      AudioFX.stallToggle(false);
+      closeCop.harassing = false;
+      closeCop.mustEscapeLever = false;
+      closeCop.cool = Math.max(closeCop.cool || 0, 18);
+      policeAutoLeverT = 0;
+      UI.toast("📦 سریع بساط رو جمع کردی و از جلوی مأمور رد شدی!");
+      UI.refreshActions();
+      UI.updateStockStrip();
       return;
     }
     State.stallOut = stall.visible = false;
@@ -14111,12 +14316,25 @@ function syncTopNotificationLane() {
   });
   const isLandSm = window.innerWidth > window.innerHeight && window.innerHeight <= 580;
   const isPortMob = vw <= 640 && window.innerHeight > vw;
-  if (isPortMob && !objOpen) {
-    const phGrpEl = $("right-fabs-group");
-    if (phGrpEl) {
-      const pr = phGrpEl.getBoundingClientRect();
-      if (pr.width > 70 && pr.bottom > maxBot) maxBot = pr.bottom;
+
+  // Dynamically keep 🎯 (#obj-wrap) cleanly below #status-card, and 📱 گوشی + 📦 پشت بساط cleanly LOWER below 🎯!
+  if (!isLandSm && statC && objW) {
+    const sr = statC.getBoundingClientRect();
+    if (sr.height > 0) {
+      const objTopPx = Math.round(sr.bottom + (isPortMob ? 8 : 10));
+      document.documentElement.style.setProperty("--obj-top", objTopPx + "px");
+      const sideRow = $("side-fabs-row");
+      const sideRowTop = sideRow ? sideRow.getBoundingClientRect().top : (isPortMob ? 104 : 134);
+      const objH = (objBtn && objBtn.getBoundingClientRect().height) || (isPortMob ? 36 : 36);
+      const desiredRfabsTop = objTopPx + objH + 10;
+      const offsetPx = Math.max(0, Math.round(desiredRfabsTop - sideRowTop));
+      document.documentElement.style.setProperty("--rfabs-offset", offsetPx + "px");
     }
+  }
+
+  if (isPortMob && !objOpen) {
+    const objTopCur = objBtn ? objBtn.getBoundingClientRect().bottom : 0;
+    if (objTopCur > maxBot) maxBot = objTopCur;
   }
   const targetTop = Math.round(clamp(maxBot > 36 ? maxBot + (isLandSm ? 4 : 6) : (isLandSm ? 54 : 94), isLandSm ? 46 : 70, Math.max(160, window.innerHeight * 0.42)));
   if (Math.abs(targetTop - _lastNotifTopPx) >= 2) {
@@ -14487,6 +14705,8 @@ const UI = {
   isMenuPaused: false,
   closePop() {
     this._stopType();
+    if (typeof _focusHidden !== "undefined" && _focusHidden.length) { for (let hi = 0; hi < _focusHidden.length; hi++) _focusHidden[hi].visible = true; _focusHidden.length = 0; }
+    if (typeof me !== "undefined" && me) me.visible = true;
     this.hideSideBubble();
     stopCallTimer();
     this._outsideCloseHandler = null;
@@ -15978,34 +16198,41 @@ function loop(now) {
       const tgtLook = camLookCurr.clone().lerp(fp.clone().setY(lookY), focusBlend);
       cam.lookAt(tgtLook);
 
-      // Hide ANY object blocking the clear front-facing view of the focused character!
-      const hideIfBlocking = (obj, radius = 1.4) => {
-        if (!obj || !obj.visible || obj === focusTarget) return;
-        const op = new THREE.Vector3(); obj.getWorldPosition(op);
-        const abx = goalCam.x - fp.x, abz = goalCam.z - fp.z;
-        const len2 = abx * abx + abz * abz || 1;
-        const t = ((op.x - fp.x) * abx + (op.z - fp.z) * abz) / len2;
-        if (t > -0.15 && t < 1.25) {
-          const cx = fp.x + abx * clamp(t, 0, 1), cz = fp.z + abz * clamp(t, 0, 1);
-          if (Math.hypot(op.x - cx, op.z - cz) < radius) {
-            obj.visible = false;
-            _focusHidden.push(obj);
+      // ONLY hide objects actively obstructing the lens while a dialog is OPEN & zoomed-in!
+      // The instant we return to Esmaal Agha (!UI.popOpen), NOTHING is hidden — zero momentary vanishing!
+      if (UI.popOpen && focusBlend > 0.55) {
+        const hideIfBlocking = (obj, radius = 1.25) => {
+          if (!obj || !obj.visible || obj === focusTarget) return;
+          const op = new THREE.Vector3(); obj.getWorldPosition(op);
+          const abx = cam.position.x - fp.x, abz = cam.position.z - fp.z;
+          const len2 = abx * abx + abz * abz || 1;
+          const t = ((op.x - fp.x) * abx + (op.z - fp.z) * abz) / len2;
+          if (t > 0.05 && t < 1.15) {
+            const cx = fp.x + abx * clamp(t, 0, 1), cz = fp.z + abz * clamp(t, 0, 1);
+            if (Math.hypot(op.x - cx, op.z - cz) < radius) {
+              obj.visible = false;
+              _focusHidden.push(obj);
+            }
           }
+        };
+        // Only hide Esmaal Agha if he is literally standing right inside the camera lens (never unconditionally!)
+        const meDistCam = me.position.distanceTo(cam.position);
+        if (meDistCam < 0.92) {
+          if (me.visible) { me.visible = false; _focusHidden.push(me); }
+        } else {
+          hideIfBlocking(me, 0.58);
         }
-      };
-      if (me.visible) { me.visible = false; _focusHidden.push(me); }
-      if (!inMolavi && !inHome && !inKiosk) {
-        // NEVER hide Esmaal Agha's stall during sales or talks! Keep stall solid & visible while framing customer over counter!
-        for (let ci = 0; ci < Crowd.list.length; ci++) {
-          const cm = Crowd.list[ci].m;
-          if (cm !== focusTarget) hideIfBlocking(cm, 1.35);
-        }
-        // When talking to Rival Vendor, temporarily hide cart/fans blocking his front view (keep rv.vendor visible!)
-        const curRv = RIVAL_VENDORS[State.at];
-        if (curRv && curRv.grp && curRv.grp.visible && focusTarget === curRv.vendor) {
-          curRv.grp.children.forEach(ch => {
-            if (ch !== curRv.vendor && ch.visible) { ch.visible = false; _focusHidden.push(ch); }
-          });
+        if (!inMolavi && !inHome && !inKiosk) {
+          for (let ci = 0; ci < Crowd.list.length; ci++) {
+            const cm = Crowd.list[ci].m;
+            if (cm !== focusTarget) hideIfBlocking(cm, 1.25);
+          }
+          const curRv = RIVAL_VENDORS[State.at];
+          if (curRv && curRv.grp && curRv.grp.visible && focusTarget === curRv.vendor) {
+            curRv.grp.children.forEach(ch => {
+              if (ch !== curRv.vendor && ch.visible) { ch.visible = false; _focusHidden.push(ch); }
+            });
+          }
         }
       }
     } else {
@@ -16077,7 +16304,13 @@ function loop(now) {
             : `👮 پلیس دیدت! بساط جمع کن (${toFa(remSec)}ث) یا با ${Eco.fmtShort(bFee)} راه بیا`);
       if (policeAutoLeverT >= autoLimit) {
         policeAutoLeverT = 0;
-        Police.triggerPackupEscapeLever(threatCop, true);
+        if (Police.shouldTriggerPackupLever(threatCop)) {
+          Police.triggerPackupEscapeLever(threatCop, true);
+        } else {
+          threatCop.cool = 24;
+          AudioFX.whistle(); Haptic.warn();
+          Police.openBribeModal(threatCop, threatCop.i === 0 ? "سلام اسمال آقا!" : "تعلل در جمع‌کردن بساط!", true, false);
+        }
       }
     }
   } else {
