@@ -3191,6 +3191,22 @@ body.pop-open #pop::before {
   height: 5px; background: rgba(255,255,255,0.10); border-radius: 99px; overflow: hidden; margin: 2px 0;
 }
 .risk-bar-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
+
+/* ── v35 Polish: Toasts Above Phone/Modals, Disabled Chip Clarity & Arrested Dealer Pulse ── */
+#toast { z-index: 38 !important; }
+#eco-flash { z-index: 36 !important; }
+.ph-chip-btn:disabled { opacity: 0.48; cursor: not-allowed; filter: grayscale(0.28); }
+.ph-chip-btn.boost-on {
+  background: rgba(78, 201, 134, 0.24) !important;
+  border-color: rgba(78, 201, 134, 0.65) !important;
+  color: #a9ffd0 !important;
+  opacity: 0.92 !important;
+  filter: none !important;
+}
+.dealer-arrested-card {
+  border-color: rgba(227, 93, 91, 0.85) !important;
+  background: rgba(156, 32, 38, 0.22) !important;
+}
 </style>
 </head>
 <body>
@@ -3455,6 +3471,11 @@ const FIXED_KIOSK_COST = 70000;       // 70M FIXED -> Iranshahr Park Kiosk (70,0
 const BASE_COIN_PRICE = 8000;         // 8M Day 1 -> exponential growth with inflation (~141M Day 25, ~258M Day 30!)
 const STAFF_TILL_TRIGGER = 6000;      // Apprentice restocks when till hits 6M
 const STAFF_RESTOCK_SPEND = 4000;     // Spends 4M smartly on cigs + food, keeps/transfers 2M net surplus!
+const DEALER_TILL_TRIGGER = 30000;    // Underground dealer restocks when till hits 30M
+const DEALER_RESTOCK_SPEND = 20000;   // Spends 20M on underground goods, transfers ~10M net surplus!
+const DEALER_BAIL_COST = 500;         // 500K Toman bail to release arrested underground dealer
+const RIVAL_CLEAR_COST = 1000;        // 1M Toman police favor to clear rival stall for 1 game hour
+const ONE_GAME_HOUR_SEC = 26;         // 1 in-game clock hour = 26 gameplay seconds
 function infl(v) { return Math.max(1, Math.round(v * (State ? State.inflation : 1))); }
 function currentGoldCartCost()   { return infl(BASE_GOLDCART_COST); }
 function currentDepositCost()    { return FIXED_DEPOSIT_COST; } // ALWAYS 50M fixed!
@@ -3746,6 +3767,34 @@ const ENCOUNTERS = [
     no:  { label: "🔥 عمراً! اینجا جای منه", rep: 6, fame: 10, fam: 2, msg: "آرش عصبانی شد و شهرتت توی ایرانشهر بالا رفت ⭐" }
   },
   {
+    id: "tea_broker_deal", icon: "🫖", female: false, minDay: 10, minCash: 1500, tier: "high",
+    title: "تاجر چای لاهیجان",
+    text: "عمده‌فروش چای دم بساطت ایستاده: «اسمال آقا یه پارت چای لاهیجان رسیده، ۱.۵ میلیون بذاری فردا ۳.۴ میلیون سود و اصلشو برمی‌گردونم!»",
+    yes: { label: "🤝 ۱.۵ میلیون سرمایه‌گذاری", fixedCost: 1500, rep: 5, fame: 6, fam: 2, reward: 3400, days: 1, msg: "🫖 معامله‌ی عالی! فردا ۳.۴ میلیون برمی‌گرده!" },
+    no:  { label: "✋ ریسک نمی‌کنم", rep: 0, fame: 0, fam: 0, msg: "خداحافظی کرد و رفت سمت بازار" }
+  },
+  {
+    id: "carpet_investor", icon: "🧶", female: false, minDay: 11, minCash: 2500, tier: "high",
+    title: "عتیقه‌بازِ بازار بزرگ",
+    text: "فرش‌فروش قدیمی بازار: «اسمال آقا یه قالیچه‌ی نایاب پیدا کردم، ۲.۵ میلیون کم دارم — شریک شی فردا ۵.۸ میلیون سهمت می‌شه!»",
+    yes: { label: "🤝 ۲.۵ میلیون شریک شو", fixedCost: 2500, rep: 6, fame: 8, fam: 3, reward: 5800, days: 1, msg: "🧶 فردا مشتریِ کلکسیونر ۵.۸ میلیون برات میاره!" },
+    no:  { label: "✋ نقدینگی لازم دارم", rep: 0, fame: 0, fam: 0, msg: "سر تکون داد و رفت سمت بازار بزرگ" }
+  },
+  {
+    id: "charity_gala", icon: "🕊️", female: true, minDay: 12, minCash: 4000, tier: "high",
+    title: "خیّرِ مدرسه‌ساز",
+    text: "خانم خیّر محله: «اسمال آقا برای آزادی یه پدرِ بدهکار ۴ میلیون کم داریم؛ کمک کنی ۲ تا سکه‌ی امانتِ هیئت رو به نشونه‌ی قدردانی می‌دیم!»",
+    yes: { label: "❤️ ۴ میلیون کمک کن", fixedCost: 4000, rep: 18, fame: 14, fam: 10, coins: 2, msg: "🕊️ دعات کردن و ۲ سکه‌ی طلا (🪙🪙) بهت هدیه دادن!" },
+    no:  { label: "✋ الان نمی‌تونم", rep: -4, fame: 0, fam: 0, msg: "با لبخند تلخی خداحافظی کرد" }
+  },
+  {
+    id: "export_partner", icon: "📦", female: false, minDay: 14, minCash: 6000, tier: "high",
+    title: "تاجرِ صادراتیِ خشکبار",
+    text: "بازرگان خشکبار تجریش: «اسمال آقا ۶ میلیون برای ترخیص بارِ صادراتی کم آوردم؛ تا فردا با سودش ۱۳.۵ میلیون بهت برمی‌گردونم!»",
+    yes: { label: "🤝 ۶ میلیون مشارکت کن", fixedCost: 6000, rep: 8, fame: 12, fam: 4, reward: 13500, days: 1, msg: "📦 قرارداد بسته شد! فردا ۱۳.۵ میلیون واریز می‌شه!" },
+    no:  { label: "✋ رقمش خیلی بالاست", rep: 0, fame: 0, fam: 0, msg: "تشکر کرد و رفت سراغ کاسب بعدی" }
+  },
+  {
     id: "rival_saman_tajrish", icon: "☕", female: false, minDay: 6, zoneOnly: [4],
     title: "سامان · رقیبِ تجریش",
     text: "سامان (کافه‌دار تجریش) جلو میاد: «اسمال آقا ۱ میلیون نقد می‌دم، امروز تجریش رو خالی کن بذار کارمونو بکنیم!»",
@@ -3987,40 +4036,50 @@ function buildCutscene(id) {
   }
   if (id === "end_honor") {
     return {
-      tag: "پایان اول · سربلند تا تجریش ✨",
+      tag: "🎬 پایانِ پیروزی · سربلند در تهران ✨",
+      noButtons: true,
       shots: [
-        { from: [12, 15, TZ + 38], to: [-6, 12, TZ + 30], look: [0, 4, TZ - 5], speaker: "راوی", text: "اسفندماه از راه رسید. گاری طلایی اسمال آقا زیر چنارهای تجریش می‌درخشه، و هیچ‌کس اینجا نیست که بهش سلام نکنه." },
-        { from: [7, 3.4, TZ + 9], to: [4.2, 2.5, TZ + 6.5], look: [0, 1.5, TZ], speaker: "📱 مریم و سارا", text: "«شهریه رسید بابا! مریم گریه می‌کنه از خوشحالی... مرسی اسمال آقا که نه آبروت رو فروختی، نه ما رو فراموش کردی.»" },
-        { from: [-12, 7, TZ + 16], to: [-5, 5, TZ + 12], look: [0, 5, TZ - 6], speaker: "پایان داستان", text: "از دوازده قوطی کبریت تا سربلندیِ واقعی. حالا می‌تونی آزادانه در تهران به بازی ادامه بدی." }
+        { from: [zx + 24, 16, zz + 38], to: [zx + 8, 10, zz + 28], look: [zx, 6, zz], voice: "male", speaker: "🎬 راوی", text: "آسمان تهران آرام گرفته... از دوازده قوطی کبریت زیر برج آزادی، امپراتوریِ شرافت اسمال آقا ساخته شد." },
+        { from: [px + 3.2, 2.0, pz + 3.4], to: [px + 1.8, 1.72, pz + 2.1], look: [px, 1.54, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«نفس راحت بکش مریم... هم ۵۰ میلیون پول پیش صاحبخونه رو دادم، هم شهریه‌ی دانشگاه سارا واریز شد!»" },
+        { from: [px - 2.6, 1.9, pz + 2.8], to: [px - 1.5, 1.75, pz + 1.9], look: [px, 1.56, pz], focusActor: me, voice: "female", speaker: "📱 مریم و سارا (تماس تصویری)", text: "«باورم نمی‌شه بابا! شهریه نشست به حساب دانشگاه... مرسی اسمال آقا که نه آبروت رو فروختی، نه ما رو تنها گذاشتی!»" },
+        { from: [px + 4.5, 3.2, pz - 4.2], to: [px + 2.4, 2.3, pz - 2.5], look: [px, 1.48, pz], voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«تورم و سرمای زمستون زورش به غیرت نرسید... حالا هر جای این شهر، اسم اسمال آقا رو با احترام صدا می‌زنن.»" },
+        { from: [zx - 16, 12, zz + 26], to: [zx + 18, 22, zz + 44], look: [zx, 7, zz], voice: "male", speaker: "🏆 پیروزی کامل · حالت آزاد باز شد", text: "تبریک! داستان «بساط ۱» رو با افتخار تموم کردی — حالا می‌تونی آزادانه در سراسر تهران بچرخی و کسب‌وکارت رو بزرگ‌تر کنی." }
       ]
     };
   }
   if (id === "end_tycoon") {
     return {
-      tag: "پایان دوم · ثروتمندِ تنها 🌑",
+      tag: "🎬 پایانِ پیروزی · امپراتورِ بی‌رقیب 🌑",
+      noButtons: true,
       shots: [
-        { from: [12, 15, TZ + 38], to: [-8, 12, TZ + 30], look: [0, 4, TZ - 5], speaker: "راوی", text: "پول به دست اومد. بساط‌ها و شاگردها می‌چرخن و اسکناس‌ها توی جیب اسمال آقا جا نمی‌شن..." },
-        { from: [7, 2.9, TZ + 9], to: [4, 2.2, TZ + 6], look: [0, 1.5, TZ], speaker: "راوی", text: "اما گوشی مدت‌هاست بی‌صدا مونده. توی بازار ازت می‌ترسن، ولی هیچ‌کس با لبخند کنارت چای نمی‌خوره." },
-        { from: [-12, 6.5, TZ + 16], to: [-6, 4.8, TZ + 12], look: [0, 5, TZ - 6], speaker: "پایان داستان", text: "جنگِ پول رو بردی، ولی بهای سنگینی دادی. می‌تونی در حالت آزاد بمونی و دل‌ها رو برگردونی." }
+        { from: [zx + 22, 16, zz + 38], to: [zx - 8, 12, zz + 30], look: [zx, 5, zz], voice: "male", speaker: "🎬 راوی", text: "مأموریت مالی تمام شد. هم پول پیش صاحبخونه پرداخت شد، هم شهریه‌ی دانشگاه سارا؛ اسکناس‌ها از همه جای تهران سرازیرن." },
+        { from: [px + 3.0, 2.0, pz + 3.2], to: [px + 1.8, 1.72, pz + 2.0], look: [px, 1.54, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«هر چی لازم بود جور کردم... هیچ‌کس جلوی اسمال آقا دووم نیاورد.»" },
+        { from: [px - 2.8, 2.1, pz + 2.6], to: [px - 1.6, 1.78, pz + 1.9], look: [px, 1.54, pz], focusActor: me, voice: "female", speaker: "📱 مریم", text: "«خیالمون از خونه و دانشگاه سارا راحت شد اسمال... فقط کاش یه کم بیشتر حواست به دلمون و آبروی قدیمت بود.»" },
+        { from: [zx - 14, 10, zz + 24], to: [zx + 16, 20, zz + 42], look: [zx, 6, zz], voice: "male", speaker: "🏆 پیروزی در مهلت ۳۰ روزه", text: "جنگِ تورم رو بردی و بازی تموم شد! حالا در حالت آزاد می‌تونی آزادانه بچرخی و دل‌ها رو هم برگردونی." }
       ]
     };
   }
   if (id === "end_lose") {
     return {
-      tag: "پایانِ شکست · مهلت یک‌ماهه تمام شد ⏳",
+      tag: "🎬 پایانِ شکست · مهلت ۳۰ روزه تمام شد ⏳",
+      noButtons: true,
       shots: [
-        { from: [zx + 22, 11, zz + 36], to: [zx + 14, 8, zz + 29], look: [zx, 5, zz], speaker: "راوی", text: "روز سی‌ام به شب رسید... دلار سر به فلک کشید و تورم امان نداد." },
-        { from: [px + 5.0, 2.5, pz + 5.0], to: [px + 3.0, 2.0, pz + 3.2], look: [px, 1.4, pz], speaker: "اسمال آقا", text: "«نرسیدم... مهلت یک‌ماهه تموم شد و نتونستم هم پول پیش صاحبخونه و هم شهریه‌ی سارا رو به موقع جور کنم.»" },
-        { from: [zx + 26, 13, zz + 38], to: [zx + 16, 10, zz + 30], look: [zx, 6, zz], speaker: "شکست در مهلت ۳۰ روزه", text: "نکته‌ی طلایی برای دور بعد: سکه‌های طلا رو دیرتر بفروش، سریع مناطق رو فتح کن و شاگرد و مغازه‌ی اصغر آقا رو بگیر!" }
+        { from: [zx + 26, 17, zz + 42], to: [zx + 14, 11, zz + 30], look: [zx, 6, zz], voice: "male", speaker: "🎬 راوی", text: "شبِ سی‌ام از راه رسید... چراغ‌های میدان یکی‌یکی کم‌سو شدن، اما دلار سر به فلک کشید و تورم امان نداد." },
+        { from: [px + 3.6, 2.2, pz + 3.8], to: [px + 2.1, 1.75, pz + 2.3], look: [px, 1.50, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«سی روز جنگیدم ولی نرسیدم... نه فرصت موند، نه پول پیش خونه و شهریه‌ی سارا کامل جور شد.»" },
+        { from: [px - 2.4, 1.85, pz + 2.6], to: [px - 1.5, 1.70, pz + 1.9], look: [px, 1.52, pz], focusActor: me, voice: "female", speaker: "📱 مریم (با بغض)", text: "«اشکال نداره اسمال... تو تلاشتو کردی. ولی صاحبخونه کلید رو می‌خواد و ثبت‌نام سارا عقب افتاد...»" },
+        { from: [px + 4.2, 2.8, pz - 3.6], to: [px + 6.5, 4.6, pz - 5.5], look: [px, 1.4, pz], voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«کاش زودتر ضلع‌ها رو فتح کرده بودم، شاگرد می‌ذاشتم و سکه‌ها رو برای روزهای آخر نگه می‌داشتم...»" },
+        { from: [zx + 16, 10, zz + 28], to: [zx + 30, 22, zz + 48], look: [zx, 7, zz], voice: "male", speaker: "⏳ پایانِ مهلت ۳۰ روزه · شکست", text: "تهران جایِ تسلیم شدن نیست... یه بار دیگه از روز اول با تجربه‌ی بیشتر برگرد و این بار پیروز شو!" }
       ]
     };
   }
   return {
-    tag: "پایان سوم · دست‌های خسته، دلِ روشن 🌅",
+    tag: "🎬 پایانِ پیروزی · دست‌های خسته، دلِ روشن 🌅",
+    noButtons: true,
     shots: [
-      { from: [zx + 18, 9, zz + 34], to: [zx + 10, 7, zz + 28], look: [zx, 6, zz], speaker: "راوی", text: "زمستون سختی بود. با تورم و سرمای خیابان جنگیدی ولی بالاخره هم پول پیش و هم شهریه‌ی سارا جور شد!" },
-      { from: [px + 5.5, 2.7, pz + 5.5], to: [px + 3.2, 2.2, pz + 3.6], look: [px, 1.4, pz], speaker: "اسمال آقا", text: "«خدا رو شکر سرپام. هنوز اسم اسمال آقا رو یادشونه و خانواده‌م پشتمن.»" },
-      { from: [zx + 24, 12, zz + 34], to: [zx + 12, 10, zz + 28], look: [zx, 8, zz], speaker: "پایان داستان", text: "از پسِ تورمِ ۳۰ روزه برآمدی و سربلند شدی! حالا حالت آزاد برات بازه." }
+      { from: [zx + 22, 15, zz + 38], to: [zx + 10, 9, zz + 26], look: [zx, 6, zz], voice: "male", speaker: "🎬 راوی", text: "زمستون سختی بود؛ با تورم، سرما و مأمورهای شهر جنگیدی ولی بالاخره هم ۵۰ میلیون پول پیش و هم شهریه‌ی سارا جور شد!" },
+      { from: [px + 3.2, 2.0, pz + 3.4], to: [px + 1.8, 1.72, pz + 2.1], look: [px, 1.54, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«خدا رو شکر سرپام... شرمنده‌ی زن و بچه‌م نشدم و اسم اسمال آقا هنوز تو این میدون می‌درخشه.»" },
+      { from: [px - 2.6, 1.9, pz + 2.8], to: [px - 1.5, 1.74, pz + 1.9], look: [px, 1.54, pz], focusActor: me, voice: "female", speaker: "📱 مریم و سارا", text: "«دستت درد نکنه اسمال آقا! خونه امن شد و سارا با خیال راحت درسش رو ادامه می‌ده ❤️»" },
+      { from: [zx - 14, 11, zz + 26], to: [zx + 20, 22, zz + 44], look: [zx, 7, zz], voice: "male", speaker: "🏆 پیروزی کامل · حالت آزاد باز شد", text: "از پسِ تورمِ ۳۰ روزه برآمدی و برنده شدی! حالا می‌تونی آزادانه در تهران بچرخی." }
     ]
   };
 }
@@ -4292,6 +4351,9 @@ function createFreshState() {
     zoneFame: [2, 0, 0, 0, 0, 0], // Independent fame per district (0..100)!
     zoneRep:  [0, 0, 0, 0, 0, 0], // Independent reputation per district (-100..100)!
     rivalDefeated: { 4: false, 5: false }, // Defeat classy coffee rival at >=80% fame in Tajrish & Iranshahr!
+    rivalClearedRem: { 4: 0, 5: 0 },       // Police-cleared rival countdown (26s = 1 game hour)!
+    boycottUntilDay: {},                   // Overpriced customers boycott stall for 3 days!
+    lastEncDay: 0,                         // Strictly 1 side mission encounter per day!
     conquered: [false, false, false, false, false, false], // All 6 zones (4 Azadi + Tajrish + Iranshahr)!
     tajSides: [0, 0, 0, 0], stallOut: true,
     items: INITIAL_ITEMS.map(([name, buy, sell, need, hot, icon, col, isCig], i) => ({
@@ -4387,6 +4449,9 @@ const Save = {
     if (!State.rivalDefeated || typeof State.rivalDefeated !== "object") {
       State.rivalDefeated = { 4: !!State.conquered[4], 5: !!State.conquered[5] };
     }
+    if (!State.rivalClearedRem || typeof State.rivalClearedRem !== "object") State.rivalClearedRem = { 4: 0, 5: 0 };
+    if (!State.boycottUntilDay || typeof State.boycottUntilDay !== "object") State.boycottUntilDay = {};
+    if (typeof State.lastEncDay !== "number") State.lastEncDay = 0;
     const curZ = clamp(State.at || 0, 0, 5);
     State.fame = State.zoneFame[curZ] || 0;
     State.rep = State.zoneRep[curZ] || 0;
@@ -4443,11 +4508,29 @@ function syncActiveZoneStats() {
   State.fame = State.zoneFame[z];
   State.rep  = State.zoneRep[z];
 }
+function isRivalActive(zIdx) {
+  if (zIdx < 4) return false;
+  if (State.rivalDefeated && State.rivalDefeated[zIdx]) return false;
+  if (State.rivalClearedRem && (State.rivalClearedRem[zIdx] || 0) > 0) return false;
+  return true;
+}
+function isBoycotting(personId) {
+  return !!(State && State.boycottUntilDay && State.boycottUntilDay[personId] && State.day < State.boycottUntilDay[personId]);
+}
+function activeBoycottCount() {
+  if (!State || !State.boycottUntilDay) return 0;
+  let n = 0;
+  for (const k in State.boycottUntilDay) {
+    if (State.day < State.boycottUntilDay[k]) n++;
+  }
+  return n;
+}
 function fameTrafficMult() {
   const z = clamp(State.at || 0, 0, 5);
   const f = currentZoneFame(z);
-  const rivalDrag = (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) ? 0.76 : 1.0;
-  return (1 + clamp(f, 0, 100) / 115) * rivalDrag;
+  const rivalDrag = isRivalActive(z) ? 0.76 : 1.0;
+  const boycottDrag = Math.max(0.35, 1 - activeBoycottCount() * 0.09);
+  return (1 + clamp(f, 0, 100) / 115) * rivalDrag * boycottDrag;
 }
 function addFame(n, why = "", pos = null, exact = false) {
   if (!n) return;
@@ -4458,7 +4541,7 @@ function addFame(n, why = "", pos = null, exact = false) {
     delta = Math.round(n);
   } else if (n > 0) {
     let mult = State.up.suit ? 0.36 : (State.up.coat ? 0.27 : 0.20);
-    if (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) mult *= 0.64;
+    if (isRivalActive(z)) mult *= 0.64;
     const raw = n * mult + (State._fameFrac || 0);
     delta = Math.floor(raw);
     State._fameFrac = raw - delta;
@@ -5050,7 +5133,7 @@ const Director = {
         UI.flashNews("🚌 موج مسافرهای BRT پیاده شدن! تا ۲۵ ثانیه مشتری‌ها پشت‌سرهم می‌آن!");
         let pulled = 0;
         const sortedWalkers = Crowd.list
-          .filter(c => c !== Crowd.waiting && !Crowd.queue.includes(c) && totalTime > (c.boughtUntil || 0))
+          .filter(c => c !== Crowd.waiting && !Crowd.queue.includes(c) && !isBoycotting(c.id) && totalTime > (c.boughtUntil || 0))
           .sort((a, b) => a.m.position.distanceTo(stall.position) - b.m.position.distanceTo(stall.position));
         for (const c of sortedWalkers) {
           if (pulled >= (State.cartGold ? 5 : 3)) break;
@@ -5091,7 +5174,7 @@ const Director = {
         if (v.length() > 2.2) { guestMesh.position.addScaledVector(v.normalize(), d * 2.1); walkAnim(guestMesh, d * 2.2); }
         guestMesh.rotation.y = Math.atan2(v.x, v.z);
       }
-    } else if (!inMolavi && !inHome && !inKiosk && !Quest.visible) {
+    } else if (!inMolavi && !inHome && !inKiosk && !Quest.visible && State.lastEncDay !== State.day) {
       this.encTimer -= d;
       if (this.encTimer <= 0 && this.canInterrupt()) this.spawnEncounter();
     }
@@ -5121,21 +5204,35 @@ const Director = {
     }
   },
   spawnEncounter() {
-    if (State.usedEnc.length >= ENCOUNTERS.length) State.usedEnc = [];
-    const affordable = ENCOUNTERS.filter(e =>
+    if (State.lastEncDay === State.day) return;
+    const baseCostOf = e => (e.yes && (e.yes.fixedCost || e.yes.cost)) || e.minCash || 0;
+    const isHighTier = e => e.tier === "high" || baseCostOf(e) >= 450;
+    const eligibleBase = ENCOUNTERS.filter(e =>
       !(e.onceOnly && State.soldierDone) &&
-      (!e.zoneOnly || e.zoneOnly.includes(State.at)) &&
-      (!e.minDay || State.day >= e.minDay) &&
-      (!e.minCash || State.cash >= (e.fixedCost ? e.fixedCost : infl(e.minCash)) * 0.70)
+      (!e.zoneOnly || e.zoneOnly.includes(State.at))
     );
-    const unused = affordable.filter(e => !State.usedEnc.includes(e.id));
-    const pool = unused.length ? unused : (affordable.length ? affordable : ENCOUNTERS.filter(e => !e.onceOnly && !e.zoneOnly && (!e.minDay || e.minDay <= 2)));
-    const sorted = pool.slice().sort((a, b) => (a.minDay || 1) - (b.minDay || 1));
-    const topSlice = sorted.slice(0, Math.min(4, sorted.length));
-    const chosen = pick(topSlice.length ? topSlice : sorted);
+    // Days 1..9: strictly low-cost side missions ordered ascending by cost!
+    // Day 10+: high-cost / high-reward side missions ordered ascending by cost!
+    const tierPool = State.day < 10
+      ? eligibleBase.filter(e => !isHighTier(e))
+      : eligibleBase.filter(e => isHighTier(e));
+    let unused = tierPool.filter(e => !State.usedEnc.includes(e.id));
+    if (!unused.length) {
+      // Fallback to any unused eligible encounter if current tier was exhausted
+      unused = eligibleBase.filter(e => !State.usedEnc.includes(e.id) && (State.day >= 10 || !isHighTier(e)));
+    }
+    if (!unused.length) {
+      State.usedEnc = State.usedEnc.filter(id => id === "soldier");
+      unused = tierPool.length ? tierPool : eligibleBase;
+    }
+    // Sort strictly by ascending cost, then minDay (predictable progressive difficulty across days!)
+    const sorted = unused.slice().sort((a, b) => (baseCostOf(a) - baseCostOf(b)) || ((a.minDay || 1) - (b.minDay || 1)));
+    const chosen = sorted[0];
+    if (!chosen) return;
+    State.lastEncDay = State.day;
     if (chosen.id === "soldier") State.soldierDone = true;
-    State.usedEnc.push(chosen.id);
-    this.activeEnc = { data: chosen, ttl: 38 };
+    if (!State.usedEnc.includes(chosen.id)) State.usedEnc.push(chosen.id);
+    this.activeEnc = { data: chosen, ttl: 42 };
     scene.remove(guestMesh);
     guestMesh = createPerson(chosen.female ? 0xc84b5c : 0x457b9d, 0x2d3a4b, undefined, chosen.female);
     guestMesh.position.copy(me.position).add(new THREE.Vector3(6, 0, 2.5));
@@ -6603,8 +6700,7 @@ function syncRivalVisibility() {
   [4, 5].forEach(zIdx => {
     const rv = RIVAL_VENDORS[zIdx];
     if (!rv) return;
-    const defeated = !!(State.rivalDefeated && State.rivalDefeated[zIdx]);
-    rv.grp.visible = !defeated && !inMolavi && !inHome && !inKiosk && State.at === zIdx;
+    rv.grp.visible = isRivalActive(zIdx) && !inMolavi && !inHome && !inKiosk && State.at === zIdx;
   });
 }
 function talkToRival(zIdx) {
@@ -6933,6 +7029,7 @@ const Crowd = {
       x !== this.waiting &&
       x !== this.lastBuyer &&
       !this.queue.includes(x) &&
+      !isBoycotting(x.id) &&
       totalTime > (x.boughtUntil || 0) &&
       x.m.position.distanceTo(stall.position) > 2.4 &&
       x.m.position.distanceTo(stall.position) < 28
@@ -7143,7 +7240,7 @@ const Crowd = {
       leave(note, true);
     };
 
-    const rivalActiveHere = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
+    const rivalActiveHere = isRivalActive(State.at);
     const cVoice = c.f ? "female" : ((c.age && c.age > 55) ? "oldman" : "male");
     const reqPillsHTML = (isBundle ? bundleItems : [want]).map(bi =>
       `<span class="sale-req-pill"><span class="ri-ico">${bi.icon}</span><span>${bi.name}</span></span>`
@@ -7207,20 +7304,33 @@ const Crowd = {
         }
       },
       {
-        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: isMaxFamiliar ? "+۱۸٪ ✓" : "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪ · ریسک ۳روز", tileCls: "tile-high", blink: "amber",
         fn: () => {
+          const markOverpricedBoycott = () => {
+            if (!State.boycottUntilDay) State.boycottUntilDay = {};
+            State.boycottUntilDay[c.id] = State.day + 3;
+            c.loyal = Math.max(0, (c.loyal || 0) - 2);
+            c.boughtUntil = totalTime + 9999;
+            const rv = RIVAL_VENDORS[State.at];
+            if (rv && rv.grp && rv.grp.visible) {
+              c.tx = rv.x + (R() - 0.5) * 2.2;
+              c.tz = rv.z + 1.9 + R() * 0.7;
+            }
+          };
           if (isMaxFamiliar) {
+            markOverpricedBoycott();
             completeSale(Math.round(listPrice * 1.18));
+            UI.toast(`😠 ${c.name} از گرون‌فروشی دلخور شد؛ رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
             return;
           }
           MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
+            markOverpricedBoycott();
             if (ok) {
-              c.loyal = Math.max(0, (c.loyal || 0) - 1);
-              c.boughtUntil = totalTime + 95;
               completeSale(Math.round(listPrice * 1.18));
+              UI.toast(`😠 ${c.name} گرون خرید ولی رفت پیش رقیب؛ تا ۳ روز برنمی‌گرده!`);
             } else {
               if (Crowd.queue[0]) Crowd.queue[0].qTime += 5;
-              leave("😠 گرون گفتی! مشتری رفت سمت رقیب");
+              leave(`😠 گرون گفتی! ${c.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
             }
           }, "sell");
         }
@@ -7278,7 +7388,7 @@ const Crowd = {
     // Also if waiting customer is still far away (> 4.8m) and an eligible nearby walker is standing right in front of stall (< 3.2m), serve the one right in front!
     if (this.waiting && State.stallOut && !this.waiting.arrived && this.waiting.m.position.distanceTo(sPos) > 4.8) {
       const rightHere = this.list.find(c =>
-        c !== this.waiting && !this.queue.includes(c) &&
+        c !== this.waiting && !this.queue.includes(c) && !isBoycotting(c.id) &&
         totalTime > (c.boughtUntil || 0) && c.wait < 0 &&
         c.m.position.distanceTo(sPos) < 3.2
       );
@@ -7318,9 +7428,10 @@ const Crowd = {
       const musicBonus = (State.musicianUntil > totalTime) ? 0.65 : 1;
       this.qTimer = (3.4 + R() * 4.2) * rushFactor * weatherSpeed * musicBonus / (fameTrafficMult() * goldTraffic);
       const maxQ = State.cartGold ? 6 : (isRushHour() || State.fame >= 40 ? 4 : 2);
-      if (this.waiting && this.queue.length < maxQ) {
+      const isLateNightLock = State.clock >= 3.0 && State.clock < 6.8;
+      if (!isLateNightLock && this.waiting && this.queue.length < maxQ) {
         const cand = this.list
-          .filter(c => c !== this.waiting && !this.queue.includes(c) && totalTime > (c.boughtUntil || 0) && c.m.position.distanceTo(sPos) < 26)
+          .filter(c => c !== this.waiting && !this.queue.includes(c) && !isBoycotting(c.id) && totalTime > (c.boughtUntil || 0) && c.m.position.distanceTo(sPos) < 26)
           .sort((a, b) => a.m.position.distanceTo(sPos) - b.m.position.distanceTo(sPos))[0];
         if (cand) this.enqueue(cand);
       }
@@ -7330,8 +7441,9 @@ const Crowd = {
       if (parrotSpeakTimer <= 0) {
         parrotSpeakTimer = (6.2 + R() * 3.8) / goldTraffic;
         const maxQ = State.cartGold ? 6 : 4;
-        const c = this.list
-          .filter(x => x !== this.waiting && x !== this.lastBuyer && !this.queue.includes(x) && totalTime > (x.boughtUntil || 0) && x.m.position.distanceTo(sPos) < 30)
+        const isLateNightP = State.clock >= 3.0 && State.clock < 6.8;
+        const c = isLateNightP ? null : this.list
+          .filter(x => x !== this.waiting && x !== this.lastBuyer && !this.queue.includes(x) && !isBoycotting(x.id) && totalTime > (x.boughtUntil || 0) && x.m.position.distanceTo(sPos) < 30)
           .sort((a, b) => a.m.position.distanceTo(sPos) - b.m.position.distanceTo(sPos))[0];
         if (c && (!this.waiting || this.queue.length < maxQ)) {
           if (!this.waiting) this.assignWaiting(c);
@@ -7522,12 +7634,12 @@ const Crowd = {
         else c.m.arms[1].rotation.x = -1.45;
       }
 
-      if (!this.waiting && State.stallOut && c.wait < 0 && totalTime > (c.boughtUntil || 0) && p.distanceTo(sPos) < 19) {
+      const lateNightStop = State.clock >= 3.0 && State.clock < 6.8;
+      if (!lateNightStop && !this.waiting && State.stallOut && !isBoycotting(c.id) && c.wait < 0 && totalTime > (c.boughtUntil || 0) && p.distanceTo(sPos) < 19) {
         const attract = ((isRushHour() ? 0.24 : 0.13) + c.loyal * 0.12 + State.rep / 700 + (State.musicianUntil > totalTime ? 0.12 : 0)) * fameTrafficMult() * goldTraffic;
         if (R() < d * Math.max(0.05, attract)) {
-          // Pick closest eligible walker so we never call someone far away when someone is right in front!
           const best = this.list
-            .filter(x => x !== this.waiting && !this.queue.includes(x) && x.wait < 0 && totalTime > (x.boughtUntil || 0) && x.m.position.distanceTo(sPos) < 19)
+            .filter(x => x !== this.waiting && !this.queue.includes(x) && !isBoycotting(x.id) && x.wait < 0 && totalTime > (x.boughtUntil || 0) && x.m.position.distanceTo(sPos) < 19)
             .sort((a, b) => a.m.position.distanceTo(sPos) - b.m.position.distanceTo(sPos))[0] || c;
           this.assignWaiting(best); UI.refreshActions();
         }
@@ -7713,8 +7825,9 @@ const Police = {
   pips(b) { return b >= SIDE_BRIBE_GOAL ? "🤝 امن" : ("●".repeat(b) + "○".repeat(SIDE_BRIBE_GOAL - b)); },
   nearOfficer() {
     if (inMolavi || inHome || inKiosk) return null;
+    const canClearRivalHere = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
     const cands = this.list
-      .filter(p => p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && p.m.position.distanceTo(me.position) < 6.8)
+      .filter(p => p.zone === State.at && (p.bribes < SIDE_BRIBE_GOAL || canClearRivalHere) && p.m.position.distanceTo(me.position) < 6.8)
       .sort((a, b) => a.m.position.distanceTo(me.position) - b.m.position.distanceTo(me.position));
     return cands[0] || null;
   },
@@ -7818,26 +7931,54 @@ const Police = {
     }
 
     const opts = [];
-    // Cash Bribe button is ALWAYS the most prominent primary option over coin buyout!
-    opts.push({
-      label: `💵 رشوه / شیرینی نقدی (${Eco.fmt(fee)} · آبرو -۲)`,
-      primary: true,
-      forcePrimary: true,
-      span2: true,
-      disabled: !canAfford && !isBust,
-      fn: () => {
-        if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
-        addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.cool = 24;
-        if (p.bribes >= SIDE_BRIBE_GOAL) {
-          AudioFX.chime();
-          UI.toast(`🤝 ${p.tag} امن شد! دیگه کاریت نداره`);
-          checkSideConquest(p.zone);
-        } else {
-          UI.toast(`مأمور رد شد · ${this.pips(p.bribes)}`);
+    const alreadySafe = p.bribes >= SIDE_BRIBE_GOAL;
+    const rivalCanBeCleared = p.zone >= 4 && !(State.rivalDefeated && State.rivalDefeated[p.zone]);
+    const rivalRem = (State.rivalClearedRem && State.rivalClearedRem[p.zone]) || 0;
+    if (alreadySafe && rivalCanBeCleared) {
+      bodyText = `«چطوری اسمال آقا؟ اینجا برات امنه! با ۱ میلیون تومن می‌رم بساطِ رقیبت رو برای ۱ ساعت کامل جمع می‌کنم.»`;
+    }
+    if (!alreadySafe) {
+      opts.push({
+        label: `💵 رشوه / شیرینی نقدی (${Eco.fmt(fee)} · آبرو -۲)`,
+        primary: true,
+        forcePrimary: true,
+        span2: true,
+        disabled: !canAfford && !isBust,
+        fn: () => {
+          if (!Eco.pay(fee)) { if (isBust) this.seize(); return; }
+          addRep(-2); p.bribes++; State.policeBribes[p.i] = p.bribes; p.cool = 24;
+          if (p.bribes >= SIDE_BRIBE_GOAL) {
+            AudioFX.chime();
+            UI.toast(`🤝 ${p.tag} امن شد! دیگه کاریت نداره`);
+            checkSideConquest(p.zone);
+          } else {
+            UI.toast(`مأمور رد شد · ${this.pips(p.bribes)}`);
+          }
+          Save.write();
         }
-        Save.write();
-      }
-    });
+      });
+    }
+    if (rivalCanBeCleared) {
+      const minsLeft = Math.max(1, Math.ceil((rivalRem / ONE_GAME_HOUR_SEC) * 60));
+      opts.push({
+        label: rivalRem > 0
+          ? `✅ بساط رقیب جمع شده (${toFa(minsLeft)} دقیقه دیگه برمی‌گرده)`
+          : `🚨 جمع‌کردن بساط رقیب برای ۱ ساعت (${Eco.fmt(RIVAL_CLEAR_COST)})`,
+        primary: alreadySafe && rivalRem <= 0,
+        forcePrimary: alreadySafe && rivalRem <= 0,
+        span2: true,
+        disabled: rivalRem > 0 || State.cash < RIVAL_CLEAR_COST,
+        fn: () => {
+          if (!Eco.pay(RIVAL_CLEAR_COST)) return;
+          if (!State.rivalClearedRem) State.rivalClearedRem = { 4: 0, 5: 0 };
+          State.rivalClearedRem[p.zone] = ONE_GAME_HOUR_SEC;
+          syncRivalVisibility();
+          AudioFX.whistle(); Haptic.success();
+          UI.flashNews(`👮 مأمور بساط رقیب در ${ZONES[p.zone].name} رو برای ۱ ساعت کامل جمع کرد! الان بدون مزاحم بفروش!`, 6200, "snitch-warn-alert");
+          Save.write(); UI.refreshActions();
+        }
+      });
+    }
     if (isFamiliarCop && freeSmokeItem) {
       opts.push({
         label: `🚬 تعارف رایگان (${freeSmokeItem.name}) · کاریت نداره!`,
@@ -8532,7 +8673,7 @@ function rebuildBranches() {
 }
 let asgharRefillT = 0, asgharIncomeT = 0;
 function staffGap(s) {
-  return Math.max(6.2, 13.5 - Math.min(s.xp || 0, 30) * 0.18 - (s.boostDay === State.day ? 2.5 : 0) - (State.cartGold ? 1.2 : 0));
+  return Math.max(6.2, 13.5 - Math.min(s.xp || 0, 30) * 0.18 - ((s.boostRem || 0) > 0 ? 1.5 : 0) - (State.cartGold ? 1.2 : 0));
 }
 function staffStars(s) { return "⭐".repeat(1 + Math.min(4, ((s.xp || 0) / 8) | 0)); }
 
@@ -8586,18 +8727,41 @@ function calcDealerRiskForCandidate(visits, loyal, xp, slotIdx, personId = 0) {
 function dealerBustChance(dl, slotIdx) {
   return calcDealerRiskForCandidate(dl.visits || 0, dl.loyal || 0, dl.xp || 0, slotIdx, dl.id || 0);
 }
+// Police suspicion curve: <30% = ZERO suspicion (0%), ~30% = very low suspicion, >50% = heavy suspicion!
+function dealerEffectiveArrestProb(dl, slotIdx) {
+  const pct = Math.round(dealerBustChance(dl, slotIdx) * 100);
+  if (pct < 30) return 0;
+  if (pct <= 35) return 0.045;
+  if (pct <= 50) return 0.14 + ((pct - 35) / 15) * 0.14;
+  return clamp(0.55 + ((pct - 50) / 22) * 0.30, 0.55, 0.85);
+}
 function dealerRiskMeta(pct) {
-  if (pct <= 22) return { cls: "low",  lbl: `کم (${toFa(pct)}٪) ✅`, col: "#4ec986" };
-  if (pct <= 34) return { cls: "med",  lbl: `متوسط (${toFa(pct)}٪) ⚠️`, col: "#f0b854" };
-  if (pct <= 48) return { cls: "high", lbl: `زیاد (${toFa(pct)}٪) 🟠`, col: "#ff9248" };
-  return { cls: "crit", lbl: `خیلی بالا (${toFa(pct)}٪) 🚨`, col: "#e35d5b" };
+  if (pct < 30)  return { cls: "low",  lbl: `بی‌خطر (${toFa(pct)}٪) ✅`, col: "#4ec986" };
+  if (pct <= 38) return { cls: "med",  lbl: `شکِ کم (${toFa(pct)}٪) ⚠️`, col: "#f0b854" };
+  if (pct <= 50) return { cls: "high", lbl: `متوسط (${toFa(pct)}٪) 🟠`, col: "#ff9248" };
+  return { cls: "crit", lbl: `شکِ شدید (${toFa(pct)}٪) 🚨`, col: "#e35d5b" };
+}
+function bailOutDealer(slotIdx) {
+  const dl = State.dealers && State.dealers[slotIdx];
+  if (!dl || !dl.arrested) return false;
+  if ((dl.till || 0) >= DEALER_BAIL_COST) {
+    dl.till -= DEALER_BAIL_COST;
+  } else if (!Eco.pay(DEALER_BAIL_COST)) {
+    return false;
+  }
+  dl.arrested = false;
+  dealerTimers[slotIdx] = 10;
+  AudioFX.chime(); Haptic.success();
+  UI.toast(`⚖️ ۵۰۰ هزار تومن پرداخت شد و ${dl.name} آزاد شد!`);
+  Save.write();
+  return true;
 }
 function tickDealers(d) {
   if (!Array.isArray(State.dealers)) return;
   const ug = State.items[9]; // جنس زیرزمینی
   if (!ug) return;
   State.dealers.forEach((dl, idx) => {
-    if (!dl) return;
+    if (!dl || dl.arrested) return;
     dealerTimers[idx] -= d;
     if (dealerTimers[idx] > 0) return;
     const zInfo = DEALER_ZONES[idx];
@@ -8605,12 +8769,12 @@ function tickDealers(d) {
     dealerTimers[idx] = Math.max(9.5, 16.5 - Math.min(dl.xp || 0, 20) * 0.25);
 
     if (typeof dl.till !== "number") dl.till = 0;
-    // Auto-restock underground goods using dealer's till (or emergency cash)
+    // Auto-restock underground goods if completely empty (using dealer's till or emergency cash)
     if (ug.qty < 1 && dl.autoRestock !== false) {
       const budget = dl.till >= ug.buy ? dl.till : (State.cash >= ug.buy * 2 ? ug.buy * 2 : 0);
       if (budget >= ug.buy) {
         const useTill = dl.till >= ug.buy;
-        const canBuy = Math.min(5, Math.max(0, Eco.cap() - Math.floor(ug.qty)), Math.floor(budget / ug.buy));
+        const canBuy = Math.min(5, Math.max(0, Math.max(Eco.cap(), 150) - Math.floor(ug.qty)), Math.floor(budget / ug.buy));
         if (canBuy > 0) {
           const spent = canBuy * ug.buy;
           if (useTill) dl.till -= spent;
@@ -8622,13 +8786,12 @@ function tickDealers(d) {
     }
     if (ug.qty < 1) return;
 
-    // Police arrest risk check (inexperienced dealers get busted!)
-    if (R() < dealerBustChance(dl, idx)) {
-      const lostTill = dl.till || 0;
-      const caughtName = dl.name;
-      State.dealers[idx] = null;
+    // Police suspicion & arrest check: <30% never suspected; if caught, held for 500K bail (NOT deleted!)
+    const arrestProb = dealerEffectiveArrestProb(dl, idx);
+    if (arrestProb > 0 && R() < arrestProb) {
+      dl.arrested = true;
       AudioFX.whistle(); Haptic.warn();
-      UI.toast(`🚨 پلیس ${caughtName} رو تو ${zInfo.name} گرفت! از آشناهای باتجربه‌تر استخدام کن`);
+      UI.flashNews(`🚨 پلیس ${dl.name} رو تو ${zInfo.name} گرفت! از گوشی ← شاگردها ← زیرزمینی ۵۰۰ هزار تومن بده آزاد شه!`, 6400, "snitch-warn-alert");
       Save.write();
       return;
     }
@@ -8643,16 +8806,17 @@ function tickDealers(d) {
 
     if (dl.autoRestock !== false) {
       dl.till += got;
-      if (dl.till >= STAFF_TILL_TRIGGER) {
-        const room = Math.max(0, Eco.cap() - Math.floor(ug.qty));
-        const buyN = Math.min(room, Math.floor(STAFF_RESTOCK_SPEND / ug.buy));
+      // EXACT USER RULE: When underground dealer till hits 30M, spend 20M on underground stock & deliver surplus!
+      if (dl.till >= DEALER_TILL_TRIGGER) {
+        const room = Math.max(0, Math.max(Eco.cap(), 150) - Math.floor(ug.qty));
+        const buyN = Math.min(room, Math.floor(DEALER_RESTOCK_SPEND / ug.buy));
         const spent = buyN * ug.buy;
         if (buyN > 0) ug.qty += buyN;
         const surplus = Math.max(0, dl.till - spent);
         dl.till = 0;
         if (surplus > 0) Eco.addCash(surplus);
         dl.restocks = (dl.restocks || 0) + 1;
-        UI.toast(`🕶️ ${dl.name} (${zInfo.name}): ${toFa(buyN)} جنس زیرزمینی خرید + ${Eco.fmtShort(surplus)} واریز کرد`);
+        UI.toast(`🕶️ ${dl.name} (${zInfo.name}): دخل به ۳۰M رسید ← ${Eco.fmtShort(spent)} جنس زیرزمینی خرید (${toFa(buyN)} عدد) + ${Eco.fmtShort(surplus)} واریز شد!`);
       }
     } else {
       Eco.addCash(got);
@@ -8750,6 +8914,7 @@ function tickBranches(d) {
   branchMeshes.forEach((o, i) => {
     const b = State.branches[i]; if (!b || !b.staff) return;
     if (typeof b.staff.till !== "number") b.staff.till = 0;
+    if ((b.staff.boostRem || 0) > 0) b.staff.boostRem = Math.max(0, b.staff.boostRem - d);
     o.timer -= d; if (o.restockWarnT > 0) o.restockWarnT -= d;
     if (o.timer > 0) return;
     o.timer = staffGap(b.staff);
@@ -8777,7 +8942,8 @@ function tickBranches(d) {
     const bundleMax = Math.min(Math.floor(w.qty), 1 + Math.min(2, ((b.staff.xp || 0) / 10) | 0) + (State.cartGold ? 1 : 0) + (b.side >= 4 ? 1 : 0));
     const soldQty = Math.max(1, Math.min(Math.floor(w.qty), 1 + ((R() * bundleMax) | 0)));
     w.qty -= soldQty;
-    const got = Math.round(w.sell * soldQty * (1 - (b.staff.rate || 0.08)));
+    const bonusMult = (b.staff.boostRem || 0) > 0 ? 1.20 : 1.0;
+    const got = Math.round(w.sell * soldQty * (1 - (b.staff.rate || 0.08)) * bonusMult);
     State.sales += soldQty;
     b.staff.xp = (b.staff.xp || 0) + 1;
     b.staff.total = (b.staff.total || 0) + got;
@@ -8825,7 +8991,8 @@ const Kiosk = {
       office: ["یه کیک و آبمیوه، ناهار نخوردم.", "با این تورم فقط دکه‌ی تو منصفه اسمال آقا."]
     };
     const style = pick(Object.keys(styles));
-    const p = pick(RESIDENTS.filter(r => !r.tour));
+    const kPool = RESIDENTS.filter(r => !r.tour && !isBoycotting(r.id));
+    const p = pick(kPool.length ? kPool : RESIDENTS.filter(r => !r.tour));
     const coat = style === "goth" ? 0x161616 : style === "hiphop" ? pick([0xff006e, 0x3a86ff, 0xffbe0b]) : style === "artist" ? 0x606c38 : 0xd5dfe8;
     const m = createPerson(coat, 0x262d3a, undefined, p.f, { id: p.id, age: 25 });
     m.position.set(x, 0, z);
@@ -8968,11 +9135,18 @@ const Kiosk = {
       { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
       { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc", fn: () => { addRep(2); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
       {
-        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪ · ریسک ۳روز", tileCls: "tile-high", blink: "amber",
         fn: () => {
           MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن!", "", 5.0, 0.36, 0.28, ok => {
-            if (ok) { this.completeKioskSale(Math.round(listPrice * 1.18)); }
-            else { UI.toast("😠 مشتری دکه شاکی شد رفت!"); this.dismissBuyer(); }
+            if (!State.boycottUntilDay) State.boycottUntilDay = {};
+            State.boycottUntilDay[b.p.id] = State.day + 3;
+            if (ok) {
+              this.completeKioskSale(Math.round(listPrice * 1.18));
+              UI.toast(`😠 ${b.p.name} از گرون‌فروشی شاکی شد و تا ۳ روز برنمی‌گرده!`);
+            } else {
+              UI.toast(`😠 گرون گفتی! ${b.p.name} رفت پیش رقیب و تا ۳ روز برنمی‌گرده!`);
+              this.dismissBuyer();
+            }
           }, "sell");
         }
       },
@@ -8995,7 +9169,7 @@ const Kiosk = {
     if (!this.buyer) return;
     this.buyer.gone = true; this.buyer.v = -1.5;
     this.walkers.push(this.buyer); this.buyer = null;
-    this.spawnT = 2.2 + R() * 2.5; UI.refreshActions();
+    this.spawnT = (2.2 + R() * 2.5) * (1 + activeBoycottCount() * 0.22); UI.refreshActions();
   },
   tick(d) {
     for (const o of this.orders) {
@@ -9018,6 +9192,7 @@ const Kiosk = {
       }
       this.staffMesh.visible = inKiosk;
       if (inKiosk) idleAnim(this.staffMesh, d);
+      if ((ks.boostRem || 0) > 0) ks.boostRem = Math.max(0, ks.boostRem - d);
       if (!inKiosk) {
         this.staffT -= d;
         if (this.staffT <= 0) {
@@ -9027,7 +9202,8 @@ const Kiosk = {
           if (g) {
             const qtySold = Math.min(State.kioskStock[g.key], 1 + ((R() * (State.cartGold ? 2 : 1)) | 0));
             State.kioskStock[g.key] -= qtySold;
-            const v = Math.round(kioskSellPrice(g) * qtySold * (1 - (ks.rate || 0.08)));
+            const kBonusMult = (ks.boostRem || 0) > 0 ? 1.20 : 1.0;
+            const v = Math.round(kioskSellPrice(g) * qtySold * (1 - (ks.rate || 0.08)) * kBonusMult);
             State.sales += qtySold;
             ks.xp = (ks.xp || 0) + 1; ks.today = (ks.today || 0) + v; ks.total = (ks.total || 0) + v;
             if (State.kioskAuto) State.kioskTill = (State.kioskTill || 0) + v;
@@ -9068,7 +9244,8 @@ const Kiosk = {
 
     this.renderHUD();
     if (!inKiosk || UI.popOpen || Cutscene.active) { this.bub.hidden = true; return; }
-    if (!this.buyer) {
+    const kioskLateLock = State.clock >= 3.0 && State.clock < 6.8;
+    if (!this.buyer && !kioskLateLock) {
       this.spawnT -= d;
       if (this.spawnT <= 0) {
         if (!State.kioskInjasDone && !this.injasTriggered) {
@@ -9423,11 +9600,14 @@ const Story = {
     }
     if (!State.asgharOwned) return `🏢 مغازه اصغر آقا · قیمت: ${Eco.fmtShort(currentAsgharShopCost())}`;
     if (!State.tuitionPaid) return `🎓 شهریه سارا · مبلغ: ${Eco.fmtShort(currentTuitionGoal())}`;
-    return "🏆 همه‌ی اهداف بازی تکمیل شد";
+    return "🏆 پیروز شدی! آزادانه در تهران بچرخ";
   },
   triggerLose() {
     if (State.ended) return;
     State.ended = true; State.endingType = "end_lose"; Save.write();
+    // Move outdoors to scenic plaza so cinematic lose cutscene NEVER clips through interior walls!
+    if (inKiosk) { inKiosk = false; Kiosk.bub.hidden = true; $("kiosk-hud").style.display = "none"; }
+    if (inHome || inMolavi) { inHome = false; inMolavi = false; goToZone(State.at || 0); }
     Cutscene.play("end_lose", () => {
       const missed = [];
       if (!State.depositPaid) missed.push("• پول پیش صاحبخونه (۵۰ میلیون ثابت)");
@@ -9463,18 +9643,22 @@ const Story = {
       else if (State.rep < 0 || State.family < 38) endId = "end_tycoon";
       State.endingType = endId; Save.write();
       setTimeout(() => {
-        if (endId !== "end_survive" && State.at !== 4) goToZone(4);
+        if (inKiosk) { inKiosk = false; Kiosk.bub.hidden = true; $("kiosk-hud").style.display = "none"; }
+        if (inHome || inMolavi) { inHome = false; inMolavi = false; goToZone(State.at || 0); }
+        else if (endId !== "end_survive" && State.at !== 4) goToZone(4);
         Cutscene.play(endId, () => {
           UI.showPop({
             title: "🏆 پیروزی بزرگ اسمال آقا در روز " + toFa(State.day) + "!",
-            text: "هم ۵۰ میلیون پول پیش صاحبخونه رو دادی و هم شهریه‌ی دانشگاه سارا در آمریکا رو به نرخ روز (" + Eco.fmt(currentTuitionGoal()) + ") جور کردی!\nمی‌خوای در حالت آزاد ادامه بدی یا داستان جدیدی شروع کنی؟",
+            badge: "برنده شدی · حالت آزاد باز شد",
+            moral: true,
+            text: "هم ۵۰ میلیون پول پیش صاحبخونه رو دادی و هم شهریه‌ی دانشگاه سارا در آمریکا رو به نرخ روز (" + Eco.fmt(currentTuitionGoal()) + ") جور کردی!\nحالا می‌تونی آزادانه در سراسر تهران بچرخی یا داستان جدیدی شروع کنی.",
             opts: [
-              { label: "🌆 ادامه در حالت آزاد", primary: true, fn: () => {} },
+              { label: "🌆 ادامه در حالت آزاد", primary: true, fn: () => { UI.toast("🌆 حالت آزاد فعاله! آزادانه در تهران بچرخ اسمال آقا"); } },
               { label: "🔄 شروع داستان جدید", fn: () => { Save.clear(); location.reload(); } }
             ]
           });
         });
-      }, 600);
+      }, 350);
     }
   },
   openJournal() {
@@ -10560,6 +10744,8 @@ function sleepNight() {
       if (State.msgMaryamDay !== prevDay && State.homeChatDay !== prevDay) State.family = clamp(State.family - 3, 0, 100);
       if (State.msgSaraDay !== prevDay && prevDay >= 2) State.family = clamp(State.family - 1, 0, 100);
       State.day++; State.clock = 7.0; State.dayEarned = 0; State.daySpent = 0;
+      Director.encTimer = 26 + R() * 16;
+      if (State.boycottUntilDay) { Object.keys(State.boycottUntilDay).forEach(k => { if (State.day >= State.boycottUntilDay[k]) delete State.boycottUntilDay[k]; }); }
       State.branches.forEach(b => { if (b.staff) b.staff.today = 0; });
       if (State.kioskStaff) State.kioskStaff.today = 0;
       State.mood = Object.keys(State.home).length * 25;
@@ -10965,6 +11151,7 @@ function openPhone() {
   const claimableT = countClaimableTasks();
   const readyGoals = Story.affordableStoryGoals();
   const activeDealers = (State.dealers || []).filter(Boolean).length;
+  const arrestedDealers = (State.dealers || []).filter(x => x && x.arrested).length;
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
   UI.showCustomPhone(box => {
     box.innerHTML = `
@@ -10986,8 +11173,8 @@ function openPhone() {
           <div class="ph-app-ico" style="background:linear-gradient(145deg,#2b82d4,#164682)">🗺️</div>
           <span class="ph-app-lbl">نقشه</span>
         </button>
-        <button class="ph-app" id="ph-app-biz">
-          <div class="ph-app-ico" style="background:linear-gradient(145deg,#e59f35,#a85e12)">🧑‍🔧${(State.branches.length + activeDealers) > 0 ? `<span class="ph-app-dot" style="background:#2ea866">${toFa(State.branches.length + activeDealers)}</span>` : ""}</div>
+        <button class="ph-app${arrestedDealers > 0 ? " goal-tut-pulse" : ""}" id="ph-app-biz">
+          <div class="ph-app-ico" style="background:linear-gradient(145deg,#e59f35,#a85e12)">🧑‍🔧${arrestedDealers > 0 ? `<span class="ph-app-dot" style="background:#e35d5b">🚨</span>` : ((State.branches.length + activeDealers) > 0 ? `<span class="ph-app-dot" style="background:#2ea866">${toFa(State.branches.length + activeDealers)}</span>` : "")}</div>
           <span class="ph-app-lbl">شاگردها</span>
         </button>
         <button class="ph-app" id="ph-app-wallet">
@@ -11030,7 +11217,7 @@ function openPhone() {
       <div class="ph-home-bar"></div>`;
     box.querySelector("#ph-app-tasks").onclick = () => { AudioFX.click(); openTasksCenter(); };
     box.querySelector("#ph-app-map").onclick = () => { AudioFX.click(); openTerritoryMenu(); };
-    box.querySelector("#ph-app-biz").onclick = () => { AudioFX.click(); openBranchesApp(); };
+    box.querySelector("#ph-app-biz").onclick = () => { AudioFX.click(); openBranchesApp("azadi", arrestedDealers > 0 ? "ug" : "official"); };
     box.querySelector("#ph-app-wallet").onclick = () => { AudioFX.click(); openWalletApp(); };
     box.querySelector("#ph-app-market").onclick = () => { AudioFX.click(); openMarketPulse(); };
     box.querySelector("#ph-app-profile").onclick = () => { AudioFX.click(); openProfileApp(); };
@@ -11067,6 +11254,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
     const renderBr = () => {
       const totalToday = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0) + (State.dealers || []).reduce((a, dl) => a + (dl ? (dl.today || 0) : 0), 0);
       const ugCount = (State.dealers || []).filter(Boolean).length;
+      const ugArrested = (State.dealers || []).filter(x => x && x.arrested).length;
       const regNodes = [
         { key: "azadi",     lbl: "آزادی",    x: 64,  y: 64, ico: "🏛️", dIdx: 0, sides: [0,1,2,3] },
         { key: "tajrish",   lbl: "تجریش",    x: 150, y: 27, ico: "⛰️", dIdx: 1, sides: [4] },
@@ -11075,7 +11263,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
       const mapSVG = regNodes.map(n => {
         const isSel = n.key === activeReg;
         const offCnt = State.branches.filter(b => n.sides.includes(b.side)).length;
-        const hasUg = !!(State.dealers && State.dealers[n.dIdx]);
+        const dlHere = State.dealers && State.dealers[n.dIdx];
         const ringCol = activeTab === "ug" ? "#c29dff" : "#ffd166";
         return `
           <g class="br-map-node" data-reg="${n.key}" transform="translate(${n.x},${n.y})">
@@ -11083,7 +11271,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
             <circle r="16" fill="${isSel ? (activeTab === "ug" ? "#3b1f66" : "#244d8f") : "#18233a"}" stroke="${isSel ? ringCol : "rgba(255,255,255,0.35)"}" stroke-width="1.8"></circle>
             <text y="5" text-anchor="middle" font-size="13">${n.ico}</text>
             ${offCnt > 0 ? `<circle cx="13" cy="-12" r="7" fill="#2ea866"></circle><text x="13" y="-9" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="900">${offCnt}</text>` : ""}
-            ${hasUg ? `<circle cx="-13" cy="-12" r="7" fill="#8b4dff"></circle><text x="-13" y="-9" text-anchor="middle" font-size="8">🕶️</text>` : ""}
+            ${dlHere ? `<circle cx="-13" cy="-12" r="7" fill="${dlHere.arrested ? "#e35d5b" : "#8b4dff"}"></circle><text x="-13" y="-9" text-anchor="middle" font-size="8">${dlHere.arrested ? "🚨" : "🕶️"}</text>` : ""}
             <text y="29" text-anchor="middle" font-size="10" fill="${isSel ? ringCol : "#cfd8ec"}" font-weight="800">${n.lbl}</text>
           </g>`;
       }).join("");
@@ -11097,19 +11285,21 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
           const s = b.staff; if (!s) return;
           const tillNow = s.till || 0;
           const tillPct = Math.min(100, Math.round((tillNow / STAFF_TILL_TRIGGER) * 100));
-          const boosted = s.boostDay === State.day;
+          const boostRem = s.boostRem || 0;
+          const boosted = boostRem > 0;
+          const boostMins = Math.max(1, Math.ceil((boostRem / ONE_GAME_HOUR_SEC) * 60));
           const autoOn = s.autoRestock !== false;
           const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${idx + 1}`;
           listHtml += `
             <div class="ph-card" style="padding:8px 10px">
               <div class="ph-card-top">
                 <span class="ph-card-title">📍 ${zName} · ${s.name} ${staffStars(s)}</span>
-                <span class="pop-badge">${Eco.fmtShort(s.today || 0)}</span>
+                <span class="pop-badge">${Eco.fmtShort(s.today || 0)}${boosted ? " · ⚡+۲۰٪" : ""}</span>
               </div>
               <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
               <div class="ph-actions">
                 <button class="ph-chip-btn ${autoOn ? "green" : ""}" data-auto="${idx}">🛒 خودکار: ${autoOn ? "✓" : "✕"}</button>
-                <button class="ph-chip-btn gold" data-boost="${idx}" ${boosted ? "disabled" : ""}>🎁 ۲۰۰K</button>
+                <button class="ph-chip-btn ${boosted ? "boost-on" : "gold"}" data-boost="${idx}" ${boosted ? "disabled" : ""}>${boosted ? `⚡ +۲۰٪ (${toFa(boostMins)}د)` : "🎁 ۲۰۰K (+۲۰٪)"}</button>
                 <button class="ph-chip-btn red" data-del="${idx}">📦 جمع</button>
               </div>
             </div>`;
@@ -11119,22 +11309,26 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
         }
         if (activeReg === "iranshahr" && State.kioskOwned) {
           const k = State.kioskStaff;
+          const kBoostRem = (k && k.boostRem) || 0;
+          const kBoosted = kBoostRem > 0;
+          const kBoostMins = Math.max(1, Math.ceil((kBoostRem / ONE_GAME_HOUR_SEC) * 60));
           listHtml += `
             <div class="ph-card" style="padding:8px 10px">
               <div class="ph-card-top">
                 <span class="ph-card-title">🏪 دکه ایرانشهر ${k ? "· " + k.name : ""}</span>
-                <span class="pop-badge">${k ? Eco.fmtShort(k.today || 0) : "خودت"}</span>
+                <span class="pop-badge">${k ? (Eco.fmtShort(k.today || 0) + (kBoosted ? " · ⚡+۲۰٪" : "")) : "خودت"}</span>
               </div>
               <div class="ph-actions">
                 ${k
                   ? `<button class="ph-chip-btn ${State.kioskAuto ? "green" : ""}" id="k-auto">🛵 خودکار: ${State.kioskAuto ? "✓" : "✕"}</button>
+                     <button class="ph-chip-btn ${kBoosted ? "boost-on" : "gold"}" id="k-boost" ${kBoosted ? "disabled" : ""}>${kBoosted ? `⚡ +۲۰٪ (${toFa(kBoostMins)}د)` : "🎁 ۲۰۰K (+۲۰٪)"}</button>
                      <button class="ph-chip-btn red" id="k-fire">🚪 اخراج</button>`
                   : `<button class="ph-chip-btn gold" id="k-hire">🧑‍🔧 استخدام فروشنده دکه</button>`}
               </div>
             </div>`;
         }
       } else {
-        // Dedicated Underground Network Tab: Shows ALL 3 Tehran zones clearly with selected region highlighted at top!
+        // Dedicated Underground Network Tab: All 3 zones + 30M/20M till bar + 500K bail button!
         const orderedZones = [
           ...DEALER_ZONES.map((dz, di) => ({ dz, di })).filter(x => x.di === curNode.dIdx),
           ...DEALER_ZONES.map((dz, di) => ({ dz, di })).filter(x => x.di !== curNode.dIdx)
@@ -11144,22 +11338,27 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
           const isFocus = di === curNode.dIdx;
           const riskPct = dl ? Math.round(dealerBustChance(dl, di) * 100) : 0;
           const rm = dl ? dealerRiskMeta(riskPct) : null;
+          const tillPct = dl ? Math.min(100, Math.round(((dl.till || 0) / DEALER_TILL_TRIGGER) * 100)) : 0;
           listHtml += `
-            <div class="ph-card" style="padding:8px 10px;border-color:${isFocus ? "rgba(194,157,255,0.72)" : "rgba(179,136,255,0.24)"};background:${isFocus ? "rgba(120,66,204,0.16)" : "rgba(255,255,255,0.04)"}">
+            <div class="ph-card${dl && dl.arrested ? " dealer-arrested-card" : ""}" style="padding:8px 10px;border-color:${isFocus ? "rgba(194,157,255,0.72)" : "rgba(179,136,255,0.24)"};background:${isFocus ? "rgba(120,66,204,0.16)" : "rgba(255,255,255,0.04)"}">
               <div class="ph-card-top">
                 <span class="ph-card-title">🕶️ ${dz.name} ${dl ? "· " + dl.name : ""}</span>
-                ${dl ? `<span class="risk-pill ${rm.cls}">${rm.lbl}</span>` : `<span class="pop-badge">خالی</span>`}
+                ${dl ? (dl.arrested ? `<span class="risk-pill crit">🚨 بازداشت شد!</span>` : `<span class="risk-pill ${rm.cls}">${rm.lbl}</span>`) : `<span class="pop-badge">خالی</span>`}
               </div>
               ${dl ? `
                 <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${riskPct}%;background:${rm.col}"></div></div>
-                <div class="ph-card-sub" style="display:flex;justify-content:space-between">
-                  <span>تجربه: ${toFa(dl.xp || 0)} · خرید خودکار: ${toFa(dl.restocks || 0)}</span>
+                <div class="ph-bar-track" style="margin-top:2px"><div class="ph-bar-fill" style="width:${tillPct}%;background:linear-gradient(90deg,#7b42f6,#c29dff)"></div></div>
+                <div class="ph-card-sub" style="display:flex;justify-content:space-between;gap:6px">
+                  <span>دخل: ${Eco.fmtShort(dl.till || 0)} / ۳۰M · تجربه: ${toFa(dl.xp || 0)}</span>
                   <b style="color:#ffd67a">${Eco.fmtShort(dl.today || 0)}</b>
-                </div>` : `<div class="ph-card-sub">فروش جنس زیرزمینی در ${dz.name} (آشنای باتجربه‌تر = ریسک پلیس کمتر)</div>`}
+                </div>` : `<div class="ph-card-sub">زیر ۳۰٪ بی‌خطر · دخل ۳۰M ← خرید ۲۰M خودکار</div>`}
               <div class="ph-actions">
                 ${dl
-                  ? `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خودکار: ${dl.autoRestock !== false ? "✓" : "✕"}</button>
-                     <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`
+                  ? (dl.arrested
+                      ? `<button class="ph-chip-btn gold" data-dbail="${di}">⚖️ آزادی با ۵۰۰K</button>
+                         <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`
+                      : `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خودکار: ${dl.autoRestock !== false ? "✓" : "✕"}</button>
+                         <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`)
                   : `<button class="ph-chip-btn gold" data-dpick="${di}">🕶️ استخدام برای ${dz.name}</button>`}
               </div>
             </div>`;
@@ -11186,7 +11385,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
         </div>
         <div class="br-seg-tabs">
           <button class="br-seg-btn${activeTab === "official" ? " active" : ""}" id="br-tab-off">🧑‍🔧 رسمی (${curNode.lbl})</button>
-          <button class="br-seg-btn ug${activeTab === "ug" ? " active" : ""}" id="br-tab-ug">🕶️ زیرزمینی (${ugCount}/3)</button>
+          <button class="br-seg-btn ug${activeTab === "ug" ? " active" : ""}" id="br-tab-ug">🕶️ زیرزمینی (${ugCount}/3)${ugArrested ? " 🚨" : ""}</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">${listHtml}</div>`;
 
@@ -11197,20 +11396,52 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
         nd.onclick = () => { AudioFX.click(); Haptic.tap(); activeReg = nd.dataset.reg; renderBr(); };
       });
       box.querySelectorAll("[data-auto]").forEach(btn => {
-        btn.onclick = () => { const s = State.branches[+btn.dataset.auto].staff; s.autoRestock = (s.autoRestock === false); AudioFX.click(); renderBr(); };
+        btn.onclick = e => {
+          e.stopPropagation();
+          const b = State.branches[+btn.dataset.auto]; if (!b || !b.staff) return;
+          b.staff.autoRestock = (b.staff.autoRestock === false); AudioFX.click(); Save.write(); renderBr();
+        };
       });
       box.querySelectorAll("[data-boost]").forEach(btn => {
-        btn.onclick = () => { const idx = +btn.dataset.boost; if (Eco.pay(200)) { State.branches[idx].staff.boostDay = State.day; AudioFX.chime(); UI.toast("⚡ سرعت شاگرد بیشتر شد!"); } renderBr(); };
+        btn.onclick = e => {
+          e.stopPropagation();
+          const idx = +btn.dataset.boost;
+          const b = State.branches[idx]; if (!b || !b.staff) return;
+          if ((b.staff.boostRem || 0) > 0) return;
+          if (Eco.pay(200)) {
+            b.staff.boostRem = ONE_GAME_HOUR_SEC;
+            AudioFX.chime(); Haptic.success();
+            UI.toast(`⚡ پاداش داده شد! دخل ${b.staff.name} به مدت ۱ ساعت بازی ۲۰٪ بیشتر شد!`);
+            Save.write();
+          }
+          renderBr();
+        };
       });
       box.querySelectorAll("[data-del]").forEach(btn => {
-        btn.onclick = () => { State.branches.splice(+btn.dataset.del, 1); rebuildBranches(); AudioFX.click(); renderBr(); };
+        btn.onclick = e => {
+          e.stopPropagation();
+          State.branches.splice(+btn.dataset.del, 1); rebuildBranches(); AudioFX.click(); Save.write(); renderBr();
+        };
       });
       const kHire = box.querySelector("#k-hire"); if (kHire) kHire.onclick = () => { AudioFX.click(); openKioskStaffPicker(); };
-      const kAuto = box.querySelector("#k-auto"); if (kAuto) kAuto.onclick = () => { State.kioskAuto = !State.kioskAuto; AudioFX.click(); renderBr(); };
-      const kFire = box.querySelector("#k-fire"); if (kFire) kFire.onclick = () => { State.kioskStaff = null; AudioFX.click(); renderBr(); };
+      const kAuto = box.querySelector("#k-auto"); if (kAuto) kAuto.onclick = () => { State.kioskAuto = !State.kioskAuto; AudioFX.click(); Save.write(); renderBr(); };
+      const kBoost = box.querySelector("#k-boost");
+      if (kBoost) kBoost.onclick = e => {
+        e.stopPropagation();
+        if (!State.kioskStaff || (State.kioskStaff.boostRem || 0) > 0) return;
+        if (Eco.pay(200)) {
+          State.kioskStaff.boostRem = ONE_GAME_HOUR_SEC;
+          AudioFX.chime(); Haptic.success();
+          UI.toast(`⚡ پاداش داده شد! دخل ${State.kioskStaff.name} در دکه به مدت ۱ ساعت بازی ۲۰٪ بیشتر شد!`);
+          Save.write();
+        }
+        renderBr();
+      };
+      const kFire = box.querySelector("#k-fire"); if (kFire) kFire.onclick = () => { State.kioskStaff = null; AudioFX.click(); Save.write(); renderBr(); };
       box.querySelectorAll("[data-dpick]").forEach(btn => { btn.onclick = () => { AudioFX.click(); openDealerPicker(+btn.dataset.dpick); }; });
-      box.querySelectorAll("[data-dauto]").forEach(btn => { btn.onclick = () => { const dl = State.dealers[+btn.dataset.dauto]; if (dl) dl.autoRestock = (dl.autoRestock === false); AudioFX.click(); renderBr(); }; });
-      box.querySelectorAll("[data-dfire]").forEach(btn => { btn.onclick = () => { State.dealers[+btn.dataset.dfire] = null; AudioFX.click(); Save.write(); renderBr(); }; });
+      box.querySelectorAll("[data-dbail]").forEach(btn => { btn.onclick = e => { e.stopPropagation(); bailOutDealer(+btn.dataset.dbail); renderBr(); }; });
+      box.querySelectorAll("[data-dauto]").forEach(btn => { btn.onclick = e => { e.stopPropagation(); const dl = State.dealers[+btn.dataset.dauto]; if (dl) dl.autoRestock = (dl.autoRestock === false); AudioFX.click(); Save.write(); renderBr(); }; });
+      box.querySelectorAll("[data-dfire]").forEach(btn => { btn.onclick = e => { e.stopPropagation(); State.dealers[+btn.dataset.dfire] = null; AudioFX.click(); Save.write(); renderBr(); }; });
     };
     renderBr();
   });
@@ -11748,7 +11979,7 @@ const CONTEXT_ACTIONS = [
   { id: "kid",    icon: "🧒", label: "پسرک",         key: "KeyY",  hint: "Y",     prio: 3, fn: talkKidBeat,                      when: () => !!kidMesh && !inMolavi && !inHome && !inKiosk && kidMesh.position.distanceTo(me.position) < 6 },
   { id: "tjshop", icon: "🛍️", label: "مغازه تجریش",  key: "KeyB",  hint: "B",     prio: 2, fn: openTajrishShop,                  when: () => !!nearTajrishShop() },
   { id: "kenter", icon: "🏪", label: "ورود دکه",     key: "KeyB",  hint: "B",     prio: 2, fn: () => Kiosk.enter(5),             when: () => !inKiosk && !inMolavi && State.kioskOwned && me.position.distanceTo(new THREE.Vector3(PX - 38.3, 0, 0)) < 6.0 },
-  { id: "cop",    icon: "👮", label: "راه بیا",      key: "KeyP",  hint: "P",     prio: 2, fn: () => Police.approachOfficer(),   when: () => !!Police.nearOfficer() },
+  { id: "cop",    icon: "👮", label: () => { const o = Police.nearOfficer(); return (o && o.bribes >= SIDE_BRIBE_GOAL) ? "جمع‌کردن رقیب" : "راه بیا"; }, key: "KeyP", hint: "P", prio: 2, fn: () => Police.approachOfficer(), when: () => !!Police.nearOfficer() },
   { id: "greet",  icon: "👋", label: "سلام",         key: "KeyG",  hint: "G",     prio: 1, fn: () => greetOrHireCitizen(nearCitizen() || nearJobSeeker()), when: () => !inMolavi && !inHome && !inKiosk && !!(nearCitizen() || nearJobSeeker()) },
   { id: "kids",   icon: "⚽", label: "بچه‌ها",        key: "KeyK",  hint: "K",     prio: 0, fn: () => Kids.talk(),                when: () => Kids.near() },
   { id: "teaSw",  icon: "☕", label: "چای رفتگر",    key: "KeyU",  hint: "U",     prio: 2, fn: () => {
@@ -12557,8 +12788,9 @@ function tapTargets() {
   if (swAsk) list.push([swAsk.m, () => openSweeperTeaModal(swAsk)]);
   if (kidMesh) list.push([kidMesh, talkKidBeat]);
   if (nearMaryamHome()) list.push([wifeMesh, talkMaryamHome]);
+  const canClearRivalTap = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
   Police.inCurrentZone().forEach(cop => {
-    if (cop.bribes < SIDE_BRIBE_GOAL && cop.m.position.distanceTo(me.position) < 7.5) {
+    if ((cop.bribes < SIDE_BRIBE_GOAL || canClearRivalTap) && cop.m.position.distanceTo(me.position) < 7.5) {
       list.push([cop.m, () => Police.approachOfficer(cop)]);
     }
   });
@@ -12899,11 +13131,28 @@ function loop(now) {
     ren.render(scene, cam); return;
   }
 
+  // Tick down 1-game-hour police-cleared rival timers cleanly in gameplay time
+  if (State.rivalClearedRem && !Cutscene.active) {
+    [4, 5].forEach(zIdx => {
+      if ((State.rivalClearedRem[zIdx] || 0) > 0) {
+        State.rivalClearedRem[zIdx] = Math.max(0, State.rivalClearedRem[zIdx] - d);
+        if (State.rivalClearedRem[zIdx] === 0) {
+          syncRivalVisibility();
+          if (State.at === zIdx && !(State.rivalDefeated && State.rivalDefeated[zIdx])) {
+            UI.toast(`☕ رقیب دوباره به ${ZONES[zIdx].name} برگشت و بساطش رو پهن کرد!`);
+          }
+        }
+      }
+    });
+  }
+
   if (!inMolavi && !inHome && !Cutscene.active) {
     const nextClock = (State.clock + d / 26) % 24;
     if (nextClock >= 3.0 && nextClock < 6.8) {
-      State.clock = 3.0; // Pause clock at 03:00 until player taps Go Home!
-      if (!nightPromptShown && !UI.popOpen && !SpotlightTour.active && !ControlsMotionGuide.active) {
+      State.clock = 3.0; // Pause clock at 03:00 until active customer finishes!
+      const hasActiveBuyer = (!inKiosk && Crowd.waiting && (Crowd.waiting.arrived || Crowd.waiting.m.position.distanceTo(stall.position) < 5.2))
+                          || (inKiosk && Kiosk.buyer && Kiosk.buyer.wait > 0);
+      if (!nightPromptShown && !hasActiveBuyer && !UI.popOpen && !MiniGame.active && !SpotlightTour.active && !ControlsMotionGuide.active && !TimeSkip.active) {
         nightPromptShown = true;
         UI.refreshActions();
         UI.showPop({
