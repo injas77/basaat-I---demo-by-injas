@@ -3776,7 +3776,7 @@ body.mg-open .flt {
     padding: calc(4px + var(--safe-t)) calc(8px + var(--safe-r)) 0 calc(8px + var(--safe-l)) !important;
   }
   #side-fabs-row {
-    top: calc(92px + var(--safe-t)) !important;
+    top: calc(108px + var(--safe-t)) !important;
     left: calc(8px + var(--safe-l)) !important;
     right: calc(8px + var(--safe-r)) !important;
   }
@@ -5580,7 +5580,7 @@ function openSideWithoutBranch() {
 /* ── Living Inflation & Economic News Engine ── */
 function syncPricesToDollar() {
   State.inflation = +(State.dollar / INITIAL_DOLLAR).toFixed(3);
-  const goldMult = State.cartGold ? 1.35 : 1;
+  const goldMult = (State.cartGold && !inKiosk && State.branches.every(b => b.side !== State.at)) ? 1.35 : 1;
   State.items.forEach((it, idx) => {
     const bBuy = it.baseBuy ?? INITIAL_ITEMS[idx][1];
     const bSell = it.baseSell ?? INITIAL_ITEMS[idx][2];
@@ -8782,6 +8782,35 @@ const Crowd = {
       c.actCooldown = Math.max(0, (c.actCooldown || 0) - d);
       if (!fix.has(c) && weatherWet && c.act) this.releaseAction(c);
 
+      // Smart separation & obstacle avoidance so NPCs never clip fountains, stalls, buildings, or stack
+      if (!fix.has(c) && !c.act) {
+        let sepX = 0, sepZ = 0;
+        for (let j = 0; j < this.list.length; j++) {
+          if (j === idx) continue;
+          const o = this.list[j];
+          const dx = p.x - o.m.position.x, dz = p.z - o.m.position.z;
+          const d2 = dx * dx + dz * dz;
+          if (d2 > 0.0001 && d2 < 1.35) {
+            const dist = Math.sqrt(d2);
+            const push = (1.16 - dist) * 0.45;
+            sepX += (dx / dist) * push;
+            sepZ += (dz / dist) * push;
+          }
+        }
+        if (sepX || sepZ) {
+          const nx = p.x + sepX * d * 5, nz = p.z + sepZ * d * 5;
+          if (!isBlocked(nx, nz)) { p.x = nx; p.z = nz; }
+        }
+      }
+      if (State.at === 5) {
+        const dfx = p.x - PX, dfz = p.z - 0;
+        const dF = Math.hypot(dfx, dfz);
+        if (dF < 5.2 && dF > 0.001) { p.x = PX + (dfx / dF) * 5.2; p.z = (dfz / dF) * 5.2; }
+      }
+      if (isBlocked(p.x, p.z)) {
+        const ang = Math.atan2(p.z, p.x);
+        p.x += Math.cos(ang) * d * 2.4; p.z += Math.sin(ang) * d * 2.4;
+      }
       if (!fix.has(c) && c.act === "sit" && c.bench) {
         c.actT -= d;
         p.set(c.bench.x, -0.34, c.bench.z);
@@ -12381,8 +12410,11 @@ function openWalletApp() {
   UI.showCustomPhone(box => {
     box.innerHTML = phoneStatusHTML() + `
       <div class="pop-hdr">
-        <h3 class="pop-title">👛 کیف پول و آنالیز هفتگی</h3>
-        <button class="ph-chip-btn" style="flex:0;min-width:56px" id="wl-back">↩ گوشی</button>
+        <h3 class="pop-title">👛 کیف پول و آنالیز</h3>
+        <div class="pop-hdr-actions">
+          <button class="ph-chip-btn" style="flex:0;min-width:52px" id="wl-notif">🔔</button>
+          <button class="ph-chip-btn" style="flex:0;min-width:56px" id="wl-back">↩ گوشی</button>
+        </div>
       </div>
       <div class="sleep-compact-grid">
         <div class="sleep-mini in"><span>💰 دخل هفته</span><b>+${Eco.fmtShort(wkIn)}</b></div>
@@ -12399,6 +12431,18 @@ function openWalletApp() {
         <span>💵 دلار: <b>${formatDollarShort(State.dollar)}</b></span>
       </div>
       <div class="ph-home-bar"></div>`;
+    const nBtn = box.querySelector("#wl-notif");
+    if (nBtn) nBtn.onclick = () => {
+      AudioFX.click();
+      const log = (State.intel && State.intel.lastEnc) ? [`آخرین مأموریت: ${State.intel.lastEnc}`] : [];
+      const rows = [
+        `فروش امروز: ${toFa((State.intel && State.intel.sales) || 0)}`,
+        `دخل امروز: ${Eco.fmtShort(State.dayEarned)}`,
+        `خرج امروز: ${Eco.fmtShort(State.daySpent)}`,
+        ...log
+      ];
+      UI.showPop({ title: "🔔 نوتیفیکیشن‌های اخیر", instant: true, text: rows.join("\n"), opts: [{ label: "↩ برگشت", primary: true, fn: openWalletApp }] });
+    };
     box.querySelector("#wl-back").onclick = () => { AudioFX.click(); openPhone(); };
   });
 }
@@ -16119,6 +16163,8 @@ $("btn-start").onclick = e => {
   bootWorldFromState(); $("intro").remove(); State.seenCuts.intro = true;
   State.seenTut.tut_controls = true;
   Cutscene.play("intro", () => {
+    if (typeof syncRivalVisibility === "function") syncRivalVisibility();
+    if (typeof stall !== "undefined" && stall && !inMolavi && !inHome && !inKiosk) stall.visible = !!State.stallOut;
     SpotlightTour.start(true);
   });
 };

@@ -1,39 +1,22 @@
-const CACHE_NAME = "bassat1-v45-final-cache";
+const CACHE_NAME = "bassat1-v46-final-cache";
 const CORE_ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./og-image.jpg",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./apple-touch-icon.png",
-  "./favicon.png"
+  "./", "./index.html", "./manifest.json", "./og-image.jpg",
+  "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon.png"
 ];
-
-self.addEventListener("install", event => {
+self.addEventListener("install", e => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => {})
-  );
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE_ASSETS)).catch(() => {}));
 });
-
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-    )).then(() => self.clients.claim())
-  );
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request).then(res => {
-      if (res && (res.status === 200 || res.type === "opaque")) {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(event.request))
-  );
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(fetch(e.request).then(r => {
+    if (r && (r.status === 200 || r.type === "opaque")) {
+      const cp = r.clone();
+      caches.open(CACHE_NAME).then(c => c.put(e.request, cp)).catch(() => {});
+    }
+    return r;
+  }).catch(() => caches.match(e.request)));
 });
