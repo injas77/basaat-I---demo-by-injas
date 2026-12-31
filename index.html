@@ -3092,6 +3092,105 @@ body.mg-sell #bar-ctx .ctx-slot-l {
   line-height: 1.65 !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 209, 102, 0.45) !important;
 }
+
+/* ── v34 Polish: Overflow-Proof HUD, Larger Edge-Filled Minimap, Zero-Overlap Pause & Underground Dealer UX ── */
+body.pop-open #pop::before {
+  top: calc(5px + var(--safe-t)) !important;
+  left: calc(10px + var(--safe-l)) !important;
+  transform: none !important;
+}
+#status-card {
+  min-width: 196px !important;
+  max-width: min(295px, 68vw) !important;
+  padding: 6px 10px !important;
+  gap: 4px !important;
+}
+#status-card .stat-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 5px; flex-wrap: nowrap; min-width: 0;
+}
+#status-card .stat-row:nth-child(2) {
+  flex-wrap: wrap; row-gap: 4px; column-gap: 5px;
+}
+#cash-val {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.2px;
+}
+#status-card .stat-row:nth-child(2) > div {
+  display: flex !important; align-items: center !important; justify-content: flex-end;
+  gap: 4px !important; flex-wrap: nowrap !important; flex-shrink: 0;
+}
+#streak-pill, #coins-val, #injas-coin-pill {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  height: 20px !important;
+  line-height: 1 !important;
+  padding: 0 7px !important;
+  border-radius: 99px !important;
+  font-size: 10px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-variant-numeric: tabular-nums;
+}
+#streak-pill[style*="inline-block"], #coins-val[style*="inline-block"] {
+  display: inline-flex !important;
+}
+#radar-wrap {
+  width: 116px !important; height: 116px !important;
+  border: 2px solid rgba(240, 184, 84, 0.62) !important;
+  background: radial-gradient(circle at 50% 50%, #15223d 0%, #0b1224 100%) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.62), inset 0 0 14px rgba(76, 201, 240, 0.16) !important;
+}
+#map { width: 116px !important; height: 116px !important; }
+#zone-tag {
+  font-size: 9.2px !important; padding: 1.5px 7px !important; bottom: 4px !important;
+  border: 1px solid rgba(240,184,84,0.35);
+}
+@media (max-width: 640px) {
+  #status-card { max-width: 68vw !important; padding: 5px 8px !important; }
+  #cash-val { font-size: 13px !important; }
+  #clock-pill { font-size: 10px !important; }
+  #dollar-pill { font-size: 9.2px !important; padding: 2px 6px !important; }
+  #radar-wrap, #map { width: 84px !important; height: 84px !important; }
+  #radar-map-badge { width: 20px; height: 20px; font-size: 10px; top: 3px; right: 3px; }
+  #zone-tag { font-size: 8.2px !important; padding: 1px 6px !important; bottom: 3px !important; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #radar-wrap, #map { width: 64px !important; height: 64px !important; }
+}
+/* Branches & Underground Network Tabs + Risk Meter */
+.br-seg-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 4px;
+}
+.br-seg-btn {
+  border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+  color: var(--muted); border-radius: 12px; padding: 7px 8px;
+  font-family: inherit; font-size: 11.2px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: all .15s ease;
+}
+.br-seg-btn.active {
+  background: rgba(240,184,84,0.22); border-color: var(--gold); color: #fff4d6;
+}
+.br-seg-btn.active.ug {
+  background: rgba(155, 89, 255, 0.26); border-color: #c29dff; color: #f3e8ff;
+}
+.risk-pill {
+  font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+  white-space: nowrap;
+}
+.risk-pill.low  { background: rgba(78, 201, 134, 0.22); color: #8ef5be; border: 1px solid rgba(78, 201, 134, 0.45); }
+.risk-pill.med  { background: rgba(240, 184, 84, 0.22); color: #ffe08a; border: 1px solid rgba(240, 184, 84, 0.48); }
+.risk-pill.high { background: rgba(255, 138, 61, 0.24); color: #ffc194; border: 1px solid rgba(255, 138, 61, 0.50); }
+.risk-pill.crit { background: rgba(227, 93, 91, 0.26); color: #ffb3b2; border: 1px solid rgba(227, 93, 91, 0.55); }
+.risk-bar-track {
+  height: 5px; background: rgba(255,255,255,0.10); border-radius: 99px; overflow: hidden; margin: 2px 0;
+}
+.risk-bar-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
 </style>
 </head>
 <body>
@@ -3148,7 +3247,7 @@ body.mg-sell #bar-ctx .ctx-slot-l {
   <div class="hud-col" id="radar-col">
     <div id="radar-wrap" role="button" aria-label="باز کردن نقشه قلمرو" title="باز کردن نقشه تهران">
       <span id="radar-map-badge">🗺️</span>
-      <canvas id="map" width="104" height="104"></canvas>
+      <canvas id="map" width="128" height="128"></canvas>
       <div id="zone-tag">میدان آزادی</div>
     </div>
     <div class="mini-tools">
@@ -4350,14 +4449,15 @@ function fameTrafficMult() {
   const rivalDrag = (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) ? 0.76 : 1.0;
   return (1 + clamp(f, 0, 100) / 115) * rivalDrag;
 }
-function addFame(n, why = "", pos = null) {
+function addFame(n, why = "", pos = null, exact = false) {
   if (!n) return;
   const z = clamp(State.at || 0, 0, 5);
   if (!Array.isArray(State.zoneFame) || State.zoneFame.length !== 6) State.zoneFame = [State.fame || 2, 0, 0, 0, 0, 0];
   let delta = 0;
-  if (n > 0) {
+  if (exact) {
+    delta = Math.round(n);
+  } else if (n > 0) {
     let mult = State.up.suit ? 0.36 : (State.up.coat ? 0.27 : 0.20);
-    // In Tajrish & Iranshahr Park, the popular coffee rival makes building fame genuinely challenging until defeated!
     if (z >= 4 && !(State.rivalDefeated && State.rivalDefeated[z])) mult *= 0.64;
     const raw = n * mult + (State._fameFrac || 0);
     delta = Math.floor(raw);
@@ -6217,17 +6317,71 @@ buildHonarmandanPark();
 let kioskStockGroup = new THREE.Group();
 scene.add(kioskStockGroup);
 function buildKioskInterior() {
-  const kb = (w, h, d, m, x, y, z) => box(w, h, d, m, KX + x, y, z);
-  kb(36, 0.05, 6.2, MAT_PLAZA, 0, 0.02, 3.5);
-  kb(64, 0.06, 6.6, MAT_ASPHALT, 0, 0.03, 9.6);
-  for (let i = -5; i <= 5; i++) {
-    const h = 5.5 + ((i * 7 + 40) % 5);
-    kb(4.1, h, 3.2, [0xd8c3a5, 0xb08968, 0x9aa7b1, 0xc97b63][Math.abs(i) % 4], i * 4.4, h / 2, 15.8);
+  const kb = (w, h, d, m, x, y, z, cs = true) => box(w, h, d, m, KX + x, y, z, scene, cs);
+  // Full lush Honarmandan Park & Iranshahr neighborhood ground (ZERO empty void in any direction!)
+  kb(150, 0.12, 150, mat(0x3f5e2e, 0.94), 0, -0.06, 4, false);
+  kb(120, 0.05, 9.0, MAT_PLAZA, 0, 0.02, 2.8, false);            // Wide stone park promenade
+  kb(120, 0.06, 7.6, MAT_ASPHALT, 0, 0.03, 10.6, false);         // Iranshahr street asphalt
+  kb(120, 0.05, 5.0, MAT_PLAZA, 0, 0.02, 16.5, false);           // Opposite sidewalk
+  // Dashed street lane markings
+  for (let i = -14; i <= 14; i++) kb(2.0, 0.02, 0.18, 0xe8e2d5, i * 4.0, 0.065, 10.6, false);
+  // Back park walkway & low wrought-iron fence behind & flanking the kiosk
+  kb(96, 0.04, 4.2, MAT_PLAZA, 0, 0.015, -7.2, false);
+  for (let i = -12; i <= 12; i++) {
+    if (Math.abs(i) <= 1) continue;
+    kb(0.32, 1.05, 0.32, MAT_TRAVERTINE, i * 3.8, 0.52, -3.6, false);
+    kb(3.5, 0.07, 0.07, mat(0x1f252e, 0.45, 0.6), i * 3.8 + 1.9, 0.92, -3.6, false);
+    kb(3.5, 0.06, 0.06, mat(0x1f252e, 0.45, 0.6), i * 3.8 + 1.9, 0.42, -3.6, false);
   }
-  makeSign("گالری ایرانشهر", "#7b2d26", KX - 7.2, 2.4, 14.1, Math.PI, 3.8);
-  makeSign("کافه هنرمندان", "#1f4e3d", KX, 2.4, 14.1, Math.PI, 3.8);
-  makeSign("تماشاخانه ایرانشهر", "#1d3557", KX + 7.2, 2.4, 14.1, Math.PI, 4.2);
-  addLamp(KX - 5.5, 5.4, 4.2); addLamp(KX + 5.5, 5.4, 4.2);
+  // Cozy outdoor café tables & park benches flanking the kiosk
+  for (const sx of [-4.6, 4.6]) {
+    cyl(0.55, 0.55, 0.06, MAT_WOOD, KX + sx, 0.78, 2.3, scene, false);
+    cyl(0.05, 0.07, 0.76, mat(0x22262e, 0.4, 0.7), KX + sx, 0.38, 2.3, scene, false);
+    // Warm potted greenery beside the kiosk
+    cyl(0.28, 0.22, 0.42, mat(0x8c4a2b, 0.85), KX + (sx < 0 ? -2.85 : 2.85), 0.21, 0.55, scene, false);
+    ball(0.36, mat(0x3a7034, 0.9), KX + (sx < 0 ? -2.85 : 2.85), 0.66, 0.55, scene, false);
+  }
+  // Wooden park benches along the promenade
+  for (const bx of [-8.8, 8.8]) {
+    kb(1.9, 0.08, 0.48, MAT_WOOD, bx, 0.46, 0.2, false);
+    kb(1.9, 0.42, 0.07, MAT_WOOD, bx, 0.76, -0.02, false);
+    for (const lx of [-0.75, 0.75]) kb(0.08, 0.46, 0.44, mat(0x1e222a, 0.5, 0.6), bx + lx, 0.23, 0.2, false);
+  }
+  // Artists' House & Park Cultural Pavilion behind the kiosk (visible when camera orbits!)
+  kb(18, 5.2, 8, MAT_BRICK, -14, 2.6, -18, false);
+  kb(18.6, 0.4, 8.6, 0x5c342a, -14, 5.4, -18, false);
+  kb(16, 4.8, 7.5, MAT_TRAVERTINE, 15, 2.4, -19, false);
+  kb(16.6, 0.4, 8.1, 0x6d7480, 15, 5.0, -19, false);
+  // Across-the-street Iranshahr buildings with glowing evening windows
+  for (let i = -8; i <= 8; i++) {
+    const h = 6.2 + ((Math.abs(i) * 7 + 40) % 5);
+    const bx = i * 4.8;
+    kb(4.4, h, 4.2, [0xd8c3a5, 0xb08968, 0x9aa7b1, 0xc97b63][Math.abs(i) % 4], bx, h / 2, 20.2, false);
+    for (let wy = 2.4; wy < h - 0.8; wy += 1.9) {
+      for (const wx of [-1.2, 0, 1.2]) {
+        const wM = box(0.75, 0.95, 0.08, 0xffffff, KX + bx + wx, wy, 18.05, scene, false);
+        wM.material = WIN_MAT;
+      }
+    }
+  }
+  // Lush Honarmandan Park trees surrounding the kiosk (back, sides & far boulevard — zero void!)
+  const kTrees = [];
+  for (let tx = -36; tx <= 36; tx += 7.5) {
+    if (Math.abs(tx) > 5.5) kTrees.push([KX + tx, -6.2, 0.78 + (Math.abs(tx) % 3) * 0.08]);
+    kTrees.push([KX + tx + 2.5, -13.5, 0.86 + (Math.abs(tx) % 2) * 0.12]);
+    kTrees.push([KX + tx - 1.5, -24.0, 0.95 + (Math.abs(tx) % 3) * 0.10]);
+  }
+  for (const sx of [-15, -10.5, 10.5, 15, -22, 22]) {
+    kTrees.push([KX + sx, 5.8, 0.76]);
+    kTrees.push([KX + sx, 16.2, 0.84]);
+  }
+  addTreesInstanced(kTrees, [0x2f5d32, 0x3f7a38, 0x5c7f33]);
+
+  makeSign("گالری ایرانشهر", "#7b2d26", KX - 7.8, 2.5, 17.9, Math.PI, 3.8);
+  makeSign("کافه هنرمندان", "#1f4e3d", KX, 2.5, 17.9, Math.PI, 3.8);
+  makeSign("تماشاخانه ایرانشهر", "#1d3557", KX + 7.8, 2.5, 17.9, Math.PI, 4.2);
+  addLamp(KX - 5.8, 5.4, 4.2); addLamp(KX + 5.8, 5.4, 4.2);
+  addLamp(KX - 11.5, -3.4, 4.0); addLamp(KX + 11.5, -3.4, 4.0);
 
   kb(4.6, 0.10, 3.6, MAT_DARKWOOD, 0, 0.04, -1.0);
   kb(0.14, 3.0, 3.6, MAT_TILES, -2.25, 1.5, -1.0);
@@ -6899,13 +7053,11 @@ const Crowd = {
       State.sales += soldUnits; c.visits++; c.loyal = Math.min(3, c.loyal + 1);
       if (!c.known) {
         c.known = true;
-        if (registerKnownInZone(c.id, State.at)) {
-          addFame(2, "", c.m.position);
-        }
+        registerKnownInZone(c.id, State.at);
       } else {
         registerKnownInZone(c.id, State.at);
-        addFame(1);
       }
+      addFame(1, "", c.m.position, true);
       if (State.at === 4) {
         const q = sideOf({ x: stall.position.x, z: stall.position.z - TZ });
         if (q < 4) State.tajSides[q]++;
@@ -7139,20 +7291,23 @@ const Crowd = {
       }
     }
 
-    // Queue patience ONLY drains once the queued person is actually near the stall (< 8m), never from afar!
+    // Queue patience drains for EVERY person waiting in line (including further back in the queue!), not just the front person!
     for (let i = this.queue.length - 1; i >= 0; i--) {
       const c = this.queue[i];
       if (!State.stallOut) { this.queue.splice(i, 1); c.qTime = 0; c.wait = 16; continue; }
       const dToStall = c.m.position.distanceTo(sPos);
-      if (dToStall < 8.0) c.qTime += d;
-      if (c.qTime > c.arch.patience + 12) {
+      if (dToStall < 18.0) c.qTime += d * (weatherWet ? 1.18 : 1.0);
+      if (c.qTime >= c.arch.patience) {
         this.queue.splice(i, 1); c.qTime = 0; c.wait = 22;
-        UI.toast(c.name + ": «خیلی معطل شدم اسمال آقا، رفتم!»");
+        UI.floatAt(c.m.position, "😤 خیلی تو صف موندم!", "#ff8e8c", 0.35);
+        UI.toast(c.name + ": «صف خیلی کند بود اسمال آقا، رفتم!»");
       }
     }
     if (!this.waiting && this.queue.length && State.stallOut) {
       const next = this.queue.shift();
+      const carryPat = Math.min(next.arch.patience * 0.55, (next.qTime || 0) * 0.55);
       this.assignWaiting(next);
+      next.patUsed = carryPat;
       UI.refreshActions();
     }
     this.qTimer -= d;
@@ -7378,7 +7533,7 @@ const Crowd = {
         }
       }
 
-      if (!fix.has(c) && c.ghost <= 0) {
+      if ((frameCount & 1) === 0 && !fix.has(c) && c.ghost <= 0) {
         for (let j = idx + 1; j < this.list.length; j++) {
           const o = this.list[j]; if (o.ghost > 0) continue;
           const sx = p.x - o.m.position.x, sz = p.z - o.m.position.z;
@@ -7468,11 +7623,12 @@ function greetOrHireCitizen(c) {
   c.known = true;
   const counted = registerKnownInZone(c.id, State.at);
   if (counted) {
-    addFame(3, c.name + " حالا اسمال آقا رو می‌شناسه!", c.m.position);
+    c.greetUntil = totalTime + 35;
+    addFame(1, c.name + " حالا اسمال آقا رو می‌شناسه!", c.m.position, true);
     UI.floatAt(c.m.position, "👋 آشنا شد! (" + knownCountInZone(State.at) + "/" + SIDE_KNOWN_GOAL + ")", "#4cc9f0", 0.25);
   } else if (totalTime > (c.greetUntil || 0)) {
-    c.greetUntil = totalTime + 40;
-    addFame(1, "", c.m.position);
+    c.greetUntil = totalTime + 35;
+    addFame(1, "", c.m.position, true);
   }
 
   const targetCitizen = c;
@@ -8413,10 +8569,28 @@ function smartStaffRestock(staff, budget) {
 
 /* ── Underground Illegal Dealers (3 City Slots: Azadi, Tajrish, Iranshahr) ── */
 const dealerTimers = [14, 16, 12];
+function calcDealerRiskForCandidate(visits, loyal, xp, slotIdx, personId = 0) {
+  const zIdx = DEALER_ZONES[slotIdx] ? DEALER_ZONES[slotIdx].zIdx : 0;
+  // Granular realistic risk: newcomer ~60-66%, familiar ~38-46%, very familiar (5+ visits) starts ~28-32%,
+  // and drops smoothly with field XP + conquered zone security down to 12% floor!
+  const v = visits || 0;
+  const l = loyal || 0;
+  const fieldXp = xp || 0;
+  const personality = ((personId * 7) % 5 - 2) * 0.015; // subtle +/-3% natural variance
+  let risk = 0.64 - Math.min(v, 7) * 0.052 - Math.min(l, 5) * 0.018 - Math.min(fieldXp, 30) * 0.004 + personality;
+  if (State && State.conquered && State.conquered[zIdx]) risk -= 0.06;
+  if (State && State.rep > 25) risk -= 0.02;
+  else if (State && State.rep < -15) risk += 0.05;
+  return clamp(risk, 0.12, 0.72);
+}
 function dealerBustChance(dl, slotIdx) {
-  const exp = (dl.visits || 0) + Math.floor((dl.xp || 0) / 5);
-  let base = exp >= 5 ? 0.30 : (exp >= 2 ? 0.45 : 0.65);
-  return clamp(base, 0.30, 0.70);
+  return calcDealerRiskForCandidate(dl.visits || 0, dl.loyal || 0, dl.xp || 0, slotIdx, dl.id || 0);
+}
+function dealerRiskMeta(pct) {
+  if (pct <= 22) return { cls: "low",  lbl: `کم (${toFa(pct)}٪) ✅`, col: "#4ec986" };
+  if (pct <= 34) return { cls: "med",  lbl: `متوسط (${toFa(pct)}٪) ⚠️`, col: "#f0b854" };
+  if (pct <= 48) return { cls: "high", lbl: `زیاد (${toFa(pct)}٪) 🟠`, col: "#ff9248" };
+  return { cls: "crit", lbl: `خیلی بالا (${toFa(pct)}٪) 🚨`, col: "#e35d5b" };
 }
 function tickDealers(d) {
   if (!Array.isArray(State.dealers)) return;
@@ -8514,15 +8688,16 @@ function openDealerPicker(slotIdx) {
       listHtml = `<div class="ph-tip">👋 هنوز آشنایی برای فروش زیرزمینی نداری! اول با مشتری‌ها آشنا شو تا بتونی باتجربه‌هاشون رو اینجا بذاری.</div>`;
     } else {
       listHtml = cands.slice(0, 10).map((c, ci) => {
-        const exp = c.visits;
-        const risk = exp >= 5 ? "کم (۳۰٪) ⚠️" : (exp >= 2 ? "زیاد (۴۵٪) 🟠" : "خیلی بالا (۶۵٪) 🚨");
-        const expLbl = exp >= 5 ? "خیلی آشنا" : (exp >= 2 ? "آشنا" : "تازه‌کار");
+        const pct = Math.round(calcDealerRiskForCandidate(c.visits, c.loyal, 0, slotIdx, c.id) * 100);
+        const rm = dealerRiskMeta(pct);
+        const expLbl = c.visits >= 5 ? "خیلی آشنا" : (c.visits >= 2 ? "آشنا" : "تازه‌کار");
         return `
-          <div class="ph-card">
+          <div class="ph-card" style="padding:8px 10px">
             <div class="ph-card-top">
-              <span class="ph-card-title">🕶️ ${c.name} (${expLbl})</span>
-              <span class="pop-badge">ریسک پلیس: ${risk}</span>
+              <span class="ph-card-title">🕶️ ${c.name} · <span style="font-size:10.5px;color:var(--muted)">${expLbl} (${toFa(c.visits)} خرید)</span></span>
+              <span class="risk-pill ${rm.cls}">${rm.lbl}</span>
             </div>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${pct}%;background:${rm.col}"></div></div>
             <div class="ph-actions">
               <button class="ph-chip-btn gold" data-dhire="${ci}">🤝 استخدام برای ${zInfo.name}</button>
             </div>
@@ -8540,10 +8715,10 @@ function openDealerPicker(slotIdx) {
     box.querySelectorAll("[data-dhire]").forEach(btn => {
       btn.onclick = () => {
         const c = cands[+btn.dataset.dhire]; if (!c) return;
-        State.dealers[slotIdx] = { id: c.id, name: c.name, f: c.f, visits: c.visits, xp: c.visits * 2, till: 0, today: 0, total: 0, restocks: 0, autoRestock: true };
+        State.dealers[slotIdx] = { id: c.id, name: c.name, f: c.f, visits: c.visits, loyal: c.loyal || 0, xp: 0, till: 0, today: 0, total: 0, restocks: 0, autoRestock: true };
         AudioFX.chime(); Haptic.success();
         UI.toast(`🕶️ ${c.name} شد فروشنده زیرزمینی ${zInfo.name}!`);
-        Save.write(); openBranchesApp();
+        Save.write(); openBranchesApp(["azadi","tajrish","iranshahr"][slotIdx] || "azadi", "ug");
       };
     });
   });
@@ -8659,9 +8834,13 @@ const Kiosk = {
   openGoods() { return KIOSK_GOODS.filter(g => State.kioskEq >= g.eq); },
   renderHUD() {
     const el = $("kiosk-hud");
-    if (!inKiosk || UI.popOpen || Cutscene.active) { el.style.display = "none"; return; }
-    el.style.display = "flex";
-    el.innerHTML = this.openGoods().map(g => {
+    if (!inKiosk || UI.popOpen || Cutscene.active) { if (el.style.display !== "none") el.style.display = "none"; return; }
+    if (el.style.display !== "flex") el.style.display = "flex";
+    const goods = this.openGoods();
+    const sig = goods.map(g => g.key + ":" + (State.kioskStock[g.key] || 0)).join("|") + "|" + this.orders.length;
+    if (sig === this._lastHudSig) return;
+    this._lastHudSig = sig;
+    el.innerHTML = goods.map(g => {
       const qty = State.kioskStock[g.key] || 0;
       return `<span class="kh-chip${qty <= 2 ? " low" : ""}">${g.name}: ${qty}</span>`;
     }).join("") + (this.orders.length ? `<span class="kh-chip">🛵 پیک تو راهه...</span>` : "");
@@ -8723,7 +8902,7 @@ const Kiosk = {
     }
     State.sales += isStick ? 1 : packCount;
     State.ppl[b.p.id] = [oldVisits + 1, 3, 1];
-    addFame(1);
+    addFame(1, "", b.m.position, true);
     shakeAnim = 0.55;
     if (g.key === "tea" || g.key === "coffee") AudioFX.teaPour();
     AudioFX.cash(2);
@@ -8838,6 +9017,7 @@ const Kiosk = {
         this.staffMesh.position.set(KX + 1.35, 0, -0.55); this.staffMesh.rotation.y = 0;
       }
       this.staffMesh.visible = inKiosk;
+      if (inKiosk) idleAnim(this.staffMesh, d);
       if (!inKiosk) {
         this.staffT -= d;
         if (this.staffT <= 0) {
@@ -8945,7 +9125,7 @@ const Kiosk = {
           });
           return;
         }
-        if (ks && this.buyer.wait > 2.4) { this.completeKioskSale(kioskSellPrice(this.buyer.want)); return; }
+        // When Esmaal Agha is personally inside the kiosk, customers buy from YOU via the Sell popup (manual choice!), never auto-selling!
         if (this.buyer.wait > 26) { UI.toast(this.buyer.p.name + ": «دیرم شد!»"); this.dismissBuyer(); return; }
       }
     }
@@ -10880,89 +11060,110 @@ function openSaraCall() {
   });
 }
 
-function openBranchesApp(selRegion = "azadi") {
+function openBranchesApp(selRegion = "azadi", selTab = "official") {
   UI.showCustomPhone(box => {
     let activeReg = selRegion;
+    let activeTab = selTab;
     const renderBr = () => {
-      const totalToday = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0);
+      const totalToday = State.branches.reduce((a, b) => a + (b.staff ? (b.staff.today || 0) : 0), 0) + (State.kioskStaff ? (State.kioskStaff.today || 0) : 0) + (State.dealers || []).reduce((a, dl) => a + (dl ? (dl.today || 0) : 0), 0);
+      const ugCount = (State.dealers || []).filter(Boolean).length;
       const regNodes = [
-        { key: "azadi",     lbl: "آزادی",    x: 68,  y: 66, ico: "🏛️", dIdx: 0, sides: [0,1,2,3] },
-        { key: "tajrish",   lbl: "تجریش",    x: 150, y: 28, ico: "⛰️", dIdx: 1, sides: [4] },
-        { key: "iranshahr", lbl: "ایرانشهر", x: 232, y: 66, ico: "🌳", dIdx: 2, sides: [5] }
+        { key: "azadi",     lbl: "آزادی",    x: 64,  y: 64, ico: "🏛️", dIdx: 0, sides: [0,1,2,3] },
+        { key: "tajrish",   lbl: "تجریش",    x: 150, y: 27, ico: "⛰️", dIdx: 1, sides: [4] },
+        { key: "iranshahr", lbl: "ایرانشهر", x: 236, y: 64, ico: "🌳", dIdx: 2, sides: [5] }
       ];
       const mapSVG = regNodes.map(n => {
         const isSel = n.key === activeReg;
-        const cnt = State.branches.filter(b => n.sides.includes(b.side)).length + ((State.dealers && State.dealers[n.dIdx]) ? 1 : 0);
+        const offCnt = State.branches.filter(b => n.sides.includes(b.side)).length;
+        const hasUg = !!(State.dealers && State.dealers[n.dIdx]);
+        const ringCol = activeTab === "ug" ? "#c29dff" : "#ffd166";
         return `
           <g class="br-map-node" data-reg="${n.key}" transform="translate(${n.x},${n.y})">
-            ${isSel ? `<circle r="21" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="3 2"></circle>` : ""}
-            <circle r="16" fill="${isSel ? "#244d8f" : "#18233a"}" stroke="${isSel ? "#ffd166" : "rgba(255,255,255,0.35)"}" stroke-width="1.8"></circle>
+            ${isSel ? `<circle r="21" fill="none" stroke="${ringCol}" stroke-width="2" stroke-dasharray="3 2"></circle>` : ""}
+            <circle r="16" fill="${isSel ? (activeTab === "ug" ? "#3b1f66" : "#244d8f") : "#18233a"}" stroke="${isSel ? ringCol : "rgba(255,255,255,0.35)"}" stroke-width="1.8"></circle>
             <text y="5" text-anchor="middle" font-size="13">${n.ico}</text>
-            ${cnt > 0 ? `<circle cx="12" cy="-12" r="7" fill="#2ea866"></circle><text x="12" y="-9" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="900">${cnt}</text>` : ""}
-            <text y="29" text-anchor="middle" font-size="10" fill="${isSel ? "#ffd166" : "#cfd8ec"}" font-weight="800">${n.lbl}</text>
+            ${offCnt > 0 ? `<circle cx="13" cy="-12" r="7" fill="#2ea866"></circle><text x="13" y="-9" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="900">${offCnt}</text>` : ""}
+            ${hasUg ? `<circle cx="-13" cy="-12" r="7" fill="#8b4dff"></circle><text x="-13" y="-9" text-anchor="middle" font-size="8">🕶️</text>` : ""}
+            <text y="29" text-anchor="middle" font-size="10" fill="${isSel ? ringCol : "#cfd8ec"}" font-weight="800">${n.lbl}</text>
           </g>`;
       }).join("");
 
       const curNode = regNodes.find(n => n.key === activeReg) || regNodes[0];
-      const regBranches = State.branches.map((b, idx) => ({ b, idx })).filter(x => curNode.sides.includes(x.b.side));
       let listHtml = "";
-      regBranches.forEach(({ b, idx }) => {
-        const s = b.staff; if (!s) return;
-        const tillNow = s.till || 0;
-        const tillPct = Math.min(100, Math.round((tillNow / STAFF_TILL_TRIGGER) * 100));
-        const boosted = s.boostDay === State.day;
-        const autoOn = s.autoRestock !== false;
-        const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${idx + 1}`;
-        listHtml += `
-          <div class="ph-card" style="padding:8px 10px">
-            <div class="ph-card-top">
-              <span class="ph-card-title">📍 ${zName} · ${s.name} ${staffStars(s)}</span>
-              <span class="pop-badge">${Eco.fmtShort(s.today || 0)}</span>
-            </div>
-            <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
-            <div class="ph-actions">
-              <button class="ph-chip-btn ${autoOn ? "green" : ""}" data-auto="${idx}">🛒 خودکار: ${autoOn ? "✓" : "✕"}</button>
-              <button class="ph-chip-btn gold" data-boost="${idx}" ${boosted ? "disabled" : ""}>🎁 ۲۰۰K</button>
-              <button class="ph-chip-btn red" data-del="${idx}">📦 جمع</button>
-            </div>
-          </div>`;
-      });
-      if (!regBranches.length) {
-        listHtml += `<div class="ph-card-sub" style="text-align:center;padding:6px 0">شاگرد رسمی در ${curNode.lbl} نداری — محله رو فتح کن و حضوری شاگرد بگیر.</div>`;
-      }
 
-      const di = curNode.dIdx;
-      const dl = (State.dealers || [])[di];
-      const riskPct = dl ? Math.round(dealerBustChance(dl, di) * 100) : 0;
-      listHtml += `
-        <div class="ph-card" style="padding:8px 10px;border-color:rgba(179,136,255,0.38)">
-          <div class="ph-card-top">
-            <span class="ph-card-title">🕶️ زیرزمینی ${curNode.lbl} ${dl ? "· " + dl.name : ""}</span>
-            <span class="pop-badge">${dl ? `ریسک ${toFa(riskPct)}٪ · ${Eco.fmtShort(dl.today || 0)}` : "خالی"}</span>
-          </div>
-          <div class="ph-actions">
-            ${dl
-              ? `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خودکار: ${dl.autoRestock !== false ? "✓" : "✕"}</button>
-                 <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`
-              : `<button class="ph-chip-btn gold" data-dpick="${di}">🕶️ استخدام زیرزمینی</button>`}
-          </div>
-        </div>`;
-
-      if (activeReg === "iranshahr" && State.kioskOwned) {
-        const k = State.kioskStaff;
-        listHtml += `
-          <div class="ph-card" style="padding:8px 10px">
-            <div class="ph-card-top">
-              <span class="ph-card-title">🏪 دکه ایرانشهر ${k ? "· " + k.name : ""}</span>
-              <span class="pop-badge">${k ? Eco.fmtShort(k.today || 0) : "خودت"}</span>
-            </div>
-            <div class="ph-actions">
-              ${k
-                ? `<button class="ph-chip-btn ${State.kioskAuto ? "green" : ""}" id="k-auto">🛵 خودکار: ${State.kioskAuto ? "✓" : "✕"}</button>
-                   <button class="ph-chip-btn red" id="k-fire">🚪 اخراج</button>`
-                : `<button class="ph-chip-btn gold" id="k-hire">🧑‍🔧 استخدام فروشنده دکه</button>`}
-            </div>
-          </div>`;
+      if (activeTab === "official") {
+        const regBranches = State.branches.map((b, idx) => ({ b, idx })).filter(x => curNode.sides.includes(x.b.side));
+        regBranches.forEach(({ b, idx }) => {
+          const s = b.staff; if (!s) return;
+          const tillNow = s.till || 0;
+          const tillPct = Math.min(100, Math.round((tillNow / STAFF_TILL_TRIGGER) * 100));
+          const boosted = s.boostDay === State.day;
+          const autoOn = s.autoRestock !== false;
+          const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${idx + 1}`;
+          listHtml += `
+            <div class="ph-card" style="padding:8px 10px">
+              <div class="ph-card-top">
+                <span class="ph-card-title">📍 ${zName} · ${s.name} ${staffStars(s)}</span>
+                <span class="pop-badge">${Eco.fmtShort(s.today || 0)}</span>
+              </div>
+              <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
+              <div class="ph-actions">
+                <button class="ph-chip-btn ${autoOn ? "green" : ""}" data-auto="${idx}">🛒 خودکار: ${autoOn ? "✓" : "✕"}</button>
+                <button class="ph-chip-btn gold" data-boost="${idx}" ${boosted ? "disabled" : ""}>🎁 ۲۰۰K</button>
+                <button class="ph-chip-btn red" data-del="${idx}">📦 جمع</button>
+              </div>
+            </div>`;
+        });
+        if (!regBranches.length) {
+          listHtml += `<div class="ph-card-sub" style="text-align:center;padding:8px 0">شاگرد رسمی در <b>${curNode.lbl}</b> نداری — محله رو فتح کن و حضوری شاگرد بگیر.</div>`;
+        }
+        if (activeReg === "iranshahr" && State.kioskOwned) {
+          const k = State.kioskStaff;
+          listHtml += `
+            <div class="ph-card" style="padding:8px 10px">
+              <div class="ph-card-top">
+                <span class="ph-card-title">🏪 دکه ایرانشهر ${k ? "· " + k.name : ""}</span>
+                <span class="pop-badge">${k ? Eco.fmtShort(k.today || 0) : "خودت"}</span>
+              </div>
+              <div class="ph-actions">
+                ${k
+                  ? `<button class="ph-chip-btn ${State.kioskAuto ? "green" : ""}" id="k-auto">🛵 خودکار: ${State.kioskAuto ? "✓" : "✕"}</button>
+                     <button class="ph-chip-btn red" id="k-fire">🚪 اخراج</button>`
+                  : `<button class="ph-chip-btn gold" id="k-hire">🧑‍🔧 استخدام فروشنده دکه</button>`}
+              </div>
+            </div>`;
+        }
+      } else {
+        // Dedicated Underground Network Tab: Shows ALL 3 Tehran zones clearly with selected region highlighted at top!
+        const orderedZones = [
+          ...DEALER_ZONES.map((dz, di) => ({ dz, di })).filter(x => x.di === curNode.dIdx),
+          ...DEALER_ZONES.map((dz, di) => ({ dz, di })).filter(x => x.di !== curNode.dIdx)
+        ];
+        orderedZones.forEach(({ dz, di }) => {
+          const dl = (State.dealers || [])[di];
+          const isFocus = di === curNode.dIdx;
+          const riskPct = dl ? Math.round(dealerBustChance(dl, di) * 100) : 0;
+          const rm = dl ? dealerRiskMeta(riskPct) : null;
+          listHtml += `
+            <div class="ph-card" style="padding:8px 10px;border-color:${isFocus ? "rgba(194,157,255,0.72)" : "rgba(179,136,255,0.24)"};background:${isFocus ? "rgba(120,66,204,0.16)" : "rgba(255,255,255,0.04)"}">
+              <div class="ph-card-top">
+                <span class="ph-card-title">🕶️ ${dz.name} ${dl ? "· " + dl.name : ""}</span>
+                ${dl ? `<span class="risk-pill ${rm.cls}">${rm.lbl}</span>` : `<span class="pop-badge">خالی</span>`}
+              </div>
+              ${dl ? `
+                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${riskPct}%;background:${rm.col}"></div></div>
+                <div class="ph-card-sub" style="display:flex;justify-content:space-between">
+                  <span>تجربه: ${toFa(dl.xp || 0)} · خرید خودکار: ${toFa(dl.restocks || 0)}</span>
+                  <b style="color:#ffd67a">${Eco.fmtShort(dl.today || 0)}</b>
+                </div>` : `<div class="ph-card-sub">فروش جنس زیرزمینی در ${dz.name} (آشنای باتجربه‌تر = ریسک پلیس کمتر)</div>`}
+              <div class="ph-actions">
+                ${dl
+                  ? `<button class="ph-chip-btn ${dl.autoRestock !== false ? "green" : ""}" data-dauto="${di}">🛒 خودکار: ${dl.autoRestock !== false ? "✓" : "✕"}</button>
+                     <button class="ph-chip-btn red" data-dfire="${di}">🚪 قطع همکاری</button>`
+                  : `<button class="ph-chip-btn gold" data-dpick="${di}">🕶️ استخدام برای ${dz.name}</button>`}
+              </div>
+            </div>`;
+        });
       }
 
       box.innerHTML = phoneStatusHTML() + `
@@ -10971,21 +11172,27 @@ function openBranchesApp(selRegion = "azadi") {
           <button class="ph-chip-btn" style="flex:0;min-width:56px" id="biz-back">↩ گوشی</button>
         </div>
         <div class="sleep-strip-bar" style="margin-top:0">
-          <span>🧑‍🔧 ${State.branches.length}/6 شاگرد</span>
-          <span>🏴 ${Story.claimedTotal()}/6 فتح</span>
+          <span>🧑‍🔧 ${State.branches.length}/6 رسمی</span>
+          <span>🕶️ ${ugCount}/3 زیرزمینی</span>
           <span>💰 ${Eco.fmtShort(totalToday)}</span>
         </div>
         <div class="br-map-wrap">
-          <svg class="br-map-svg" viewBox="0 0 300 105">
-            <line x1="68" y1="66" x2="150" y2="28" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
-            <line x1="150" y1="28" x2="232" y2="66" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
-            <line x1="68" y1="66" x2="232" y2="66" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
+          <svg class="br-map-svg" viewBox="0 0 300 102">
+            <line x1="64" y1="64" x2="150" y2="27" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="150" y1="27" x2="236" y2="64" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="64" y1="64" x2="236" y2="64" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="4 3"/>
             ${mapSVG}
           </svg>
+        </div>
+        <div class="br-seg-tabs">
+          <button class="br-seg-btn${activeTab === "official" ? " active" : ""}" id="br-tab-off">🧑‍🔧 رسمی (${curNode.lbl})</button>
+          <button class="br-seg-btn ug${activeTab === "ug" ? " active" : ""}" id="br-tab-ug">🕶️ زیرزمینی (${ugCount}/3)</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">${listHtml}</div>`;
 
       box.querySelector("#biz-back").onclick = () => { AudioFX.click(); openPhone(); };
+      box.querySelector("#br-tab-off").onclick = () => { AudioFX.click(); activeTab = "official"; renderBr(); };
+      box.querySelector("#br-tab-ug").onclick  = () => { AudioFX.click(); activeTab = "ug"; renderBr(); };
       box.querySelectorAll(".br-map-node").forEach(nd => {
         nd.onclick = () => { AudioFX.click(); Haptic.tap(); activeReg = nd.dataset.reg; renderBr(); };
       });
@@ -11950,45 +12157,58 @@ const UI = {
     invBtn.classList.toggle("guide-alert", isLow && !inMolavi);
     invBtn.innerHTML = `<span class="dock-badge" style="background:${isLow ? "#e35d5b" : "#2b82d4"}">${totalQty}</span><i>🎒</i><span>انبار</span>`;
   },
+  _hudCache: {},
+  _setTxt(id, val) {
+    if (this._hudCache[id] === val) return;
+    this._hudCache[id] = val;
+    const el = $(id); if (el) el.textContent = val;
+  },
   updateHUD() {
     const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
-    $("day-txt").textContent = "روز " + State.day + " / 30";
-    $("time-txt").textContent = toFa(hh + ":" + mm);
-    $("dollar-pill").textContent = `💵 دلار ${formatDollarShort(State.dollar)}${State.inflationStage > 0 ? " ▲" : ""}`;
-    $("rush-badge").style.display = (!inMolavi && !inHome && isRushHour()) ? "inline-block" : "none";
-    $("cash-val").textContent = Eco.fmt(State.cash);
-    $("fame-title").textContent = fameRank();
-    const stEl = $("streak-pill");
-    stEl.style.display = (saleStreak >= 2 && streakTimer > 0) ? "inline-block" : "none";
-    if (saleStreak >= 2) stEl.textContent = "🔥 ×" + saleStreak;
-    const coinsEl = $("coins-val");
-    coinsEl.style.display = State.coins > 0 ? "inline-block" : "none";
-    coinsEl.textContent = "🪙 " + toFa(State.coins);
+    this._setTxt("day-txt", "روز " + State.day + " / 30");
+    this._setTxt("time-txt", toFa(hh + ":" + mm));
+    this._setTxt("dollar-pill", `💵 دلار ${formatDollarShort(State.dollar)}${State.inflationStage > 0 ? " ▲" : ""}`);
+    const rushDisp = (!inMolavi && !inHome && isRushHour()) ? "inline-block" : "none";
+    if (this._hudCache._rush !== rushDisp) { this._hudCache._rush = rushDisp; $("rush-badge").style.display = rushDisp; }
+    this._setTxt("cash-val", Eco.fmt(State.cash));
+    this._setTxt("fame-title", fameRank());
+    const stShow = (saleStreak >= 2 && streakTimer > 0) ? "inline-flex" : "none";
+    if (this._hudCache._stShow !== stShow) { this._hudCache._stShow = stShow; $("streak-pill").style.display = stShow; }
+    if (saleStreak >= 2) this._setTxt("streak-pill", "🔥 ×" + saleStreak);
+    const cShow = State.coins > 0 ? "inline-flex" : "none";
+    if (this._hudCache._cShow !== cShow) { this._hudCache._cShow = cShow; $("coins-val").style.display = cShow; }
+    if (State.coins > 0) this._setTxt("coins-val", "🪙 " + toFa(State.coins));
     const icEl = $("injas-coin-pill");
-    if (icEl) { icEl.style.display = (State.injasCoins || 0) > 0 ? "inline-flex" : "none"; $("injas-coins-num").textContent = toFa(State.injasCoins || 0); }
-    $("mood-ico").textContent = State.mood > 0 ? "😌" : State.rep > 25 ? "😇" : State.rep < -25 ? "😠" : "😐";
+    const icShow = (State.injasCoins || 0) > 0 ? "inline-flex" : "none";
+    if (icEl && this._hudCache._icShow !== icShow) { this._hudCache._icShow = icShow; icEl.style.display = icShow; }
+    if ((State.injasCoins || 0) > 0) this._setTxt("injas-coins-num", toFa(State.injasCoins || 0));
+    this._setTxt("mood-ico", State.mood > 0 ? "😌" : State.rep > 25 ? "😇" : State.rep < -25 ? "😠" : "😐");
 
-    $("rep-num").textContent = (State.rep > 0 ? "+" : "") + toFa(State.rep);
-    $("rep-fill").style.width = clamp((State.rep + 100) / 2, 4, 100) + "%";
-    $("rep-fill").style.background = State.rep >= 0 ? "var(--good)" : "var(--bad)";
-    $("fame-num").textContent = toFa(State.fame);
-    $("fame-fill").style.width = clamp(State.fame, 4, 100) + "%";
-    $("fam-num").textContent = toFa(State.family);
-    $("fam-fill").style.width = clamp(State.family, 4, 100) + "%";
+    const repPct = clamp((State.rep + 100) / 2, 4, 100) + "%";
+    if (this._hudCache._rep !== repPct) {
+      this._hudCache._rep = repPct;
+      this._setTxt("rep-num", (State.rep > 0 ? "+" : "") + toFa(State.rep));
+      $("rep-fill").style.width = repPct;
+      $("rep-fill").style.background = State.rep >= 0 ? "var(--good)" : "var(--bad)";
+    }
+    const famePct = clamp(State.fame, 4, 100) + "%";
+    if (this._hudCache._fame !== famePct) { this._hudCache._fame = famePct; this._setTxt("fame-num", toFa(State.fame)); $("fame-fill").style.width = famePct; }
+    const famPct = clamp(State.family, 4, 100) + "%";
+    if (this._hudCache._fam !== famPct) { this._hudCache._fam = famPct; this._setTxt("fam-num", toFa(State.family)); $("fam-fill").style.width = famPct; }
 
-    $("obj-chap").textContent = "🎯 فعال · ف" + toFa(State.chapter);
-    $("obj-text").textContent = Story.dynamicGoalText();
+    this._setTxt("obj-chap", "🎯 فعال · ف" + toFa(State.chapter));
+    this._setTxt("obj-text", Story.dynamicGoalText());
     const activeGoalVal = Story.activeTargetAmount();
-    $("nowruz-fill").style.width = clamp((State.cash / Math.max(1, activeGoalVal)) * 100, 0, 100) + "%";
+    const nwPct = clamp((State.cash / Math.max(1, activeGoalVal)) * 100, 0, 100).toFixed(1) + "%";
+    if (this._hudCache._nw !== nwPct) { this._hudCache._nw = nwPct; $("nowruz-fill").style.width = nwPct; }
 
-    // Zone Conquest Live Checklist Bar (cached innerHTML to avoid 60Hz DOM thrashing!)
     const cqEl = $("conquest-bar");
     if (!inMolavi && !inHome && !inKiosk) {
       const bp = zoneBribeProgress(State.at);
       const kn = knownCountInZone(State.at);
       const done = State.conquered[State.at];
       const hasBr = State.branches.some(b => b.side === State.at);
-      cqEl.style.display = "flex";
+      if (this._hudCache._cqDisp !== "flex") { this._hudCache._cqDisp = "flex"; cqEl.style.display = "flex"; }
       const zf = currentZoneFame(State.at);
       const nextCqHtml = done
         ? `<span class="cq-chip done">🏴 ${ZONES[State.at].name} فتح شد ${hasBr ? "· 🧑‍🔧 شاگرد فعاله" : "· 🙋 حضوری شاگرد بگیر!"}</span>`
@@ -12000,46 +12220,100 @@ const UI = {
                <span>|</span>
                <span class="cq-chip${kn >= SIDE_KNOWN_GOAL ? " done" : ""}">👥 آشنا: ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}</span>`);
       if (nextCqHtml !== _lastCqHtml) { _lastCqHtml = nextCqHtml; cqEl.innerHTML = nextCqHtml; }
-    } else cqEl.style.display = "none";
+    } else if (this._hudCache._cqDisp !== "none") {
+      this._hudCache._cqDisp = "none"; cqEl.style.display = "none";
+    }
 
     this.updateStockStrip();
+    this._setTxt("zone-tag", inHome ? "خانه" : inMolavi ? "بازار مولوی" : inKiosk ? "دکه ایرانشهر" : ZONES[State.at].zoneLabel);
 
-    $("zone-tag").textContent = inHome ? "خانه" : inMolavi ? "بازار مولوی" : inKiosk ? "دکه ایرانشهر" : ZONES[State.at].zoneLabel;
     const nowR = performance.now();
-    if (!_radarCtx || nowR - _lastRadarAt < 95) return;
+    if (!_radarCtx || nowR - _lastRadarAt < 130) return;
     _lastRadarAt = nowR;
     const ctx = _radarCtx;
-    ctx.clearRect(0, 0, 104, 104);
-    const dot = (dx, dz, r, col) => {
-      const px = clamp(52 + dx, 8, 96), py = clamp(52 + dz, 8, 96);
+    const S = 128, C = 64;
+    ctx.clearRect(0, 0, S, S);
+    // Filled geographic radar backdrop + edge border so player always knows exact boundaries & position!
+    ctx.save();
+    ctx.beginPath(); ctx.arc(C, C, 62, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = "#101a30"; ctx.fillRect(0, 0, S, S);
+
+    const dot = (dx, dz, r, col, stroke = "") => {
+      const px = clamp(C + dx, 8, S - 8), py = clamp(C + dz, 8, S - 8);
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
     };
+    const drawPlayer = (dx, dz) => {
+      const px = clamp(C + dx, 10, S - 10), py = clamp(C + dz, 10, S - 10);
+      const ang = Math.atan2(Math.cos(me.rotation.y), Math.sin(me.rotation.y));
+      // Soft golden view cone
+      ctx.fillStyle = "rgba(255, 214, 102, 0.28)";
+      ctx.beginPath(); ctx.moveTo(px, py);
+      ctx.arc(px, py, 16, ang - 0.45, ang + 0.45); ctx.closePath(); ctx.fill();
+      // Player dot with gold ring
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(px, py, 4.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#f0b854"; ctx.lineWidth = 2; ctx.stroke();
+    };
+
     if (inHome || inMolavi || inKiosk) {
-      dot(0, 0, 4, "#ffffff");
-      if (inMolavi) MOLAVI_SECS.forEach(s => dot((s.x - me.position.x) * 3.3, (s.z - me.position.z) * 3.3, 3, s.col));
+      ctx.fillStyle = inHome ? "#241d2e" : (inKiosk ? "#1a3328" : "#262018");
+      ctx.fillRect(16, 16, 96, 96);
+      ctx.strokeStyle = "rgba(240,184,84,0.45)"; ctx.lineWidth = 2; ctx.strokeRect(16, 16, 96, 96);
+      if (inMolavi) MOLAVI_SECS.forEach(s => dot((s.x - me.position.x) * 3.6, (s.z - me.position.z) * 3.6, 4.2, s.col, "#fff"));
+      drawPlayer(0, 0);
     } else if (State.at === 5) {
-      dot(-41.5 * 0.85, 0, 4.5, "#4cc9f0"); dot(4 * 0.85, 2 * 0.85, 5, "#3f8fb5");
-      Police.inCurrentZone().forEach(p => dot((p.m.position.x - PX) * 0.85, p.m.position.z * 0.85, 3.2, p.bribes >= SIDE_BRIBE_GOAL ? "#4ec986" : "#4a8fe0"));
-      if (State.stallOut) dot((stall.position.x - PX) * 0.85, stall.position.z * 0.85, 4, "#f0b854");
-      dot((me.position.x - PX) * 0.85, me.position.z * 0.85, 4.5, "#ffffff");
+      // Honarmandan Park filled green map + walkways + fountain + buildings + kiosk!
+      ctx.fillStyle = "#264224"; ctx.fillRect(0, 0, S, S);
+      ctx.fillStyle = "#525c6e";
+      PARK_XS.forEach(x => ctx.fillRect(C + x * 1.15 - 2.5, 8, 5, S - 16));
+      PARK_ZS.forEach(z => ctx.fillRect(8, C + z * 1.15 - 2.5, S - 16, 5));
+      ctx.fillStyle = "#6c768a"; ctx.fillRect(C + 4 * 1.15 - 12, C + 2 * 1.15 - 12, 24, 24);
+      dot(4 * 1.15, 2 * 1.15, 5.5, "#4cc9f0", "#e6f8ff"); // Central Fountain
+      ctx.fillStyle = "#7a4438"; ctx.fillRect(C - 16 * 1.15 - 8, C + 26 * 1.15 - 4, 16, 8); // Artists' House
+      ctx.fillStyle = "#9aa0a8"; ctx.fillRect(C + 26 * 1.15 - 5, C + 2 * 1.15 - 4, 10, 8);  // Iranshahr Theater
+      dot(-41.5 * 1.15, 0, 5.5, "#2ea866", "#ffd166"); // Kiosk
+      const rv5 = RIVAL_VENDORS[5];
+      if (rv5 && rv5.grp.visible) dot((rv5.x - PX) * 1.15, rv5.z * 1.15, 4.2, "#e35d5b", "#ffd166");
+      Police.inCurrentZone().forEach(p => dot((p.m.position.x - PX) * 1.15, p.m.position.z * 1.15, 3.8, p.bribes >= SIDE_BRIBE_GOAL ? "#4ec986" : "#4a8fe0", "#fff"));
+      if (State.stallOut) dot((stall.position.x - PX) * 1.15, stall.position.z * 1.15, 4.2, "#f0b854", "#181004");
+      drawPlayer((me.position.x - PX) * 1.15, me.position.z * 1.15);
     } else if (State.at === 4) {
-      dot(0, -34 * 1.15, 6, "#17a2a2");
-      TAJRISH_SHOPS.forEach(s => dot(s.x * 1.15, (s.z - TZ) * 1.15, 3, "#f0b854"));
-      Police.inCurrentZone().forEach(p => dot(p.m.position.x * 1.15, (p.m.position.z - TZ) * 1.15, 3.2, p.bribes >= SIDE_BRIBE_GOAL ? "#4ec986" : "#4a8fe0"));
-      dot(me.position.x * 1.15, (me.position.z - TZ) * 1.15, 4.5, "#ffffff");
+      // Tajrish Square filled map + bazaar + shops + rival!
+      ctx.fillStyle = "#222b3d"; ctx.fillRect(0, 0, S, S);
+      ctx.fillStyle = "#36445e"; ctx.beginPath(); ctx.arc(C, C, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#4b7437"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(C, C, 48, 0, Math.PI * 2); ctx.stroke();
+      dot(0, -34 * 1.32, 7.5, "#17a2a2", "#ffd166"); // Tajrish Bazaar
+      TAJRISH_SHOPS.forEach(s => dot(s.x * 1.32, (s.z - TZ) * 1.32, 3.4, "#f0b854"));
+      const rv4 = RIVAL_VENDORS[4];
+      if (rv4 && rv4.grp.visible) dot(rv4.x * 1.32, (rv4.z - TZ) * 1.32, 4.2, "#e35d5b", "#ffd166");
+      Police.inCurrentZone().forEach(p => dot(p.m.position.x * 1.32, (p.m.position.z - TZ) * 1.32, 3.8, p.bribes >= SIDE_BRIBE_GOAL ? "#4ec986" : "#4a8fe0", "#fff"));
+      if (State.stallOut) dot(stall.position.x * 1.32, (stall.position.z - TZ) * 1.32, 4.2, "#f0b854", "#181004");
+      drawPlayer(me.position.x * 1.32, (me.position.z - TZ) * 1.32);
     } else {
-      dot(0, 0, 8, "#d9cdb4");
+      // Azadi Square filled asphalt + green park ring + inner stone plaza + Azadi Tower!
+      ctx.fillStyle = "#1b2234"; ctx.fillRect(0, 0, S, S);
+      ctx.fillStyle = "#2b3242"; ctx.beginPath(); ctx.arc(C, C, 59, 0, Math.PI * 2); ctx.fill(); // Asphalt road ring
+      ctx.fillStyle = "#2f5730"; ctx.beginPath(); ctx.arc(C, C, 49, 0, Math.PI * 2); ctx.fill(); // Green tree ring
+      ctx.fillStyle = "#3f4a5c"; ctx.beginPath(); ctx.arc(C, C, 43, 0, Math.PI * 2); ctx.fill(); // Stone plaza
+      // Azadi Tower silhouette
+      ctx.fillStyle = "#ede3cc"; ctx.fillRect(C - 9, C - 4, 18, 8);
+      ctx.strokeStyle = "#168096"; ctx.lineWidth = 1.5; ctx.strokeRect(C - 9, C - 4, 18, 8);
       ZONES.slice(0, 4).forEach((z, i) => {
-        const sx = 52 + z.x * 1.38, sz = 52 + z.z * 1.38;
-        ctx.fillStyle = "rgba(255,255,255,0.16)"; ctx.beginPath(); ctx.arc(sx, sz, 6.0, 0, Math.PI * 2); ctx.fill();
+        const sx = C + z.x * 1.48, sz = C + z.z * 1.48;
+        ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.beginPath(); ctx.arc(sx, sz, 6.8, 0, Math.PI * 2); ctx.fill();
         const prog = ((Math.min(SIDE_BRIBE_GOAL, State.policeBribes[i] || 0) / SIDE_BRIBE_GOAL) + (Math.min(SIDE_KNOWN_GOAL, knownCountInZone(i)) / SIDE_KNOWN_GOAL)) / 2;
-        ctx.strokeStyle = State.conquered[i] ? "#4ec986" : "#f0b854"; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.arc(sx, sz, 7.0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * prog); ctx.stroke();
+        ctx.strokeStyle = State.conquered[i] ? "#4ec986" : "#f0b854"; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.arc(sx, sz, 7.8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * prog); ctx.stroke();
       });
-      Police.list.filter(p => p.zone < 4).forEach(p => dot(p.m.position.x * 1.38, p.m.position.z * 1.38, 3, p.bribes >= SIDE_BRIBE_GOAL ? "#4ec986" : "#4a8fe0"));
-      if (questBeam.visible) dot(questBeam.position.x * 1.38, questBeam.position.z * 1.38, 4.5, "#ffd166");
-      dot(me.position.x * 1.38, me.position.z * 1.38, 4.2, "#ffffff");
+      Police.list.filter(p => p.zone < 4).forEach(p => dot(p.m.position.x * 1.48, p.m.position.z * 1.48, 3.6, p.bribes >= SIDE_BRIBE_GOAL ? "#4ec986" : "#4a8fe0", "#fff"));
+      if (State.stallOut) dot(stall.position.x * 1.48, stall.position.z * 1.48, 4.2, "#f0b854", "#181004");
+      if (questBeam.visible) dot(questBeam.position.x * 1.48, questBeam.position.z * 1.48, 4.8, "#ffd166");
+      drawPlayer(me.position.x * 1.48, me.position.z * 1.48);
     }
+    // Crisp inner rim stroke
+    ctx.strokeStyle = "rgba(240, 184, 84, 0.55)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(C, C, 61, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
   }
 };
 
@@ -12449,6 +12723,9 @@ const chatBubbles = [0, 1].map(() => {
 
 const _skyC1 = new THREE.Color(), _skyC2 = new THREE.Color(), _skyC3 = new THREE.Color();
 const _camBase = new THREE.Vector3(), _camLook = new THREE.Vector3(), _kCam = new THREE.Vector3(), _kLook = new THREE.Vector3();
+const _vTmp1 = new THREE.Vector3(), _vTmp2 = new THREE.Vector3(), _vTmp3 = new THREE.Vector3(), _vProj = new THREE.Vector3();
+let _cvW = window.innerWidth, _cvH = window.innerHeight, _lastFdTopAt = 0, _cachedFdTop = 200, _lastPopOpenCls = false, _lastMgOpenCls = false, _lastSlowMoCls = false, _lastWarnTxt = "";
+window.addEventListener("resize", () => { _cvW = cv.clientWidth || window.innerWidth; _cvH = cv.clientHeight || window.innerHeight; });
 let _lastHudAt = 0, _lastRadarAt = 0, _lastTipAt = 0, _lastCqHtml = "";
 const _radarCtx = $("map") ? $("map").getContext("2d") : null;
 let lastFrame = performance.now();
@@ -12577,7 +12854,7 @@ function loop(now) {
       if (nextDpr !== activeDpr) { activeDpr = nextDpr; ren.setPixelRatio(activeDpr); }
       loop._fpsAcc = 0; loop._fpsN = 0;
     }
-    if (!inMolavi && !inHome && !inKiosk && (frameCount % 4 === 0)) ren.shadowMap.needsUpdate = true;
+    if (!inMolavi && !inHome && !inKiosk && (frameCount % 6 === 0)) ren.shadowMap.needsUpdate = true;
   }
 
   const targetScale = (UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || TimeSkip.active) ? 0.04 : (slowMoT > 0 ? 0.28 : 1.0);
@@ -12586,10 +12863,13 @@ function loop(now) {
   totalTime += d;
   if (zoneGraceT > 0) zoneGraceT = Math.max(0, zoneGraceT - d);
   if (tutCooldown > 0 && gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active) tutCooldown = Math.max(0, tutCooldown - realDt);
-  if (slowMoT > 0) { slowMoT = Math.max(0, slowMoT - realDt); document.body.classList.add("slowmo"); }
-  else { document.body.classList.remove("slowmo"); }
-  document.body.classList.toggle("pop-open", !!UI.popOpen);
-  document.body.classList.toggle("mg-open", !!MiniGame.active);
+  const wantSlow = slowMoT > 0;
+  if (wantSlow) slowMoT = Math.max(0, slowMoT - realDt);
+  if (wantSlow !== _lastSlowMoCls) { _lastSlowMoCls = wantSlow; document.body.classList.toggle("slowmo", wantSlow); }
+  const wantPop = !!UI.popOpen;
+  if (wantPop !== _lastPopOpenCls) { _lastPopOpenCls = wantPop; document.body.classList.toggle("pop-open", wantPop); }
+  const wantMg = !!MiniGame.active;
+  if (wantMg !== _lastMgOpenCls) { _lastMgOpenCls = wantMg; document.body.classList.toggle("mg-open", wantMg); }
   MiniGame.tick();
   if (camManualTimer > 0) camManualTimer = Math.max(0, camManualTimer - realDt);
   // Smooth, natural joystick vector & knob interpolation
@@ -12921,8 +13201,10 @@ function loop(now) {
     else { idleAnim(kidMesh, d); turnToward(kidMesh, me.position, 0.16); }
   }
 
-  cars.forEach(c => { c.a += d * c.v; c.g.position.set(Math.cos(c.a) * c.r, 0, Math.sin(c.a) * c.r); c.g.rotation.y = -c.a - Math.PI / 2; });
-  scooters.forEach(s => { s.a += d * s.v; s.g.position.set(Math.cos(s.a) * s.r, 0, Math.sin(s.a) * s.r); s.g.rotation.y = -s.a - Math.PI / 2; });
+  if (!inMolavi && !inHome && !inKiosk && State.at < 4) {
+    for (let i = 0; i < cars.length; i++) { const c = cars[i]; c.a += d * c.v; c.g.position.set(Math.cos(c.a) * c.r, 0, Math.sin(c.a) * c.r); c.g.rotation.y = -c.a - Math.PI / 2; }
+    for (let i = 0; i < scooters.length; i++) { const s = scooters[i]; s.a += d * s.v; s.g.position.set(Math.cos(s.a) * s.r, 0, Math.sin(s.a) * s.r); s.g.rotation.y = -s.a - Math.PI / 2; }
+  }
   if (State.up.tea && State.stallOut && !inMolavi && !inHome && !inKiosk && State.at < 5 && !State.teaSweeperDay[State.day]) {
     sweeperTeaCool -= d;
     if (sweeperTeaCool <= 0 && !sweepers.some(s => s.askingTea) && Director.canInterrupt()) {
@@ -13029,7 +13311,7 @@ function loop(now) {
     for (let i = 1; i < arr.length; i += 3) { arr[i] -= d * (weatherSnow ? 2.4 : 13.5); if (arr[i] < 0) arr[i] = 20; }
     weatherPts.geometry.attributes.position.needsUpdate = true;
   }
-  clouds.forEach(c => { c.visible = !inMolavi && !inHome; c.position.x = ((c.position.x + d * 0.8 + 110) % 220) - 110; });
+  if (!inMolavi && !inHome) { for (let i = 0; i < clouds.length; i++) { const c = clouds[i]; if (!c.visible) c.visible = true; c.position.x = ((c.position.x + d * 0.8 + 110) % 220) - 110; } } else if (clouds.length && clouds[0].visible) { for (let i = 0; i < clouds.length; i++) clouds[i].visible = false; }
 
   const p = me.position;
   sun.target.position.copy(p); sun.position.set(p.x + 26, 20, p.z + 10);
@@ -13190,32 +13472,37 @@ function loop(now) {
     }
   }
 
-  /* Center-Screen Translucent Glass Dialogue Box (Cleanly above bottom sheet, NEVER covering character's face!) */
+  /* Center-Screen Translucent Glass Dialogue Box (Throttled measurement to prevent 60Hz layout reflow!) */
   const fdBox = $("face-dialog-box");
   if (fdBox) {
     const showFd = UI._sideBubbleActive && UI.popOpen && !Cutscene.active;
-    fdBox.hidden = !showFd;
-    if (showFd) {
-      const vh = cv.clientHeight;
+    if (fdBox.hidden !== !showFd) fdBox.hidden = !showFd;
+    if (showFd && (now - _lastFdTopAt > 180)) {
+      _lastFdTopAt = now;
       const bh = fdBox.offsetHeight || 64;
       const sheetEl = $("box");
-      const sheetTop = sheetEl ? sheetEl.getBoundingClientRect().top : (vh * 0.64);
-      fdBox.style.top = Math.max(108, sheetTop - bh - 14) + "px";
+      const sheetTop = sheetEl ? sheetEl.getBoundingClientRect().top : (_cvH * 0.64);
+      const nextTop = Math.max(108, sheetTop - bh - 14);
+      if (Math.abs(nextTop - _cachedFdTop) > 1) { _cachedFdTop = nextTop; fdBox.style.top = nextTop + "px"; }
     }
   }
 
-  /* Street Bubbles (Inflation-Aware + Esmaal Agha Greetings! Screen-clamped so never clipped on mobile!) */
-  for (const b of chatBubbles) {
+  /* Street Bubbles (Zero-alloc Vector3 projection + cached viewport size!) */
+  for (let bi = 0; bi < chatBubbles.length; bi++) {
+    const b = chatBubbles[bi];
     b.t -= d;
     if (!b.c || b.t <= 0) { b.c = pick(Crowd.list); b.t = 5 + R() * 5; if (b.c) b.e.textContent = getDynamicChatLine(b.c.known); }
-    const show = b.c && !UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk && b.c.m.position.distanceTo(p) < 18;
+    const show = b.c && !UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk && b.c.m.position.distanceToSquared(p) < 324;
     if (show) {
-      const v = b.c.m.position.clone().setY(2.38).project(cam);
-      const padX = Math.min(125, cv.clientWidth * 0.34);
-      b.e.hidden = v.z > 1 || v.x < -1.05 || v.x > 1.05;
-      b.e.style.left = clamp(((v.x + 1) / 2) * cv.clientWidth, padX, cv.clientWidth - padX) + "px";
-      b.e.style.top  = clamp(((1 - v.y) / 2) * cv.clientHeight, 128, cv.clientHeight - 135) + "px";
-    } else b.e.hidden = true;
+      _vProj.copy(b.c.m.position).setY(2.38).project(cam);
+      const padX = Math.min(125, _cvW * 0.34);
+      const hideB = _vProj.z > 1 || _vProj.x < -1.05 || _vProj.x > 1.05;
+      if (b.e.hidden !== hideB) b.e.hidden = hideB;
+      if (!hideB) {
+        b.e.style.left = clamp(((_vProj.x + 1) * 0.5) * _cvW, padX, _cvW - padX).toFixed(1) + "px";
+        b.e.style.top  = clamp(((1 - _vProj.y) * 0.5) * _cvH, 128, _cvH - 135).toFixed(1) + "px";
+      }
+    } else if (!b.e.hidden) b.e.hidden = true;
   }
 
   if (streakTimer > 0) { streakTimer = Math.max(0, streakTimer - d); if (streakTimer === 0) saleStreak = 0; }
@@ -13242,18 +13529,21 @@ function loop(now) {
           ? `👮 پلیس نزدیکه! سریع بساط رو جمع کن (${Eco.fmtShort(bFee)} نداری)`
           : `👮 پلیس نزدیکه! بساط رو جمع کن یا راه بیا (${Eco.fmtShort(bFee)})`);
   }
-  [$("cop-tag"), $("cop-tag-2")].forEach((tagEl, idx) => {
+  for (let idx = 0; idx < 2; idx++) {
+    const tagEl = idx === 0 ? $("cop-tag") : $("cop-tag-2");
     const c = zoneCops[idx];
-    const showTag = c && c.m.position.distanceTo(me.position) < 24 && !UI.popOpen && !Cutscene.active;
-    tagEl.hidden = !showTag;
-    if (showTag) {
-      tagEl.textContent = "👮 " + (zoneCops.length > 1 ? (idx === 0 ? "۱·" : "۲·") : "") + Police.pips(c.bribes);
-      const v = c.m.position.clone().setY(2.82).project(cam);
-      tagEl.hidden = v.z > 1;
-      tagEl.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px";
-      tagEl.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
+    const showTag = c && c.m.position.distanceToSquared(me.position) < 576 && !UI.popOpen && !Cutscene.active;
+    if (!showTag) { if (!tagEl.hidden) tagEl.hidden = true; continue; }
+    const txt = "👮 " + (zoneCops.length > 1 ? (idx === 0 ? "۱·" : "۲·") : "") + Police.pips(c.bribes);
+    if (tagEl._lastTxt !== txt) { tagEl._lastTxt = txt; tagEl.textContent = txt; }
+    _vProj.copy(c.m.position).setY(2.82).project(cam);
+    const hideT = _vProj.z > 1;
+    if (tagEl.hidden !== hideT) tagEl.hidden = hideT;
+    if (!hideT) {
+      tagEl.style.left = (((_vProj.x + 1) * 0.5) * _cvW).toFixed(1) + "px";
+      tagEl.style.top = (((1 - _vProj.y) * 0.5) * _cvH).toFixed(1) + "px";
     }
-  });
+  }
 
   // Floating Job-Seeker Badge (When a conquered side needs an apprentice!)
   const skEl = $("seeker-tag");
@@ -13262,9 +13552,12 @@ function loop(now) {
     ? Crowd.list.find(c => c.seeker && c !== Crowd.waiting && c.m.position.distanceTo(p) < 16) : null;
   skEl.hidden = !nearSk;
   if (nearSk) {
-    skEl.textContent = `🙋 ${nearSk.name} (جویای کار · G)`;
-    const v = nearSk.m.position.clone().setY(2.72).project(cam);
-    skEl.hidden = v.z > 1; skEl.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; skEl.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
+    const skTxt = `🙋 ${nearSk.name} (جویای کار · G)`;
+    if (skEl._lastTxt !== skTxt) { skEl._lastTxt = skTxt; skEl.textContent = skTxt; }
+    _vProj.copy(nearSk.m.position).setY(2.72).project(cam);
+    const hideS = _vProj.z > 1;
+    if (skEl.hidden !== hideS) skEl.hidden = hideS;
+    if (!hideS) { skEl.style.left = (((_vProj.x + 1) * 0.5) * _cvW).toFixed(1) + "px"; skEl.style.top = (((1 - _vProj.y) * 0.5) * _cvH).toFixed(1) + "px"; }
   }
 
   // Smart Idle & Bottleneck Hint System (Zero Overlap: hides if toast/flash/police warning is active!)
@@ -13355,8 +13648,10 @@ function loop(now) {
     const patLeft = c.arrived ? clamp(1 - c.patUsed / c.arch.patience, 0, 1) : 1;
     const fill = $("mark-pat-fill"); fill.style.width = (patLeft * 100) + "%";
     fill.style.background = !c.arrived ? "#4cc9f0" : (patLeft > 0.5 ? "#1e9e54" : patLeft > 0.25 ? "#e09f1f" : "#d93b3b");
-    const v = c.m.position.clone().setY(2.68).project(cam);
-    markEl.hidden = v.z > 1; markEl.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; markEl.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
+    _vProj.copy(c.m.position).setY(2.68).project(cam);
+    const hideM = _vProj.z > 1;
+    if (markEl.hidden !== hideM) markEl.hidden = hideM;
+    if (!hideM) { markEl.style.left = (((_vProj.x + 1) * 0.5) * _cvW).toFixed(1) + "px"; markEl.style.top = (((1 - _vProj.y) * 0.5) * _cvH).toFixed(1) + "px"; }
   }
 
   // First-Encounter Interactive Tutorial Cutscene Triggers (Paced smoothly with tutCooldown!)
@@ -13398,7 +13693,7 @@ function loop(now) {
   if (now > flashTimer) $("eco-flash").classList.remove("show", "snitch-warn-alert");
   if ((autoSaveT += realDt) > 15) { autoSaveT = 0; Save.write(); }
 
-  if (now - _lastHudAt >= 110) {
+  if (now - _lastHudAt >= 165) {
     _lastHudAt = now;
     UI.updateHUD();
     UI.refreshActions();
