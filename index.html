@@ -2850,75 +2850,166 @@ body.mg-sell #bar-ctx .ctx-slot-l {
     background: rgba(13, 19, 34, 0.88) !important;
   }
 }
-/* Minimal Square Sale & Bargain Sheet with Geometric Shape-Icon Badges */
+/* Compact Minimal Sale & Bargain Sheet (High-Contrast Gold + 6-Col Flush Grid + Iconic Request Strip) */
 #box.sale-sheet {
-  padding: 12px 13px 13px;
-  width: min(390px, 100%);
-  background: rgba(11, 16, 29, 0.74);
-  gap: 8px;
+  padding: 9px 10px 10px;
+  width: min(334px, 94vw);
+  background: rgba(11, 16, 29, 0.86);
+  border-radius: 20px;
+  gap: 7px;
 }
-#box.sale-sheet .pop-body {
-  padding: 7px 11px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.09);
-  border-radius: 13px;
-  font-size: 12.2px;
-  line-height: 1.55;
-  text-align: center;
+#box.sale-sheet .pop-hdr { gap: 6px; }
+#box.sale-sheet .pop-title { font-size: 13.5px; }
+#box.sale-sheet .pop-badge { font-size: 9.8px; padding: 2px 7px; }
+#box.sale-sheet .pop-close-x { width: 28px; height: 28px; font-size: 14px; border-radius: 9px; }
+
+/* Minimal Iconic Requested-Item Bar */
+.sale-req-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 5px 8px; border-radius: 12px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
 }
+.sale-req-items {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0;
+}
+.sale-req-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(240,184,84,0.14); border: 1px solid rgba(240,184,84,0.34);
+  color: #fff6df; border-radius: 99px; padding: 2px 8px 2px 6px;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.sale-req-pill .ri-ico { font-size: 14px; line-height: 1; }
+.sale-req-meta {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.sale-meta-chip {
+  font-size: 10px; font-weight: 800; color: #dbe3f5;
+  background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.10);
+  padding: 2px 6px; border-radius: 99px; direction: ltr; white-space: nowrap;
+}
+.sale-meta-chip.hot { color: #ffd166; border-color: rgba(255,209,102,0.45); background: rgba(255,155,30,0.20); }
+.sale-meta-chip.fast { color: #7ae2ff; border-color: rgba(76,201,240,0.45); }
+
+/* 6-Column Flush Tile Grid: Row 1 = 3 Squares (span 2), Row 2 = Rectangular High Price right under Fair Price! */
 .pop-grid.sale-tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.pop-grid.sale-tiles.cols-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
 }
 #box .opt-btn.tile-btn {
+  grid-column: span 2;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; aspect-ratio: 1 / 0.96; min-height: 88px; padding: 8px 5px;
-  border-radius: 18px; font-size: 11px; line-height: 1.25;
-  background: rgba(20, 29, 49, 0.90); border: 1.5px solid rgba(255,255,255,0.14);
+  gap: 3px; min-height: 68px; padding: 6px 4px;
+  border-radius: 14px; font-size: 10.5px; line-height: 1.2;
+  background: rgba(22, 32, 54, 0.94); border: 1.5px solid rgba(255,255,255,0.15);
   position: relative; overflow: hidden;
 }
+#box .opt-btn.tile-btn.g-span-2 { grid-column: span 2; }
+#box .opt-btn.tile-btn.g-span-3 { grid-column: span 3; min-height: 54px; flex-direction: row; gap: 6px; padding: 6px 8px; }
+#box .opt-btn.tile-btn.g-span-4 { grid-column: span 4; min-height: 54px; flex-direction: row; gap: 8px; padding: 6px 10px; }
+#box .opt-btn.tile-btn.g-span-6 { grid-column: span 6; min-height: 46px; flex-direction: row; gap: 8px; padding: 6px 12px; }
+#box .opt-btn.tile-btn.tile-rect { min-height: 48px; flex-direction: row; justify-content: center; gap: 8px; padding: 6px 10px; }
+#box .opt-btn.tile-btn.tile-rect .t-txt { display: flex; align-items: center; gap: 6px; }
+
 #box .opt-btn.tile-btn .t-shape {
-  width: 34px; height: 34px; display: grid; place-items: center; flex-shrink: 0;
-  font-size: 17px; line-height: 1; transition: transform .18s ease;
+  width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0;
+  font-size: 14.5px; line-height: 1; transition: transform .16s ease;
   background: rgba(255,255,255,0.10); border: 1.5px solid rgba(255,255,255,0.22);
 }
 #box .opt-btn.tile-btn:active .t-shape { transform: scale(0.92); }
 /* Distinct Geometric Shapes per Purchase Action */
-#box .opt-btn.tile-btn .t-shape.shp-circle  { border-radius: 50%; background: rgba(25,17,4,0.18); border-color: rgba(25,17,4,0.34); }
-#box .opt-btn.tile-btn .t-shape.shp-diamond { border-radius: 10px; transform: rotate(45deg); width: 28px; height: 28px; margin: 3px 0; background: rgba(78,201,134,0.20); border-color: rgba(78,201,134,0.68); }
-#box .opt-btn.tile-btn .t-shape.shp-diamond > span { transform: rotate(-45deg); display: block; font-size: 14px; }
-#box .opt-btn.tile-btn .t-shape.shp-hex     { border-radius: 10px; clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%); width: 36px; height: 32px; background: rgba(255,198,64,0.26); border: 0; }
-#box .opt-btn.tile-btn .t-shape.shp-squircle{ border-radius: 11px; background: rgba(179,136,255,0.22); border-color: rgba(179,136,255,0.62); }
-#box .opt-btn.tile-btn .t-shape.shp-pill    { border-radius: 99px; width: 42px; height: 28px; background: rgba(76,201,240,0.20); border-color: rgba(76,201,240,0.62); }
-#box .opt-btn.tile-btn .t-shape.shp-stop    { border-radius: 12px; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); width: 32px; height: 32px; background: rgba(227,93,91,0.26); border: 0; }
+#box .opt-btn.tile-btn .t-shape.shp-circle  { border-radius: 50%; background: rgba(25,17,4,0.18); border-color: rgba(25,17,4,0.38); }
+#box .opt-btn.tile-btn .t-shape.shp-diamond { border-radius: 8px; transform: rotate(45deg); width: 23px; height: 23px; margin: 2px 0; background: rgba(78,201,134,0.22); border-color: rgba(78,201,134,0.70); }
+#box .opt-btn.tile-btn .t-shape.shp-diamond > span { transform: rotate(-45deg); display: block; font-size: 12px; }
+#box .opt-btn.tile-btn .t-shape.shp-hex     { border-radius: 8px; clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%); width: 30px; height: 26px; background: rgba(255,204,72,0.28); border: 0; }
+#box .opt-btn.tile-btn .t-shape.shp-squircle{ border-radius: 9px; background: rgba(179,136,255,0.24); border-color: rgba(179,136,255,0.65); }
+#box .opt-btn.tile-btn .t-shape.shp-pill    { border-radius: 99px; width: 34px; height: 23px; background: rgba(76,201,240,0.22); border-color: rgba(76,201,240,0.65); }
+#box .opt-btn.tile-btn .t-shape.shp-stop    { border-radius: 9px; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); width: 26px; height: 26px; background: rgba(227,93,91,0.28); border: 0; }
 
-#box .opt-btn.tile-btn .t-lbl { font-weight: 800; color: #f6f1e6; font-size: 11.2px; }
+#box .opt-btn.tile-btn .t-lbl { font-weight: 800; color: #f7f2e8; font-size: 11px; white-space: nowrap; }
 #box .opt-btn.tile-btn .t-sub {
-  font-size: 9.5px; color: #c4cde0; font-weight: 700; direction: ltr;
-  background: rgba(0,0,0,0.24); padding: 1px 6px; border-radius: 99px;
+  font-size: 9.2px; color: #ccd6ea; font-weight: 800; direction: ltr;
+  background: rgba(0,0,0,0.28); padding: 1px 6px; border-radius: 99px; white-space: nowrap;
 }
-#box .opt-btn.tile-btn.primary .t-lbl { color: #191104; font-weight: 900; }
-#box .opt-btn.tile-btn.primary .t-sub { color: #2b1c04; background: rgba(255,255,255,0.34); }
-#box .opt-btn.tile-btn.tile-disc  { border-color: rgba(78, 201, 134, 0.44); background: linear-gradient(180deg, rgba(22,52,41,0.92), rgba(14,32,27,0.95)); }
-#box .opt-btn.tile-btn.tile-high  { border-color: rgba(255, 198, 72, 0.68); background: linear-gradient(180deg, rgba(64,46,16,0.94), rgba(38,27,12,0.96)); }
-#box .opt-btn.tile-btn.tile-stick { border-color: rgba(76, 201, 240, 0.44); background: linear-gradient(180deg, rgba(18,44,64,0.92), rgba(13,29,44,0.95)); }
-#box .opt-btn.tile-btn.tile-box   { border-color: rgba(179, 136, 255, 0.46); background: linear-gradient(180deg, rgba(44,28,68,0.92), rgba(28,18,46,0.95)); }
-#box .opt-btn.tile-btn.tile-no    { border-color: rgba(227, 93, 91, 0.42); background: linear-gradient(180deg, rgba(56,22,26,0.92), rgba(36,15,18,0.95)); }
+/* EXPLICIT high-specificity gold background for Fair Price (.primary) so it is NEVER dark/black! */
+#box .opt-btn.tile-btn.primary {
+  background: linear-gradient(135deg, #f7c75b 0%, #dc9628 100%) !important;
+  border-color: rgba(255, 240, 185, 0.85) !important;
+  color: #191104 !important;
+}
+#box .opt-btn.tile-btn.primary .t-lbl { color: #191104 !important; font-weight: 900; }
+#box .opt-btn.tile-btn.primary .t-sub { color: #1e1303 !important; background: rgba(255,255,255,0.46) !important; }
+#box .opt-btn.tile-btn.tile-disc  { border-color: rgba(78, 201, 134, 0.48); background: linear-gradient(180deg, rgba(22,54,42,0.94), rgba(14,34,28,0.96)); }
+#box .opt-btn.tile-btn.tile-high  { border-color: rgba(255, 198, 72, 0.72); background: linear-gradient(180deg, rgba(72,50,16,0.96), rgba(44,30,11,0.98)); }
+#box .opt-btn.tile-btn.tile-stick { border-color: rgba(76, 201, 240, 0.46); background: linear-gradient(180deg, rgba(18,46,66,0.94), rgba(13,30,46,0.96)); }
+#box .opt-btn.tile-btn.tile-box   { border-color: rgba(179, 136, 255, 0.48); background: linear-gradient(180deg, rgba(46,29,72,0.94), rgba(29,18,48,0.96)); }
+#box .opt-btn.tile-btn.tile-no    { border-color: rgba(227, 93, 91, 0.45); background: linear-gradient(180deg, rgba(58,22,26,0.94), rgba(38,15,18,0.96)); }
 
 @keyframes tileBlinkGold {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 184, 84, 0.16); transform: scale(1); filter: brightness(1); }
-  50%      { box-shadow: 0 0 18px 2px rgba(240, 184, 84, 0.62); transform: scale(1.022); filter: brightness(1.10); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 199, 91, 0.18); filter: brightness(1); }
+  50%      { box-shadow: 0 0 16px 2px rgba(247, 199, 91, 0.72); filter: brightness(1.08); }
 }
 @keyframes tileBlinkAmber {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 198, 72, 0.14); border-color: rgba(255, 198, 72, 0.55); filter: brightness(1); }
-  50%      { box-shadow: 0 0 16px 2px rgba(255, 198, 72, 0.58); border-color: rgba(255, 224, 130, 0.95); filter: brightness(1.14); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 198, 72, 0.14); border-color: rgba(255, 198, 72, 0.58); filter: brightness(1); }
+  50%      { box-shadow: 0 0 15px 2px rgba(255, 198, 72, 0.62); border-color: rgba(255, 228, 140, 0.96); filter: brightness(1.14); }
 }
 #box .opt-btn.tile-blink       { animation: tileBlinkGold 1.45s ease-in-out infinite; }
-#box .opt-btn.tile-blink-amber { animation: tileBlinkAmber 1.45s ease-in-out 0.4s infinite; }
+#box .opt-btn.tile-blink-amber { animation: tileBlinkAmber 1.45s ease-in-out 0.45s infinite; }
+
+/* Side-of-Face Comic/Cinematic Speech Bubble (NEVER covers character's face!) */
+#face-dialog-box {
+  position: fixed; z-index: 30; pointer-events: auto; cursor: pointer;
+  max-width: min(215px, 47vw); min-width: 132px;
+  padding: 8px 11px; border-radius: 16px;
+  background: rgba(11, 17, 31, 0.92);
+  border: 1.5px solid rgba(240, 184, 84, 0.68);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.56);
+  color: #fdf8ee; text-align: right; line-height: 1.52;
+  transition: left .16s ease, top .16s ease, opacity .18s ease;
+}
+#face-dialog-box .fd-spk {
+  font-size: 10px; font-weight: 900; color: var(--gold); margin-bottom: 2px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+#face-dialog-box .fd-txt { font-size: 11.8px; font-weight: 700; margin: 0; color: #fbf6ec; }
+#face-dialog-box::after {
+  content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+  border-style: solid;
+}
+#face-dialog-box.tail-right::after {
+  right: -8px; border-width: 7px 0 7px 8px;
+  border-color: transparent transparent transparent rgba(240, 184, 84, 0.72);
+}
+#face-dialog-box.tail-left::after {
+  left: -8px; border-width: 7px 8px 7px 0;
+  border-color: transparent rgba(240, 184, 84, 0.72) transparent transparent;
+}
+/* Cutscene Side-of-Face Bubble Mode (keeps face 100% clear during cinematic dialogue!) */
+#cine-sub-box.side-bubble {
+  bottom: auto !important;
+  transform: none !important;
+  width: auto !important;
+  min-width: 155px;
+  max-width: min(240px, 50vw) !important;
+  padding: 9px 12px 8px !important;
+  text-align: right !important;
+  border-radius: 17px !important;
+}
+#cine-sub-box.side-bubble #cine-speaker { font-size: 10.5px; margin-bottom: 3px; }
+#cine-sub-box.side-bubble #cine-text { font-size: 12.6px !important; line-height: 1.62 !important; min-height: 1.6em !important; }
+#cine-sub-box.side-bubble #cine-next-hint { font-size: 9.5px !important; margin-top: 5px !important; }
+#cine-sub-box.side-bubble #cine-progress { margin-top: 6px; }
+#cine-sub-box.side-bubble::after {
+  content: ""; position: absolute; top: 44%; transform: translateY(-50%); border-style: solid;
+}
+#cine-sub-box.side-bubble.tail-right::after {
+  right: -8px; border-width: 7px 0 7px 8px;
+  border-color: transparent transparent transparent rgba(240, 184, 84, 0.65);
+}
+#cine-sub-box.side-bubble.tail-left::after {
+  left: -8px; border-width: 7px 8px 7px 0;
+  border-color: transparent rgba(240, 184, 84, 0.65) transparent transparent;
+}
 #cutscene.no-buttons #cine-skip { display: none !important; }
 #cutscene.no-buttons #cine-sub-box {
   padding: 13px 16px 11px !important;
@@ -3064,6 +3155,7 @@ body.mg-sell #bar-ctx .ctx-slot-l {
 <div id="joy-zone" aria-label="ناحیه حرکت جوی‌استیک"></div>
 <div id="joy"><i></i></div>
 
+<div id="face-dialog-box" class="tail-left" hidden><div class="fd-spk" id="fd-spk"></div><p class="fd-txt" id="fd-txt"></p></div>
 <div id="pop" role="dialog" aria-modal="true"><div id="box"></div></div>
 <div id="timeskip-overlay" role="status" aria-live="polite">
   <div class="ts-card">
@@ -3204,7 +3296,7 @@ const FIXED_DEPOSIT_COST = 50000;     // 50M FIXED landlord deposit (NO inflatio
 const BASE_ASGHAR_SHOP_COST = 500000; // 500M base -> Molavi Asghar Agha wholesale shop (scales with inflation)
 const BASE_TUITION_GOAL = 800000;     // 800M base -> Sara's US university tuition (scales with inflation)
 const BASE_RENT_COST = 900;           // House rent base -> scales with Dollar inflation!
-const BASE_KIOSK_COST = 12000;        // 12M base -> Iranshahr Park Kiosk (scales with inflation)
+const FIXED_KIOSK_COST = 70000;       // 70M FIXED -> Iranshahr Park Kiosk (70,000,000 Toman!)
 const BASE_COIN_PRICE = 8000;         // 8M Day 1 -> exponential growth with inflation (~141M Day 25, ~258M Day 30!)
 const STAFF_TILL_TRIGGER = 6000;      // Apprentice restocks when till hits 6M
 const STAFF_RESTOCK_SPEND = 4000;     // Spends 4M smartly on cigs + food, keeps/transfers 2M net surplus!
@@ -3214,7 +3306,7 @@ function currentDepositCost()    { return FIXED_DEPOSIT_COST; } // ALWAYS 50M fi
 function currentAsgharShopCost() { return infl(BASE_ASGHAR_SHOP_COST); }
 function currentTuitionGoal()    { return infl(BASE_TUITION_GOAL); }
 function currentRentCost()       { return infl(BASE_RENT_COST); }
-function currentKioskCost()      { return infl(BASE_KIOSK_COST); }
+function currentKioskCost()      { return FIXED_KIOSK_COST; }
 const SIDE_KNOWN_GOAL = 6; // 6 acquaintances required per zone
 const SIDE_BRIBE_GOAL = 3; // 3 bribes per police officer (Azadi: 1 cop = 3, Tajrish/Iranshahr: 2 cops = 6)
 
@@ -3489,6 +3581,48 @@ function zoneCenter() {
 function buildCutscene(id) {
   const [zx, zz] = zoneCenter();
   const px = me.position.x, pz = me.position.z;
+  if (id === "kiosk_injas_visit") {
+    const ag = Kiosk.injasAgent;
+    const ax = ag ? ag.position.x : KX;
+    const az = ag ? ag.position.z : 1.55;
+    return {
+      tag: "🎭 دیدارِ ویژه در دکه‌ی ایرانشهر",
+      noButtons: true,
+      isKioskInjas: true,
+      shots: [
+        {
+          from: [KX + 3.4, 2.35, 4.3], to: [KX + 2.4, 2.05, 3.3], look: [ax, 1.48, az],
+          focusActor: ag, bubbleMode: true, voice: "injas", voiceSeed: 7,
+          speaker: "🎭 فرستاده‌ی اینجاس",
+          text: "سلام اسمال آقا... یه لحظه کارِ واجبی باهات دارم. از طرف «اینجاس» اومدم!"
+        },
+        {
+          from: [ax + 1.55, 1.78, az - 1.55], to: [ax + 1.15, 1.72, az - 1.15], look: [ax, 1.56, az],
+          focusActor: ag, bubbleMode: true, voice: "injas", voiceSeed: 7,
+          speaker: "🎭 فرستاده‌ی اینجاس",
+          text: "موفق شدی دکه‌ی ایرانشهر رو بخری... کارِ هر کسی نبود توی این تهران!"
+        },
+        {
+          from: [KX - 2.3, 1.95, 2.8], to: [KX - 1.5, 1.76, 1.9], look: [KX, 1.52, -0.55],
+          focusActor: me, bubbleMode: true, voice: "esmaal", voiceSeed: 1,
+          speaker: "🧔 اسمال آقا",
+          text: "یا علی... باز از طرف اینجاس؟ فکر نمی‌کردم اینجا هم پیدام کنین!"
+        },
+        {
+          from: [ax - 1.45, 1.82, az + 1.75], to: [ax - 1.05, 1.72, az + 1.35], look: [ax, 1.56, az],
+          focusActor: ag, bubbleMode: true, voice: "injas", voiceSeed: 7,
+          speaker: "🎭 فرستاده‌ی اینجاس",
+          text: "بیا، اینم یه «سکه‌ی مخصوصِ دیگه» از طرف اینجاس — شیرینیِ خریدِ دکه!"
+        },
+        {
+          from: [KX + 2.8, 2.15, 3.8], to: [KX + 3.6, 2.55, 4.7], look: [ax, 1.48, az],
+          focusActor: ag, bubbleMode: true, voice: "injas", voiceSeed: 7,
+          speaker: "🎭 فرستاده‌ی اینجاس",
+          text: "ادامه بده اسمال آقا... دخترت و همسرت چشم‌انتظارن."
+        }
+      ]
+    };
+  }
   if (id === "rival_defeat_4" || id === "rival_defeat_5") {
     const zIdx = id === "rival_defeat_4" ? 4 : 5;
     const zName = ZONES[zIdx].name;
@@ -3502,31 +3636,37 @@ function buildCutscene(id) {
       shots: [
         {
           from: [mx + 3.8, 2.2, mz + 3.6], to: [mx + 2.4, 1.9, mz + 2.5], look: [rx, 1.52, rz],
+          focusActor: rivalActor, bubbleMode: true, voice: "rival", voiceSeed: 4,
           speaker: "☕ آرش (کاسبِ رقیب)",
           text: `قبول... باختم اسمال آقا. دیگه توی ${zName} کسی جز اسمِ تو رو صدا نمی‌زنه.`
         },
         {
           from: [rx + 1.9, 1.85, rz + 2.1], to: [rx + 1.4, 1.72, rz + 1.6], look: [rx, 1.58, rz],
+          focusActor: rivalActor, bubbleMode: true, voice: "rival", voiceSeed: 4,
           speaker: "☕ آرش",
           text: "بساطِ قهوه‌مو جمع می‌کنم و از این محله می‌رم... فعلاً این دست رو تو بردی."
         },
         {
           from: [px - 2.1, 1.95, pz + 2.2], to: [px - 1.5, 1.82, pz + 1.8], look: [rx, 1.6, rz],
+          focusActor: rivalActor, bubbleMode: true, voice: "rival", voiceSeed: 4,
           speaker: "☕ آرش",
           text: "ولی قبل از اینکه برم، یه حقیقتی رو خوب تو گوشت فرو کن..."
         },
         {
           from: [rx - 1.7, 1.55, rz + 1.9], to: [rx - 1.2, 1.62, rz + 1.4], look: [rx, 1.64, rz],
+          focusActor: rivalActor, bubbleMode: true, voice: "rival", voiceSeed: 4,
           speaker: "☕ آرش",
           text: "من خیلی قبل از اینکه اصلاً این بازی ساخته شه، همین‌جا بودم!"
         },
         {
           from: [mx + 2.8, 1.75, mz - 2.5], to: [mx + 1.8, 1.68, mz - 1.8], look: [px, 1.55, pz],
+          focusActor: me, bubbleMode: true, voice: "rival", voiceSeed: 4,
           speaker: "☕ آرش",
           text: "توام فقط با اون «سکه‌ی اینجاس» تونستی بازیو شروع کنی... وگرنه به هیچ‌جا نمی‌رسیدی!"
         },
         {
           from: [mx + 4.4, 2.7, mz + 4.4], to: [mx + 6.2, 3.6, mz + 6.2], look: [rx, 1.45, rz],
+          focusActor: rivalActor, bubbleMode: true, voice: "rival", voiceSeed: 4,
           speaker: "☕ آرش",
           text: "این آخرِ ماجرا نیست... یه روزی برمی‌گردم."
         }
@@ -3847,7 +3987,7 @@ function buildTutorialCutscene(id, ctx = {}) {
     shots: [{
       from: [KX + 2.8, 2.2, 2.4], to: [KX + 1.2, 1.9, 1.2], look: [KX, 1.3, -1.2],
       speaker: "☕ دکه‌ی اسمال آقا",
-      text: "«🤝 تحویل» = فروش  ·  «📦 سفارش پیک» = شارژ قفسه",
+      text: "«💰 بفروش» = فروش و چانه‌زنی  ·  «📦 سفارش پیک» = شارژ قفسه",
       tip: "مشتری‌ها باهات حرف می‌زنن!"
     }]
   };
@@ -3879,7 +4019,7 @@ function createFreshState() {
     up: {}, home: {}, cartGold: false, depositPaid: false, asgharOwned: false, tuitionPaid: false, tajGifts: {},
     hasCat: false, musicianUntil: 0, usedEnc: [], pendingCash: [],
     branches: [], // { side, x, z, r, staff: { name, f, xp, total, today, till, rate, boostDay, autoRestock } }
-    kioskOwned: false, kioskWelcomed: false, kioskStock: {}, kioskEq: 0, kioskStaff: null, kioskAuto: true, kioskTill: 0,
+    kioskOwned: false, kioskWelcomed: false, kioskInjasDone: false, kioskStock: {}, kioskEq: 0, kioskStaff: null, kioskAuto: true, kioskTill: 0,
     wifeBlocked: false, loveDay: 0, homeChatDay: 0, saraDay: 0, molaviTrips: 0,
     itemSales: INITIAL_ITEMS.map(() => 0),
     schemaVersion: 12, claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
@@ -3933,6 +4073,7 @@ const Save = {
       State.policeBribes = [0,1,2,3,4,5,6,7].map(i => oldB[i] || 0);
     }
     if (typeof State.kioskTill !== "number") State.kioskTill = 0;
+    if (typeof State.kioskInjasDone !== "boolean") State.kioskInjasDone = false;
     if (!Array.isArray(State.itemSales) || State.itemSales.length !== INITIAL_ITEMS.length) State.itemSales = fresh.itemSales;
     if (!State.claimedTasks || typeof State.claimedTasks !== "object") State.claimedTasks = {};
     if (!State.dollar || State.dollar < 1000) State.dollar = Math.round(INITIAL_DOLLAR * (State.inflation || 1));
@@ -4350,6 +4491,47 @@ const AudioFX = {
     this.tone(987.77 * mult, 0.13, 0.095, "triangle", -0.15, 0);
     this.tone(1318.5 * mult, 0.26, 0.115, "sine", 0.15, 0.055);
     this.tone(1975.5 * mult, 0.24, 0.055, "sine", 0, 0.11);
+  },
+  _lastVoiceAt: 0,
+  voiceChatter(profile = "male", seed = 0) {
+    // Expressive cartoon fast-talk gibberish (100% pure waveforms, zero noise, distinct per character!)
+    if (State.muted || !this.ctx || !this.master) return;
+    const nowMs = performance.now();
+    if (nowMs - this._lastVoiceAt < 64) return;
+    this._lastVoiceAt = nowMs;
+    const PROFILES = {
+      esmaal: { base: 195, span: 68, wave: "triangle", mod: 1.18, vol: 0.055 },
+      injas:  { base: 158, span: 55, wave: "triangle", mod: 0.92, vol: 0.058 },
+      rival:  { base: 228, span: 75, wave: "sine",     mod: 1.24, vol: 0.052 },
+      female: { base: 345, span: 115, wave: "sine",    mod: 1.26, vol: 0.050 },
+      male:   { base: 215, span: 78, wave: "triangle", mod: 1.16, vol: 0.052 },
+      cop:    { base: 142, span: 44, wave: "triangle", mod: 0.88, vol: 0.058 },
+      oldman: { base: 235, span: 58, wave: "sine",     mod: 0.95, vol: 0.050 },
+      kid:    { base: 430, span: 120, wave: "sine",    mod: 1.32, vol: 0.048 }
+    };
+    const pr = PROFILES[profile] || PROFILES.male;
+    const shift = ((Math.abs(seed) % 7) - 3) * 11;
+    const f1 = Math.max(95, pr.base + shift + (Math.random() * pr.span));
+    const f2 = Math.max(90, f1 * (pr.mod + (Math.random() - 0.5) * 0.24));
+    const dur = 0.046 + Math.random() * 0.022;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    const o2 = this.ctx.createOscillator(), g2 = this.ctx.createGain();
+    o.type = pr.wave; o2.type = "sine";
+    o.frequency.setValueAtTime(f1, t);
+    o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    o2.frequency.setValueAtTime(f1 * 1.5, t);
+    o2.frequency.exponentialRampToValueAtTime(f2 * 1.5, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(pr.vol, t + 0.009);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.linearRampToValueAtTime(pr.vol * 0.32, t + 0.008);
+    g2.gain.exponentialRampToValueAtTime(0.0005, t + dur * 0.85);
+    o.connect(g).connect(this.master);
+    o2.connect(g2).connect(this.master);
+    o.start(t); o.stop(t + dur + 0.015);
+    o2.start(t); o2.stop(t + dur + 0.015);
   },
   guidePing() {
     this.tone(587.33, 0.14, 0.07, "sine", 0, 0);
@@ -6557,17 +6739,33 @@ const Crowd = {
     };
 
     const rivalActiveHere = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
+    const cVoice = c.f ? "female" : ((c.age && c.age > 55) ? "oldman" : "male");
+    const reqPillsHTML = (isBundle ? bundleItems : [want]).map(bi =>
+      `<span class="sale-req-pill"><span class="ri-ico">${bi.icon}</span><span>${bi.name}</span></span>`
+    ).join("");
+    const saleReqHTML = `
+      <div class="sale-req-items">${reqPillsHTML}</div>
+      <div class="sale-req-meta">
+        <span class="sale-meta-chip">🏷️ ${Eco.fmtShort(listPrice)}</span>
+        ${!isBundle ? `<span class="sale-meta-chip">🎒 ${toFa(Math.floor(want.qty))}</span>` : ""}
+        ${isHotItem ? `<span class="sale-meta-chip hot">🔥</span>` : ""}
+        ${quickBonus ? `<span class="sale-meta-chip fast">⚡</span>` : ""}
+      </div>`;
+
     const startBargain = offer => {
+      focusTarget = c.m;
+      const bLine = (State.inflation > 1.06 ? "«اسمال آقا با این تورم رحم کن! " : "«گرونه اسمال آقا! ") + Eco.fmtShort(offer) + " بده بریم.»";
       UI.showPop({
-        title: c.name + " · چونه می‌زنه", badge: archTag, instant: true,
-        text: (State.inflation > 1.06 ? "«اسمال آقا با این تورم رحم کن! " : "«گرونه اسمال آقا! ") + Eco.fmt(offer) + " بده بریم.»",
+        title: c.name + " · چونه", badge: archTag, instant: true,
+        reqBarHTML: saleReqHTML,
+        sideBubble: bLine, voice: cVoice, voiceSeed: c.id,
         opts: [
           {
-            tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(offer), primary: true, blink: true,
+            tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(offer), primary: true, blink: true,
             fn: () => completeSale(offer)
           },
           {
-            tile: true, shape: "shp-hex", ico: "💪", label: "همینه که هست", sub: Eco.fmtShort(listPrice), tileCls: "tile-high",
+            tile: true, span: 2, shape: "shp-hex", ico: "💪", label: "همینه که هست", sub: Eco.fmtShort(listPrice), tileCls: "tile-high",
             fn: () => {
               const acceptOdds = clamp(0.40 + State.rep / 300 + (State.up.coat ? 0.12 : 0) - (rivalActiveHere ? 0.10 : 0), 0.12, 0.85);
               if (R() < acceptOdds) completeSale(listPrice);
@@ -6575,7 +6773,7 @@ const Crowd = {
             }
           },
           {
-            tile: true, shape: "shp-stop", ico: "✋", label: "نداریم", sub: "رد معامله", tileCls: "tile-no",
+            tile: true, span: 2, shape: "shp-stop", ico: "✋", label: "نداریم", sub: "رد", tileCls: "tile-no",
             fn: () => leave("مشتری رفت")
           }
         ]
@@ -6587,11 +6785,25 @@ const Crowd = {
       c.arch.haggleChance + infHaggle + (rivalActiveHere ? 0.12 : 0) + (State.rep < -15 ? 0.15 : 0) - c.loyal * 0.08 - (State.mood > 0 ? 0.12 : 0) - (State.up.coat ? 0.08 : 0),
       0.04, 0.88
     );
+
+    const extras = [];
+    if (!isBundle && Math.floor(want.qty) >= 5 && (State.cartGold || State.fame >= 15 || c.loyal >= 1)) {
+      const boxPrice = Math.round(listPrice * 5 * 0.96);
+      extras.push({ tile: true, shape: "shp-squircle", ico: "📦", label: "باکس ۵تایی", sub: Eco.fmtShort(boxPrice), tileCls: "tile-box", fn: () => completeSale(boxPrice, false, 5) });
+    }
+    if (!isBundle && want.isCig) {
+      const stickPrice = Math.max(5, Math.round(want.sell / 16));
+      extras.push({ tile: true, shape: "shp-pill", ico: "🚬", label: "یه نخ", sub: Eco.fmtShort(stickPrice), tileCls: "tile-stick", fn: () => completeSale(stickPrice, true) });
+    }
+
+    // Flush 6-column layout: Row 1 = [به قیمت (2), تخفیف (2), ندارم (2)] | Row 2 = [قیمت بالا (rect right under به قیمت!)] + extras
+    const highSpan = extras.length === 1 ? 4 : 6;
     const opts = [
-      { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice) },
-      { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۱", tileCls: "tile-disc", fn: () => { addRep(1); completeSale(Math.round(listPrice * 0.92)); } },
+      { tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < haggleOdds ? startBargain(Math.round(listPrice * 0.88)) : completeSale(listPrice) },
+      { tile: true, span: 2, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۱", tileCls: "tile-disc", fn: () => { addRep(1); completeSale(Math.round(listPrice * 0.92)); } },
+      { tile: true, span: 2, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => leave("مشتری رفت") },
       {
-        tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        tile: true, span: highSpan, rect: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
         fn: () => {
           MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن تا گرون‌تر بخره!", "", 5.0, 0.36, 0.28, ok => {
             if (ok) {
@@ -6605,33 +6817,29 @@ const Crowd = {
         }
       }
     ];
-    if (!isBundle && Math.floor(want.qty) >= 5 && (State.cartGold || State.fame >= 15 || c.loyal >= 1)) {
-      const boxPrice = Math.round(listPrice * 5 * 0.96);
-      opts.push({ tile: true, shape: "shp-squircle", ico: "📦", label: "باکس ۵تایی", sub: Eco.fmtShort(boxPrice), tileCls: "tile-box", fn: () => completeSale(boxPrice, false, 5) });
+    if (extras.length === 1) {
+      extras[0].span = 2;
+      opts.push(extras[0]);
+    } else if (extras.length === 2) {
+      extras[0].span = 3; extras[0].rect = true;
+      extras[1].span = 3; extras[1].rect = true;
+      opts.push(extras[0], extras[1]);
     }
-    if (!isBundle && want.isCig) {
-      const stickPrice = Math.max(5, Math.round(want.sell / 16));
-      opts.push({ tile: true, shape: "shp-pill", ico: "🚬", label: "یه نخ", sub: Eco.fmtShort(stickPrice), tileCls: "tile-stick", fn: () => completeSale(stickPrice, true) });
-    }
-    opts.push({ tile: true, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد مشتری", tileCls: "tile-no", fn: () => leave("مشتری رفت") });
 
     const reqText = isBundle
       ? bundleItems.map(bi => bi.icon + " " + bi.name).join(" + ")
       : (want.icon + " " + want.name);
     const saleLine = (infLine.trim() ? infLine.trim() + " " : "") + (isBundle
-      ? `«اسمال آقا، این چند تا رو با هم می‌خوام: ${reqText}»`
+      ? `«اسمال آقا، اینا رو با هم می‌خوام: ${reqText}»`
       : `«اسمال آقا، ${reqText} داری؟»`);
-    const salePages = [saleLine];
-    const saleMeta = isBundle
-      ? ("🛍️ سبد " + toFa(bundleItems.length) + " کالا  ·  🏷️ جمع: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : ""))
-      : ("🏷️ قیمت: " + Eco.fmt(listPrice) + (isHotItem ? " 🔥" : "") + "  ·  🎒 موجودی: " + toFa(Math.floor(want.qty)) + (quickBonus ? "  ·  ⚡ انعام سرعت!" : ""));
     UI.showPop({
       title: c.name + (c.visits ? " · ⭐" + c.visits : ""),
       badge: archTag,
-      metaStrip: saleMeta,
-      instant: isSnitch,
-      text: isSnitch ? ("درخواست: " + want.icon + " " + want.name) : "",
-      pages: isSnitch ? null : salePages,
+      reqBarHTML: saleReqHTML,
+      sideBubble: saleLine,
+      voice: cVoice,
+      voiceSeed: c.id,
+      instant: true,
       opts
     });
   },
@@ -8172,9 +8380,20 @@ function tickBranches(d) {
 
 /* ── IRANSHAHR PARK KIOSK SYSTEM (NOW WITH CIGARETTES!) ── */
 const Kiosk = {
-  buyer: null, walkers: [], orders: [], spawnT: 2.2, staffT: 8.5, staffMesh: null,
+  buyer: null, walkers: [], orders: [], spawnT: 2.2, staffT: 8.5, staffMesh: null, injasAgent: null, injasTriggered: false,
   bub: Object.assign(document.createElement("div"), { className: "say big", dir: "rtl", hidden: true }),
-  init() { document.body.append(this.bub); },
+  init() {
+    document.body.append(this.bub);
+    this.bub.style.pointerEvents = "auto";
+    this.bub.style.cursor = "pointer";
+    this.bub.onclick = () => { AudioFX.init(); if (inKiosk && this.buyer && this.buyer.wait > 0 && !UI.popOpen && !Cutscene.active) this.openSaleModal(); };
+  },
+  buildInjasAgent() {
+    const g = createPerson(0x141722, 0x0c0e16, 0x101010, false, { id: 998 });
+    box(0.24, 0.055, 0.04, 0x050507, 0, 1.77, 0.20, g, false);
+    cyl(0.18, 0.19, 0.065, 0xa60028, 0, 1.54, 0, g, false);
+    return g;
+  },
   artsyPerson(x, z) {
     const styles = {
       goth:   ["اسمال آقا یه قهوه‌ی تلخ و یه پاکت بده.", "امشب وایبم خاکستریه عمو."],
@@ -8206,7 +8425,9 @@ const Kiosk = {
     inKiosk = true; inMolavi = false; inHome = false;
     State.stallOut = stall.visible = false;
     Crowd.clearQueue(); walkGoal = null; walkRing.visible = false;
-    yaw = targetYaw = 0; me.position.set(KX, 0, -1.2); me.rotation.y = 0;
+    yaw = targetYaw = 0; me.position.set(KX, 0, -0.58); me.rotation.y = 0; me.visible = true;
+    this.injasTriggered = false;
+    if (this.injasAgent) { scene.remove(this.injasAgent); this.injasAgent = null; }
     if (!State.kioskWelcomed) {
       State.kioskWelcomed = true;
       State.kioskStock.tea = Math.max(State.kioskStock.tea || 0, 12);
@@ -8214,41 +8435,151 @@ const Kiosk = {
       State.kioskStock.cig_prem = Math.max(State.kioskStock.cig_prem || 0, 5);
       State.kioskStock.cake = Math.max(State.kioskStock.cake || 0, 8);
       State.kioskStock.chips = Math.max(State.kioskStock.chips || 0, 6);
-      UI.toast("🏪 خوش اومدی به دکه! می‌تونی از «🧑‍🔧 استخدام فروشنده» یکی از آشناهاتو بذاری اینجا");
+      UI.toast("🏪 خوش اومدی به دکه‌ی خودت! یه مشتری مشکوک داره میاد سمت پنجره...");
     } else if (!this.openGoods().some(g => (State.kioskStock[g.key] || 0) > 0)) {
       UI.toast("📦 قفسه‌ها خالیه! دکمه‌ی «سفارش پیک» (B) رو بزن");
     }
+    if (!State.kioskInjasDone) {
+      this.spawnT = 1.0;
+    }
     rebuildKioskStock(); this.renderHUD(); UI.refreshActions();
-    triggerTut("tut_kiosk_inside");
+    if (State.kioskInjasDone) triggerTut("tut_kiosk_inside");
   },
   leave() {
     AudioFX.door();
     inKiosk = false; this.bub.hidden = true; $("kiosk-hud").style.display = "none";
     [...this.walkers, this.buyer].forEach(o => { if (o && o.m) scene.remove(o.m); });
-    this.walkers = []; this.buyer = null;
+    if (this.injasAgent) { scene.remove(this.injasAgent); this.injasAgent = null; }
+    this.walkers = []; this.buyer = null; this.injasTriggered = false;
     goToZone(kioskReturnZone);
   },
-  serveBuyer() {
+  completeKioskSale(finalPrice, isStick = false, packCount = 1) {
     const b = this.buyer; if (!b) return;
     const g = b.want;
-    if ((State.kioskStock[g.key] || 0) < 1) {
-      UI.toast(b.p.name + ": «حیف " + g.name + " تموم شده! با B پیک سفارش بده»");
-      this.dismissBuyer(); return;
+    const curQty = State.kioskStock[g.key] || 0;
+    if (isStick) {
+      if (curQty < 1) { UI.toast("تموم شده!"); this.dismissBuyer(); return; }
+      State.kioskStock[g.key] = Math.max(0, Math.round((curQty - 0.1) * 10) / 10);
+    } else {
+      const take = Math.min(packCount, Math.floor(curQty));
+      if (take < 1) { UI.toast(b.p.name + ": «حیف " + g.name + " تموم شده! با B پیک سفارش بده»"); this.dismissBuyer(); return; }
+      State.kioskStock[g.key] = Math.max(0, curQty - take);
     }
-    State.kioskStock[g.key]--;
     const oldVisits = (State.ppl[b.p.id] && State.ppl[b.p.id][0]) || 0;
-    const earned = Math.round(kioskSellPrice(g) * (oldVisits > 0 ? 1.2 : 1));
+    const earned = Math.round(finalPrice * (oldVisits > 0 ? 1.15 : 1));
     if (State.kioskAuto && this.openGoods().some(x => (State.kioskStock[x.key] || 0) < x.cap)) {
       State.kioskTill = (State.kioskTill || 0) + earned;
       UI.floatAt(b.m.position, "+" + Eco.fmtShort(earned) + " (شارژ دکه)", "#4cc9f0");
     } else {
       Eco.addCash(earned, b.m.position);
     }
-    State.sales++; State.ppl[b.p.id] = [oldVisits + 1, 3, 1]; addFame(1);
+    State.sales += isStick ? 1 : packCount;
+    State.ppl[b.p.id] = [oldVisits + 1, 3, 1];
+    addFame(1);
+    shakeAnim = 0.55;
     if (g.key === "tea" || g.key === "coffee") AudioFX.teaPour();
     AudioFX.cash(2);
-    rebuildKioskStock(); this.renderHUD(); Story.checkProgress();
+    // Give departing Kiosk buyer post-purchase cig/food action!
+    if (g.isCig) {
+      b.postAct = "smoke"; b.postActT = 10;
+      const cig = cyl(0.011, 0.011, 0.13, mat(0xf7f5f0, 0.5), 0, -0.53, 0.13, b.m.arms[1], false);
+      cig.rotation.x = Math.PI / 2;
+      const emb = new THREE.Mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0xff621a }));
+      emb.scale.setScalar(0.018); emb.position.set(0, -0.53, 0.20); b.m.arms[1].add(emb);
+    } else {
+      b.postAct = "eat"; b.postActT = 9;
+      cyl(0.044, 0.034, 0.10, mat(0xe8dfd1, 0.35), 0, -0.54, 0.11, b.m.arms[1], false);
+    }
+    rebuildKioskStock(); this.renderHUD(); Story.checkProgress(); Save.write();
+    UI.toast("💰 +" + Eco.fmt(earned));
     this.dismissBuyer();
+  },
+  openSaleModal() {
+    const b = this.buyer; if (!b || b.isInjas) return;
+    const g = b.want;
+    const curQty = Math.floor(State.kioskStock[g.key] || 0);
+    if (curQty < 1) {
+      UI.toast(b.p.name + ": «حیف " + g.name + " تموم شده! با B پیک سفارش بده»");
+      this.dismissBuyer(); return;
+    }
+    focusTarget = b.m;
+    const listPrice = kioskSellPrice(g);
+    const bVoice = b.p.f ? "female" : "male";
+    const gIcon = (g.name.split(" ")[0]) || "🛍️";
+    const gTitle = g.name.replace(/^[^\s]+\s+/, "");
+    const reqHTML = `
+      <div class="sale-req-items">
+        <span class="sale-req-pill"><span class="ri-ico">${gIcon}</span><span>${gTitle}</span></span>
+      </div>
+      <div class="sale-req-meta">
+        <span class="sale-meta-chip">🏷️ ${Eco.fmtShort(listPrice)}</span>
+        <span class="sale-meta-chip">🎒 ${toFa(curQty)}</span>
+      </div>`;
+
+    const startKioskBargain = offer => {
+      focusTarget = b.m;
+      UI.showPop({
+        title: b.p.name + " · چونه", badge: "مشتری دکه", instant: true,
+        reqBarHTML: reqHTML,
+        sideBubble: `«اسمال آقا مشتری ثابت دکه‌تیم! ${Eco.fmtShort(offer)} بده بریم.»`,
+        voice: bVoice, voiceSeed: b.p.id,
+        opts: [
+          { tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(offer), primary: true, blink: true, fn: () => this.completeKioskSale(offer) },
+          {
+            tile: true, span: 2, shape: "shp-hex", ico: "💪", label: "همینه که هست", sub: Eco.fmtShort(listPrice), tileCls: "tile-high",
+            fn: () => {
+              if (R() < 0.48 + State.rep / 300) this.completeKioskSale(listPrice);
+              else { UI.toast(b.p.name + ": «خیلی سفت گرفتی اسمال آقا!»"); this.dismissBuyer(); }
+            }
+          },
+          { tile: true, span: 2, shape: "shp-stop", ico: "✋", label: "نداریم", sub: "رد", tileCls: "tile-no", fn: () => this.dismissBuyer() }
+        ]
+      });
+    };
+
+    const extras = [];
+    if (curQty >= 5) {
+      const boxPrice = Math.round(listPrice * 5 * 0.96);
+      extras.push({ tile: true, shape: "shp-squircle", ico: "📦", label: "باکس ۵تایی", sub: Eco.fmtShort(boxPrice), tileCls: "tile-box", fn: () => this.completeKioskSale(boxPrice, false, 5) });
+    }
+    if (g.isCig) {
+      const stickPrice = Math.max(5, Math.round(listPrice / 16));
+      extras.push({ tile: true, shape: "shp-pill", ico: "🚬", label: "یه نخ", sub: Eco.fmtShort(stickPrice), tileCls: "tile-stick", fn: () => this.completeKioskSale(stickPrice, true) });
+    }
+    const highSpan = extras.length === 1 ? 4 : 6;
+    const opts = [
+      { tile: true, span: 2, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
+      { tile: true, span: 2, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۱", tileCls: "tile-disc", fn: () => { addRep(1); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
+      { tile: true, span: 2, shape: "shp-stop", ico: "✋", label: "ندارم", sub: "رد", tileCls: "tile-no", fn: () => this.dismissBuyer() },
+      {
+        tile: true, span: highSpan, rect: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: "+۱۸٪", tileCls: "tile-high", blink: "amber",
+        fn: () => {
+          MiniGame.startTiming("⚡ روی سبز دکمه «بفروش» رو بزن تا گرون‌تر بخره!", "", 5.0, 0.36, 0.28, ok => {
+            if (ok) { addRep(1); addFame(1); this.completeKioskSale(Math.round(listPrice * 1.18)); }
+            else { UI.toast("😠 مشتری دکه شاکی شد رفت!"); this.dismissBuyer(); }
+          }, "sell");
+        }
+      }
+    ];
+    if (extras.length === 1) {
+      extras[0].span = 2; opts.push(extras[0]);
+    } else if (extras.length === 2) {
+      extras[0].span = 3; extras[0].rect = true;
+      extras[1].span = 3; extras[1].rect = true;
+      opts.push(extras[0], extras[1]);
+    }
+
+    UI.showPop({
+      title: b.p.name, badge: "🏪 دکه ایرانشهر",
+      reqBarHTML: reqHTML,
+      sideBubble: `«${weatherWet ? "تو این هوا فقط دکه‌ی تو می‌چسبه!" : b.line} ${gTitle} داری؟»`,
+      voice: bVoice, voiceSeed: b.p.id,
+      instant: true,
+      opts
+    });
+  },
+  serveBuyer() {
+    this.openSaleModal();
   },
   dismissBuyer() {
     if (!this.buyer) return;
@@ -8329,11 +8660,20 @@ const Kiosk = {
     if (!this.buyer) {
       this.spawnT -= d;
       if (this.spawnT <= 0) {
-        const b = this.artsyPerson(KX + 8.5, 1.55);
-        const stocked = this.openGoods().filter(g => (State.kioskStock[g.key] || 0) > 0);
-        b.want = pick(stocked.length ? stocked : this.openGoods());
-        b.speech = `«اسمال آقا، ${b.want.name} داری؟ تو این گرونی فقط دکه‌ی تو می‌چسبه!»`;
-        this.buyer = b; UI.refreshActions();
+        if (!State.kioskInjasDone && !this.injasTriggered) {
+          this.injasTriggered = true;
+          const ag = this.buildInjasAgent();
+          ag.position.set(KX + 7.5, 0, 1.55);
+          this.injasAgent = ag;
+          this.buyer = { m: ag, p: { id: 998, name: "🎭 فرستاده‌ی اینجاس", f: false }, isInjas: true, wait: 0, gone: false, line: "از طرف اینجاس اومدم..." };
+          UI.refreshActions();
+        } else {
+          const b = this.artsyPerson(KX + 8.5, 1.55);
+          const stocked = this.openGoods().filter(g => (State.kioskStock[g.key] || 0) > 0);
+          b.want = pick(stocked.length ? stocked : this.openGoods());
+          b.speech = `«اسمال آقا، ${b.want.name} داری؟ تو این گرونی فقط دکه‌ی تو می‌چسبه!»`;
+          this.buyer = b; UI.refreshActions();
+        }
       }
     }
     if (this.walkers.length < 4 && R() < d * 0.35) {
@@ -8344,6 +8684,10 @@ const Kiosk = {
     for (const w of this.walkers) {
       w.m.position.x += w.v * d; w.m.rotation.y = w.v > 0 ? Math.PI / 2 : -Math.PI / 2;
       walkAnim(w.m, d * 1.3);
+      if (w.postAct && w.postActT > 0) {
+        w.postActT -= d;
+        w.m.arms[1].rotation.x = -1.1 - Math.max(0, Math.sin(totalTime * 2.6 + (w.p ? w.p.id : 1))) * 0.55;
+      }
       if (w.gone && w.m.position.z < 3.0) w.m.position.z += d * 1.2;
       if (Math.abs(w.m.position.x - KX) > 12.5) { scene.remove(w.m); w.out = true; }
     }
@@ -8355,11 +8699,26 @@ const Kiosk = {
         p.x = Math.max(KX, p.x - d * 2.5); this.buyer.m.rotation.y = -Math.PI / 2; walkAnim(this.buyer.m, d * 2.5);
       } else {
         this.buyer.wait += d; this.buyer.m.rotation.y = Math.PI; idleAnim(this.buyer.m, d);
-        if (ks && this.buyer.wait > 2.0) { this.serveBuyer(); return; }
-        if (this.buyer.wait > 24) { UI.toast(this.buyer.p.name + ": «دیرم شد!»"); this.dismissBuyer(); return; }
+        if (this.buyer.isInjas && !State.kioskInjasDone) {
+          State.kioskInjasDone = true;
+          Save.write();
+          this.bub.hidden = true;
+          Cutscene.play("kiosk_injas_visit", () => {
+            State.injasCoins = (State.injasCoins || 0) + 1;
+            AudioFX.chime(); Haptic.success();
+            UI.floatAt(me.position, "🪙 سکه اینجاس +۱ (شیرینی دکه!)", "#ff4d6d", 0.9);
+            UI.flashNews("🎭 شیرینی خرید دکه از طرف اینجاس: +۱ سکه‌ی اختصاصی اینجاس گرفتی!", 6200, "snitch-warn-alert");
+            Save.write();
+            this.injasAgent = null;
+            this.dismissBuyer();
+          });
+          return;
+        }
+        if (ks && this.buyer.wait > 2.4) { this.completeKioskSale(kioskSellPrice(this.buyer.want)); return; }
+        if (this.buyer.wait > 26) { UI.toast(this.buyer.p.name + ": «دیرم شد!»"); this.dismissBuyer(); return; }
       }
     }
-    this.bub.hidden = !this.buyer || this.buyer.wait <= 0;
+    this.bub.hidden = !this.buyer || this.buyer.wait <= 0 || !!this.buyer.isInjas;
     if (!this.bub.hidden) {
       this.bub.textContent = this.buyer.p.name + ": «" + (weatherWet ? "تو این هوا فقط دکه‌ی تو می‌چسبه عمو!" : this.buyer.line) + "» ← " + this.buyer.want.name + " (" + Eco.fmtShort(kioskSellPrice(this.buyer.want)) + ")";
       const v = this.buyer.m.position.clone().setY(2.38).project(cam);
@@ -8423,6 +8782,15 @@ const Cutscene = {
     if (tipEl) tipEl.style.display = "none";
     if (sh.tip && !this.pendingTips.includes(sh.tip)) this.pendingTips.push(sh.tip);
     const isLast = i >= this.script.shots.length - 1;
+    const subBox = $("cine-sub-box");
+    if (subBox) {
+      const useSide = !!(sh.bubbleMode && sh.focusActor);
+      subBox.classList.toggle("side-bubble", useSide);
+      if (!useSide) {
+        subBox.classList.remove("tail-left", "tail-right");
+        subBox.style.left = "50%"; subBox.style.top = "";
+      }
+    }
     if (this.script && this.script.noButtons) {
       $("cine-next-hint").textContent = isLast ? "برای پایان روی صفحه بزن" : "برای ادامه روی صفحه بزن";
     } else {
@@ -8448,6 +8816,8 @@ const Cutscene = {
     }
     document.body.classList.remove("cinematic");
     $("cutscene").classList.remove("active", "tut-mode", "no-buttons");
+    const sb = $("cine-sub-box");
+    if (sb) { sb.classList.remove("side-bubble", "tail-left", "tail-right"); sb.style.left = "50%"; sb.style.top = ""; }
     targetYaw = yaw;
     if (this.script && this.script.isTut) tutCooldown = 50;
     UI.refreshActions();
@@ -8463,9 +8833,17 @@ const Cutscene = {
     const sh = this.script.shots[this.idx]; if (!sh) return;
     this.shotTime += dt;
     if (this.charIdx < this.fullText.length) {
-      this.typeTimer += dt * 42;
+      this.typeTimer += dt * 36;
       const n = Math.min(this.fullText.length, Math.floor(this.typeTimer));
-      if (n !== this.charIdx) { this.charIdx = n; $("cine-text").textContent = this.fullText.slice(0, n); }
+      if (n !== this.charIdx) {
+        const ch = this.fullText[n - 1] || "";
+        this.charIdx = n; $("cine-text").textContent = this.fullText.slice(0, n);
+        if (ch.trim() && ch !== "·" && ch !== ".") {
+          const spk = sh.speaker || "";
+          const vProf = sh.voice || (spk.includes("اسمال") ? "esmaal" : (spk.includes("آرش") ? "rival" : (spk.includes("اینجاس") || spk.includes("ناشناس") ? "injas" : (spk.includes("پلیس") ? "cop" : (spk.includes("مریم") || spk.includes("سارا") ? "female" : "male")))));
+          AudioFX.voiceChatter(vProf, sh.voiceSeed || this.idx);
+        }
+      }
     }
     const k = clamp(this.shotTime / 8.0, 0, 1);
     const dollyPos = new THREE.Vector3(lerp(sh.from[0], sh.to[0], k), lerp(sh.from[1], sh.to[1], k), lerp(sh.from[2], sh.to[2], k));
@@ -8485,10 +8863,23 @@ const Cutscene = {
     }
     if (sh.focusActor) {
       const awp = new THREE.Vector3(); sh.focusActor.getWorldPosition(awp);
-      // Turn tutorial actor smoothly toward cutscene camera so face is always front-on!
-      const dy = Math.atan2(dollyPos.x - awp.x, dollyPos.z - awp.z) - sh.focusActor.rotation.y;
-      sh.focusActor.rotation.y += Math.atan2(Math.sin(dy), Math.cos(dy)) * Math.min(1, dt * 8);
-      if (me.visible && me !== sh.focusActor) { me.visible = false; _focusHidden.push(me); }
+      if (!this.script.rivalDefeatZone || this.idx < this.script.shots.length - 1) {
+        const dy = Math.atan2(dollyPos.x - awp.x, dollyPos.z - awp.z) - sh.focusActor.rotation.y;
+        sh.focusActor.rotation.y += Math.atan2(Math.sin(dy), Math.cos(dy)) * Math.min(1, dt * 8);
+      }
+      if (!this.script.isKioskInjas && !this.script.rivalDefeatZone && me.visible && me !== sh.focusActor) {
+        me.visible = false; _focusHidden.push(me);
+      }
+      if (this.script.isKioskInjas) {
+        me.visible = true;
+        idleAnim(me, dt);
+        if (Kiosk.injasAgent) {
+          idleAnim(Kiosk.injasAgent, dt);
+          if (sh.focusActor === Kiosk.injasAgent) {
+            Kiosk.injasAgent.arms[1].rotation.x = -0.34 + Math.sin(this.shotTime * 3.2) * 0.14;
+          }
+        }
+      }
       if (State.stallOut && stall.visible && !inMolavi && !inHome && !inKiosk) {
         const abx = dollyPos.x - awp.x, abz = dollyPos.z - awp.z, len2 = abx * abx + abz * abz || 1;
         const t = clamp(((stall.position.x - awp.x) * abx + (stall.position.z - awp.z) * abz) / len2, 0, 1);
@@ -8501,6 +8892,26 @@ const Cutscene = {
     this.camPos.lerp(dollyPos, Math.min(1, dt * 2.4));
     this.camLook.lerp(tLook, Math.min(1, dt * 2.6));
     cam.position.copy(this.camPos); cam.lookAt(this.camLook);
+    // Position cinematic side-of-face speech bubble BESIDE speaker's head (NEVER covering face!)
+    if (sh.bubbleMode && sh.focusActor) {
+      const sb = $("cine-sub-box");
+      if (sb) {
+        const hw = new THREE.Vector3(); sh.focusActor.getWorldPosition(hw); hw.y += 1.72;
+        const pv = hw.project(cam);
+        const vw = cv.clientWidth, vh = cv.clientHeight;
+        const sx = ((pv.x + 1) / 2) * vw;
+        const sy = ((1 - pv.y) / 2) * vh;
+        const bw = sb.offsetWidth || 205;
+        const bh = sb.offsetHeight || 90;
+        const putRight = sx < vw * 0.52;
+        const leftPx = putRight ? clamp(sx + 58, 12, vw - bw - 12) : clamp(sx - bw - 58, 12, vw - bw - 12);
+        const topPx  = clamp(sy - bh * 0.45, Math.max(vh * 0.14, 92), vh * 0.85 - bh - 10);
+        sb.style.left = leftPx + "px";
+        sb.style.top  = topPx + "px";
+        sb.classList.toggle("tail-left", putRight);
+        sb.classList.toggle("tail-right", !putRight);
+      }
+    }
   }
 };
 const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch"]);
@@ -10746,8 +11157,8 @@ const FIXED_ACTIONS = [
 // Contextual Interaction Row (Dedicated row above Fixed Bar so permanent buttons NEVER move!)
 const CONTEXT_ACTIONS = [
   { id: "serve",  icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => (MiniGame.active && MiniGame.externalBtn === "sell") ? MiniGame.finishTiming() : Crowd.serve(), when: () => (MiniGame.active && MiniGame.externalBtn === "sell") || Crowd.ready() },
-  { id: "kserve", icon: "🤝", label: "تحویل",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.serveBuyer(),         when: () => inKiosk && !!Kiosk.buyer && Kiosk.buyer.wait > 0 },
-  { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !!Kiosk.buyer && Kiosk.buyer.wait > 0 },
+  { id: "kserve", icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.openSaleModal(),      when: () => inKiosk && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
+  { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
   { id: "kstaff", icon: "🧑‍🔧", label: "استخدام فروشنده", key: "KeyG", hint: "G", prio: 2, fn: openKioskStaffPicker, when: () => inKiosk && !State.kioskStaff },
   { id: "injas",  icon: "🎭", label: "ناشناس",       key: "KeyV",  hint: "V",     prio: 4, fn: () => InjasStranger.talk(),       when: () => InjasStranger.active && !inMolavi && !inHome && !inKiosk },
   { id: "enc",    icon: "❗", label: "گوش کن",       key: "KeyV",  hint: "V",     prio: 3, fn: openActiveEncounter,              when: () => !!Director.activeEnc && !inMolavi && !inHome && !inKiosk },
@@ -10854,8 +11265,39 @@ const UI = {
     if (buf.trim()) chunks.push(buf.trim());
     return chunks.length ? chunks : [clean];
   },
-  showPop({ title, badge = "", badgeDanger = false, snitchAlert = "", text = "", pages = null, metaStrip = "", logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
+  _sideBubbleActive: false,
+  _sideBubbleTimer: null,
+  hideSideBubble() {
+    this._sideBubbleActive = false;
+    if (this._sideBubbleTimer) { clearInterval(this._sideBubbleTimer); this._sideBubbleTimer = null; }
+    const fd = $("face-dialog-box");
+    if (fd) fd.hidden = true;
+  },
+  showSideBubble(speaker, fullText, voice = "male", voiceSeed = 0) {
+    this.hideSideBubble();
+    const fd = $("face-dialog-box"), spkEl = $("fd-spk"), txtEl = $("fd-txt");
+    if (!fd || !fullText) return;
+    this._sideBubbleActive = true;
+    if (spkEl) spkEl.textContent = speaker || "";
+    if (txtEl) txtEl.textContent = "";
+    fd.hidden = false;
+    let ci = 0;
+    const finish = () => {
+      if (this._sideBubbleTimer) { clearInterval(this._sideBubbleTimer); this._sideBubbleTimer = null; }
+      if (txtEl) txtEl.textContent = fullText;
+    };
+    fd.onclick = e => { e.stopPropagation(); finish(); };
+    this._sideBubbleTimer = setInterval(() => {
+      ci += 2;
+      if (ci >= fullText.length) { finish(); return; }
+      if (txtEl) txtEl.textContent = fullText.slice(0, ci);
+      const ch = fullText[ci - 1] || "";
+      if (ch.trim()) AudioFX.voiceChatter(voice, voiceSeed);
+    }, 34);
+  },
+  showPop({ title, badge = "", badgeDanger = false, snitchAlert = "", text = "", pages = null, metaStrip = "", reqBarHTML = "", sideBubble = "", voice = "male", voiceSeed = 0, logo = "", instant = false, opts = [], phone = false, solid = false, moral = false }) {
     this._stopType();
+    this.hideSideBubble();
     this.popOpen = true; this.modalLocked = !!moral; hideAllFloatingTags();
     const hasTiles = opts.some(x => x.tile);
     const box = $("box"); box.className = phone ? "phone" : (solid ? "solid-shop" : (hasTiles ? "sale-sheet" : "")); box.innerHTML = phone ? phoneStatusHTML() : "";
@@ -10874,18 +11316,25 @@ const UI = {
       const sa = document.createElement("div"); sa.className = "snitch-banner"; sa.textContent = snitchAlert;
       box.append(sa);
     }
-    if (metaStrip) {
+    if (reqBarHTML) {
+      const rb = document.createElement("div"); rb.className = "sale-req-bar"; rb.innerHTML = reqBarHTML;
+      box.append(rb);
+    } else if (metaStrip) {
       const ms = document.createElement("div"); ms.className = "pop-meta-strip"; ms.textContent = metaStrip;
       box.append(ms);
+    }
+    if (sideBubble) {
+      this.showSideBubble(title, sideBubble, voice, voiceSeed);
     }
 
     let choicesUnlockAt = 0;
     const grid = document.createElement("div");
-    const tileColsCls = (hasTiles && opts.length === 4) ? " cols-2" : "";
-    grid.className = (hasTiles ? ("pop-grid sale-tiles" + tileColsCls) : ("pop-grid" + (phone || opts.length <= 2 ? " single" : "")));
+    grid.className = (hasTiles ? "pop-grid sale-tiles" : ("pop-grid" + (phone || opts.length <= 2 ? " single" : "")));
     opts.forEach(o => {
       const btn = document.createElement("button"); btn.className = "opt-btn";
       if (o.tile) btn.classList.add("tile-btn");
+      if (o.rect) btn.classList.add("tile-rect");
+      if (o.span) btn.classList.add("g-span-" + o.span);
       if (o.tileCls) btn.classList.add(o.tileCls);
       if (o.blink === "amber") btn.classList.add("tile-blink-amber");
       else if (o.blink) btn.classList.add("tile-blink");
@@ -10895,7 +11344,11 @@ const UI = {
       if (o.disabled) btn.disabled = true;
       if (o.tile) {
         const shp = o.shape || "shp-circle";
-        btn.innerHTML = `<span class="t-shape ${shp}"><span>${o.ico || ""}</span></span><span class="t-lbl">${o.label}</span>${o.sub ? `<span class="t-sub">${o.sub}</span>` : ""}`;
+        if (o.rect || o.span >= 3) {
+          btn.innerHTML = `<span class="t-shape ${shp}"><span>${o.ico || ""}</span></span><span class="t-txt"><span class="t-lbl">${o.label}</span>${o.sub ? `<span class="t-sub">${o.sub}</span>` : ""}</span>`;
+        } else {
+          btn.innerHTML = `<span class="t-shape ${shp}"><span>${o.ico || ""}</span></span><span class="t-lbl">${o.label}</span>${o.sub ? `<span class="t-sub">${o.sub}</span>` : ""}`;
+        }
       } else {
         btn.textContent = o.label;
       }
@@ -10961,14 +11414,15 @@ const UI = {
       let cIdx = 0;
       p.textContent = "";
       this._typeTimer = setInterval(() => {
-        cIdx += 6;
+        cIdx += 3;
         if (cIdx >= full.length) {
           clearInterval(this._typeTimer); this._typeTimer = null;
           p.textContent = full;
           return;
         }
         p.textContent = full.slice(0, cIdx);
-      }, 12);
+        AudioFX.voiceChatter(voice, voiceSeed);
+      }, 28);
       p.onclick = () => {
         if (this._typeTimer) { clearInterval(this._typeTimer); this._typeTimer = null; p.textContent = full; }
       };
@@ -10985,6 +11439,7 @@ const UI = {
   },
   closePop() {
     this._stopType();
+    this.hideSideBubble();
     stopCallTimer();
     this.popOpen = false; this.modalLocked = false; popClosedAt = performance.now();
     joyX = 0; joyY = 0; joyRawX = 0; joyRawY = 0; joyKnobTgtX = 0; joyKnobTgtY = 0; dragState = null;
@@ -11514,6 +11969,13 @@ cv.onpointerup = e => {
         const sx = (sv.x + 1) / 2 * rect.width + rect.left, sy = (1 - sv.y) / 2 * rect.height + rect.top;
         if (sv.z < 1 && Math.hypot(sx - e.clientX, sy - e.clientY) < 92) {
           dragState = null; openMolaviShop(s); UI.refreshActions(); return;
+        }
+      }
+    } else if (inKiosk) {
+      if (Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0) {
+        const bv = Kiosk.buyer.m.position.clone().setY(1.25).project(cam);
+        if (bv.z < 1 && Math.hypot((bv.x + 1) / 2 * rect.width + rect.left - e.clientX, (1 - bv.y) / 2 * rect.height + rect.top - e.clientY) < 78) {
+          dragState = null; Kiosk.openSaleModal(); UI.refreshActions(); return;
         }
       }
     } else if (!inMolavi && !inKiosk) {
@@ -12205,9 +12667,37 @@ function loop(now) {
   if (_focusHidden.length) { for (let hi = 0; hi < _focusHidden.length; hi++) _focusHidden[hi].visible = true; _focusHidden.length = 0; }
   if (Cutscene.active) { me.visible = true; Cutscene.tick(realDt); }
   else if (inKiosk) {
-    me.visible = false; targetYaw = clamp(targetYaw, -0.85, 0.85);
-    cam.position.lerp(_kCam.set(KX - Math.sin(yaw) * 0.45, 1.72, -0.68), Math.min(1, realDt * 7));
-    cam.lookAt(_kLook.set(KX + Math.sin(yaw) * 3.8, 1.48, 3.2));
+    // Cinematic 3rd-person gently drifting camera showing the Kiosk + Esmaal Agha inside + Iranshahr street!
+    me.visible = true;
+    me.position.set(KX, 0, -0.58);
+    me.rotation.y = 0;
+    idleAnim(me, d);
+    if (shakeAnim > 0) { me.arms[1].rotation.x = -Math.sin(shakeAnim * Math.PI) * 1.1; }
+    targetYaw = clamp(targetYaw, -0.75, 0.75);
+    const orbitAng = 0.44 + yaw * 0.55 + Math.sin(totalTime * 0.42) * 0.14;
+    const rad = 5.45 + Math.cos(totalTime * 0.31) * 0.32;
+    const kCamY = 2.42 + Math.sin(totalTime * 0.55) * 0.14;
+    _kCam.set(KX + Math.sin(orbitAng) * rad, kCamY, 0.45 + Math.cos(orbitAng) * rad);
+    _kLook.set(KX + Math.sin(totalTime * 0.35) * 0.25, 1.42, 0.35);
+    camPosCurr.lerp(_kCam, Math.min(1, realDt * 5.2));
+    camLookCurr.lerp(_kLook, Math.min(1, realDt * 5.5));
+    cam.position.copy(camPosCurr);
+    cam.lookAt(camLookCurr);
+
+    // Smooth front-facing close-up when selling to a Kiosk customer!
+    focusBlend += ((UI.popOpen && focusTarget ? 1 : 0) - focusBlend) * Math.min(1, realDt * 8.5);
+    const isKFocus = focusBlend > 0.01 && !!focusTarget;
+    document.body.classList.toggle("npc-focus", isKFocus && focusBlend > 0.20);
+    if (isKFocus) {
+      const fp = new THREE.Vector3(); focusTarget.getWorldPosition(fp);
+      const goalCam = new THREE.Vector3(fp.x + 0.35, 1.72, fp.z + 2.35);
+      const dy = Math.atan2(goalCam.x - fp.x, goalCam.z - fp.z) - focusTarget.rotation.y;
+      focusTarget.rotation.y += Math.atan2(Math.sin(dy), Math.cos(dy)) * Math.min(1, realDt * 14);
+      cam.position.lerp(goalCam, focusBlend);
+      cam.lookAt(camLookCurr.clone().lerp(fp.clone().setY(1.36), focusBlend));
+    } else if (!UI.popOpen) {
+      focusTarget = null;
+    }
   } else {
     const rg = getCamRig();
     _camBase.set(p.x + Math.sin(yaw) * rg.dist + Math.cos(yaw) * rg.side, rg.height, p.z + Math.cos(yaw) * rg.dist - Math.sin(yaw) * rg.side);
@@ -12307,14 +12797,44 @@ function loop(now) {
     }
   }
 
-  /* Street Bubbles (Inflation-Aware + Esmaal Agha Greetings!) */
+  /* Side-of-Face Speech Bubble Positioning (ALWAYS beside face, NEVER covering face or overlapping bottom sheet!) */
+  const fdBox = $("face-dialog-box");
+  if (fdBox) {
+    const showFd = UI._sideBubbleActive && UI.popOpen && !Cutscene.active && !!focusTarget;
+    fdBox.hidden = !showFd;
+    if (showFd) {
+      const hw = new THREE.Vector3(); focusTarget.getWorldPosition(hw); hw.y += 1.72;
+      const pv = hw.project(cam);
+      const vw = cv.clientWidth, vh = cv.clientHeight;
+      const sx = ((pv.x + 1) / 2) * vw;
+      const sy = ((1 - pv.y) / 2) * vh;
+      const bw = fdBox.offsetWidth || 186;
+      const bh = fdBox.offsetHeight || 68;
+      const sheetEl = $("box");
+      const sheetTop = sheetEl ? sheetEl.getBoundingClientRect().top : (vh * 0.62);
+      const putRight = sx < vw * 0.50;
+      const leftPx = putRight
+        ? clamp(sx + 54, 10, vw - bw - 10)
+        : clamp(sx - bw - 54, 10, vw - bw - 10);
+      const topPx = clamp(sy - bh * 0.52, 114, Math.max(118, sheetTop - bh - 12));
+      fdBox.style.left = leftPx + "px";
+      fdBox.style.top  = topPx + "px";
+      fdBox.classList.toggle("tail-left", putRight);
+      fdBox.classList.toggle("tail-right", !putRight);
+    }
+  }
+
+  /* Street Bubbles (Inflation-Aware + Esmaal Agha Greetings! Screen-clamped so never clipped on mobile!) */
   for (const b of chatBubbles) {
     b.t -= d;
     if (!b.c || b.t <= 0) { b.c = pick(Crowd.list); b.t = 5 + R() * 5; if (b.c) b.e.textContent = getDynamicChatLine(b.c.known); }
     const show = b.c && !UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk && b.c.m.position.distanceTo(p) < 18;
     if (show) {
       const v = b.c.m.position.clone().setY(2.38).project(cam);
-      b.e.hidden = v.z > 1; b.e.style.left = ((v.x + 1) / 2) * cv.clientWidth + "px"; b.e.style.top = ((1 - v.y) / 2) * cv.clientHeight + "px";
+      const padX = Math.min(125, cv.clientWidth * 0.34);
+      b.e.hidden = v.z > 1 || v.x < -1.05 || v.x > 1.05;
+      b.e.style.left = clamp(((v.x + 1) / 2) * cv.clientWidth, padX, cv.clientWidth - padX) + "px";
+      b.e.style.top  = clamp(((1 - v.y) / 2) * cv.clientHeight, 128, cv.clientHeight - 135) + "px";
     } else b.e.hidden = true;
   }
 
