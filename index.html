@@ -4396,6 +4396,171 @@ body.hub-paused::before {
   100% { opacity: 0; transform: translate(-50%, -122%) scale(0.92); }
 }
 
+/* ── v52 Final Polish: Nameless Direct-Tap Timing Box + Exact Controls Guide + Contextual Spotlight ── */
+#minigame-bar.timing-tap {
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  user-select: none !important;
+  padding: 16px 16px 14px !important;
+  gap: 10px !important;
+  bottom: calc(52px + var(--safe-b)) !important;
+  width: min(356px, 92vw) !important;
+  border: 2px solid rgba(255, 214, 102, 0.86) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 22px rgba(240, 184, 84, 0.34), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  transition: transform .08s ease;
+}
+#minigame-bar.timing-tap:active {
+  transform: translateX(-50%) scale(0.97) !important;
+}
+#minigame-bar.timing-tap #mg-title,
+#minigame-bar.timing-tap #mg-btns {
+  display: none !important;
+}
+#minigame-bar.timing-tap #mg-track {
+  height: 32px !important;
+  pointer-events: none;
+}
+#minigame-bar.timing-tap #mg-timer-track {
+  height: 5px !important;
+  pointer-events: none;
+}
+body.mg-timing #bar-ctx,
+body.mg-timing #bar-fixed {
+  opacity: 0.20 !important;
+  pointer-events: none !important;
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #minigame-bar.timing-tap {
+    bottom: calc(22px + var(--safe-b)) !important;
+    width: min(340px, 64vw) !important;
+    padding: 13px 14px 11px !important;
+  }
+  #minigame-bar.timing-tap #mg-track {
+    height: 28px !important;
+  }
+}
+
+/* Cutscene visual demo: direct tap hand over track (NO title, NO stop button!) */
+.cine-demo-tap-wrap {
+  position: relative;
+  width: 100%;
+  padding: 2px 0 8px;
+}
+.cine-demo-tap-hand {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+  animation: cineTapPulse 2.2s ease-in-out infinite;
+}
+@keyframes cineTapPulse {
+  0%, 36%   { transform: translate(-50%, 6px) scale(1.06); opacity: 0.65; }
+  46%, 54%  { transform: translate(-50%, -6px) scale(0.86); opacity: 1; }
+  66%, 100% { transform: translate(-50%, 6px) scale(1.06); opacity: 0.65; }
+}
+
+/* Exact Updated ControlsMotionGuide (Portrait & Landscape, Zero Overlap, Exact Compact Joystick Box!) */
+#cm-cam-zone {
+  top: calc(7vh + var(--safe-t)) !important;
+  left: 4vw !important;
+  right: 4vw !important;
+  height: 33vh !important;
+  padding: 10px 12px !important;
+  gap: 6px !important;
+}
+#cm-footer {
+  top: 51.5% !important;
+  width: min(326px, 88vw) !important;
+  padding: 10px 13px !important;
+  gap: 8px !important;
+}
+#cm-joy-zone {
+  right: 6px !important;
+  bottom: calc(92px + var(--safe-b)) !important;
+  width: min(36vw, 146px) !important;
+  height: min(18vh, 144px) !important;
+  padding: 6px !important;
+  gap: 4px !important;
+  border-radius: 18px !important;
+}
+#cm-joy-zone .cm-badge {
+  font-size: 10.2px !important;
+  padding: 2px 8px !important;
+}
+#cm-joy-zone .cm-joy-stage {
+  width: 52px !important;
+  height: 52px !important;
+}
+#cm-joy-zone .cm-joy-knob {
+  width: 20px !important;
+  height: 20px !important;
+}
+#cm-joy-zone .cm-joy-hand {
+  font-size: 19px !important;
+  bottom: -6px !important;
+  right: -2px !important;
+}
+#cm-joy-zone .cm-desc {
+  display: none !important;
+}
+#cm-joy-callout {
+  position: fixed;
+  right: calc(min(36vw, 146px) + 14px);
+  bottom: calc(106px + var(--safe-b));
+  max-width: min(52vw, 220px);
+  background: rgba(14, 20, 36, 0.94);
+  border: 1.5px solid rgba(240, 184, 84, 0.72);
+  border-radius: 14px;
+  padding: 8px 11px;
+  font-size: 11.2px;
+  font-weight: 700;
+  color: #fff2cf;
+  line-height: 1.55;
+  text-align: right;
+  pointer-events: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #cm-cam-zone {
+    top: calc(6vh + var(--safe-t)) !important;
+    left: 3vw !important;
+    right: calc(min(25vw, 172px) + 18px) !important;
+    height: 44vh !important;
+  }
+  #cm-footer {
+    left: 34% !important;
+    top: auto !important;
+    bottom: calc(10px + var(--safe-b)) !important;
+    transform: translateX(-50%) !important;
+    width: min(300px, 56vw) !important;
+    padding: 8px 12px !important;
+  }
+  #cm-joy-zone {
+    right: 6px !important;
+    bottom: calc(12px + var(--safe-b)) !important;
+    width: min(25vw, 172px) !important;
+    height: min(44vh, 158px) !important;
+  }
+  #cm-joy-callout {
+    right: calc(min(25vw, 172px) + 14px);
+    bottom: calc(16px + var(--safe-b));
+    display: none;
+  }
+}
+
+/* Smooth live identity reveal flash inside phone call header */
+.call-avatar.injas-revealed {
+  animation: injasRevealPop .55s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes injasRevealPop {
+  0%   { transform: scale(0.75); filter: brightness(1.8); }
+  55%  { transform: scale(1.12); filter: brightness(1.25); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
 </style>
 </head>
 <body>
@@ -4543,25 +4708,26 @@ body.hub-paused::before {
 </div>
 <div id="ctrl-motion-overlay" role="dialog" aria-label="آموزش کنترل‌ها">
   <div class="cm-zone" id="cm-cam-zone">
-    <div class="cm-badge">👁️ ناحیه زاویه دید و دوربین</div>
+    <div class="cm-badge">👁️ چرخش دوربین و لمس زمین</div>
     <div class="cm-swipe-stage">
       <span class="cm-arrow">‹‹</span>
       <div class="cm-swipe-track"></div>
       <span class="cm-swipe-hand">👆</span>
       <span class="cm-arrow">››</span>
     </div>
-    <div class="cm-desc">انگشتت رو روی قسمت بالای تصویر بکش تا دوربین و زاویه دید بچرخه</div>
+    <div class="cm-desc">هرجای صفحه (بجز کادر جوی‌استیک) انگشت بکشی دوربین می‌چرخه، و روی زمین یا آدم‌ها بزنی سمتشون می‌ری</div>
   </div>
   <div class="cm-zone" id="cm-joy-zone">
-    <div class="cm-badge">🕹️ ناحیه جوی‌استیک</div>
+    <div class="cm-badge">🕹️ جوی‌استیک</div>
     <div class="cm-joy-stage">
       <div class="cm-joy-knob"></div>
       <span class="cm-joy-hand">👆</span>
     </div>
-    <div class="cm-desc">هرجای این کادر انگشت بذاری، جوی‌استیک شناور از همون‌جا حرکتت می‌ده</div>
+    <div class="cm-desc">جوی‌استیک شناور</div>
   </div>
+  <div id="cm-joy-callout">🕹️ گوشه‌ی پایین-راست کادر جوی‌استیک شناوره؛ هرجاش انگشت بذاری اسمال آقا رو حرکت می‌ده</div>
   <div id="cm-footer">
-    <div class="cm-rotate-pill"><span class="cm-rot-ico">📱</span><span>می‌تونی گوشیت رو افقی بچرخونی و هر جوری راحتی دودستی بازی کنی!</span></div>
+    <div class="cm-rotate-pill"><span class="cm-rot-ico">📱</span><span>می‌تونی گوشیت رو افقی بچرخونی و راحت دودستی بازی کنی!</span></div>
     <button id="cm-ok-btn">فهمیدم، بزن بریم! ▶</button>
   </div>
 </div>
@@ -5357,7 +5523,7 @@ function buildTutorialCutscene(id, ctx = {}) {
         ...frontCam(3.8, 2.35, 2.05, 1.68, 1.45),
         speaker: "💰 فروش سریع",
         text: "روی حباب زرد یا «بفروش» بزن تا کومبو 🔥 بگیری.",
-        tip: "نوار قرمز شه مشتری می‌ره."
+        tip: "صبر مشتری تموم شه می‌ره."
       }]
     };
   }
@@ -5369,7 +5535,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       shots: [{
         ...frontCam(3.4, 2.15, 1.92, 1.68, 1.56),
         speaker: "🕵️ حواست به این تیپ باشه!",
-        text: "این مشتری خبرچینه! هر وقت آدم‌هایی مثل این رو دیدی، گرون‌فروشی نکن و جنس زیرزمینی نده وگرنه سریع لو می‌ری."
+        text: "این مشتری خبرچینه! هر وقت آدم‌هایی با این کلاه و عینک دیدی، گرون‌فروشی نکن و جنس زیرزمینی نده وگرنه سریع لو می‌ری."
       }]
     };
   }
@@ -5402,8 +5568,8 @@ function buildTutorialCutscene(id, ctx = {}) {
           ...shot2,
           speaker: "⭐ مشتری آشنا (۳ ستاره)",
           demo: "timingBar",
-          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره (۶ خرید) برسه «آشنا» می‌شه و می‌تونی با زدن روی ناحیه‌ی سبز، بدون خطر رفتن پیش رقیب بهش گرون بفروشی.",
-          tip: "در تجریش و ایرانشهر، شمارنده‌ی ۳ بار گرون‌فروشی غریبه‌ها بالای کارت فروش میاد و روی ۲/۳ هشدار قرمز می‌ده."
+          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره برسه «آشنا» می‌شه. موقع قیمت بالا وقتی عقربه رسید روی بخش سبز، مستقیم روی خودِ کادر بزن تا معامله جوش بخوره.",
+          tip: "در تجریش و ایرانشهر، شمارنده‌ی ۳ بار گرون‌فروشی غریبه‌ها بالای کارت فروش میاد."
         }
       ]
     };
@@ -5418,15 +5584,15 @@ function buildTutorialCutscene(id, ctx = {}) {
           ? { from: [KX - 2.4, 2.15, 2.8], to: [KX - 1.2, 1.90, 2.0], look: [KX, 1.42, 0.0] }
           : { from: [sx + 4.2, 2.55, sz + 4.5], to: [sx + 2.3, 1.98, sz + 2.9], look: [sx, 1.3, sz] });
     return {
-      tag: "🎯 دقت در فروش",
+      tag: "🎯 دقت در معامله",
       isTut: true,
       shots: [
         {
           ...shot1,
           demo: "timingBar",
-          speaker: "🎯 زدن روی ناحیه‌ی سبز",
-          text: "هر وقت نتونی دقیق روی ناحیه‌ی سبز بزنی، معامله خراب می‌شه و اون مشتری تا ۱ روز ازت خرید نمی‌کنه!",
-          tip: "توی ۲ دور اول (قبل از اینکه عقربه سریع شه) دقیق روی ناحیه‌ی سبز بزن."
+          speaker: "🎯 لحظه‌ی درست لمس کن!",
+          text: "وقتی عقربه دقیقاً رسید روی بخش سبز، مستقیم روی خودِ کادر بزن (یا Space). اگه خطا بری معامله خراب می‌شه و اون مشتری تا ۱ روز ازت خرید نمی‌کنه!",
+          tip: "توی ۲ دور اول قبل از تند شدن عقربه روی کادر بزن."
         }
       ]
     };
@@ -5440,15 +5606,15 @@ function buildTutorialCutscene(id, ctx = {}) {
       shots: [
         {
           ...frontCam(4.4, 2.6, 2.25, 1.75, 1.48),
-          speaker: "🏃 فرار و جمع‌کردن",
-          text: "دکمه «📦 بساط» چشمک زد ← سریع جمع کن و جابه‌جا شو!",
-          tip: "پول نداری با بساط فرار کن."
+          speaker: "🏃 حواست به مأمور باشه",
+          text: "مأمور از پشت سر گشت می‌زنه؛ اگه بساطت باز باشه و ببینتت میاد سراغت! به موقع «جمع کردن بساط» رو بزن یا باهاش راه بیا.",
+          tip: "برای فرار هم وقتی کادر اومد، روی بخش سبز مستقیم خودش رو لمس کن."
         },
         {
           ...frontCam(3.2, 2.2, 1.95, 1.68, 1.50),
-          speaker: "🤝 امن کردن",
-          text: "۳ بار «راه بیا» + ۶ آشنا ← ضلع امن و باز می‌شه.",
-          tip: "بعدش حضوری شاگرد استخدام کن."
+          speaker: "🤝 امن کردن ضلع",
+          text: "۳ بار «راه بیا» + ۶ آشنا ← ضلع فتح می‌شه و می‌تونی شاگرد بذاری! با ۲ سکه هم می‌تونی یکجا هر ۴ ضلع آزادی رو امن کنی.",
+          tip: "بعد از فتح هر ضلع حضوری شاگرد استخدام کن."
         }
       ]
     };
@@ -5461,9 +5627,9 @@ function buildTutorialCutscene(id, ctx = {}) {
       shots: [
         {
           from: [MX + 4.4, 3.6, 11], to: [MX + 2.6, 2.6, 1], look: [MX, 1.8, -7],
-          speaker: "🚬 عمده‌فروشی",
-          text: "روی هر مغازه بزن تا ویترینش باز شه · ته راسته: اصغر آقا",
-          tip: "سکه داری اینجا نقد کن."
+          speaker: "🚬 عمده‌فروشی مولوی",
+          text: "روی هر مغازه بزن تا ویترینش باز شه · ته راسته مغازه‌ی اصغر آقاست که هم سکه می‌خره هم می‌تونی مغازه‌شو بخری!",
+          tip: "از تب‌های بالای ویترین هم می‌تونی سریع بین مغازه‌ها جابه‌جا شی."
         }
       ]
     };
@@ -5503,7 +5669,7 @@ function buildTutorialCutscene(id, ctx = {}) {
         from: [px + 4.0, 2.4, pz + 4.2], to: [px + 2.3, 1.9, pz + 2.6], look: [px, 1.45, pz],
         speaker: "❤️ همسرت زنگ می‌زنه",
         text: "جواب بده تا ❤️ خانه بالا بمونه!",
-        tip: "دکمه‌ی «📱 زنگ!» سمت چپ رو بزن."
+        tip: "دکمه‌ی «📱 زنگ!» سمت راست رو بزن."
       }]
     };
   }
@@ -5638,7 +5804,7 @@ function createFreshState() {
     itemSales: INITIAL_ITEMS.map(() => 0),
     schemaVersion: 12, claimedTasks: {}, benefactorHelped: false, asgharTipCount: 0,
     cop0IntroDone: false, cop0FreeTreats: 0, molaviDiscUntil: 0, dockCollapsed: true,
-    injasCoins: 0, injasGiftReceived: false, injasDay7Called: false, injasCallCount: 0, lastInjasCallDay: 0, bestDayEarned: 0, bestDayRecordDay: 0, notifs: [], unreadNotifs: 0, spotTourDone: false, ctrlGuideDone: false,
+    injasCoins: 0, injasGiftReceived: false, injasDay7Called: false, injasCallCount: 0, lastInjasCallDay: 0, injasRevealDone: false, injasLastSnap: null, bestDayEarned: 0, bestDayRecordDay: 0, notifs: [], unreadNotifs: 0, spotTourDone: false, ctrlGuideDone: false,
     dealers: [null, null, null],
     kidStage: 0, kidDay: 0, dadState: "idle", dadNextDay: 5, teaSweeperDay: {},
     dq: { day: 0, round: 0, type: "", target: 0, count: 0, base: 0, done: false, story: "" },
@@ -5705,6 +5871,8 @@ const Save = {
     if (typeof State.injasDay7Called !== "boolean") State.injasDay7Called = false;
     if (typeof State.injasCallCount !== "number") State.injasCallCount = State.injasDay7Called ? 1 : 0;
     if (typeof State.lastInjasCallDay !== "number") State.lastInjasCallDay = State.injasDay7Called ? 7 : 0;
+    if (typeof State.injasRevealDone !== "boolean") State.injasRevealDone = false;
+    if (!State.injasLastSnap || typeof State.injasLastSnap !== "object") State.injasLastSnap = null;
     if (typeof State.bestDayEarned !== "number") {
       const histMax = Array.isArray(State.dailyHistory) ? State.dailyHistory.reduce((m, x) => Math.max(m, x.earned || 0), 0) : 0;
       State.bestDayEarned = Math.max(histMax, State.dayEarned || 0);
@@ -9117,7 +9285,7 @@ const Crowd = {
       }
       const ugW = 0.20;
       const ugL = +(0.22 + R() * (0.56 - ugW)).toFixed(2);
-      MiniGame.startTiming("🕶️ جنس زیرزمینی! روی سبز «بفروش» رو بزن تا لو نری!", "", 6.0, ugL, ugW, ok => {
+      MiniGame.startTiming("", "", 6.0, ugL, ugW, ok => {
         if (ok) {
           if (onBeforeComplete) onBeforeComplete();
           completeSale(price);
@@ -9208,10 +9376,7 @@ const Crowd = {
           const opL = +(0.22 + R() * (0.56 - opW)).toFixed(2);
           const opSpd = hasUnderground ? 1.20 : (isFamiliar ? 1.04 : 1.12);
           const opDur = hasUnderground ? 5.8 : 6.4;
-          const opTitle = hasUnderground
-            ? "🕶️⚡ زیرزمینی + قیمت بالا! دقیق روی سبز «بفروش» رو بزن!"
-            : "🎯 قیمت بالا! دقیق روی ناحیه‌ی سبز «بفروش» رو بزن!";
-          MiniGame.startTiming(opTitle, "", opDur, opL, opW, ok => {
+          MiniGame.startTiming("", "", opDur, opL, opW, ok => {
             // Familiar (>= 6 buys / 3 stars) OR zones without a rival -> overprice with lever & ZERO rival boycott!
             if (isFamiliar || !rivalStillHere) {
               if (ok) {
@@ -9963,8 +10128,7 @@ const Police = {
     const isFirst = cop.i === 0;
     const copW = isFirst ? 0.25 : 0.21;
     const copL = +(0.22 + R() * (0.56 - copW)).toFixed(2);
-    const title = "🏃🚨 برای فرار، دقیق روی ناحیه‌ی سبز «جمع کردن بساط» رو بزن!";
-    MiniGame.startTiming(title, "", 5.8, copL, copW, (ok) => {
+    MiniGame.startTiming("", "", 5.8, copL, copW, (ok) => {
       slowMoT = 0;
       policeAutoLeverT = 0;
       cop.harassing = false;
@@ -10187,7 +10351,7 @@ ${diffText}`,
         tile: true, rect: !isFamiliarCop, span2: !isFamiliarCop,
         shape: "shp-hex", ico: "🏃",
         label: "جمع کن و فرار",
-        sub: "اهرم دقت",
+        sub: "سریع و دقیق",
         tileCls: "tile-high",
         blink: "amber",
         fn: () => {
@@ -11492,7 +11656,7 @@ const Kiosk = {
           // ALWAYS require the challenging overpricing timing lever — EVEN for very familiar customers!
           const kOpW = kFamiliar ? 0.22 : 0.20;
           const kOpL = +(0.22 + R() * (0.56 - kOpW)).toFixed(2);
-          MiniGame.startTiming("🎯 قیمت بالا! دقیق روی ناحیه‌ی سبز «بفروش» رو بزن!", "", 6.4, kOpL, kOpW, ok => {
+          MiniGame.startTiming("", "", 6.4, kOpL, kOpW, ok => {
             if (kFamiliar || !kRivalStillHere) {
               if (ok) this.completeKioskSale(Math.round(listPrice * 1.18));
               else {
@@ -11680,6 +11844,7 @@ const Kiosk = {
             Save.write();
             this.injasAgent = null;
             this.dismissBuyer();
+            setTimeout(() => { if (inKiosk && !UI.popOpen && !Cutscene.active) triggerTut("tut_kiosk_inside"); }, 420);
           });
           return;
         }
@@ -11750,10 +11915,16 @@ const Cutscene = {
     if (this.active) { this.queue.push(run); return; }
     run();
   },
+  _queuedTuts: new Set(),
   playTut(id, ctx = {}, onDone = null, forceReplay = false) {
-    if (!forceReplay && (!State.tutEnabled || State.seenTut[id])) { if (onDone) onDone(); return; }
-    State.seenTut[id] = true; Save.write();
-    const run = () => this._startNow(buildTutorialCutscene(id, ctx), onDone);
+    if (!forceReplay && (!State.tutEnabled || State.seenTut[id] || this._queuedTuts.has(id))) { if (onDone) onDone(); return; }
+    State.seenTut[id] = true;
+    if (!forceReplay) this._queuedTuts.add(id);
+    Save.write();
+    const run = () => {
+      this._queuedTuts.delete(id);
+      this._startNow(buildTutorialCutscene(id, ctx), onDone);
+    };
     if (this.active) { this.queue.push(run); return; }
     run();
   },
@@ -11773,10 +11944,11 @@ const Cutscene = {
     if (demoEl) {
       if (sh.demo === "timingBar") {
         demoEl.innerHTML = `
-          <div class="cine-demo-title">🎯 دقیق روی ناحیه‌ی سبز دکمه رو بزن!</div>
-          <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
-          <div class="cine-demo-timer"><div class="cine-demo-timer-fill"></div></div>
-          <div class="cine-demo-btn-row"><span class="cine-demo-btn-pill">💰 بفروش / 📦 جمع کن</span></div>`;
+          <div class="cine-demo-tap-wrap">
+            <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
+            <span class="cine-demo-tap-hand">👆</span>
+          </div>
+          <div class="cine-demo-timer"><div class="cine-demo-timer-fill"></div></div>`;
         demoEl.hidden = false;
       } else {
         demoEl.innerHTML = "";
@@ -11945,7 +12117,7 @@ const Cutscene = {
 };
 const IMMEDIATE_TUTS = new Set(["tut_molavi", "tut_home", "tut_tajrish", "tut_park_kiosk", "tut_kiosk_inside", "tut_snitch", "tut_overprice", "tut_lever_fail"]);
 function triggerTut(id, ctx = {}, onDone = null) {
-  if (!gameStarted || !State.tutEnabled || State.seenTut[id]) { if (onDone) onDone(); return; }
+  if (!gameStarted || !State.tutEnabled || State.seenTut[id] || Cutscene._queuedTuts.has(id)) { if (onDone) onDone(); return; }
   if (!IMMEDIATE_TUTS.has(id) && tutCooldown > 0) { if (onDone) onDone(); return; }
   Cutscene.playTut(id, ctx, onDone, false);
 }
@@ -13039,6 +13211,16 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
       });
     };
     box.querySelector("#mol-close").onclick = () => { AudioFX.click(); UI.closePop(); };
+    if (!keepScroll && !State.seenTut.spot_molavi_shop) {
+      setTimeout(() => {
+        if (UI.popOpen && document.querySelector("#box .mol-tabs")) {
+          SpotlightTour.startContext("spot_molavi_shop", "راهنمای ویترین مولوی", [
+            { sel: "#box .mol-tabs", txt: "از این تب‌های بالا بدون راه رفتن سریع بین مغازه‌های مولوی (سیگار، خوراکی، ابزار، خونه و اصغر آقا) جابه‌جا شو." },
+            { sel: "#box .prod-card", txt: "سود هر دونه روی کارت نوشته شده؛ با «+» تکی، «+۵» پنج‌تایی یا «پر کن» قفسه رو پر کن." }
+          ]);
+        }
+      }, 260);
+    }
   });
 }
 
@@ -13152,16 +13334,17 @@ function goHome() {
   requestShadowRefresh();
   UI.toast(late ? "🏠 مریم خوابیده؛ سمت تخت برو" : "🏠 خوش اومدی! با مریم گپ بزن یا بخواب");
   UI.refreshActions();
-  const shouldInjasCall = (State.day >= 1) && (State.lastInjasCallDay !== State.day) && ((State.day % 2 === 1) || (State.day === 7 && !State.injasDay7Called));
+  const isPostKioskReveal = !!State.kioskOwned && !State.injasRevealDone && (State.lastInjasCallDay !== State.day);
+  const regularNightCall = (State.day >= 2) && (State.lastInjasCallDay !== State.day) && (State.lastInjasCallDay === 0 || (State.day - State.lastInjasCallDay >= 2));
+  const shouldInjasCall = isPostKioskReveal || regularNightCall;
   if (shouldInjasCall) {
-    State.lastInjasCallDay = State.day;
-    State.injasCallCount = (State.injasCallCount || 0) + 1;
-    if (State.day === 7) State.injasDay7Called = true;
-    Save.write();
     setTimeout(() => {
       if (inHome && !UI.popOpen && !Cutscene.active) {
+        State.lastInjasCallDay = State.day;
+        State.injasCallCount = (State.injasCallCount || 0) + 1;
+        Save.write();
         AudioFX.ring();
-        openIncomingMaryamCall("injas");
+        openIncomingMaryamCall("injas", { revealCall: isPostKioskReveal });
       }
     }, 1050);
   } else {
@@ -13529,159 +13712,252 @@ function stopCallExtraTimers() {
   if (injasTypeInterval) { clearInterval(injasTypeInterval); injasTypeInterval = null; }
 }
 
-function getInjasLiveObservation() {
+function captureInjasSnapshot() {
+  const prevHistSum = (State.dailyHistory || []).filter(x => x.day < State.day).reduce((s, x) => s + (x.earned || 0), 0);
+  const activeDealers = (State.dealers || []).filter(Boolean);
+  return {
+    day: State.day,
+    cash: State.cash || 0,
+    sales: State.sales || 0,
+    conquered: Story.claimedTotal(),
+    azadi: Story.claimedAzadi(),
+    branches: (State.branches || []).length,
+    dealers: activeDealers.length,
+    kioskOwned: !!State.kioskOwned,
+    kioskStaff: !!State.kioskStaff,
+    asgharOwned: !!State.asgharOwned,
+    fame4: currentZoneFame(4),
+    fame5: currentZoneFame(5),
+    rival4: !!(State.rivalDefeated && State.rivalDefeated[4]),
+    rival5: !!(State.rivalDefeated && State.rivalDefeated[5]),
+    cumEarned: prevHistSum + (State.dayEarned || 0),
+    dadState: State.dadState || "idle",
+    kidStage: State.kidStage || 0,
+    soldierDone: !!State.soldierDone,
+    encCount: Array.isArray(State.usedEnc) ? State.usedEnc.length : 0,
+    claimedTasks: Object.keys(State.claimedTasks || {}).length,
+    coinsTotal: (State.coins || 0) + (State.injasCoins || 0) * 2
+  };
+}
+
+function getInjasDeltaReport(prev, now) {
+  const earnedToday = State.dayEarned || 0;
+  const prevMax = (State.dailyHistory || []).filter(x => x.day < State.day).reduce((m, x) => Math.max(m, x.earned || 0), 0);
   const totalStock = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
-  const conqueredCnt = Story.claimedTotal();
-  const azClaimed = Story.claimedAzadi();
-  const officialStaff = (State.branches || []).length + (State.kioskStaff ? 1 : 0);
   const activeDealers = (State.dealers || []).filter(Boolean);
   const arrestedDealers = activeDealers.filter(x => x.arrested);
-  const prevHistoryMax = (State.dailyHistory || []).filter(x => x.day < State.day).reduce((m, x) => Math.max(m, x.earned || 0), 0);
-  const earnedNow = State.dayEarned || 0;
-  const lowThreshold = Math.round(infl(420));
+  const lowThresh = Math.round(infl(420));
 
-  // 1) Daily income record vs low daily income (strictly real numbers!)
-  if (State.day >= 2 && earnedNow > 0 && prevHistoryMax > 0 && earnedNow > prevHistoryMax) {
-    return `دمت گرم اسمال آقا! امروز رکورد دخل روزانه‌ت رو شکوندی — ${Eco.fmtShort(earnedNow)} دخل زدی و از رکورد قبلیت (${Eco.fmtShort(prevHistoryMax)}) رد شدی!`;
-  }
-  if (earnedNow < lowThreshold) {
-    if (totalStock <= 4) {
-      return `امروز دخلت کم بود (${Eco.fmtShort(earnedNow)}) چون بار بساطت تقریباً خالیه (${toFa(totalStock)} قلم)! فردا اول صبح برو مولوی و جنس‌های پرسودتر بیار.`;
+  const hasPrev = !!(prev && typeof prev.day === "number" && prev.day > 0 && prev.day < now.day);
+  const dDays = hasPrev ? Math.max(1, now.day - prev.day) : now.day;
+  const dSales = hasPrev ? Math.max(0, now.sales - (prev.sales || 0)) : now.sales;
+  const dEarned = hasPrev ? Math.max(earnedToday, now.cumEarned - (prev.cumEarned || 0)) : now.cumEarned;
+  const dConq = hasPrev ? (now.conquered - (prev.conquered || 0)) : now.conquered;
+  const dBranches = hasPrev ? (now.branches - (prev.branches || 0)) : now.branches;
+  const dFame4 = hasPrev ? (now.fame4 - (prev.fame4 || 0)) : now.fame4;
+  const dFame5 = hasPrev ? (now.fame5 - (prev.fame5 || 0)) : now.fame5;
+  const dEnc = hasPrev ? (now.encCount - (prev.encCount || 0)) : now.encCount;
+  const dTasks = hasPrev ? (now.claimedTasks - (prev.claimedTasks || 0)) : now.claimedTasks;
+
+  const lines = [];
+
+  // 1) دخل و فروش از تماس قبلی تا الان
+  if (hasPrev) {
+    if (dSales === 0 && earnedToday < lowThresh) {
+      lines.push(`توی این ${toFa(dDays)} روز از تماس قبلی، فروش و دخلت عملاً ایستاده (کل دخل بازه: ${Eco.fmtShort(dEarned)} · امروز: ${Eco.fmtShort(earnedToday)}).`);
+    } else if (earnedToday > 0 && prevMax > 0 && earnedToday > prevMax) {
+      lines.push(`از تماس قبلی تا الان ${toFa(dSales)} فروش جدید و ${Eco.fmtShort(dEarned)} دخل زدی — امروز هم با ${Eco.fmtShort(earnedToday)} رکورد روزانه‌ت رو شکوندی!`);
+    } else if (earnedToday < lowThresh) {
+      lines.push(`از تماس قبلی ${toFa(dSales)} فروش و ${Eco.fmtShort(dEarned)} دخل داشتی، ولی دخل امروزت (${Eco.fmtShort(earnedToday)}) افت کرده${totalStock <= 4 ? " چون بارت ته کشیده" : ""}.`);
+    } else {
+      lines.push(`از تماس قبلی تا امشب ${toFa(dSales)} فروش داشتی و ${Eco.fmtShort(dEarned)} دخل آوردی (دخل امروز: ${Eco.fmtShort(earnedToday)} · نقدینگی الان: ${Eco.fmtShort(now.cash)}).`);
     }
-    if (!State.up.parrot && State.sales >= 5) {
-      return `دخل امروزت پایین موند (${Eco.fmtShort(earnedNow)}). بین فروش‌ها «📣 داد بزن» رو بیشتر بزن و هر وقت پولت رسید از مولوی طوطی سخنگو بخر تا صف بساطت خالی نمونه.`;
+  } else {
+    if (earnedToday < lowThresh) {
+      lines.push(`تا شب دوم ${toFa(now.sales)} فروش و ${Eco.fmtShort(dEarned)} کل دخل داشتی — برای شروع بد نیست ولی دخل امروز (${Eco.fmtShort(earnedToday)}) هنوز جای خیلی بیشتری برای رشد داره.`);
+    } else {
+      lines.push(`تا شب دوم ${toFa(now.sales)} فروش ثبت کردی و دخل امروزت به ${Eco.fmtShort(earnedToday)} رسیده؛ ریتم کاریت جدی و امیدوارکننده‌ست.`);
     }
-    return `دخل امروزت (${Eco.fmtShort(earnedNow)}) کمتر از ظرفیت این محله‌ست؛ روی جنس‌های با حاشیه سود بالاتر (مثل سیگارهای بازشده و سیب‌زمینی) تمرکز کن و مشتری‌ها رو پشت‌سرهم راه بنداز تا کومبوی رگبار بگیری.`;
   }
 
-  // 2) Urgent real operational alerts: arrested underground dealer
-  if (arrestedDealers.length > 0) {
-    return `یه خبر فوری از زیرزمین: ${toFa(arrestedDealers.length)} نفر از فروشنده‌های زیرزمینیت الان بازداشته! فردا از اپ «شاگردها ← زیرزمینی» توی گوشیت آزادش کن تا دخلت نخوابه.`;
+  // 2) تغییرات رشد، رقیب، مغازه اصغر آقا و ساید میشن‌ها از تماس قبلی
+  const deltas = [];
+  if (hasPrev && !prev.asgharOwned && now.asgharOwned) deltas.push("مغازه‌ی اصغر آقا رو در مولوی خریدی که نقطه‌ی عطف دخلت می‌شه");
+  if (hasPrev && !prev.rival4 && now.rival4) deltas.push("رقیب تجریش رو شکست دادی و محله رو مال خودت کردی");
+  if (hasPrev && !prev.rival5 && now.rival5) deltas.push("رقیب پارک هنرمندان کم آورد و رفت");
+  if (dConq > 0) deltas.push(`${toFa(dConq)} منطقه‌ی جدید فتح کردی (${toFa(now.conquered)}/۶)`);
+  if (dBranches > 0) deltas.push(`${toFa(dBranches)} شاگرد رسمی جدید گذاشتی`);
+  if (State.open[4] && !now.rival4 && dFame4 > 0) deltas.push(`شهرتت جلوی رقیب تجریش +${toFa(dFame4)}٪ رفت بالا (الان ${toFa(now.fame4)}٪)`);
+  if (State.open[5] && !now.rival5 && dFame5 > 0) deltas.push(`شهرتت تو پارک هنرمندان +${toFa(dFame5)}٪ رشد کرد (الان ${toFa(now.fame5)}٪)`);
+  if (dTasks > 0 || dEnc > 0) deltas.push("توی کارهای فرعی و تسک‌ها هم فعال بودی");
+  if (arrestedDealers.length > 0) deltas.push(`الان ${toFa(arrestedDealers.length)} فروشنده زیرزمینیت بازداشته و دخلش خوابیده`);
+
+  if (deltas.length) {
+    lines.push(deltas.slice(0, 2).join("؛ ") + ".");
+  } else if (hasPrev) {
+    if (State.open[4] && !now.rival4) lines.push(`توی این ${toFa(dDays)} روز شهرتت تو تجریش تکون نخورده (همون ${toFa(now.fame4)}٪ مونده) و رقیب داره مشتری‌ها رو می‌گیره.`);
+    else if (State.open[5] && !now.rival5) lines.push(`توی پارک هنرمندان هنوز شهرتت روی ${toFa(now.fame5)}٪ قفل مونده و رقیب همچنان میدان‌داری می‌کنه.`);
+    else if (now.conquered < 4) lines.push(`روی فتح ضلع‌های آزادی (${toFa(now.azadi)}/۴) و استخدام شاگردها از تماس قبلی جلو نرفتی.`);
   }
 
-  // 3) Kiosk + Staff + Underground Dealers real status
-  if (State.kioskOwned && !State.kioskStaff) {
-    return `دکه‌ی پارک ایرانشهر رو گرفتی و عالیه، ولی الان بدون فروشنده‌ست! یه فروشنده براش استخدام کن تا وقتی خودت جای دیگه‌ای، دکه برات پول چاپ کنه.`;
-  }
-  if (State.open[4] && !(State.rivalDefeated && State.rivalDefeated[4])) {
-    const tf = currentZoneFame(4);
-    const rem = Math.max(0, 80 - tf);
-    return `توی تجریش شهرتت رسیده به ${toFa(tf)}٪ — فقط ${toFa(rem)}٪ دیگه مونده تا کاسب رقیب کم بیاره و بساطشو جمع کنه!`;
-  }
-  if (State.open[5] && !(State.rivalDefeated && State.rivalDefeated[5])) {
-    const pf = currentZoneFame(5);
-    const rem = Math.max(0, 80 - pf);
-    return `توی پارک هنرمندان شهرتت ${toFa(pf)}٪ شده؛ ${toFa(rem)}٪ دیگه بری بالا رقیب رو شکست می‌دی و کل پارک می‌افته دست خودت!`;
-  }
-
-  // 4) Accurate progress recap (zones, staff, underground, kiosk, today's earned)
-  const parts = [];
-  parts.push(`تا الان ${toFa(conqueredCnt)} از ۶ منطقه رو فتح کردی (${toFa(azClaimed)}/۴ ضلع آزادی)`);
-  if (officialStaff > 0) parts.push(`${toFa(officialStaff)} شاگرد رسمی برات کار می‌کنن`);
-  if (activeDealers.length > 0) parts.push(`${toFa(activeDealers.length)} فروشنده زیرزمینی فعال داری`);
-  if (State.kioskOwned) parts.push("دکه‌ی ایرانشهر رو هم مال خودت کردی");
-  return `آمار واقعیت تا این لحظه: ${parts.join("، ")}. دخل امروزت هم ${Eco.fmtShort(earnedNow)} بود — منظم و حساب‌شده داری جلو می‌ری!`;
+  return lines.join(" ");
 }
 
-function getInjasStoryCoaching() {
+function getInjasFocusedCoaching(prev, now) {
   const totalQty = State.items.reduce((a, i) => a + Math.floor(i.qty), 0);
-  const azClaimed = Story.claimedAzadi();
   const openSide = openSideWithoutBranch();
   const claimableT = countClaimableTasks();
-  const totalCoins = (State.coins || 0) + (State.injasCoins || 0) * 2;
-  const coinPrice = currentCoinSellPrice();
+  const activeDealers = (State.dealers || []).filter(Boolean);
+  const arrestedDealers = activeDealers.filter(x => x.arrested);
+  const asgharCost = currentAsgharShopCost();
+  const asgharPct = Math.min(100, Math.round((now.cash / Math.max(1, asgharCost)) * 100));
   const bestUnlocked = State.items.filter(it => State.sales >= it.need && !it.hot).sort((a, b) => (b.sell - b.buy) - (a.sell - a.buy))[0];
 
-  if (claimableT > 0) {
-    return `راستی ${toFa(claimableT)} تسک انجام‌شده داری که جایزه‌ش رو هنوز نگرفتی! از گوشی ← «📋 تسک‌ها» جایزه‌هات رو بگیر تا سکه و پولت عقب نمونه.`;
+  const tips = [];
+
+  // A) Emergency Income / Operational Blockers
+  if (arrestedDealers.length > 0) {
+    tips.push("اول از همه از گوشی ← «شاگردها ← زیرزمینی» فروشنده‌ی بازداشتیت رو آزاد کن تا چرخ دخلت دوباره بیفته.");
   }
-  if (totalQty <= 5) {
-    const buyHint = bestUnlocked ? `مخصوصاً «${bestUnlocked.name}» که هر دونه‌ش ${Eco.fmtShort(bestUnlocked.sell - bestUnlocked.buy)} سود خالص داره` : "جنس‌های پرسودتر";
-    return `فردا اول وقت برو مولوی و بارت رو پر کن — ${buyHint}.`;
+  if (State.kioskOwned && !State.kioskStaff) {
+    tips.push("الان که دکه‌ی ایرانشهر رو خریدی، معطل نکن و براش فروشنده استخدام کن تا حتی وقتی جای دیگه‌ای، دکه برات دخل ثابت بسازه.");
   }
-  if (!State.conquered[0]) {
-    const bp0 = zoneBribeProgress(0);
-    const kn0 = knownCountInZone(0);
-    if (bp0.done < bp0.goal) {
-      return `استراتژی فردا: توی ضلع جنوب آزادی ${toFa(bp0.done)}/${toFa(bp0.goal)} امنیت و ${toFa(kn0)}/${toFa(SIDE_KNOWN_GOAL)} آشنا داری. جلوی میدان دید سرگرد رضا بدون هماهنگی بساط نچین؛ باهاش راه بیا تا ضلع اول فتح شه.`;
-    }
-    return `امنیت ضلع اول تکمیله و ${toFa(kn0)}/${toFa(SIDE_KNOWN_GOAL)} آشنا داری؛ با رهگذرها سلام کن و بفروش تا ضلع اول فتح شه و اولین شاگردت رو بذاری.`;
+  if (totalQty <= 4) {
+    const buyHint = bestUnlocked ? `مخصوصاً «${bestUnlocked.name}» با سود ${Eco.fmtShort(bestUnlocked.sell - bestUnlocked.buy)} روی هر دونه` : "جنس‌های پرسودتر";
+    tips.push(`بار بساطت تقریباً خالیه — فردا اول وقت برو مولوی پیش اصغر آقا و قفسه‌ت رو پر کن (${buyHint}).`);
   }
+
+  // B) Rival Strategy (Tajrish & Iranshahr)
+  if (State.open[4] && !now.rival4) {
+    const rem4 = Math.max(0, 80 - now.fame4);
+    tips.push(`برای زمین زدن رقیب تجریش فقط ${toFa(rem4)}٪ شهرت دیگه کم داری؛ به مشتری‌های غیرآشنا ۳ بار گرون نفروش که نرن سراغ رقیب، و اگه مأمور امن شد ازش بخواه ۱ ساعت بساط رقیب رو جمع کنه.`);
+  } else if (State.open[5] && !now.rival5) {
+    const rem5 = Math.max(0, 80 - now.fame5);
+    tips.push(`توی پارک هنرمندان ${toFa(rem5)}٪ دیگه شهرت بگیری رقیب مجبور می‌شه جمع کنه و بره؛ با فروش منظم، تخفیف حساب‌شده و هماهنگی با مأمورها سریع‌تر به ۸۰٪ می‌رسی.`);
+  }
+
+  // C) Growth & Asghar Agha's Goals (Apprentices, Azadi expansion, Asghar Agha's Wholesale Shop & Gold Coins!)
   if (openSide >= 0) {
-    const zN = ZONES[openSide] ? ZONES[openSide].name : "منطقه‌ی بازشده";
-    return `توی ${zN} جای شاگرد خالیه! همین فردا برو اونجا، کارجوی کوله‌آبی رو پیدا کن و استخدامش کن تا دخل غیرفعال برات بیاد.`;
+    const zN = ZONES[openSide] ? ZONES[openSide].name : "منطقه‌ی فتح‌شده";
+    tips.push(`توی ${zN} جای شاگرد خالیه؛ همین فردا کارجوی کوله‌آبی رو اونجا استخدام کن تا دخل غیرفعال روزانه‌ت جهش کنه.`);
+  } else if (!State.conquered[0]) {
+    const bp0 = zoneBribeProgress(0), kn0 = knownCountInZone(0);
+    tips.push(`برای رشد سریع، اول ضلع جنوب آزادی رو فتح کن (${toFa(bp0.done)}/${toFa(bp0.goal)} هماهنگی با سرگرد رضا · ${toFa(kn0)}/${toFa(SIDE_KNOWN_GOAL)} آشنا) تا اولین شاگردت رو بذاری و دخلت دو برابر شه.`);
+  } else if (now.azadi < 4) {
+    const curBp = zoneBribeProgress(State.at), curKn = knownCountInZone(State.at);
+    tips.push(`از ۴ ضلع آزادی، ${toFa(now.azadi)} ضلع رو گرفتی؛ توی ${ZONES[State.at].name} (${toFa(curBp.done)}/${toFa(curBp.goal)} پلیس · ${toFa(curKn)}/${toFa(SIDE_KNOWN_GOAL)} آشنا) رو ببند تا مسیر تجریش و رشد بزرگ‌ترت باز شه.`);
+  } else if (!State.asgharOwned) {
+    if (asgharPct >= 45) {
+      tips.push(`به خرید مغازه‌ی اصغر آقا در مولوی خیلی نزدیک شدی (${toFa(asgharPct)}٪ از ${Eco.fmtShort(asgharCost)})! همین که بگیریش، خرید سیگارت نصف می‌شه و درآمد عمده‌فروشی میاد تو دخلت.`);
+    } else {
+      tips.push(`هدفت رو بذار روی مغازه‌ی اصغر آقا در مولوی (${Eco.fmtShort(asgharCost)})؛ اونجا خرید سیگارت رو نصف می‌کنه و درآمد عمده‌فروشی برات می‌سازه — سکه‌هاتم تا روزهای آخر نگه دار تا با تورم، پیش خودش گرون‌تر نقد کنی.`);
+    }
+  } else if (!State.depositPaid || !State.tuitionPaid) {
+    tips.push(`الان که مغازه‌ی اصغر آقا و شعبه‌هات برات دخل می‌سازن، چشم از هدف اصلی برندار: ${!State.depositPaid ? "۵۰ میلیون پول پیش ثابت صاحبخونه" : `شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())})`} — سکه‌هات بهترین پشتوانه‌ی روزهای آخرن.`);
   }
-  if (totalCoins >= 2 && State.day < 22) {
-    return `یه نکته‌ی مهم اقتصادی: الان معادل ${toFa(totalCoins)} سکه طلا داری (ارزش هر سکه امروز ${Eco.fmtShort(coinPrice)}). تا واقعاً گیر نکردی سکه‌ها رو نفروش — چون دلار هر روز ۵٪ می‌ره بالا و سکه‌ها تو روزهای آخر سپر ضدتورمت هستن!`;
+
+  // D) Side Missions (Tasks, Daily Quest, Elderly Father, Teen Boy, Encounters)
+  let sideTip = "";
+  if (claimableT > 0) {
+    sideTip = `راستی ${toFa(claimableT)} تسک انجام‌شده تو گوشی مونده؛ جایزه‌ش رو از «📋 تسک‌ها» بگیر تا سکه و پولش عقب نمونه.`;
+  } else if (State.dq && State.dq.story && !State.dq.done && State.dq.day === State.day) {
+    sideTip = `مأموریت فرعی روزانه‌ت (${toFa(State.dq.count)}/${toFa(State.dq.target)}) هنوز نیمه‌کاره‌ست؛ تمومش کن تا سکه طلا بگیری.`;
+  } else if (State.dadState === "ask" || State.dadState === "pay") {
+    sideTip = "حواست به پیرمردِ مسن توی محله باشه؛ جوابش رو بدی هم آبروت بالا می‌ره هم یه سکه‌ی طلای بی‌دردسر می‌گیری.";
+  } else if (State.kidStage === 1) {
+    sideTip = "اون پسربچه‌ای که سمت بساط اومده رو حواست باشه؛ تصمیم درست جلوی اون، هم آبروت رو حفظ می‌کنه هم بعداً پیش کلانتری به کارت میاد.";
+  } else if (now.encCount === 0 && State.day >= 3) {
+    sideTip = "از برخوردهای فرعی خیابون (آیکون ❗) و مأموریت‌های روزانه غافل نشو؛ هم سکه می‌دن هم شهرت و آبروت رو سریع‌تر بالا می‌برن.";
+  } else if (now.coinsTotal >= 2 && State.day < 22 && !State.asgharOwned) {
+    sideTip = `معادل ${toFa(now.coinsTotal)} سکه طلا داری (امروز هر سکه ${Eco.fmtShort(currentCoinSellPrice())})؛ نگهشون دار تا با تورم جلو بیفتی و وقت خرید مغازه‌ی اصغر آقا یا شهریه نقدشون کنی.`;
   }
-  if (azClaimed < 4) {
-    const curBp = zoneBribeProgress(State.at);
-    const curKn = knownCountInZone(State.at);
-    return `الان ${toFa(azClaimed)} از ۴ ضلع آزادی رو گرفتی. توی ${ZONES[State.at].name} (${toFa(curBp.done)}/${toFa(curBp.goal)} پلیس · ${toFa(curKn)}/${toFa(SIDE_KNOWN_GOAL)} آشنا) رو تکمیل کن تا تجریش و پارک هنرمندان باز شن.`;
-  }
-  if (State.open[4] && !(State.rivalDefeated && State.rivalDefeated[4])) {
-    const tf = currentZoneFame(4);
-    return `برای شکست دادن رقیب تجریش (${toFa(tf)}٪ از ۸۰٪)، فروش‌های منظم به قیمت یا تخفیف انجام بده و حواست به ریسک فروشنده زیرزمینی تو اپ «شاگردها» باشه.`;
-  }
-  if (State.open[5] && !(State.rivalDefeated && State.rivalDefeated[5])) {
-    const pf = currentZoneFame(5);
-    return `توی پارک هنرمندان (${toFa(pf)}٪ از ۸۰٪) جنس زیرزمینی و فروش مستمر شهرتت رو سریع بالا می‌بره؛ اگر مأمور امن شد می‌تونی ازش بخوای بساط رقیب رو ۱ ساعت جمع کنه!`;
-  }
-  if (State.conquered[5] && !State.kioskOwned) {
-    return `دکه‌ی کافه ایرانشهر (${Eco.fmtShort(currentKioskCost())}) بدون دردسر مأمور برات سود می‌سازه — اولویتت خرید دکه و گذاشتن فروشنده توش باشه.`;
-  }
-  if (!State.asgharOwned) {
-    return `خرید مغازه‌ی اصغر آقا در مولوی (${Eco.fmtShort(currentAsgharShopCost())}) خرید سیگار رو برات نصف می‌کنه و درآمد عمده‌فروشی میاره؛ برای جمع کردن شهریه‌ی سارا خیلی کمکت می‌کنه.`;
-  }
-  if (!State.depositPaid) {
-    return `۵۰ میلیون پول پیش صاحبخونه با تورم بالا نمی‌ره؛ همین الان با درآمد شاگردها و فروشنده‌های زیرزمینی زودتر پرداختش کن تا خیالت از خونه راحت شه.`;
-  }
-  if (!State.tuitionPaid) {
-    return `فقط شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())}) مونده! سکه‌هات رو در بالاترین نرخ دلار تو مولوی نقد کن و قبل از روز ۳۰ پرداختش کن.`;
-  }
-  return "همه‌ی اهداف اصلی رو با موفقیت تموم کردی اسمال آقا — امپراتوری بساطت توی تهران تکمیله!";
+
+  const mainTip = tips[0] || "روندت عالیه؛ دخل روزانه‌ت رو با شاگردها و مغازه‌ی اصغر آقا بالا نگه دار تا قبل روز ۳۰ همه چیز رو ببندی.";
+  if (sideTip && tips.length <= 1) return mainTip + " " + sideTip;
+  if (sideTip && ((State.injasCallCount || 1) % 2 === 0)) return tips[0] + " " + sideTip;
+  return tips.slice(0, 2).join(" ");
 }
 
-function buildInjasNightCallScript() {
+function buildInjasNightCallScript(opts = {}) {
   const callNum = State.injasCallCount || 1;
-  const obs = getInjasLiveObservation();
-  const advice = getInjasStoryCoaching();
+  const isRevealCall = !!opts.revealCall;
+  const isKnownAlready = !!State.injasRevealDone && !isRevealCall;
+  const prevSnap = State.injasLastSnap || null;
+  const nowSnap = captureInjasSnapshot();
+  const deltaReport = getInjasDeltaReport(prevSnap, nowSnap);
+  const coaching = getInjasFocusedCoaching(prevSnap, nowSnap);
   const daysLeft = Math.max(0, MAX_DAYS - State.day);
 
-  if (callNum === 1) {
+  // 1) Special Night After Buying Kiosk -> Esmaal guesses it's Injas & Injas confirms!
+  if (isRevealCall) {
     return [
-      { spk: "esmaal", text: "الو؟ بفرمایید... اینجاس؟ شمایی که این وقت شب زنگ زدی؟" },
-      { spk: "injas",  text: "سلام اسمال آقا، خودِ اینجاسم! روند کارت رو کامل می‌بینم و می‌خوام توی این ۳۰ روز حواست به مسیرت باشه." },
-      { spk: "injas",  text: obs },
-      { spk: "esmaal", text: "عجب! دقیق آمار کارمو داری اینجاس... حالا پیشنهادت چیه؟" },
-      { spk: "injas",  text: advice }
+      { spk: "injas",  text: `شب بخیر اسمال آقا. دکه‌ی ایرانشهر مبارک باشه — ${deltaReport}` },
+      { spk: "esmaal", text: "وایسا ببینم... این لحن و این‌همه آمار دقیق از کار و دکه‌م... اینجاس؟ درسته؟" },
+      { spk: "injas",  text: "بله، خودمم.", revealNow: true },
+      { spk: "esmaal", text: "تو کی هستی اصلاً؟ چرا این‌قدر پیگیر کارمی و می‌خوای کمکم کنی؟" },
+      { spk: "injas",  text: `اینارو ول کن... به فکر دخترت باش و حواست باشه. ${coaching}` }
     ];
   }
-  const openers = [
-    `سلام اسمال آقا! ${toFa(daysLeft)} روز تا پایان مهلت ۳۰ روزه مونده — گفتم گزارش وضعیتت رو چک کنیم.`,
-    `شب بخیر اسمال آقا؛ قبل خواب بیا ببینیم امروز واقعاً چطور پیش رفتی.`,
-    `خسته نباشی مرد! بیا یه مرور سریع روی پیشرفت و استراتژی فردات بندازیم.`
+
+  // 2) First Night Call (Night 2): Anonymous, NO picture, "مهم نیست من کی‌ام..."
+  if (callNum === 1) {
+    return [
+      { spk: "esmaal", text: "الو؟ بفرمایید... شماره‌تون نیفتاده، شما کی هستی؟" },
+      { spk: "injas",  text: "مهم نیست من کی‌ام اسمال آقا؛ بدون حواسم بهت هست و می‌خوام کمکت کنم." },
+      { spk: "injas",  text: deltaReport },
+      { spk: "esmaal", text: "عجب! از کجا این‌قدر دقیق آمار دخلمو داری؟ خب حالا نظرت چیه؟" },
+      { spk: "injas",  text: coaching }
+    ];
+  }
+
+  // 3) Pre-Reveal Regular Calls (Every other night before Kiosk reveal — stays Anonymous!)
+  if (!isKnownAlready) {
+    const anonOpeners = [
+      `شب بخیر اسمال آقا؛ ${toFa(daysLeft)} روز تا آخر مهلت مونده. بیا حسابِ این دو روزت رو چک کنیم.`,
+      `خسته نباشی مرد؛ آمارت از تماس قبلی تا الان جالبه، گوش بده.`,
+      `قبل از اینکه بخوابی، بذار یه نگاه دقیق به دخل و رشدت از تماس قبلی بندازیم.`
+    ];
+    const anonEsmaal = [
+      "بازم تویی؟ هنوز نگفتی کی هستی، ولی بگو ببینم آمارم چطور بوده؟",
+      "مخلصیم ناشناس؛ هر کی هستی حرفات حسابیه، وضعیتم از دفعه قبل چطوره؟",
+      "گوشم با توئه؛ این دو روز چطور جلو رفتم و فردا چیکار کنم؟"
+    ];
+    return [
+      { spk: "injas",  text: anonOpeners[(callNum + State.day) % anonOpeners.length] },
+      { spk: "esmaal", text: anonEsmaal[(callNum + State.day) % anonEsmaal.length] },
+      { spk: "injas",  text: deltaReport },
+      { spk: "injas",  text: coaching }
+    ];
+  }
+
+  // 4) Post-Reveal Regular Calls (Every other night AFTER Kiosk reveal — directly as Injas!)
+  const injasOpeners = [
+    `سلام اسمال آقا؛ ${toFa(daysLeft)} روز دیگه فرصت داری. بیا عملکردت از تماس قبلی تا الان رو بسنجیم.`,
+    `خسته نباشی اسمال آقا؛ آمار دخل، رشد و رقیبت از تماس قبلی رو کامل دیدم.`,
+    `شب بخیر مرد؛ قبل خواب ببینیم از دفعه‌ی قبل تا امشب چقدر به هدفات نزدیک‌تر شدی.`
   ];
-  const esmaalReplies = [
-    "سلام اینجاس! دوباره زنگ زدی؟ بگو ببینم آمارم چطوره؟",
-    "مخلصیم اینجاس؛ گوشم با توئه، برای فردا چه حرکتی بزنم بهتره؟",
-    "خسته‌م ولی پای کارم؛ بگو وضعیتم الان چطوره؟"
+  const injasEsmaal = [
+    "سلام اینجاس؛ بگو ببینم این دو روزه از نظر تو چطور کار کردم؟",
+    "مخلصیم اینجاس؛ دخل و رقیب و کارای فرعی رو چی می‌بینی؟",
+    "گوشم با توئه اینجاس؛ برای رشد فردا و هدف‌های اصغر آقا چه برنامه‌ای بچینم؟"
   ];
   return [
-    { spk: "injas",  text: openers[(callNum + State.day) % openers.length] },
-    { spk: "esmaal", text: esmaalReplies[(callNum + State.day) % esmaalReplies.length] },
-    { spk: "injas",  text: obs },
-    { spk: "injas",  text: advice }
+    { spk: "injas",  text: injasOpeners[(callNum + State.day) % injasOpeners.length] },
+    { spk: "esmaal", text: injasEsmaal[(callNum + State.day) % injasEsmaal.length] },
+    { spk: "injas",  text: deltaReport },
+    { spk: "injas",  text: coaching }
   ];
 }
 
-function openIncomingMaryamCall(caller = "maryam") {
+function openIncomingMaryamCall(caller = "maryam", callOpts = {}) {
   stopCallTimer();
   stopCallExtraTimers();
   const isInjas = (caller === "injas");
   const isSara = (caller === "sara");
+  const isRevealCall = isInjas && !!callOpts.revealCall;
+  let identityKnown = isInjas && !!State.injasRevealDone && !isRevealCall;
   const tone = State.family >= 60 ? "warm" : State.family >= 35 ? "neutral" : "cold";
-  const injasScript = isInjas ? buildInjasNightCallScript() : null;
+  const injasScript = isInjas ? buildInjasNightCallScript({ revealCall: isRevealCall }) : null;
   const line = isInjas ? "" : (isSara ? SARA_CALLS[tone] : pick(WIFE_CALLS[tone]));
   const hh = String(State.clock | 0).padStart(2, "0"), mm = String(Math.floor((State.clock % 1) * 60)).padStart(2, "0");
   const openedAt = performance.now();
@@ -13691,20 +13967,27 @@ function openIncomingMaryamCall(caller = "maryam") {
     const renderRinging = () => {
       UI._outsideCloseHandler = null;
       let ringSecLeft = 6;
+      const injasAvatarStyle = identityKnown
+        ? "background:#09090b;border-color:#a60028;overflow:hidden"
+        : "background:#111624;border-color:rgba(255,255,255,0.28);color:#9aa7c4";
+      const injasAvatarHTML = identityKnown
+        ? `<img src="${INJAS_LOGO_URI}" alt="اینجاس" style="width:74%;height:74%;object-fit:contain">`
+        : "📞";
+      const injasTitleTxt = identityKnown ? "اینجاس" : "ناشناس";
       box.innerHTML = `
         <div class="ph-notch">
           <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
-          <span style="color:${isInjas ? "#ff6b81" : "#7ff0b0"}">${isInjas ? "تماس ویژه" : (isSara ? "تماس تصویری" : "تماس ورودی")}</span>
+          <span style="color:${isInjas ? (identityKnown ? "#ff6b81" : "#cfd7ea") : "#7ff0b0"}">${isInjas ? (identityKnown ? "تماس ویژه" : "شماره ناشناس") : (isSara ? "تماس تصویری" : "تماس ورودی")}</span>
           <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
         </div>
         <div class="call-hero">
           <div class="call-avatar-wrap">
             <div class="call-sonar"></div>
             <div class="call-sonar s2"></div>
-            <div class="call-avatar" style="${isInjas ? "background:#09090b;border-color:#a60028;overflow:hidden" : ""}">${isInjas ? `<img src="${INJAS_LOGO_URI}" alt="اینجاس" style="width:74%;height:74%;object-fit:contain">` : (isSara ? "👩‍🎓" : "👩")}</div>
+            <div class="call-avatar" style="${isInjas ? injasAvatarStyle : ""}">${isInjas ? injasAvatarHTML : (isSara ? "👩‍🎓" : "👩")}</div>
           </div>
           <div>
-            <h3 class="call-name">${isInjas ? "اینجاس" : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
+            <h3 class="call-name">${isInjas ? injasTitleTxt : (isSara ? "سارا (دخترت)" : "مریم (همسر)")}</h3>
             <div class="call-sub ringing" id="ring-sub-txt">📱 در حال زنگ خوردن... (${toFa(ringSecLeft)}ث)</div>
           </div>
         </div>
@@ -13801,9 +14084,12 @@ function openIncomingMaryamCall(caller = "maryam") {
         box.onclick = null;
         stopCallTimer(); stopCallExtraTimers(); AudioFX.click(); Haptic.tap();
         if (isInjas) {
-          const sumLine = injasScript && injasScript.length ? injasScript[injasScript.length - 1].text : "راهنمایی استراتژیک اینجاس دریافت شد.";
-          NotifLog.push("🔴", "خلاصه تماس اینجاس", sumLine, "tasks", true);
-          UI.toast("📵 تماس اینجاس تموم شد", 2600);
+          if (isRevealCall) { State.injasRevealDone = true; identityKnown = true; }
+          State.injasLastSnap = captureInjasSnapshot();
+          Save.write();
+          const sumLine = injasScript && injasScript.length ? injasScript[injasScript.length - 1].text : "راهنمایی استراتژیک دریافت شد.";
+          NotifLog.push(identityKnown ? "🔴" : "📞", identityKnown ? "خلاصه تماس اینجاس" : "خلاصه تماس ناشناس", sumLine, "tasks", true);
+          UI.toast(identityKnown ? "📵 تماس اینجاس تموم شد" : "📵 تماس ناشناس تموم شد", 2600);
         } else {
           if (isSara) State.msgSaraDay = State.day;
           else State.msgMaryamDay = State.day;
@@ -13811,10 +14097,19 @@ function openIncomingMaryamCall(caller = "maryam") {
         }
         Director.lock(38);
         UI.closePop();
+        if (isInjas && inHome && !State.seenTut.tut_home) {
+          setTimeout(() => { if (inHome && !UI.popOpen && !Cutscene.active) triggerTut("tut_home"); }, 350);
+        }
       };
 
       if (isInjas && injasScript && injasScript.length) {
         let stepIdx = 0, charPos = 0, typingDone = false;
+        const initAvStyle = identityKnown
+          ? "width:60px;height:60px;background:#09090b;border-color:#a60028;overflow:hidden"
+          : "width:60px;height:60px;font-size:24px;background:#111624;border-color:rgba(255,255,255,0.28);color:#9aa7c4";
+        const initAvHTML = identityKnown
+          ? `<img src="${INJAS_LOGO_URI}" alt="اینجاس" style="width:74%;height:74%;object-fit:contain">`
+          : "📞";
         box.innerHTML = `
           <div class="ph-notch">
             <span>📶 4G · ${toFa(hh + ":" + mm)}</span>
@@ -13822,9 +14117,9 @@ function openIncomingMaryamCall(caller = "maryam") {
             <span>🔋 ${toFa(Math.max(25, 100 - State.day * 2))}٪</span>
           </div>
           <div class="call-hero">
-            <div class="call-avatar" style="width:60px;height:60px;background:#09090b;border-color:#a60028;overflow:hidden"><img src="${INJAS_LOGO_URI}" alt="اینجاس" style="width:74%;height:74%;object-fit:contain"></div>
+            <div class="call-avatar" id="injas-call-av" style="${initAvStyle}">${initAvHTML}</div>
             <div>
-              <h3 class="call-name" style="font-size:16.5px">اینجاس</h3>
+              <h3 class="call-name" id="injas-call-name" style="font-size:16.5px">${identityKnown ? "اینجاس" : "ناشناس"}</h3>
               <div class="call-sub">در حال مکالمه...</div>
             </div>
           </div>
@@ -13868,9 +14163,23 @@ function openIncomingMaryamCall(caller = "maryam") {
           stepIdx = idx;
           const item = injasScript[stepIdx];
           const isLast = stepIdx >= injasScript.length - 1;
+          if (item.revealNow && !identityKnown) {
+            identityKnown = true;
+            State.injasRevealDone = true;
+            Save.write();
+            AudioFX.chime(); Haptic.success();
+            const avEl = box.querySelector("#injas-call-av");
+            const nmEl = box.querySelector("#injas-call-name");
+            if (avEl) {
+              avEl.style.cssText = "width:60px;height:60px;background:#09090b;border-color:#a60028;overflow:hidden";
+              avEl.innerHTML = `<img src="${INJAS_LOGO_URI}" alt="اینجاس" style="width:74%;height:74%;object-fit:contain">`;
+              avEl.classList.add("injas-revealed");
+            }
+            if (nmEl) nmEl.textContent = "اینجاس";
+          }
           charPos = 0; typingDone = false;
           bubbleEl.className = "injas-dlg-bubble " + (item.spk === "esmaal" ? "spk-esmaal" : "spk-injas");
-          spkEl.textContent = item.spk === "esmaal" ? "🧔 اسمال آقا" : "🔴 اینجاس";
+          spkEl.textContent = item.spk === "esmaal" ? "🧔 اسمال آقا" : (identityKnown ? "🔴 اینجاس" : "📞 ناشناس");
           cntEl.textContent = `${toFa(stepIdx + 1)} / ${toFa(injasScript.length)}`;
           txtEl.innerHTML = `<span class="injas-caret"></span>`;
           endRow.style.display = "none";
@@ -14102,6 +14411,17 @@ function openPhone() {
       if (State.wifeBlocked) addFamily(-15, "مریم رو سایلنت کردی!"); openPhone();
     };
     box.querySelector("#ph-app-close").onclick = () => { AudioFX.click(); UI.closePop(); };
+    if (!State.seenTut.spot_phone_home) {
+      setTimeout(() => {
+        if (UI.popOpen && document.querySelector("#ph-app-tasks")) {
+          SpotlightTour.startContext("spot_phone_home", "راهنمای گوشی", [
+            { sel: "#ph-app-tasks", txt: "📋 تسک‌ها مسیر قدم‌به‌قدم و جایزه‌ی سکه‌ت هستن؛ 🎯 اهداف بازی هم کارهای اصلی داستان (پول پیش، مغازه اصغر آقا و شهریه سارا)." },
+            { sel: "#ph-app-biz",   txt: "🧑‍🔧 از اپ شاگردها هم شاگردهای رسمی مناطق فتح‌شده رو مدیریت می‌کنی، هم فروشنده‌های زیرزمینی رو." },
+            { sel: "#ph-app-notifs", txt: "🔔 خلاصه‌ی تماس‌ها و خبرهای مهم اینجا ذخیره می‌شه؛ از 💌 خانواده هم هر روز به مریم و سارا پیام بده." }
+          ]);
+        }
+      }, 240);
+    }
   });
 }
 
@@ -14314,6 +14634,16 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
       box.querySelectorAll("[data-dfire]").forEach(btn => { btn.onclick = e => { e.stopPropagation(); State.dealers[+btn.dataset.dfire] = null; AudioFX.click(); Save.write(); renderBr(); }; });
     };
     renderBr();
+    if (!State.seenTut.spot_branches_app) {
+      setTimeout(() => {
+        if (UI.popOpen && document.querySelector("#box .br-seg-tabs")) {
+          SpotlightTour.startContext("spot_branches_app", "راهنمای شاگردها", [
+            { sel: "#box .br-map-card", txt: "از این نقشه‌ی بالا محله (آزادی، تجریش یا ایرانشهر) رو انتخاب کن تا وضعیت شعبه‌ها و دکه‌ی همونجا رو ببینی." },
+            { sel: "#box .br-seg-tabs", txt: "تب «رسمی» برای شاگردهای مطمئن مناطق فتح‌شده‌ست؛ تب «زیرزمینی» سود بیشتری داره ولی ریسک بازداشت هم داره." }
+          ]);
+        }
+      }, 240);
+    }
   });
 }
 
@@ -14676,7 +15006,10 @@ function openHelpCenter() {
         </div>
       </div>
       <div class="ph-card">
-        <button class="opt-btn primary" id="hp-spot" style="margin-bottom:6px">🔦 آموزش دکمه‌ها و رابط کاربری (نورانی)</button>
+        <div class="pop-grid" style="margin-bottom:6px">
+          <button class="opt-btn primary" id="hp-spot">🔦 راهنمای دکمه‌ها</button>
+          <button class="opt-btn" id="hp-ctrl">🕹️ دوربین و جوی‌استیک</button>
+        </div>
         <div class="ph-card-title">🎬 بازپخش کات‌سین‌های آموزشی</div>
         <div class="ph-card-sub">روی هر مورد بزن تا دوربین سینمایی نحوه کار با اون بخش رو دوباره نشون بده:</div>
         <div class="pop-grid" id="hp-replays"></div>
@@ -14689,8 +15022,8 @@ function openHelpCenter() {
       AudioFX.click(); State.haptics = !State.haptics; Haptic.tap(); Save.write(); openHelpCenter();
     };
     const replays = [
-      ["🎮 کنترل‌ها و رادار", "tut_controls", {}],
-      ["👮 فرار و فتح مأمور", "tut_police", { pos: (Police.list[0] ? Police.list[0].m.position : me.position), side: 0 }],
+      ["🎯 دقت در معامله", "tut_lever_fail", {}],
+      ["👮 مأمور و فتح ضلع", "tut_police", { pos: (Police.list[0] ? Police.list[0].m.position : me.position), side: 0 }],
       ["🛒 بازار مولوی", "tut_molavi", {}],
       ["📈 تورم و دلار آزاد", "tut_inflation", { dollar: State.dollar }],
       ["🏔️ میدان تجریش", "tut_tajrish", {}],
@@ -14705,6 +15038,8 @@ function openHelpCenter() {
     });
     const spBtn = boxEl.querySelector("#hp-spot");
     if (spBtn) spBtn.onclick = () => { AudioFX.click(); UI.closePop(); SpotlightTour.start(true); };
+    const ctBtn = boxEl.querySelector("#hp-ctrl");
+    if (ctBtn) ctBtn.onclick = () => { AudioFX.click(); UI.closePop(); ControlsMotionGuide.start(); };
     boxEl.querySelector("#hp-close").onclick = () => { AudioFX.click(); Haptic.tap(); UI.closePop(); };
   });
 }
@@ -14760,13 +15095,7 @@ function openMainMenu() {
    ═══════════════════════════════════════════════════════════════════════ */
 let toastTimer = 0, flashTimer = 0, lastActionSig = "", lastStockSig = "";
 function toggleStall() {
-  if (MiniGame.active) {
-    // Same "جمع کردن بساط" button stops the timing lever cleanly!
-    if (MiniGame.mode === "timing" && MiniGame.externalBtn === "stall") {
-      MiniGame.finishTiming();
-    }
-    return;
-  }
+  if (MiniGame.active) return;
   if (State.stallOut) {
     // Always pack up when stall is out (never accidentally re-spread if player walked away!)
     const closeCop = (typeof Police !== "undefined" && Police.list)
@@ -14838,9 +15167,9 @@ const FIXED_ACTIONS = [
 
 // Contextual Interaction Row (Dedicated row above Fixed Bar so permanent buttons NEVER move!)
 const CONTEXT_ACTIONS = [
-  { id: "serve",  icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => (MiniGame.active && MiniGame.externalBtn === "sell") ? MiniGame.finishTiming() : Crowd.serve(), when: () => (MiniGame.active && MiniGame.externalBtn === "sell") || Crowd.ready() },
-  { id: "kserve", icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.openSaleModal(),      when: () => inKiosk && !(MiniGame.active && MiniGame.externalBtn === "sell") && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
-  { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !(MiniGame.active && MiniGame.externalBtn === "sell") && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
+  { id: "serve",  icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Crowd.serve(), when: () => !MiniGame.active && Crowd.ready() },
+  { id: "kserve", icon: "💰", label: "بفروش",        key: "Space", hint: "Space", prio: 2, fn: () => Kiosk.openSaleModal(),      when: () => inKiosk && !MiniGame.active && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
+  { id: "kskip",  icon: "✋", label: "ندارم",        key: "KeyN",  hint: "N",     prio: 0, fn: () => Kiosk.dismissBuyer(),       when: () => inKiosk && !MiniGame.active && !!Kiosk.buyer && !Kiosk.buyer.isInjas && Kiosk.buyer.wait > 0 },
   { id: "kstaff", icon: "🧑‍🔧", label: "استخدام فروشنده", key: "KeyG", hint: "G", prio: 2, fn: openKioskStaffPicker, when: () => inKiosk && !State.kioskStaff },
   { id: "injas",  icon: "🎭", label: "ناشناس",       key: "KeyV",  hint: "V",     prio: 4, fn: () => InjasStranger.talk(),       when: () => InjasStranger.active && !inMolavi && !inHome && !inKiosk },
   { id: "enc",    icon: "❗", label: "گوش کن",       key: "KeyV",  hint: "V",     prio: 3, fn: openActiveEncounter,              when: () => !!Director.activeEnc && !inMolavi && !inHome && !inKiosk },
@@ -15468,14 +15797,12 @@ const UI = {
 
     const makeActBtn = (a) => {
       const b = document.createElement("button");
-      const isMgStop = (a.id === "stall" && mgStall);
-      const isMgSell = (a.id === "serve" && mgSell);
-      const isCopStall = (a.id === "stall" && copThreatNow && !isMgStop);
+      const isCopStall = (a.id === "stall" && copThreatNow && !MiniGame.active);
       const isDim = (typeof a.dimmed === "function" && a.dimmed());
       const roleCls = a.id === "serve" ? " act-btn-sell" : (a.id === "greet" ? " act-btn-greet" : (a.id === "home" && lateNightHome ? " act-btn-home-night" : ""));
-      b.className = "act-btn" + roleCls + (isMgSell ? " mg-sell-btn" : (isMgStop ? " mg-stop-btn" : (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : "")))) + (isDim ? " dimmed" : "");
+      b.className = "act-btn" + roleCls + (isCopStall ? " cop-blink" : (a.id === pulseId ? " pulse-primary" : "")) + (isDim ? " dimmed" : "");
       const rawLbl = typeof a.label === "function" ? a.label() : a.label;
-      const lbl = isMgSell ? "بفروش! (نگه دار)" : (isMgStop ? "⚡ نگه دار (جمع کن!)" : (isCopStall ? "جمع کردن بساط!" : (a.id === "home" && lateNightHome ? "برو خونه بخواب" : rawLbl)));
+      const lbl = isCopStall ? "جمع کردن بساط!" : (a.id === "home" && lateNightHome ? "برو خونه بخواب" : rawLbl);
       b.setAttribute("aria-label", lbl);
       b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span>${isTouch ? "" : `<span class="k-hint"><bdi>${a.hint}</bdi></span>`}`;
       b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
@@ -15725,19 +16052,44 @@ $("btn-behind-fab").onclick = () => {
 };
 $("injas-tag").onclick = () => { AudioFX.init(); if (InjasStranger.active) InjasStranger.talk(); };
 
-/* ── Spotlight Interactive UI Tutorial (Dark Backdrop + Glowing Highlight + Callout) ── */
+/* ── Spotlight Interactive UI Tutorial (Updated Main HUD + Contextual One-Time Mini-Tours!) ── */
 const SpotlightTour = {
-  active: false, idx: 0, steps: [],
+  active: false, idx: 0, steps: [], mode: "main", tourTitle: "راهنمای دکمه‌ها", tourKey: "",
   start(force = false) {
     if (!force && State.spotTourDone) return;
+    this.mode = "main";
+    this.tourKey = "";
+    this.tourTitle = "راهنمای صفحه اصلی";
     this.steps = [
-      { sel: "#status-card", txt: "روز، ساعت و پولت اینجاست. هر وقت روی پولت بزنی، وضعیت آبرو، شهرت و خونه‌ت زیرش باز می‌شه." },
-      { sel: "#btn-phone-fab", txt: "گوشیت اینجاست! نقشه تهران، تسک‌ها، شاگردها، پیام به مریم و سارا، انبار و نرخ دلار همه تو گوشین." },
-      { sel: "#corner-hub-btn", txt: "بازار مولوی، انبار، صدا و منوی بازی همه توی این دکمه‌ی گوشه جمع شدن تا صفحه خلوت بمونه." },
-      { sel: "#bar-fixed", txt: "دکمه‌های ثابتت این پایینن: پهن و جمع کردن بساط، داد بزن (تا قبل خرید طوطی) و استراحت خودم." }
+      { sel: "#status-card", txt: "روز، ساعت، نرخ دلار (قابل لمس برای نمودار) و پولت اینجاست. روی پولت بزنی، آبرو، شهرت و ❤️ خانه زیرش باز می‌شه." },
+      { sel: "#radar-wrap", txt: "این رادار و نقشه‌ی تهرانه! هر وقت روش بزنی می‌تونی بین ضلع‌های آزادی، مولوی، تجریش، پارک هنرمندان و دکه جابه‌جا شی." },
+      { sel: "#obj-toggle-btn", txt: "روی 🎯 بزن تا کشوی هدف فعلی و آمار فتح همین منطقه (امنیت پلیس و آشناها) برات باز و بسته شه." },
+      { sel: "#right-fabs-group", txt: "اینجا 📱 گوشیت (تسک‌ها، شاگردها، خانواده و اعلان‌ها) و دکمه‌ی 📦 پشت بساط برای برگشت سریع کنار بساطه." },
+      { sel: "#corner-hub-btn", txt: "بازار مولوی، انبار، خونه (شب‌ها)، صدا و راهنما توی ☰ ابزار جمع شدن. دکمه‌های بساط، داد بزن و خودم هم پایین صفحه‌ان." }
     ].filter(s => { const el = document.querySelector(s.sel); return el && el.getBoundingClientRect().width > 0; });
     if (!this.steps.length) { State.spotTourDone = true; return; }
     this.active = true; this.idx = 0;
+    $("spot-overlay").classList.add("active");
+    this.showStep();
+  },
+  startContext(tourKey, title, rawSteps) {
+    if (!gameStarted || !State.tutEnabled || this.active || Cutscene.active || ControlsMotionGuide.active) return;
+    if (State.seenTut && State.seenTut[tourKey]) return;
+    const valid = (rawSteps || []).filter(s => {
+      const el = document.querySelector(s.sel);
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 8 && r.height > 8;
+    });
+    if (!valid.length) return;
+    State.seenTut[tourKey] = true;
+    Save.write();
+    this.mode = "context";
+    this.tourKey = tourKey;
+    this.tourTitle = title || "راهنمای بخش";
+    this.steps = valid;
+    this.active = true;
+    this.idx = 0;
     $("spot-overlay").classList.add("active");
     this.showStep();
   },
@@ -15746,22 +16098,29 @@ const SpotlightTour = {
     const el = document.querySelector(s.sel);
     if (!el) { this.next(); return; }
     const r = el.getBoundingClientRect();
-    const pad = 7;
+    const pad = 6;
     const ring = $("spot-ring");
     ring.style.left = Math.max(4, r.left - pad) + "px";
     ring.style.top = Math.max(4, r.top - pad) + "px";
-    ring.style.width = (r.width + pad * 2) + "px";
-    ring.style.height = (r.height + pad * 2) + "px";
+    ring.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + "px";
+    ring.style.height = Math.min(window.innerHeight - 8, r.height + pad * 2) + "px";
 
-    $("spot-step").textContent = `راهنمای دکمه‌ها · ${toFa(this.idx + 1)} / ${toFa(this.steps.length)}`;
+    $("spot-step").textContent = `${this.tourTitle} · ${toFa(this.idx + 1)} / ${toFa(this.steps.length)}`;
     $("spot-txt").textContent = s.txt;
-    $("spot-next").textContent = this.idx >= this.steps.length - 1 ? "شروع کنیم! ✓" : "بعدی ◀";
+    $("spot-next").textContent = this.idx >= this.steps.length - 1 ? (this.mode === "main" ? "ادامه کنترل‌ها ▶" : "فهمیدم ✓") : "بعدی ◀";
 
     const card = $("spot-card");
     const cw = Math.min(300, window.innerWidth * 0.86);
-    const placeBelow = (r.bottom + 170 < window.innerHeight);
     card.style.left = clamp(r.left + r.width / 2 - cw / 2, 12, window.innerWidth - cw - 12) + "px";
-    card.style.top = placeBelow ? (r.bottom + 16) + "px" : Math.max(14, r.top - 154) + "px";
+    card.style.top = "12px";
+    const ch = Math.max(122, card.offsetHeight || 138);
+    const spaceBelow = window.innerHeight - (r.bottom + 14);
+    const spaceAbove = r.top - 14;
+    let topPos;
+    if (spaceBelow >= ch) topPos = r.bottom + 14;
+    else if (spaceAbove >= ch) topPos = r.top - ch - 14;
+    else topPos = clamp((window.innerHeight - ch) / 2, 12, window.innerHeight - ch - 12);
+    card.style.top = Math.round(topPos) + "px";
   },
   next() {
     AudioFX.click(); Haptic.tap();
@@ -15770,11 +16129,14 @@ const SpotlightTour = {
     else this.showStep();
   },
   finish() {
+    const wasMain = (this.mode === "main");
     this.active = false;
-    State.spotTourDone = true;
     $("spot-overlay").classList.remove("active");
-    Save.write();
-    if (!State.ctrlGuideDone) ControlsMotionGuide.start();
+    if (wasMain) {
+      State.spotTourDone = true;
+      Save.write();
+      if (!State.ctrlGuideDone) ControlsMotionGuide.start();
+    }
   }
 };
 const ControlsMotionGuide = {
@@ -15797,8 +16159,9 @@ const ControlsMotionGuide = {
 };
 $("cm-ok-btn").onclick = e => { e.stopPropagation(); AudioFX.click(); Haptic.tap(); ControlsMotionGuide.finish(); };
 $("ctrl-motion-overlay").onclick = e => { if (e.target === $("ctrl-motion-overlay")) { AudioFX.click(); ControlsMotionGuide.finish(); } };
-$("spot-next").onclick = () => SpotlightTour.next();
-$("spot-skip").onclick = () => { AudioFX.click(); SpotlightTour.finish(); };
+$("spot-next").onclick = e => { e.stopPropagation(); SpotlightTour.next(); };
+$("spot-skip").onclick = e => { e.stopPropagation(); AudioFX.click(); SpotlightTour.finish(); };
+$("spot-overlay").onclick = e => { if (e.target === $("spot-overlay")) SpotlightTour.next(); };
 
 /* Unified Corner Hub Popup Bindings */
 if ($("radar-wrap")) {
@@ -16136,33 +16499,30 @@ const MiniGame = {
   cb: null, seq: [], step: 0, _trackW: 280, _needleEl: null, _trackEl: null, _timerFillEl: null,
   startTiming(title, btnText, dur, zL, zW, cb, externalBtn = "", speedMult = 1.0) {
     this.active = true; this.mode = "timing";
-    this.externalBtn = externalBtn === true ? "stall" : (externalBtn || "");
+    this.externalBtn = "";
     const now = performance.now();
     this.startTs = now; this.lastTs = now; this.dur = dur; this.phase = 0; this.pos = 0.03;
     this.zL = zL; this.zW = zW; this.speedMult = speedMult || 1.0; this.cb = cb;
-    const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns");
+    const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns"), titleEl = $("mg-title");
     if (!bar) { cb(true); this.active = false; return; }
     this._trackEl = track;
     this._needleEl = $("mg-needle");
     this._timerFillEl = $("mg-timer-fill");
-    $("mg-title").textContent = title;
+    if (titleEl) { titleEl.textContent = ""; titleEl.style.display = "none"; }
     track.style.display = "block";
     track.classList.remove("in-zone", "in-yellow", "in-red");
     zone.style.left = (zL * 100) + "%"; zone.style.width = (zW * 100) + "%";
     btns.innerHTML = "";
+    btns.style.display = "none";
     document.body.classList.remove("mg-stall", "mg-sell");
-    if (this.externalBtn) {
-      btns.style.display = "none";
-      document.body.classList.add(this.externalBtn === "sell" ? "mg-sell" : "mg-stall");
-    } else {
-      btns.style.display = "flex";
-      const b = document.createElement("button"); b.className = "mg-btn good"; b.textContent = btnText;
-      b.onclick = (e) => { e.stopPropagation(); this.finishTiming(); };
-      btns.appendChild(b);
-    }
-    bar.classList.add("show");
-    document.body.classList.add("mg-open");
-    // Measure track width once after display so per-frame updates NEVER force layout reflow!
+    document.body.classList.add("mg-open", "mg-timing");
+    bar.classList.add("show", "timing-tap");
+    bar.onpointerdown = (e) => {
+      if (!this.active || this.mode !== "timing") return;
+      if (performance.now() - this.startTs < 140) return;
+      e.preventDefault(); e.stopPropagation();
+      this.finishTiming();
+    };
     this._trackW = Math.max(120, track.clientWidth - 11);
     if (this._needleEl) this._needleEl.style.transform = `translate3d(${(this.pos * this._trackW).toFixed(2)}px,0,0)`;
     if (this._timerFillEl) this._timerFillEl.style.transform = "scaleX(1)";
@@ -16232,8 +16592,11 @@ const MiniGame = {
   },
   close() {
     this.active = false; this.externalBtn = ""; this.cb = null;
-    const bar = $("minigame-bar"); if (bar) bar.classList.remove("show");
-    document.body.classList.remove("slowmo", "mg-stall", "mg-sell", "mg-open");
+    const bar = $("minigame-bar");
+    if (bar) { bar.classList.remove("show", "timing-tap"); bar.onpointerdown = null; }
+    const titleEl = $("mg-title");
+    if (titleEl) titleEl.style.display = "";
+    document.body.classList.remove("slowmo", "mg-stall", "mg-sell", "mg-open", "mg-timing");
     UI.refreshActions();
   }
 };
@@ -17162,37 +17525,31 @@ function loop(now) {
     }
   }
 
-  // First-Encounter Interactive Tutorial Cutscene Triggers (Paced smoothly with tutCooldown!)
+  // First-Encounter Interactive Tutorial Cutscene Triggers (Strictly ONCE per mechanic!)
   if (gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active && State.tutEnabled) {
     if (!inMolavi && !inHome && !inKiosk) {
       if (Crowd.ready() && Crowd.waiting.role === "snitch" && !State.seenTut.tut_snitch && State.seenTut.tut_customer) {
-        let snitchEverSeen = false;
-        try { snitchEverSeen = localStorage.getItem("bassat1_snitch_tut_done") === "1"; } catch {}
-        if (snitchEverSeen) {
-          State.seenTut.tut_snitch = true; Save.write();
-        } else {
-          State.seenTut.tut_snitch = true;
-          try { localStorage.setItem("bassat1_snitch_tut_done", "1"); } catch {}
-          Save.write();
-          Cutscene.playTut("tut_snitch", { pos: Crowd.waiting.m.position.clone(), actor: Crowd.waiting.m }, () => {
-            AudioFX.alert();
-            Haptic.warn();
-            UI.flashNews("⚠️ قیافه و استایل خبرچین رو به خاطر بسپار؛ دیگه بالای سرش علامتی نشون داده نمی‌شه!", 6800, "snitch-warn-alert");
-          }, true);
-        }
+        Cutscene.playTut("tut_snitch", { pos: Crowd.waiting.m.position.clone(), actor: Crowd.waiting.m }, () => {
+          AudioFX.alert();
+          Haptic.warn();
+          UI.flashNews("⚠️ قیافه و استایل خبرچین رو به خاطر بسپار؛ دیگه بالای سرش علامتی نشون داده نمی‌شه!", 6800, "snitch-warn-alert");
+        }, false);
       } else if (Crowd.ready() && !State.seenTut.tut_customer && tutCooldown <= 0) {
         triggerTut("tut_customer", { pos: Crowd.waiting.m.position.clone(), actor: Crowd.waiting.m });
       } else if (nearCopWarn && curCop && !State.seenTut.tut_police && State.sales >= 1 && tutCooldown <= 0) {
         Haptic.warn();
         triggerTut("tut_police", { pos: curCop.m.position.clone(), actor: curCop.m, side: curCop.zone });
-      } else if (Director.phoneRing > 0 && !State.seenTut.tut_phone_maryam && tutCooldown <= 0) {
-        triggerTut("tut_phone_maryam");
-      } else if (Director.activeEnc && guestMesh.visible && !State.seenTut.tut_encounter && tutCooldown <= 0) {
-        triggerTut("tut_encounter", { pos: guestMesh.position.clone(), actor: guestMesh });
-      } else if (Quest.visible && Quest.man.visible && State.sales >= 2 && !State.seenTut.tut_oldman && tutCooldown <= 0 && me.position.distanceTo(Quest.man.position) < 18) {
-        triggerTut("tut_oldman", { pos: Quest.man.position.clone(), actor: Quest.man });
       } else if (nearSk && !State.seenTut.tut_conquest_seeker && tutCooldown <= 0) {
         triggerTut("tut_conquest_seeker", { pos: nearSk.m.position.clone(), actor: nearSk.m, side: openSide });
+      } else if (Director.phoneRing > 0 && !State.seenTut.tut_phone_maryam) {
+        State.seenTut.tut_phone_maryam = true; Save.write();
+        UI.toast("📱 گوشیت زنگ می‌خوره! دکمه‌ی چشمک‌زن سمت راست رو بزن تا جواب بدی", 3600);
+      } else if (Director.activeEnc && guestMesh.visible && !State.seenTut.tut_encounter) {
+        State.seenTut.tut_encounter = true; Save.write();
+        UI.toast("❗ یه برخورد ویژه پیش اومد! دکمه‌ی «گوش کن» رو بزن", 3400);
+      } else if (Quest.visible && Quest.man.visible && State.sales >= 2 && !State.seenTut.tut_oldman && me.position.distanceTo(Quest.man.position) < 18) {
+        State.seenTut.tut_oldman = true; Save.write();
+        UI.toast("💬 پدرِ مسن سراغت رو گرفته؛ نزدیکش برو و «پدر مسن» رو بزن", 3400);
       }
     }
   }

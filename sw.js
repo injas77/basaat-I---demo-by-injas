@@ -1,4 +1,4 @@
-const CACHE_NAME = "bassat1-v51-final-cache";
+const CACHE_NAME = "bassat1-v52-final-cache";
 const CORE_ASSETS = [
   "./", "./index.html", "./manifest.json", "./og-image.jpg",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon.png"
