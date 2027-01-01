@@ -4447,9 +4447,30 @@ body.hub-paused::before {
   color: #ffffff !important;
   box-shadow: 0 0 22px rgba(56, 232, 135, 0.82) !important;
 }
+.mg-stop-action.result-ok {
+  background: linear-gradient(135deg, #2ecc71 0%, #158046 100%) !important;
+  border-color: #d8ffea !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 24px rgba(46, 204, 113, 0.85) !important;
+}
+.mg-stop-action.result-fail {
+  background: linear-gradient(135deg, #e74c3c 0%, #991b1b 100%) !important;
+  border-color: #ffd0ce !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 22px rgba(231, 76, 60, 0.80) !important;
+}
 body.mg-timing #bar-ctx,
 body.mg-timing #bar-fixed {
   opacity: 0.14 !important;
+  pointer-events: none !important;
+}
+body.mg-cooldown #bar-ctx,
+body.mg-cooldown #bar-fixed,
+body.mg-cooldown #bar,
+body.mg-cooldown #stock-strip,
+body.mg-cooldown #btn-phone-fab,
+body.mg-cooldown #btn-behind-fab,
+body.mg-cooldown #corner-hub-wrap {
   pointer-events: none !important;
 }
 @media (orientation: landscape) and (max-height: 580px) {
@@ -12007,7 +12028,7 @@ const Cutscene = {
     $("cine-progress-fill").style.width = (((i + 1) / this.script.shots.length) * 100) + "%";
   },
   advance() {
-    if (!this.active) return;
+    if (!this.active || (typeof mgShieldUntil !== "undefined" && performance.now() < mgShieldUntil)) return;
     Haptic.tap();
     if (this.charIdx < this.fullText.length) { this.charIdx = this.fullText.length; $("cine-text").textContent = this.fullText; return; }
     this.loadShot(this.idx + 1, false);
@@ -15622,7 +15643,7 @@ const UI = {
       this.showSideBubble(title, sideBubble, voice, voiceSeed);
     }
 
-    let choicesUnlockAt = 0;
+    let choicesUnlockAt = (typeof mgShieldUntil !== "undefined") ? mgShieldUntil : 0;
     const grid = document.createElement("div");
     grid.className = (hasTiles ? "pop-grid sale-tiles" : ("pop-grid" + (phone || opts.length <= 2 ? " single" : "")));
     opts.forEach(o => {
@@ -15679,7 +15700,7 @@ const UI = {
         if (pIdx >= pageList.length - 1) {
           nextBtn.style.display = "none";
           grid.style.display = "grid";
-          choicesUnlockAt = performance.now() + 220;
+          choicesUnlockAt = Math.max(choicesUnlockAt, performance.now() + 220);
         } else {
           nextBtn.style.display = "inline-flex";
           nextBtn.textContent = `ادامه (${toFa(pIdx + 1)}/${toFa(pageList.length)}) ◀`;
@@ -15707,7 +15728,7 @@ const UI = {
       const full = pageList[0];
       const p = document.createElement("p"); p.className = "pop-body minimal-body"; box.append(p);
       box.append(grid);
-      choicesUnlockAt = performance.now() + 160;
+      choicesUnlockAt = Math.max(choicesUnlockAt, performance.now() + 160);
       p.textContent = "";
       this._bodyTypeState = { el: p, chars: Array.from(full), full, idx: 0, acc: 0, cps: 72, voice, seed: voiceSeed, onDone: null };
       p.onclick = () => {
@@ -15837,7 +15858,7 @@ const UI = {
       const lbl = isCopStall ? "جمع کردن بساط!" : (a.id === "home" && lateNightHome ? "برو خونه بخواب" : rawLbl);
       b.setAttribute("aria-label", lbl);
       b.innerHTML = `<i>${a.icon}</i><span>${lbl}</span>${isTouch ? "" : `<span class="k-hint"><bdi>${a.hint}</bdi></span>`}`;
-      b.onclick = () => { AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
+      b.onclick = () => { if (performance.now() < mgShieldUntil) return; AudioFX.init(); resetIdle(); if (!this.popOpen) a.fn(); this.refreshActions(); };
       return b;
     };
 
@@ -16283,6 +16304,17 @@ function snapCamera() {
 let weatherWet = false, weatherSnow = false, weatherT = 75;
 let timeScale = 1, totalTime = 0, stepTimer = 0, autoSaveT = 0, musicNoteT = 0, idleTime = 0, hintDismissUntil = 0;
 let _activeTipTxt = "", _activeTipShownAt = 0, _tipCooldownUntil = 0;
+let mgShieldUntil = 0, _mgCooldownTimer = null;
+function armMiniGameShield(ms = 480) {
+  const dur = Math.max(120, ms || 480);
+  mgShieldUntil = Math.max(mgShieldUntil, performance.now() + dur);
+  document.body.classList.add("mg-cooldown");
+  if (_mgCooldownTimer) clearTimeout(_mgCooldownTimer);
+  _mgCooldownTimer = setTimeout(() => {
+    _mgCooldownTimer = null;
+    if (performance.now() >= mgShieldUntil - 20) document.body.classList.remove("mg-cooldown");
+  }, dur + 20);
+}
 function resetIdle() {
   idleTime = 0;
   if (_activeTipTxt) {
@@ -16322,6 +16354,9 @@ addEventListener("keydown", e => {
   AudioFX.init(); resetIdle(); keys[e.code] = true;
   if (MiniGame.active && MiniGame.mode === "timing" && (e.code === "KeyE" || e.code === "Space")) {
     e.preventDefault(); MiniGame.finishTiming(); return;
+  }
+  if (performance.now() < mgShieldUntil && (e.code === "KeyE" || e.code === "Space" || e.code === "Enter")) {
+    e.preventDefault(); return;
   }
   if (UI.popOpen) {
     if ((e.code === "Space" || e.code === "Enter") && UI._advanceDialogue) { e.preventDefault(); UI._advanceDialogue(); }
@@ -16381,7 +16416,7 @@ function tapTargets() {
 
 let activeJoyPid = null;
 cv.onpointerdown = e => {
-  if (Cutscene.active || UI.popOpen) return;
+  if (Cutscene.active || UI.popOpen || MiniGame.active || performance.now() < mgShieldUntil) return;
   if (activeJoyPid !== null && e.pointerId === activeJoyPid) return;
   if (isTouch && !inKiosk && !MiniGame.active) {
     const jz = $("joy-zone");
@@ -16411,7 +16446,7 @@ cv.onpointercancel = cv.onlostpointercapture = e => {
 };
 cv.onpointerup = e => {
   if (dragState && e.pointerId !== dragState.id) return;
-  if (dragState && dragState.moved < 8 && !UI.popOpen && !Cutscene.active && (performance.now() - popClosedAt > 280)) {
+  if (dragState && dragState.moved < 8 && !UI.popOpen && !Cutscene.active && !MiniGame.active && (performance.now() - popClosedAt > 280) && (performance.now() >= mgShieldUntil)) {
     const rect = cv.getBoundingClientRect();
     if (inMolavi && !inHome) {
       // 1) Raycast against full Molavi shop buildings (counter, awning, sign, shelves & keeper!)
@@ -16535,10 +16570,12 @@ let lastFrame = performance.now();
 
 /* ── v20 Ultra-Smooth 60fps Progressive-Acceleration R-Y-G MiniGame Controller ── */
 const MiniGame = {
-  active: false, mode: "", externalBtn: "", startTs: 0, lastTs: 0, dur: 5, phase: 0, pos: 0, zL: 0.36, zW: 0.28, speedMult: 1.0,
+  active: false, settling: false, _settleTimer: null, _stopBtnEl: null,
+  mode: "", externalBtn: "", startTs: 0, lastTs: 0, dur: 5, phase: 0, pos: 0, zL: 0.36, zW: 0.28, speedMult: 1.0,
   cb: null, seq: [], step: 0, _trackW: 280, _needleEl: null, _trackEl: null, _timerFillEl: null,
   startTiming(title, btnText, dur, zL, zW, cb, externalBtn = "", speedMult = 1.0) {
-    this.active = true; this.mode = "timing";
+    if (this._settleTimer) { clearTimeout(this._settleTimer); this._settleTimer = null; }
+    this.active = true; this.settling = false; this.mode = "timing";
     this.externalBtn = "";
     const now = performance.now();
     this.startTs = now; this.lastTs = now; this.dur = dur; this.phase = 0; this.pos = 0.03;
@@ -16560,15 +16597,18 @@ const MiniGame = {
     stopBtn.className = "mg-stop-action";
     stopBtn.textContent = btnText || "✋ نگه دار";
     stopBtn.onpointerdown = (e) => {
-      if (!this.active || this.mode !== "timing") return;
+      if (!this.active || this.settling || this.mode !== "timing") return;
       if (performance.now() - this.startTs < 140) return;
       e.preventDefault(); e.stopPropagation();
       this.finishTiming();
     };
+    stopBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); };
+    this._stopBtnEl = stopBtn;
     btns.appendChild(stopBtn);
-    document.body.classList.remove("mg-stall", "mg-sell");
+    document.body.classList.remove("mg-stall", "mg-sell", "mg-cooldown");
     document.body.classList.add("mg-open", "mg-timing");
-    bar.onpointerdown = null;
+    bar.onpointerdown = (e) => { e.stopPropagation(); };
+    bar.onclick = (e) => { e.stopPropagation(); };
     bar.classList.remove("timing-tap", "in-green");
     bar.classList.add("show", "timing-btn-mode");
     this._trackW = Math.max(120, track.clientWidth - 11);
@@ -16577,10 +16617,22 @@ const MiniGame = {
     UI.refreshActions();
   },
   finishTiming() {
-    if (!this.active) return;
+    if (!this.active || this.settling) return;
+    this.settling = true;
     AudioFX.click(); Haptic.tap();
     const ok = this.pos >= (this.zL - 0.015) && this.pos <= (this.zL + this.zW + 0.015);
-    const fn = this.cb; this.close(); if (fn) fn(ok);
+    const fn = this.cb;
+    // Brief 220ms freeze on the exact stopped needle + 480ms post-close shield so excited taps NEVER hit buttons underneath!
+    armMiniGameShield(720);
+    if (this._stopBtnEl) {
+      this._stopBtnEl.textContent = ok ? "✅ دقیق!" : "❌ خطا!";
+      this._stopBtnEl.classList.add(ok ? "result-ok" : "result-fail");
+    }
+    this._settleTimer = setTimeout(() => {
+      this._settleTimer = null;
+      this.close(480);
+      if (fn) fn(ok);
+    }, 220);
   },
   startCombo(title, options, cb) {
     this.active = true; this.mode = "combo"; this.externalBtn = false;
@@ -16608,7 +16660,7 @@ const MiniGame = {
     if (this._timerFillEl) this._timerFillEl.style.transform = "scaleX(1)";
   },
   tick() {
-    if (!this.active) return;
+    if (!this.active || this.settling) return;
     const now = performance.now();
     const dt = clamp((now - this.lastTs) / 1000, 0, 0.05);
     this.lastTs = now;
@@ -16636,16 +16688,19 @@ const MiniGame = {
       }
     }
     if (elapsed >= this.dur) {
-      const fn = this.cb; this.close(); if (fn) fn(false);
+      const fn = this.cb; this.close(450); if (fn) fn(false);
     }
   },
-  close() {
-    this.active = false; this.externalBtn = ""; this.cb = null;
+  close(shieldMs = 480) {
+    if (this._settleTimer) { clearTimeout(this._settleTimer); this._settleTimer = null; }
+    const wasActive = this.active;
+    this.active = false; this.settling = false; this.externalBtn = ""; this.cb = null; this._stopBtnEl = null;
     const bar = $("minigame-bar");
-    if (bar) { bar.classList.remove("show", "timing-tap", "timing-btn-mode", "in-green"); bar.onpointerdown = null; }
+    if (bar) { bar.classList.remove("show", "timing-tap", "timing-btn-mode", "in-green"); bar.onpointerdown = null; bar.onclick = null; }
     const titleEl = $("mg-title");
     if (titleEl) titleEl.style.display = "";
     document.body.classList.remove("slowmo", "mg-stall", "mg-sell", "mg-open", "mg-timing");
+    if (wasActive && shieldMs > 0) armMiniGameShield(shieldMs);
     UI.refreshActions();
   }
 };
