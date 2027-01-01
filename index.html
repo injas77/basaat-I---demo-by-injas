@@ -82,7 +82,7 @@ body::after {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
   pointer-events: none; transition: opacity .35s ease, transform .35s ease;
 }
-body.cinematic #hud, body.cinematic #bar, body.cinematic #dock, body.cinematic #joy,
+body.cinematic #hud, body.cinematic #bar-fixed, body.cinematic #bar-ctx, body.cinematic #joy,
 body.cinematic #police-warn, body.cinematic #onboard-tip, body.cinematic #cop-tag, body.cinematic #cop-tag-2,
 body.cinematic #stock-strip, body.cinematic #seeker-tag, body.cinematic #eco-flash,
 body.cinematic #quick-corner, body.cinematic #parrot-say, body.cinematic #rival-say,
@@ -5214,6 +5214,38 @@ body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-s
 #toast { z-index: 38 !important; }
 #eco-flash { z-index: 37 !important; }
 
+
+/* ── v63 Progressive HUD Disclosure (Zero Visual Overload in First Minutes) ── */
+body.tut-hud-s1 #status-card,
+body.tut-hud-s1 #obj-drawer-shell,
+body.tut-hud-s1 #radar-col,
+body.tut-hud-s1 #right-fabs-group,
+body.tut-hud-s1 #corner-hub-wrap,
+body.tut-hud-s1 #btn-inv-fab,
+body.tut-hud-s1 #stock-strip {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.92);
+  transition: opacity .35s ease, transform .35s ease;
+}
+body.tut-hud-s2 #radar-col,
+body.tut-hud-s2 #right-fabs-group,
+body.tut-hud-s2 #corner-hub-wrap {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.92);
+  transition: opacity .35s ease, transform .35s ease;
+}
+body.tut-hud-s3 #radar-col,
+body.tut-hud-s3 #right-fabs-group {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.92);
+  transition: opacity .35s ease, transform .35s ease;
+}
+#status-card, #obj-drawer-shell, #radar-col, #right-fabs-group, #corner-hub-wrap, #btn-inv-fab {
+  transition: opacity .35s ease, transform .35s ease;
+}
 </style>
 </head>
 <body>
@@ -5234,7 +5266,7 @@ body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-s
         <span id="cash-val" title="نمایش/مخفی‌سازی آبرو، شهرت و خانه">150,000 T</span>
         <div style="display:flex;gap:4px;align-items:center">
           <span id="fame-title">اسمال آقا</span>
-          <span id="streak-pill">🔥 ×۲</span>
+          <span id="streak-pill">🔥 ×2</span>
           <span id="coins-val">🪙 0</span>
           <span id="injas-coin-pill" title="سکه ویژه اینجاس (۲ برابر قیمت!)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAR7ElEQVR42u2de2xkV33HP+dx79x5eWyv117v2utsNglJoAFKgQhC1KQ0gIBCVQrlqVL1RSshgVpahYr+1VYFVVQVf1QCVCiopYWWpkBbVbxEATVFDY+swpIsSfbt9fs5nrn33HP6x73XHs+OHXvH43HN/CRnNvLMnXt/3/P7nt/vd77nGHrWs571rGc961nPfhJNHMaHkoAFNIIXUp64mfxzS6jjOeRADtHvIUseoqwQeQ9RkJDXkBPInMblBNKXOE8hA3BKIX2Ls2VU4dss/dFHuPwX2Xe0a/qwOv8kufxvc/xvbib/pux3btOra/r/618b32MRRiF0CTW2+T2HDACx/ipahqdL3eK2+KwFRvC9Bzn56ADe6WXisPFKMsGo8XpyO1oQ6e8t2Bgook4cGgDE+sOK9fHmrht7W3+21Ts8BL/D6CcS55uqRhb2goMlSIcjjxxVCOI9gkB3Y2Q3Ots1BX2AFEfw/GG8/iG8Y0VURUMAwlWxC9cIL56lem2VeJMHMqfcTd+tz6H0lnmi2jM5fzfmQFoghxjJIUWV2Ik9iATd2dEtUlpoPbKLKDGCXzhJ7sQ4wfPG8e8dxntpBe+uAlLKJhpyKcXMUP/Bn3HxxZeo10QDLQH8DOW3GJwRHXgeiyNAjQRIWSWOD0wEiAaHOxy2ySnZyB7BD06SO3GK/PNPkrt/BP/+AfRtuZSGYxwm/VnBhmCvSzQszoySu2uc3LFL1J9u/E4fyUlyr49wWiDlHgMgHeAj+gpIbw4ODgDNVCKBo/jeOLmjN5N7zgSF+8fwXz6A94IAiUidHeEIcbZOFKZMKwVoASjwW8yPgAvrOBvhTPN8MIwXDODdFeGsbP3hdp/T+AhdQOWA2oGhoBJKniBXPkVw+jTBy04SPDCEvreELkkENnW2wbGMCcHZzNmJo2Sw8zRTSEBWsdXMLVkUjOIP5ZFyhThUCH+vAbBgFYIiMg8sbp0K7CMA7+TY219C3x/nUadzSBwQYZtoREoJUoBOHCPaoQIdYVnGVLOYy4b6KP5NKnGK7UyNaa1EUUKVgckDQUGnyP9CP97pJUytntKiRGpAbk0jNz4CNcgq8bVF4rC5wBrGv9PRWRNAGTWwV20E3b5TXBTirERogdAdfnirEHIR+9gKsaVp7hlCPzvJz6Xs5H2UUEN7Wbm39eEcsiI6MOFtx8GzRN+zuPURmNHQAPqOGIfs4P04oIQe2atquE0ABBpRdDj2x6xVCK4R/m/2/RkIeZQooW6xW7QX9m4QOErIkeauUVcoSCOEQhTSNFTuV2v1CvUzLWhB59EnGiPjBka3dSnV2STg7ObfC5tGwPheRUBbACgEGpffv06n1AbHFcKLWVWdJYJlVJBD+PUWNYBNO8dbOVYgtUxTYoVAgpQIJGq9yLSASV2eg/4DAUAaAfn9ICAHVoJewaxMEi5lDhApBGVUEahZXOhwfqNj1TM4NisK69iFNaJLK9inljBPLWOfWsCcX8BcXcBML2IWlomrS5hwr56rXQCkQhb2aQawGiEnib+zgDHNNcARvOEBvEBjAoXY5Ngadm6N6NIq9vwS5qlF4ieXiBsdu7hEXF0hDqvEtpYw0b7YnkQAbfDuTnnZYmsC7V+l9vU001nvOQEsEy98mfn3XqF+bon42mLi2KUlTOpYuyvHNjYTm9NdxwFZD9AIKXHBjbrfghUpP1ucTSrYdcaXjbzskKUKisuE36GBemzqiodZuvAwSx++Uce6Fr2t/cju2gLAQyiB9NPMQbZybjLpORqdm3GzTjg54+f1tNI10Mcadq5KdGGZ+EdnWXv6e6x8K73+gXbsfkWAAkzckFVIpBagk+igpXMNjgjLGvHUKu78MubcEvG5ecy5eaILcwk3zy1gVpaJw1XiuN7k8mYnHjTH7gsAeWSugvJtmlVkE1+IpUp8dRXz1BL2x4uYxxcwP57DXJwnmpzHzC9iVpeJoypxHO7QcXKP+fdGe0HNPaiuAbCGrX+LxQeniJ5YwFyaw1xbwCwsJhNftEpszS6cS0OUNI9zx97IQHbTIsja3I2guw4C2rERI65z7vXc/P/BJAIfIfJIIRFylsh0HQC5jXPdPo/W5snX3aBDHHAvldueReHFPnK4hBotIEYD9GiAONKHPD5J9Mj7eeoVtpsUtJGNuI5H0Xbfspf3kNHOcym+7lUMfXCJCBApBTriJPmggB3zkNTbJMYDqYwTW/DvVnY7hf4R/OEK6mgFb6yCGj+G/6zPMPWHZ1idzZZFdwP2DObxRaLaCnEokYFIm41Z4zGHHPARst7m1HQgAWilqFAIGrVAmTNySN7N2JlR/BPZhG+wlNB8hfkPA7PihhwjchoZSOJUINAYcE56MJBDyuV0YagrALSaYF0b2Xg2Up9P6dh99L9ZI8fLqIlRvNu+yuIH/o5rn28ezSWUVoj8PFHNJcWetFBTiMJR/FPAY7sFP7muPr6F/FE6wEMFQbL0aroGQCtl217YPfS9/ecY+OAihhhHCc080eVGisgA70PlisjBEGdVopggBcE/Tf41wJfsLu4vGz6j+C+JcYjEyc3PbTRC55E+UOsaAMP43hF08QjekaN4Y0fwbhlG35VHj36Ii7+yhLG7EW5YHArBcXIvn8WEEdaQdDODKaJLm6FOrtyPLnsI6olOyE+zIl3D2lsJ3jaM9+5pomgn95GBexTPG8N/VR1rWy23JkujkE/0Qd2bhB9k/H9GCZ4nGqrUCEsBxXMpvv+/WHxC7lDImn3+JoLSSYIHQpyRiMAhMDg5S7TQSBKZswbxjiZSL2s3kmJkjK314ZVeweAvfYprn9HJdba9B5W+514q95XRpSWimmqpWUrkKYU90J7K9uYA6dexZpmoukhUWyKqrRFXV4nNzzP4p7sZ/SJN9e6j/60+Eos1LhkhchUzNY+ptSK7QfSYaOlMGawSmwcY/OQdFAZNGl2S6+TnyDS1NDhOkAtezeCnqsRGJhSzZbQUUKWuApDeiBbIQG38FGpYeweFN9zPwF0Wh36Gei9TNt9EULyXyl+uEhuVpH5WIVjCnt0sQ9l4PYJ3s926PpAO9HsYe+SnKA7FDbpVmlocBscpguL7GPtaDjUct+jwNlsBWekqABK0a1FOC4ReJQ7fxsjXbiFfbh59omHkZc4vosS7OPE5jQjsJq4VLBA9Gjct+mSTZT/qNruFFkiCNDjyqIk/4OT0b3L81++kONCHkgqBQlBGyWdRqLyD4V/+ADddGcK/u44zcgf0XEwFWl2sA5zYAhhpQfuIwfcx/uhfc+XuR1iZbJ3yOcbIBe/i+N9OkHtlEvqZwMtahWKK6NHGKjX7rAD68W6z22iBJMhMrPtyBj76s/R/dIHo/Ar2vACKyIkKesJHUiUm3KHz0wg40lUAthNASZB1nM2jJn6P8av/zdLvf4ulT1+kNlvDxj5SjuJXXkD5gXuofKSIGtzs/A2unSE62yoFTbRA8taY7WUx2X0uY0KJkCX0RAUmsjZGHWdrRKFE+mJHPhHSJXPA0a4C8EwCKJWOvgh4KZUPvYTKh1Yx1TrM+4hyEdWnEVSJWcNe5/zMQVNEF1tNwOVECzS+Uy1Qppg2OBunLQSXcNeuFNqkxWABcbTLESDkM+U52ehbIQ5BoJEFD1FwSX5vLNZIpN8q7BMdkGWGaKY5BXVABZUPEH6Y7IjRu4xc2U472AFBtyNAbFSeOx59FmwmqErk6lJv8YBWgl4jrs4TVVsXYV6/h6CWShb3b10g2S+WRx5td4eA7CQFbZG2ZnsF5DONsCQFjR9fJDatKtYj6GG5vh9gvxuGDh9x1G8zk283Dc3CuBNiWKsQLBKfCbEt96IM4p3sxmraxo5JecTfBQt0oBBzHZSBW6OAWcIfNHO1WwdAne6GEkKkEZBDDARt7kVo14Gik48vEUxhfrjR8G4uwrzb0z05cp8BkAlFqr4A6XWdgjoY6kwRPrnV/FBBb1uEdfrePIRfQPldA8B1dORJGeOYIZpqHPVivQ0gZQl1OqazGzK2AcCopBrOH8oIUOCvYe0sZrl1Eaa9ADnSrQjIKLKYyOK7A0Cn9oZlTbhVzPnFJi1+FgEVdDGHlK7NJcF27jHpJalKFymoM1mQSFeclojPVNOFeNcEwQB6QCKsxYZuf0Vzm+6kiGyrI6q7SUGp45q2DQlpcWGALswSnck2YdimCDiKN+YhpED4aVbS4lqb55Tsfjf6P+1bsc0tq3o/Qzahi8Q5cl2iLtLevFo/kSTC+QGSKcLvbqSgm5f/88j+ZeLLIdbzUUMeQqoWW5Ay4YBNF2NsuqcgERITNgIvky7njsFJNuyp4W4CIN0OnC2QvoeQGuFrFJCsQK0SL0wTfX+a8DtTRN+fIjo3RzS5TLxcx9avEK4Cm9aUM4XDPzPz0JeY/YJGCh+hckgVIP08MiggC0VUXwk1UEINl9DH+1BjZdRECXWqgJwIUEMBwlfp/SSqt+Q8ixiMxZrN51m0rgUKqGNdBEDKjY0Y1mzl7DqWBczj1wi/eZn6Ny5R/94lwgtThMsLGGNuoJqtY0lUaXGCUWJrwOJ2n/ORFJGqjPYH0KUhvJERvJuH8Z53jNyLj6BfVEIPaZROpPaOCBcmC/HJEQwbKjlHATnaRQASLY6HlBqlBRBimSd6YpLw6xcJv/o0tUcuUr98jbDafMpVYybQuLulmTrYouMoWv5b0Kp1kQnGQiwhNp7HrF1IAJsGzgD/KoABPHUCv/8W8s++ncLrJwjeMIAelygiLCGOGFsDbIySRVRbALTVw/177nQrmJlJoq9dZO0/n6T+8HlqT18lXFlp4WyxhaN3ev7aXpzVthm0xi1NrmUq1Y+Wp8mP3EnxZbdTePMY/msKKJ0Jda8Rfvc9nPvprgBwF8Why4Tzs0TxVs5u7N5kY7OVUq2MEgN4wRBeZQg9Mog33o8eLyPHA9RIP/rYeerf/isu/cleHJS0nUOye7dNMksBnCAX3E7hludQeM2tFN5eQN3+Ts6qrlDQD1idaawKG53dKLCVG5PzuutOkMvdRv7UrRTuGce/fxDv7jL6VA6xfq3sGiZRTXCF8JHGyOlUj6eR9BoHksVxiXrtEvUzX2b+TAH15zcR9HexDtiQkG+nv8xCe4xc8ELKL3o+5d8YJ/fGEsrPNu3F6c9KOuE1TvQOV/OQhWuE329OS/ej6eaaysDs+6vE7jFW57sGgN3B2Z4BUjyb4uj9DPzuHeTfW0IHJjkWgCWiWlYTZPl3q0Oe4kRWomeJLtBlc02NQUF7ZXjHCrGsep0gqDzIxOUQSy11+saJWhtKhO0nIyEtjjnMJBycPWV7sWOzg+fqJBR1lurCF5n+teSkRFtLJYd6N408gdARjrkmge5hsA4vqCTqh88w/Ymr1B/OJZxvdjnKrAJZI64tYtYOl/v3YUVLIKhi3ceZfK1GyKxi3s01JIIq7unlJnVED4AdTtQSwaOsTv87c++o4AUGF+6cfjKFtHkiO+2kFwE3QEUS+AemPn2e2jcDpLY7pKJsN8oC5oeOw/cXJ/YJgMRqCRW9LtnL5XZIJ9ZKBHOYHwFb/FWBHgA7zooeY3XuS8y+qQ8dpE2tHbUHZomepBcBe0NFn2X6H59k7St5VLATKnIJAFcOG/93AYDE6lg+zuQb0q6O2W5NV6QnJc5hZg9bDbDvADRS0Y+oLnyBmV/sQwcWG25zg7qOtQuYlV4E7CkVCf6J6X85x9p/5NEtqciCTWoAe3UJE3EIrUsAJP8NcXyMq29MDuzDNlNRJk9ZJT5XTTukvQjYYyo6x9ryQ8y8tg/lN1PRxi5Jczbu4NGYP5EANFLR55n5t8dZfahwHRVlNUC2SU/0AOgEFRkcH2PyrQYXiiYqksAc5txhrAG6DkAjFT1JbfXzTL+63ERFaQ1wgUNq8iDcREZFDzH75R9S/WwBHcS4MNEdOebWJeo9ADpKRXGSFf1qhK3J9LTzEMd8KlE/jBDIg3IjGRWdp1b9HDOvKKc7T2rYpcUtTkrpAbDnICRU9EVmv/Eoq58so/Qi0WMre/RnA3sA7JCQbEJFvxXjqGLPhx05GK0HwLZUdJl6/bNMv7KOmz+gI+VwW6YpuofKLYe1BuhZz3rWs571rGc9+8m1/wOPvLAkYyz34QAAAABJRU5ErkJggg==" alt="اینجاس"><span id="injas-coins-num">0</span></span>
           <span id="mood-ico" title="حال‌وهوای اسمال آقا" style="font-size:15px">😐</span>
@@ -5242,15 +5274,15 @@ body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-s
       </div>
       <div class="meters">
         <div class="meter" title="آبرو و انصاف در خیابان">
-          <div class="meter-lbl"><span>آبرو</span><span id="rep-num">۰</span></div>
+          <div class="meter-lbl"><span>آبرو</span><span id="rep-num">0</span></div>
           <div class="meter-track"><div id="rep-fill" class="meter-fill"></div></div>
         </div>
         <div class="meter" title="شهرت اسمال آقا — مشتری بیشتر و صف شلوغ‌تر!">
-          <div class="meter-lbl"><span>⭐ شهرت</span><span id="fame-num">۰</span></div>
+          <div class="meter-lbl"><span>⭐ شهرت</span><span id="fame-num">0</span></div>
           <div class="meter-track"><div id="fame-fill" class="meter-fill"></div></div>
         </div>
         <div class="meter" title="رابطه با مریم و سارا">
-          <div class="meter-lbl"><span>❤️ خانه</span><span id="fam-num">۶۵</span></div>
+          <div class="meter-lbl"><span>❤️ خانه</span><span id="fam-num">65</span></div>
           <div class="meter-track"><div id="fam-fill" class="meter-fill"></div></div>
         </div>
       </div>
@@ -5306,14 +5338,11 @@ body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-s
         <button class="hub-item span2" id="hub-help"><i>❓</i><span>راهنما و کات‌سین‌ها</span></button>
       </div>
     </div>
-    <button id="dock-fab" aria-label="بازار مولوی" style="display:none"><i>🛒</i><span class="fab-lbl">مولوی</span></button>
   </div>
 </div>
 
-<div id="dock"></div>
 <button id="btn-inv-fab" aria-label="انبار" title="انبار (I)"><i>🎒</i><span>انبار</span></button>
 <div id="stock-strip" title="مشاهده انبار کامل (I)"></div>
-<div id="bar"></div>
 <div id="bar-ctx"><div class="ctx-slot-r" id="bar-ctx-r"></div><div class="ctx-slot-c" id="bar-ctx-c"></div><div class="ctx-slot-l" id="bar-ctx-l"></div></div>
 <div id="bar-fixed"></div>
 
@@ -5498,10 +5527,10 @@ const Haptic = {
   success() { this.fire([25, 35, 50]); }
 };
 const MAX_DAYS = 30;                  // 1-month deadline (30 days) — lose if deposit + tuition aren't paid!
-const BASE_GOLDCART_COST = 20000;     // 20M base -> scales live with daily +5% Dollar inflation!
+const BASE_GOLDCART_COST = 18000;     // 18M base -> scales live with daily +5% Dollar inflation!
 const FIXED_DEPOSIT_COST = 50000;     // 50M FIXED landlord deposit (NO inflation!)
-const BASE_ASGHAR_SHOP_COST = 500000; // 500M base -> Molavi Asghar Agha wholesale shop (scales with inflation)
-const BASE_TUITION_GOAL = 800000;     // 800M base -> Sara's US university tuition (scales with inflation)
+const BASE_ASGHAR_SHOP_COST = 160000; // 160M base -> Molavi Asghar Agha wholesale shop (scales with inflation)
+const BASE_TUITION_GOAL = 280000;     // 280M base -> Sara's US university tuition (scales with inflation)
 const BASE_RENT_COST = 900;           // House rent base -> scales with Dollar inflation!
 const FIXED_KIOSK_COST = 70000;       // 70M FIXED -> Iranshahr Park Kiosk (70,000,000 Toman!)
 const BASE_COIN_PRICE = 8000;         // 8M Day 1 -> exponential growth with inflation (~141M Day 25, ~258M Day 30!)
@@ -5557,7 +5586,7 @@ const UPGRADES = [
   { key: "coat",   name: "🧥 کت مرتب",        price: 1100, desc: "اعتماد بیشتر مشتریان، چونه کمتر و شهرت سریع‌تر" },
   { key: "case",   name: "🗄️ ویترین بزرگ",    price: 1600, desc: "ظرفیت انبار هر کالا از ۴۰ به ۱۲۰ عدد می‌رسد" },
   { key: "parrot", name: "🦜 طوطی سخنگو",     price: 2200, desc: "خودکار داد می‌زنه «بیاید از اسمال آقا خرید کنید!» و مشتری میاره" },
-  { key: "suit",   name: "🎩 کت‌وشلوار تجریش", price: 3500, desc: "شهرت +۳۵٪ سریع‌تر و انعام بیشتر از مشتری‌ها" }
+  { key: "suit",   name: "🎩 کت‌وشلوار تجریش", price: 3500, desc: "شهرت +35% سریع‌تر و انعام بیشتر از مشتری‌ها" }
 ];
 
 const HOME_ITEMS = [
@@ -5574,14 +5603,14 @@ const HOME_ITEMS = [
 
 // Iranshahr Park Kiosk Goods — NOW INCLUDES CIGARETTES!
 const KIOSK_GOODS = [
-  { key: "tea",      name: "☕ چای تازه",      sell: 65,  buy: 16,  cap: 60, eq: 0, isCig: false },
-  { key: "cig_reg",  name: "🚬 سیگار بهمن/وین", sell: 185, buy: 105, cap: 55, eq: 0, isCig: true  },
-  { key: "chips",    name: "🍟 چیپس",          sell: 95,  buy: 52,  cap: 45, eq: 0, isCig: false },
-  { key: "cake",     name: "🍰 کیک یزدی",      sell: 78,  buy: 36,  cap: 45, eq: 0, isCig: false },
-  { key: "cig_prem", name: "🚬 مارلبرو",       sell: 620, buy: 410, cap: 40, eq: 0, isCig: true  },
-  { key: "juice",    name: "🧃 آبمیوه",        sell: 92,  buy: 46,  cap: 40, eq: 1, isCig: false },
-  { key: "coffee",   name: "☕ اسپرسو",        sell: 180, buy: 55,  cap: 50, eq: 3, isCig: false },
-  { key: "ice",      name: "🍦 بستنی",         sell: 125, buy: 62,  cap: 35, eq: 4, isCig: false }
+  { key: "tea",      name: "☕ چای تازه",      sell: 95,  buy: 20,  cap: 90, eq: 0, isCig: false },
+  { key: "cig_reg",  name: "🚬 سیگار بهمن/وین", sell: 240, buy: 105, cap: 85, eq: 0, isCig: true  },
+  { key: "chips",    name: "🍟 چیپس",          sell: 140, buy: 55,  cap: 75, eq: 0, isCig: false },
+  { key: "cake",     name: "🍰 کیک یزدی",      sell: 135, buy: 42,  cap: 75, eq: 0, isCig: false },
+  { key: "cig_prem", name: "🚬 مارلبرو",       sell: 760, buy: 410, cap: 65, eq: 0, isCig: true  },
+  { key: "juice",    name: "🧃 آبمیوه",        sell: 165, buy: 52,  cap: 70, eq: 1, isCig: false },
+  { key: "coffee",   name: "☕ اسپرسو",        sell: 320, buy: 65,  cap: 80, eq: 3, isCig: false },
+  { key: "ice",      name: "🍦 بستنی",         sell: 220, buy: 68,  cap: 65, eq: 4, isCig: false }
 ];
 function kioskBuyPrice(g)  { return Math.max(1, Math.round(infl(g.buy) * (g.isCig && State && State.asgharOwned ? 0.5 : 1))); }
 function kioskSellPrice(g) { return Math.round(infl(g.sell) * (State && State.cartGold ? 1.25 : 1)); }
@@ -5653,7 +5682,7 @@ const ENCOUNTERS = [
     id: "cyclist_flat", icon: "🚲", female: false, minDay: 2, minCash: 70,
     title: "دوچرخه‌سوارِ پنچرشده",
     text: "پیک دوچرخه‌سوار: «اسمال آقا لاستیکم پنچر شده، ۷۰ هزار می‌دی فردا برات تو مولوی تخفیف جور کنم؟»",
-    yes: { label: "🤝 ۷۰ هزار بده", cost: 70, rep: 4, fame: 2, fam: 0, effect: "molavi_disc", msg: "🚲 برات ۱۵٪ تخفیف مولوی جور کرد!" },
+    yes: { label: "🤝 ۷۰ هزار بده", cost: 70, rep: 4, fame: 2, fam: 0, effect: "molavi_disc", msg: "🚲 برات 15% تخفیف مولوی جور کرد!" },
     no:  { label: "✋ شرمنده", rep: 0, fame: 0, fam: 0, msg: "دوچرخه‌شو هول داد و رفت" }
   },
   {
@@ -5772,7 +5801,7 @@ const ENCOUNTERS = [
     id: "soldier", icon: "🎒", female: false, minDay: 3, minCash: 500, onceOnly: true,
     title: "سربازِ جا مانده",
     text: "سرباز جوانی با کوله‌پشتی: «اسمال آقا اتوبوسم رفته، ۵۰۰ هزار تومن برای بلیت بعدی کم دارم... کمکم می‌کنی؟»",
-    yes: { label: "🤝 ۵۰۰ هزار بده", fixedCost: 500, rep: 8, fame: 5, fam: 2, coins: 2, effect: "soldier_prank", msg: "🎥 دوستش با دوربین اومد: «داشتیم برای پیجمون دوربین مخفی می‌گرفتیم! چون کمک کردی این ۲ تا سکه برای شما 🪙🪙»" },
+    yes: { label: "🤝 500K بده", fixedCost: 500, rep: 8, fame: 5, fam: 2, coins: 1, effect: "soldier_prank", msg: "🎥 دوستش با دوربین اومد: «داشتیم برای پیجمون دوربین مخفی می‌گرفتیم! چون کمک کردی این 1 سکه برای شما 🪙»" },
     no:  { label: "✋ شرمنده داداش", rep: -8, fame: -2, fam: 0, msg: "سرباز ناامید رفت و آبروت کم شد..." }
   },
   {
@@ -5821,7 +5850,7 @@ const ENCOUNTERS = [
     id: "charity_gala", icon: "🕊️", female: true, minDay: 12, minCash: 4000, tier: "high",
     title: "خیّرِ مدرسه‌ساز",
     text: "خانم خیّر محله: «اسمال آقا برای آزادی یه پدرِ بدهکار ۴ میلیون کم داریم؛ کمک کنی ۲ تا سکه‌ی امانتِ هیئت رو به نشونه‌ی قدردانی می‌دیم!»",
-    yes: { label: "❤️ ۴ میلیون کمک کن", fixedCost: 4000, rep: 18, fame: 14, fam: 10, coins: 2, msg: "🕊️ دعات کردن و ۲ سکه‌ی طلا (🪙🪙) بهت هدیه دادن!" },
+    yes: { label: "❤️ 4M کمک کن", fixedCost: 4000, rep: 18, fame: 14, fam: 10, coins: 1, msg: "🕊️ دعات کردن و 1 سکه‌ی طلا (🪙) بهت هدیه دادن!" },
     no:  { label: "✋ الان نمی‌تونم", rep: -4, fame: 0, fam: 0, msg: "با لبخند تلخی خداحافظی کرد" }
   },
   {
@@ -5935,7 +5964,7 @@ const SARA_CALLS = {
    ═══════════════════════════════════════════════════════════════════════ */
 const STORY_CHAPTERS = [
   { id: 1, tag: "فصل اول · بقا و گاری طلایی",   title: "شبِ اول اسمال آقا زیر برج آزادی",          goalText: "ضلع‌ها رو فتح کن و گاری طلایی رو بخر" },
-  { id: 2, tag: "فصل دوم · پول پیش و گسترش",    title: "۵۰ میلیون پول پیش صاحبخونه و شاگردها",     goalText: "۵۰ میلیون پول پیش ثابت صاحبخونه رو جور کن" },
+  { id: 2, tag: "فصل دوم · پول پیش و گسترش",    title: "50M پول پیش صاحبخونه و شاگردها",     goalText: "50M پول پیش ثابت صاحبخونه رو جور کن" },
   { id: 3, tag: "فصل سوم · مولوی و شهریه آمریکا", title: "خرید مغازه اصغر آقا و شهریه‌ی سارا در آمریکا", goalText: "مغازه اصغر آقا رو بخر و شهریه سارا رو تا روز ۳۰ بده" },
   { id: 4, tag: "حالت آزاد",                    title: "امپراتوریِ بساطِ اسمال آقا",               goalText: "آزادانه در تهران بچرخ و بساز" }
 ];
@@ -6142,7 +6171,7 @@ function buildCutscene(id) {
       noButtons: true,
       shots: [
         { from: [zx + 24, 16, zz + 38], to: [zx + 8, 10, zz + 28], look: [zx, 6, zz], voice: "male", speaker: "🎬 راوی", text: "آسمان تهران آرام گرفته... از دوازده قوطی کبریت زیر برج آزادی، امپراتوریِ شرافت اسمال آقا ساخته شد." },
-        { from: [px + 3.2, 2.0, pz + 3.4], to: [px + 1.8, 1.72, pz + 2.1], look: [px, 1.54, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«نفس راحت بکش مریم... هم ۵۰ میلیون پول پیش صاحبخونه رو دادم، هم شهریه‌ی دانشگاه سارا واریز شد!»" },
+        { from: [px + 3.2, 2.0, pz + 3.4], to: [px + 1.8, 1.72, pz + 2.1], look: [px, 1.54, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«نفس راحت بکش مریم... هم 50M پول پیش صاحبخونه رو دادم، هم شهریه‌ی دانشگاه سارا واریز شد!»" },
         { from: [px - 2.6, 1.9, pz + 2.8], to: [px - 1.5, 1.75, pz + 1.9], look: [px, 1.56, pz], focusActor: me, voice: "female", speaker: "📱 مریم و سارا (تماس تصویری)", text: "«باورم نمی‌شه بابا! شهریه نشست به حساب دانشگاه... مرسی اسمال آقا که نه آبروت رو فروختی، نه ما رو تنها گذاشتی!»" },
         { from: [px + 4.5, 3.2, pz - 4.2], to: [px + 2.4, 2.3, pz - 2.5], look: [px, 1.48, pz], voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«تورم و سرمای زمستون زورش به غیرت نرسید... حالا هر جای این شهر، اسم اسمال آقا رو با احترام صدا می‌زنن.»" },
         { from: [zx - 16, 12, zz + 26], to: [zx + 18, 22, zz + 44], look: [zx, 7, zz], voice: "male", speaker: "🏆 پیروزی کامل · حالت آزاد باز شد", text: "تبریک! داستان «بساط ۱» رو با افتخار تموم کردی — حالا می‌تونی آزادانه در سراسر تهران بچرخی و کسب‌وکارت رو بزرگ‌تر کنی." }
@@ -6178,7 +6207,7 @@ function buildCutscene(id) {
     tag: "🎬 پایانِ پیروزی · دست‌های خسته، دلِ روشن 🌅",
     noButtons: true,
     shots: [
-      { from: [zx + 22, 15, zz + 38], to: [zx + 10, 9, zz + 26], look: [zx, 6, zz], voice: "male", speaker: "🎬 راوی", text: "زمستون سختی بود؛ با تورم، سرما و مأمورهای شهر جنگیدی ولی بالاخره هم ۵۰ میلیون پول پیش و هم شهریه‌ی سارا جور شد!" },
+      { from: [zx + 22, 15, zz + 38], to: [zx + 10, 9, zz + 26], look: [zx, 6, zz], voice: "male", speaker: "🎬 راوی", text: "زمستون سختی بود؛ با تورم، سرما و مأمورهای شهر جنگیدی ولی بالاخره هم 50M پول پیش و هم شهریه‌ی سارا جور شد!" },
       { from: [px + 3.2, 2.0, pz + 3.4], to: [px + 1.8, 1.72, pz + 2.1], look: [px, 1.54, pz], focusActor: me, voice: "esmaal", speaker: "🧔 اسمال آقا", text: "«خدا رو شکر سرپام... شرمنده‌ی زن و بچه‌م نشدم و اسم اسمال آقا هنوز تو این میدون می‌درخشه.»" },
       { from: [px - 2.6, 1.9, pz + 2.8], to: [px - 1.5, 1.74, pz + 1.9], look: [px, 1.54, pz], focusActor: me, voice: "female", speaker: "📱 مریم و سارا", text: "«دستت درد نکنه اسمال آقا! خونه امن شد و سارا با خیال راحت درسش رو ادامه می‌ده ❤️»" },
       { from: [zx - 14, 11, zz + 26], to: [zx + 20, 22, zz + 44], look: [zx, 7, zz], voice: "male", speaker: "🏆 پیروزی کامل · حالت آزاد باز شد", text: "از پسِ تورمِ ۳۰ روزه برآمدی و برنده شدی! حالا می‌تونی آزادانه در تهران بچرخی." }
@@ -6263,7 +6292,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       shots: [
         { from: [zx + 9.2, 4.4, zz + 9.2], to: [zx + 4.2, 2.8, zz + 5.2], look: [zx, 1.35, zz], demo: "joystick", text: "جوی‌استیک / WASD = حرکت  ·  کشیدن صفحه = دوربین" },
         { from: [zx + 4.0, 2.6, zz + 4.6], to: [zx + 2.2, 2.2, zz + 3.4], look: [zx, 1.3, zz], demo: "fairSale", text: "مشتری اومد ← «بفروش»  ·  خرید بار تازه ← بازار مولوی" },
-        { from: [zx + 13, 6.2, zz + 11], to: [zx + 6.5, 4.0, zz + 7.5], look: [zx, 1.8, zz], demo: "hire", text: "۶ آشنا + امن کردن مأمور = فتح ضلع و استخدام شاگرد" }
+        { from: [zx + 13, 6.2, zz + 11], to: [zx + 6.5, 4.0, zz + 7.5], look: [zx, 1.8, zz], demo: "hire", text: "6 آشنا + امن کردن مأمور = فتح ضلع و استخدام شاگرد" }
       ]
     };
   }
@@ -6298,7 +6327,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       isTut: true,
       readDur: 1.7,
       shots: [
-        { from: [px + 3.5, 2.4, pz + 3.8], to: [px + 1.8, 2.0, pz + 2.6], look: [px, 1.35, pz], demo: "rival", text: "به غریبه ۳ بار گرون بفروشی، ۳ روز می‌ره پیش بساط رقیب!" },
+        { from: [px + 3.5, 2.4, pz + 3.8], to: [px + 1.8, 2.0, pz + 2.6], look: [px, 1.35, pz], demo: "rival", text: "به غریبه 3 بار گرون بفروشی، 3 روز می‌ره پیش بساط رقیب!" },
         { from: [px + 2.6, 2.1, pz + 2.8], to: [px + 1.4, 1.85, pz + 2.0], look: [px, 1.35, pz], demo: "timingBar", text: "با «قیمت بالا» عقربه رو دقیق روی نوار سبز نگه دار" }
       ]
     };
@@ -6311,7 +6340,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       shots: [{
         from: [px + 3.2, 2.2, pz + 3.5], to: [px + 1.8, 1.95, pz + 2.4], look: [px, 1.35, pz],
         demo: "timingBar",
-        text: "عقربه روی سبز ← «نگه دار» (یا Space)؛ خطا باعث قهر ۱ روزه می‌شه"
+        text: "عقربه روی سبز ← «نگه دار» (یا Space)؛ خطا باعث قهر 1 روزه می‌شه"
       }]
     };
   }
@@ -6323,7 +6352,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       readDur: 1.8,
       shots: [
         { from: [px + 4.4, 2.5, pz + 4.6], to: [px + 2.4, 2.0, pz + 3.0], look: [px, 1.35, pz], demo: "police", text: "بساط باز ببینتت میاد سراغت؛ سریع جمع کن یا باهاش راه بیا" },
-        { from: [px + 5.8, 3.6, pz + 6.0], to: [px + 3.0, 2.4, pz + 3.8], look: [px, 1.8, pz], demo: "hire", text: "۳ بار راه اومدن نقدی + ۶ آشنا = فتح ضلع و استخدام شاگرد" }
+        { from: [px + 5.8, 3.6, pz + 6.0], to: [px + 3.0, 2.4, pz + 3.8], look: [px, 1.8, pz], demo: "hire", text: "3 بار راه اومدن نقدی + 6 آشنا = فتح ضلع و استخدام شاگرد" }
       ]
     };
   }
@@ -6420,7 +6449,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       readDur: 1.7,
       shots: [
         { from: [21, 5.2, TZ - 8], to: [17, 3.2, TZ - 13], look: [13.5, 1.55, TZ - 17.5], demo: "rival", text: "اینجا رقیب قهوه‌فروش فعاله و شهرت تجریش جدا حساب می‌شه" },
-        { from: [12, 8.5, TZ + 12], to: [6, 5.5, TZ + 4], look: [0, 2.2, TZ - 16], demo: "tasks", text: "شهرتت به ۸۰٪ برسه، رقیب جمع می‌کنه و کل میدان دست تو می‌افته" }
+        { from: [12, 8.5, TZ + 12], to: [6, 5.5, TZ + 4], look: [0, 2.2, TZ - 16], demo: "tasks", text: "شهرتت به 80% برسه، رقیب جمع می‌کنه و کل میدان دست تو می‌افته" }
       ]
     };
   }
@@ -6431,7 +6460,7 @@ function buildTutorialCutscene(id, ctx = {}) {
       readDur: 1.7,
       shots: [
         { from: [PX + 20.5, 4.6, 2.2], to: [PX + 17.5, 3.0, -1.2], look: [PX + 14.5, 1.55, -5.5], demo: "rival", text: "اینجا هم رقیب قهوه‌فروش فعاله و شهرت محله جدا حساب می‌شه" },
-        { from: [PX - 18, 6.8, 14], to: [PX - 30, 4.5, 8], look: [PX - 41.0, 2.0, 0], demo: "kiosk", text: "شهرت ۸۰٪ = رفتن رقیب · دکه‌ی پارک غرب حوض منتظر توئه" }
+        { from: [PX - 18, 6.8, 14], to: [PX - 30, 4.5, 8], look: [PX - 41.0, 2.0, 0], demo: "kiosk", text: "شهرت 80% = رفتن رقیب · دکه‌ی پارک غرب حوض منتظر توئه" }
       ]
     };
   }
@@ -6452,7 +6481,7 @@ function buildTutorialCutscene(id, ctx = {}) {
    ═══════════════════════════════════════════════════════════════════════ */
 function createFreshState() {
   return {
-    day: 1, clock: 17.5, cash: 150, dayEarned: 0, daySpent: 0,
+    day: 1, clock: 17.5, cash: 5000, dayEarned: 0, daySpent: 0,
     coins: 0, sales: 0, rep: 0, fame: 2, family: 50, mood: 0,
     _repFrac: 0, _fameFrac: 0, _famFrac: 0, msgMaryamDay: 0, msgSaraDay: 0, lastMaryamReply: "", lastSaraReply: "",
     dollar: INITIAL_DOLLAR, dollarHistory: [110000, 142000, 165000, 188000, 232000, 265000, INITIAL_DOLLAR],
@@ -6721,7 +6750,7 @@ function fmtStarNumFa(st) {
   return st % 1 === 0 ? toFa(whole) : (toFa(whole) + "٫۵");
 }
 function fmtStarsFa(visits) {
-  return fmtStarNumFa(familiarityStars(visits)) + "/۵";
+  return fmtStarNumFa(familiarityStars(visits)) + "/5";
 }
 function isFamiliarCustomer(visits, isAlly = false) {
   return !!isAlly || (visits || 0) >= FAMILIAR_PURCHASES_GOAL;
@@ -6939,7 +6968,7 @@ function checkSideConquest(i) {
       if (!State.seenTut[kFlag]) {
         State.seenTut[kFlag] = true;
         AudioFX.chime();
-        UI.flashNews(`🧑‍🔧 پلیس و ۲۰ آشنای ${ZONES[i].name} تکمیل شد! الان می‌تونی حضوری شاگرد بذاری (با شهرت ۸۰٪ رقیب هم می‌ره)!`);
+        UI.flashNews(`🧑‍🔧 پلیس و 20 آشنای ${ZONES[i].name} تکمیل شد! الان می‌تونی حضوری شاگرد بذاری (با شهرت 80% رقیب هم می‌ره)!`);
         Save.write();
         UI.refreshActions();
       }
@@ -7006,7 +7035,7 @@ function triggerInflationWave(pct = 0.05, reason = "رشد روزانه ۵٪ د�
   NotifLog.push("📈", `دلار +۵٪ شد (${formatDollarShort(State.dollar)})`, `قیمت سکه طلا شد ${Eco.fmtShort(currentCoinSellPrice())} · شهریه: ${Eco.fmtShort(currentTuitionGoal())}`, "market", true);
   if (typeof triggerTut === "function") triggerTut("tut_inflation", { dollar: State.dollar });
 }
-function currentCoinSellPrice() { return Math.round(BASE_COIN_PRICE * Math.pow(State.inflation, 2.45)); }
+function currentCoinSellPrice() { return Math.round(BASE_COIN_PRICE * Math.pow(State.inflation, 1.55)); }
 
 /* ═══════════════════════════════════════════════════════════════════════
    5. UPGRADED PROCEDURAL AUDIO ENGINE
@@ -7016,7 +7045,7 @@ const AudioFX = {
   started: false, rainActive: false, copThreat: false, musicStep: 0,
   init() {
     if (this.started) {
-      if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
       return;
     }
     try {
@@ -7517,7 +7546,7 @@ const InjasStranger = {
         <div class="injas-coin-hero">
           <div class="injas-coin-disc"><img src="${INJAS_LOGO_URI}" alt="سکه اینجاس"></div>
           <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:900;color:#ffe6a3">سکه اختصاصی اینجاس (ارزش ۲ سکه بازی)</div>
+            <div style="font-size:13px;font-weight:900;color:#ffe6a3">سکه اختصاصی اینجاس (ارزش 2 سکه بازی)</div>
             <div style="font-size:11px;color:#d6def2;margin-top:2px">ارزش امروز: <b>${Eco.fmtShort(valNow)}</b> · قابل نگهداری یا خرج در مولوی</div>
           </div>
         </div>
@@ -7534,7 +7563,7 @@ const InjasStranger = {
         AudioFX.chime(); Haptic.success();
         UI.closePop();
         UI.floatAt(me.position, "سکه اینجاس +۱ (۲×)!", "#ff4d6d", 0.9);
-        UI.toast("سکه هدیه «اینجاس» رو گرفتی! (به قیمت ۲ سکه بازی)");
+        UI.toast("سکه هدیه «اینجاس» رو گرفتی! (به قیمت 2 سکه بازی)");
         Save.write(); UI.refreshActions();
       };
     });
@@ -9932,8 +9961,8 @@ const Crowd = {
     const c = eligible[0];
     const maxQ = State.cartGold ? 6 : (isRushHour() || State.fame >= 40 ? 4 : 3);
     const chance = clamp(0.64 + State.fame / 240 + State.rep / 300, 0.40, 0.96);
-    if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 3) {
-      TutFlow.advanceTo(4);
+    if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 1) {
+      TutFlow.advanceTo(2);
       return;
     }
     if (c && R() < chance) {
@@ -10105,7 +10134,7 @@ const Crowd = {
       if (isAlly && c.patUsed < 9) {
         if (R() < 0.55) {
           State.molaviDiscUntil = totalTime + 95;
-          UI.toast("🚕 آشنای کاسب: «برات تو مولوی ۱۵٪ تخفیف جور کردم!»");
+          UI.toast("🚕 آشنای کاسب: «برات تو مولوی 15% تخفیف جور کردم!»");
         } else {
           const candIdx = State.items.findIndex(x => x.qty >= 2 && !x.hot);
           if (candIdx >= 0) {
@@ -10253,10 +10282,10 @@ const Crowd = {
     const rivalStillHere = isRivalStillUndefeated(State.at);
     const prevStrikes = (State.overpriceCounts && State.overpriceCounts[c.id]) || 0;
     const overpriceTopHTML = buildOverpriceStripHTML(prevStrikes, isFamiliar, rivalStillHere);
-    const highSub = isFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪";
+    const highSub = isFamiliar ? "+18% · آشنا" : "+18%";
     // Fixed 2x2 RTL Grid: [TR: به قیمت, TL: تخفیف, BR: قیمت بالا, BL: ندارم]
-    const tutForceFair = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 4);
-    const tutForceOver = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 13);
+    const tutForceFair = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 2);
+    const tutForceOver = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 12);
     const clearOpStreak = () => { if (!State.overpriceZoneStreak) State.overpriceZoneStreak = {}; State.overpriceZoneStreak[State.at] = 0; };
     const opts = [
       {
@@ -10264,13 +10293,13 @@ const Crowd = {
         fn: () => {
           if (tutForceOver) { TutFlow.rejectMsg(); return; }
           clearOpStreak();
-          if (tutForceFair) { executeSaleWithUndergroundCheck(listPrice); TutFlow.advanceTo(5); return; }
+          if (tutForceFair) { executeSaleWithUndergroundCheck(listPrice); TutFlow.advanceTo(3); return; }
           if (R() < haggleOdds) startBargain(Math.round(listPrice * 0.88));
           else executeSaleWithUndergroundCheck(listPrice);
         }
       },
       {
-        tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: hasUnderground ? "آبرو +۲ · 🕶️" : "آبرو +۲", tileCls: "tile-disc", locked: (tutForceFair || tutForceOver), keepOpen: (tutForceFair || tutForceOver),
+        tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف 8%", sub: hasUnderground ? "آبرو +2 · 🕶️" : "آبرو +2", tileCls: "tile-disc", locked: (tutForceFair || tutForceOver), keepOpen: (tutForceFair || tutForceOver),
         fn: () => {
           if (tutForceFair || tutForceOver) { TutFlow.rejectMsg(); return; }
           clearOpStreak();
@@ -10326,8 +10355,8 @@ const Crowd = {
                 if (hasUnderground) Police.witness(0.88, "لو رفتن فروش زیرزمینی");
                 leave(failMsg, false, true);
               }
-              if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 13) {
-                setTimeout(() => TutFlow.advanceTo(14), 1150);
+              if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 12) {
+                setTimeout(() => TutFlow.advanceTo(13), 1150);
               } else if (rivalStillHere) scheduleOverpriceTut(c.m);
               return;
             }
@@ -10336,7 +10365,7 @@ const Crowd = {
             if (ok) {
               completeSale(Math.round(listPrice * 1.18));
               if (st.boycotted) {
-                UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
+                UI.toast(`😠 بار سوم گرون‌فروشی! ${c.name} تا 3 روز رفت پیش بساط رقیب!`, 3400);
               }
             } else {
               const failMsg = handleSaleLeverFail(c.id, c.name, c.m, hasUnderground, st.boycotted);
@@ -10845,8 +10874,8 @@ function greetOrHireCitizen(c) {
           title: `🧑‍🔧 مذاکره حضوری با ${c.name}`,
           badge: ZONES[openSide].name,
           text: c.seeker
-            ? `«جدی می‌گی اسمال آقا؟ خیلی وقته دنبال کارم! پایه ۸٪ پورسانت می‌ایستم پای بساطِ ${ZONES[openSide].name} و هر وقت جنس تموم شد خودمم می‌رم مولوی بار میارم!»`
-            : `«به خاطر اعتبار و اسمِ اسمال آقا قبول می‌کنم! می‌ایستم پای بساطِ ${ZONES[openSide].name} (۸٪ پورسانت) و خرید خودکار از مولوی هم با من.»`,
+            ? `«جدی می‌گی اسمال آقا؟ خیلی وقته دنبال کارم! پایه 8% پورسانت می‌ایستم پای بساطِ ${ZONES[openSide].name} و هر وقت جنس تموم شد خودمم می‌رم مولوی بار میارم!»`
+            : `«به خاطر اعتبار و اسمِ اسمال آقا قبول می‌کنم! می‌ایستم پای بساطِ ${ZONES[openSide].name} (8% پورسانت) و خرید خودکار از مولوی هم با من.»`,
           opts: [
             { label: "🤝 یاعلی! برو سر بساط", primary: true, fn: () => hireApprenticeInPerson(targetCitizen, openSide) },
             { label: "فعلاً نه", fn: () => {} }
@@ -10916,7 +10945,7 @@ const Police = {
   nearOfficer() {
     if (inMolavi || inHome || inKiosk) return null;
     const canClearRivalHere = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
-    const tutCopStep = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 8);
+    const tutCopStep = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 7);
     const cands = this.list
       .filter(p => p.zone === State.at && (p.bribes < SIDE_BRIBE_GOAL || canClearRivalHere) && (tutCopStep && p.i === 0 ? true : p.m.position.distanceTo(me.position) < 6.8))
       .sort((a, b) => a.m.position.distanceTo(me.position) - b.m.position.distanceTo(me.position));
@@ -10937,7 +10966,7 @@ const Police = {
       let nx = p.m.position.x, nz = p.m.position.z;
       if (p.zone < 4) {
         // Patrol clearly IN FRONT of Esmaal's stall (between the Azadi monument and the stall, matching sketch!)
-        const holdRezaTut = (p.i === 0 && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 8);
+        const holdRezaTut = (p.i === 0 && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 7);
         if (!holdRezaTut) p.t += d * 0.18;
         const z = ZONES[p.zone];
         const baseAng = Math.atan2(z.z, z.x);
@@ -11006,7 +11035,7 @@ const Police = {
         p.fovMat.opacity = (seesTarget || p.harassing) ? 0.30 : 0.14;
         p.fovMat.color.setHex((seesTarget || p.harassing) ? 0xff3b30 : 0xff7e47);
       }
-      const tutSkipCopBust = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() !== 8);
+      const tutSkipCopBust = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() !== 7);
       // After initial patrol sweep, ANY unbribed officer patrolling in front confronts open stalls in FOV!
       if (!tutSkipCopBust && out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && readyToBust) {
         const dCopStall = p.m.position.distanceTo(stall.position);
@@ -11132,7 +11161,7 @@ const Police = {
   },
   openBribeModal(p, reason, isBust, noEscapeOpt = false) {
     focusTarget = p.m;
-    const isTutCopIntro = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 8 && p.i === 0);
+    const isTutCopIntro = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 7 && p.i === 0);
     const fee = this.bribeCost(p);
     const left = Math.max(0, SIDE_BRIBE_GOAL - p.bribes);
     const bp = zoneBribeProgress(p.zone);
@@ -11156,7 +11185,7 @@ const Police = {
 
     let sideLine = "";
     if (alreadySafe && rivalCanBeCleared) {
-      sideLine = "«اینجا برات امنه اسمال آقا! با ۱ میلیون بساط رقیب رو ۱ ساعت جمع می‌کنم.»";
+      sideLine = "«اینجا برات امنه اسمال آقا! با ۱ میلیون بساط رقیب رو 1h جمع می‌کنم.»";
     } else if (isFamiliarCop) {
       if (!State.cop0IntroDone) {
         State.cop0IntroDone = true;
@@ -11188,7 +11217,7 @@ const Police = {
         tile: true, rect: true, span2: true,
         shape: "shp-circle", ico: "💵",
         label: "راه بیا (شیرینی نقدی)",
-        sub: canAfford ? `${Eco.fmtShort(fee)} · آبرو -۲` : `موجودی کمه · ${Eco.fmtShort(fee)}`,
+        sub: canAfford ? `${Eco.fmtShort(fee)} · آبرو -2` : `موجودی کمه · ${Eco.fmtShort(fee)}`,
         primary: canAfford,
         forcePrimary: canAfford,
         blink: canAfford,
@@ -11211,7 +11240,7 @@ const Police = {
             UI.toast(`مأمور رد شد · ${this.pips(p.bribes)}`);
           }
           if (isTutCopIntro) {
-            setTimeout(() => TutFlow.advanceTo(9), 650);
+            setTimeout(() => TutFlow.advanceTo(8), 650);
           }
           Save.write(); UI.refreshActions();
         }
@@ -11238,7 +11267,7 @@ const Police = {
           State.rivalClearedRem[p.zone] = ONE_GAME_HOUR_SEC;
           syncRivalVisibility();
           AudioFX.whistle(); Haptic.success();
-          UI.toast("👮 بساط رقیب تا ۱ ساعت جمع شد!", 2800);
+          UI.toast("👮 بساط رقیب تا 1h جمع شد!", 2800);
           Save.write(); UI.refreshActions();
         }
       });
@@ -11260,7 +11289,7 @@ const Police = {
           UI.floatAt(p.m.position, "🚬 فعلاً رد شد · امنیت = پول!", "#ffe396", 0.45);
           UI.toast(`🚬 سرگرد رضا: «این یه نخ فعلاً چشامو می‌بنده اسمال آقا، ولی واسه امن شدن منطقه باید پول بدی (${Eco.fmtShort(fee)})!»`, 4800);
           if (isTutCopIntro) {
-            setTimeout(() => TutFlow.advanceTo(9), 750);
+            setTimeout(() => TutFlow.advanceTo(8), 750);
           }
           Save.write(); UI.refreshActions();
         }
@@ -11272,13 +11301,13 @@ const Police = {
         tile: true,
         shape: "shp-hex", ico: "🪙",
         label: "امنیت کل آزادی",
-        sub: has2Coins ? "۲ سکه طلا" : `داری ${toFa(State.coins)}/۲ سکه`,
+        sub: has2Coins ? "2 سکه طلا" : `داری ${toFa(State.coins)}/2 سکه`,
         tileCls: "tile-high",
         locked: !has2Coins,
         keepOpen: !has2Coins,
         fn: (btn) => {
           if (State.coins < 2) {
-            showLockedDeny(btn, `⚠️ سکه کافی نداری! (داری: ${toFa(State.coins)} از ۲ سکه) — گزینه‌ی دیگه بزن`);
+            showLockedDeny(btn, `⚠️ سکه کافی نداری! (داری: ${toFa(State.coins)} از 2 سکه) — گزینه‌ی دیگه بزن`);
             return;
           }
           const azadiTiers = [500, 1000, 1500];
@@ -11292,21 +11321,21 @@ const Police = {
           const twoCoinsVal = currentCoinSellPrice() * 2;
           const diff = twoCoinsVal - remainingCash;
           const diffText = diff > 0
-            ? `⚠️ با ۲ سکه دقیقاً ${Eco.fmt(diff)} گرون‌تر از خرید نقدی همه پلیس‌های آزادی درمیاد!`
-            : `💡 در نرخ فعلی تورم، خرید با ۲ سکه ${Eco.fmt(Math.abs(diff))} به‌صرفه‌تر از نقدیه.`;
+            ? `⚠️ با 2 سکه دقیقاً ${Eco.fmt(diff)} گرون‌تر از خرید نقدی همه پلیس‌های آزادی درمیاد!`
+            : `💡 در نرخ فعلی تورم، خرید با 2 سکه ${Eco.fmt(Math.abs(diff))} به‌صرفه‌تر از نقدیه.`;
           setTimeout(() => {
             UI.showPop({
               title: "🪙 مقایسه سکه و نقدی",
               badge: "آزادی",
               moral: true,
               instant: true,
-              text: `🪙 ارزش ۲ سکه امروز: ${Eco.fmt(twoCoinsVal)}
+              text: `🪙 ارزش 2 سکه امروز: ${Eco.fmt(twoCoinsVal)}
 💵 کل نقدی ۴ پلیس آزادی: ${Eco.fmt(remainingCash)}
 ${diffText}`,
               opts: [
                 { tile: true, rect: true, span2: true, shape: "shp-circle", ico: "💵", label: "برگرد و نقدی بده", sub: "عاقلانه‌تر", primary: true, forcePrimary: true, fn: () => { setTimeout(() => Police.openBribeModal(p, reason, isBust), 60); } },
                 {
-                  tile: true, rect: true, span2: true, shape: "shp-hex", ico: "🪙", label: "خرید کل آزادی با ۲ سکه", sub: "تایید", tileCls: "tile-no", danger: true,
+                  tile: true, rect: true, span2: true, shape: "shp-hex", ico: "🪙", label: "خرید کل آزادی با 2 سکه", sub: "تایید", tileCls: "tile-no", danger: true,
                   fn: () => {
                     if (State.coins < 2) return;
                     State.coins -= 2;
@@ -11316,7 +11345,7 @@ ${diffText}`,
                       checkSideConquest(idx);
                     });
                     AudioFX.chime(); Haptic.success();
-                    UI.flashNews("🤝 با ۲ سکه، کل پلیس‌های ۴ ضلع میدان آزادی برای اسمال آقا امن شدن!");
+                    UI.flashNews("🤝 با 2 سکه، کل پلیس‌های ۴ ضلع میدان آزادی برای اسمال آقا امن شدن!");
                     Save.write(); UI.refreshActions();
                   }
                 }
@@ -11343,7 +11372,7 @@ ${diffText}`,
         tile: true, rect: true, span2: true,
         shape: "shp-stop", ico: "📦",
         label: "قبول جریمه",
-        sub: "نصف بار · آبرو +۲",
+        sub: "نصف بار · آبرو +2",
         tileCls: "tile-no",
         fn: () => { p.harassing = false; p.mustEscapeLever = false; p.cool = 24; this.seize(); addRep(2); }
       });
@@ -11498,7 +11527,7 @@ const Quest = {
       UI.showPop({
         title: "پدرِ مسن برگشت!",
         text: "«دخترمو دیدم اسمال آقا... دعای خیرش پشت سرته. این سکه‌ی طلا رو از من قبول کن — زود نفروشش، با تورم خیلی گرون‌تر می‌شه!» 🪙",
-        opts: [{ label: "🪙 با سپاس بگیر (+۱ سکه طلا)", primary: true, fn: () => { State.dadState = "done"; this.visible = false; State.coins += 1; AudioFX.chime(); UI.floatAt(me.position, "🪙 +۱ سکه!", "#ffd166"); UI.toast("🪙 ۱ سکه طلا گرفتی! نگهش دار تا با تورم گرون شه"); Save.write(); UI.refreshActions(); } }]
+        opts: [{ label: "🪙 با سپاس بگیر (+1 سکه طلا)", primary: true, fn: () => { State.dadState = "done"; this.visible = false; State.coins += 1; AudioFX.chime(); UI.floatAt(me.position, "🪙 +1 سکه!", "#ffd166"); UI.toast("🪙 1 سکه طلا گرفتی! نگهش دار تا با تورم گرون شه"); Save.write(); UI.refreshActions(); } }]
       });
     }
   }
@@ -11537,24 +11566,27 @@ function triggerKidPolicePayoff() {
 }
 
 const DAILY_POOL = [
-  ["sale",   12, 1, "سکه‌فروش سبزه‌میدون: «اسمال آقا امروز ۱۲ تا فروش داشته باش، ۱ سکه طلا جایزه‌ت.»"],
-  ["chat",   7,  1, "خبرنگار شهر: «با ۷ نفر از مردم سلام و احوالپرسی کن تا بشناسنت (جایزه: ۱ سکه).»"],
-  ["go",     [-21, -18], 1, "راننده تاکسی: «کیف مدارکم شمال‌غرب میدون آزادی افتاده، پیداش کن (ستون طلایی · ۱ سکه).»"],
-  ["sale",   16, 1, "کاسب قدیمی: «امروز ۱۶ تا فروش بزن تا مزد کار حلالت ۱ سکه طلا بگیری!»"],
-  ["molavi", 1,  1, "اصغر آقا: «یه سر بیا بازار مولوی، بارِ امانتی رو تحویل بگیر (۱ سکه طلا).»"],
-  ["go",     [23, 14], 1, "پیرزن محله: «عینکم سمت شرق میدون آزادی جا مونده، برگردونش (ستون طلایی · ۱ سکه).»"]
+  ["sale",   10, 0, "کاسب قدیمی: «اسمال آقا امروز 10 تا فروش بزن و پاداش نقدی بگیر!»"],
+  ["chat",   6,  0, "خبرنگار شهر: «با 6 نفر از مردم سلام و احوالپرسی کن تا شهرت و پاداش نقدی بگیری.»"],
+  ["go",     [-21, -18], 0, "راننده تاکسی: «کیف مدارکم شمال‌غرب آزادی افتاده، پیداش کن (ستون طلایی).»"],
+  ["sale",   14, 1, "سکه‌فروش سبزه‌میدون: «مأموریت طلایی! امروز 14 فروش بزن و 1 سکه طلا جایزه بگیر.»"],
+  ["molavi", 1,  0, "اصغر آقا: «یه سر بیا بازار مولوی، بارِ امانتی رو تحویل بگیر و شیرینی نقدی بگیر.»"],
+  ["go",     [23, 14], 0, "پیرزن محله: «عینکم سمت شرق آزادی جا مونده، پیداش کن (ستون طلایی).»"]
 ];
 const DailyQuest = {
   tick() {
     const q = State.dq;
     if (State.day < 2) {
-      const keepTutBeam = (inMolavi && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 11 && TutFlow.totalStock() < 4);
+      const keepTutBeam = (inMolavi && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 10 && !TutFlow._molaviBoughtAny);
       if (!keepTutBeam) questBeam.visible = false;
       return;
     }
     if (q.day !== State.day) {
       if (inMolavi || inHome || inKiosk || UI.popOpen || Cutscene.active || State.clock < 7.2) return;
-      const [type, target, coins, story] = DAILY_POOL[(State.day - 2) % DAILY_POOL.length];
+      const [type, target, , rawStory] = DAILY_POOL[(State.day - 2) % DAILY_POOL.length];
+      const isCoinDay = (State.day % 5 === 0 && State.day <= 25);
+      const coins = isCoinDay ? 1 : 0;
+      const story = isCoinDay ? (rawStory + " (پاداش ویژه: 1 سکه طلا)") : rawStory;
       State.dq = { day: State.day, round: 1, type, target, coins, count: 0, base: State.sales, done: false, story };
       UI.toast("📋 مأموریت امروز: " + story);
       UI.refreshActions();
@@ -11571,11 +11603,18 @@ const DailyQuest = {
     }
     if (q.count >= need) {
       q.done = true; questBeam.visible = false;
-      const cWin = q.coins || 1;
-      State.coins += cWin;
+      const cWin = q.coins || 0;
       AudioFX.chime(); addFame(4);
-      UI.floatAt(me.position, `🪙 +${toFa(cWin)} سکه طلا!`, "#ffd166", 0.7);
-      UI.toast(`🪙 مأموریت روزانه کامل شد! ${toFa(cWin)} سکه طلا گرفتی — زود نفروشش، نگه دار گرون شه!`);
+      if (cWin > 0) {
+        State.coins += cWin;
+        UI.floatAt(me.position, `🪙 +${toFa(cWin)} سکه طلا!`, "#ffd166", 0.7);
+        UI.toast(`🪙 مأموریت طلایی کامل شد! ${toFa(cWin)} سکه طلا گرفتی`);
+      } else {
+        const cashWin = infl(1400);
+        Eco.addCash(cashWin, me.position);
+        logTx("other", "پاداش مأموریت روزانه", cashWin, 1, -1);
+        UI.toast(`✅ مأموریت روزانه کامل شد! +${Eco.fmtShort(cashWin)} پاداش گرفتی`);
+      }
       Save.write(); UI.refreshActions();
     }
   },
@@ -11726,25 +11765,24 @@ function renderMinimalTutShapeSVG(kind, capText = "") {
   return `<div class="tut-shape-card">${svg}</div>`;
 }
 
-/* ── v62 Psychologically Paced Phase-1 Tutorial (5 Guided Beats + 4 Free-Practice Windows) ── */
+/* ── v63 Action-First Psychologically Paced Tutorial + Progressive HUD Disclosure ── */
 const TUT_STEPS = [
-  { id: 0,  title: "شروع کار",                 act: "intro",   hint: "توضیح را بخوان و روی «بعدی» بزن" },
-  { id: 1,  title: "وضعیت و پولت",             act: "info1",   hint: "موجودی، آبرو و شهرتت اینجاست — کلیک کن برای بعدی" },
-  { id: 2,  title: "منوی ابزار",               act: "info2",   hint: "از منوی ابزار می‌ری مولوی و انبار — کلیک کن برای شروع" },
-  { id: 3,  title: "داد بزن مشتری بیاد",      act: "shout",   hint: "روی «📣 داد بزن» بزن تا اولین مشتری بیاد سر بساط!" },
-  { id: 4,  title: "فروش اول (به‌قیمت)",       act: "serve",   hint: "روی «💰 بفروش» ← «🤝 به قیمت» بزن!" },
-  { id: 5,  title: "تمرین آزاد فروش",          act: "free",    hint: "آزادانه ۲ مشتری دیگه راه بنداز تا ریتم دستت بیاد" },
-  { id: 6,  title: "زاویه دوربین",             act: "cam",     hint: "صفحه رو به چپ و راست بکش تا زاویه دوربین بچرخه" },
-  { id: 7,  title: "تمرین دوربین و فروش",      act: "free",    hint: "دوربین رو بچرخون و ۲ فروش آزاد دیگه انجام بده" },
-  { id: 8,  title: "سرگرد رضا و یک نخ سیگار",  act: "cop",     hint: "«👮 راه بیا» ← «🚬 یک نخ سیگار» رو بزن!" },
-  { id: 9,  title: "فروش آزاد تا کم شدن بار",  act: "free",    hint: "آزادانه بفروش تا بارت کم شه و وقت خرید از مولوی برسه" },
-  { id: 10, title: "رفتن به بازار مولوی",      act: "molavi",  hint: "«☰ ابزار» ← «🛒 مولوی» رو بزن!" },
-  { id: 11, title: "خرید بار در مولوی",        act: "buyMat",  hint: "با جوی‌استیک برو سمت ستون طلایی، بار بخر و برگرد" },
-  { id: 12, title: "تمرین فروش با بار تازه",   act: "free",    hint: "با بار تازه‌ات ۲ مشتری دیگه آزادانه راه بنداز" },
-  { id: 13, title: "قیمت بالا و اهرم دقت",     act: "serve",   hint: "«💰 بفروش» ← «⚡ قیمت بالا» و اهرم رو روی سبز نگه دار!" }
+  { id: 0,  title: "شروع کار",                 act: "intro",   hint: "روی «📣 داد بزن» بزن!" },
+  { id: 1,  title: "داد بزن مشتری بیاد",      act: "shout",   hint: "روی «📣 داد بزن» بزن تا اولین مشتری بیاد سر بساط!" },
+  { id: 2,  title: "فروش اول (به‌قیمت)",       act: "serve",   hint: "روی «💰 بفروش» ← «🤝 به قیمت» بزن!" },
+  { id: 3,  title: "دخل و وضعیتت",             act: "info1",   hint: "اولین پولت نشست تو دخل! موجودی و وضعیتت اینجاست" },
+  { id: 4,  title: "تمرین آزاد فروش",          act: "free",    hint: "آزادانه 2 مشتری دیگه راه بنداز تا ریتم دستت بیاد" },
+  { id: 5,  title: "زاویه دوربین",             act: "cam",     hint: "صفحه رو به چپ و راست بکش تا زاویه دوربین بچرخه" },
+  { id: 6,  title: "تمرین دوربین و فروش",      act: "free",    hint: "دوربین رو بچرخون و 2 فروش آزاد دیگه انجام بده" },
+  { id: 7,  title: "سرگرد رضا و یک نخ سیگار",  act: "cop",     hint: "«👮 راه بیا» ← «🚬 یک نخ سیگار» رو بزن!" },
+  { id: 8,  title: "فروش آزاد تا زمان مولوی",  act: "free",    hint: "آزادانه بفروش تا آماده خرید عمده از بازار مولوی شی" },
+  { id: 9,  title: "رفتن به بازار مولوی",      act: "molavi",  hint: "«☰ ابزار» ← «🛒 مولوی» رو بزن!" },
+  { id: 10, title: "خرید بار در مولوی",        act: "buyMat",  hint: "با جوی‌استیک برو سمت ستون طلایی، بار بخر و برگرد" },
+  { id: 11, title: "تمرین فروش با بار تازه",   act: "free",    hint: "با بار تازه‌ات 2 مشتری دیگه آزادانه راه بنداز" },
+  { id: 12, title: "قیمت بالا و اهرم دقت",     act: "serve",   hint: "«💰 بفروش» ← «⚡ قیمت بالا» و اهرم رو روی سبز نگه دار!" }
 ];
 
-/* ── v62 4-Panel Dark Spotlight + Golden Edge-Glow Cutout + Frosted Glass Explanation Box ── */
+/* ── v63 4-Panel Dark Spotlight + Golden Edge-Glow Cutout + Frosted Glass Explanation Box ── */
 const TutLock = {
   _activeEl: null,
   _activeMsg: "",
@@ -11754,6 +11792,15 @@ const TutLock = {
   _infoUnlockAt: 0,
   _infoTimer: null,
   _infoKey: "",
+  _targetDismissEl: null,
+  _targetDismissFn: null,
+  _clearTargetDismiss() {
+    if (this._targetDismissEl && this._targetDismissFn) {
+      try { this._targetDismissEl.removeEventListener("pointerdown", this._targetDismissFn, true); } catch {}
+    }
+    this._targetDismissEl = null;
+    this._targetDismissFn = null;
+  },
   hide() {
     ["tut-lock-top", "tut-lock-bot", "tut-lock-left", "tut-lock-right", "tut-lock-full", "tut-lock-ring", "tut-lock-chip"].forEach(id => {
       const el = $(id); if (el) el.style.display = "none";
@@ -11761,12 +11808,14 @@ const TutLock = {
     const chip = $("tut-lock-chip");
     if (chip) chip.classList.remove("interactive");
     if (this._infoTimer) { clearInterval(this._infoTimer); this._infoTimer = null; }
+    this._clearTargetDismiss();
     this._activeEl = null;
     this._activeMsg = "";
     this._scrolledEl = null;
     this._infoMode = false;
     this._infoOnNext = null;
     this._infoKey = "";
+    if (typeof TutFlow !== "undefined") TutFlow._ctxOpen = false;
   },
   showFull(msg) {
     ["tut-lock-top", "tut-lock-bot", "tut-lock-left", "tut-lock-right", "tut-lock-ring"].forEach(id => {
@@ -11868,10 +11917,26 @@ const TutLock = {
     if (this._infoKey !== keyNow) {
       this._infoKey = keyNow;
       if (this._infoTimer) { clearInterval(this._infoTimer); this._infoTimer = null; }
+      this._clearTargetDismiss();
+      if (isInfo) {
+        const allowPass = !!opts.allowTargetClick;
+        this._targetDismissEl = el;
+        this._targetDismissFn = (ev) => {
+          if (allowPass) {
+            const cb = this._infoOnNext;
+            this.hide();
+            if (cb) cb();
+            return;
+          }
+          ev.preventDefault(); ev.stopPropagation();
+          this.tryAdvanceInfo();
+        };
+        el.addEventListener("pointerdown", this._targetDismissFn, true);
+      }
       chip.classList.toggle("interactive", isInfo);
       chip.style.display = "block";
       if (isInfo) {
-        const readMs = opts.readMs || 1400;
+        const readMs = opts.readMs || 1300;
         const startTs = performance.now();
         this._infoUnlockAt = startTs + readMs;
         const btnTxt = opts.btnLabel || "بعدی ◀";
@@ -11937,35 +12002,46 @@ const TutLock = {
 const TutFlow = {
   waitingBuyerWalk: false,
   _molaviMatchAutoOpened: false,
+  _molaviBoughtAny: false,
   _breatheStartAt: 0,
   _breatheSalesBase: 0,
   _lastSaleCloseAt: 0,
   _pendingTransition: false,
+  _finishedAt: 0,
+  _ctxOpen: false,
   isActive() {
-    return !!(State && State.tutEnabled && State.tutLinearActive && (State.tutStep || 0) < 14);
+    return !!(State && State.tutEnabled && State.tutLinearActive && (State.tutStep || 0) < 13);
   },
   step() { return State ? (State.tutStep || 0) : 99; },
   isFreeBreathingStep(s = this.step()) {
-    return s === 5 || s === 7 || s === 9 || s === 12;
+    return s === 4 || s === 6 || s === 8 || s === 11;
   },
   currentMeta() { return TUT_STEPS[Math.min(TUT_STEPS.length - 1, Math.max(0, this.step()))]; },
+  syncHudDisclosure() {
+    const b = document.body;
+    if (!b) return;
+    b.classList.remove("tut-hud-s1", "tut-hud-s2", "tut-hud-s3");
+    if (!this.isActive() || !gameStarted) return;
+    const s = this.step();
+    if (s <= 2) b.classList.add("tut-hud-s1");
+    else if (s <= 8) b.classList.add("tut-hud-s2");
+    else if (s <= 10) b.classList.add("tut-hud-s3");
+  },
   isMovementLocked() {
     if (!this.isActive() || Cutscene.active || UI.popOpen || MiniGame.active) return false;
     const s = this.step();
-    // ONLY lock camera/movement on strict opening info/button steps; NEVER during breathing practice or Molavi!
-    return (s === 1 || s === 2 || s === 3 || s === 4 || s === 10);
+    return (s === 1 || s === 2 || s === 3 || s === 9);
   },
   allowAction(actId) {
     if (!this.isActive()) return true;
     const s = this.step();
-    if (this.isFreeBreathingStep(s)) return true; // Full freedom during breathing practice windows!
+    if (this.isFreeBreathingStep(s)) return true;
     if (this.waitingBuyerWalk) return false;
-    if (s === 1 || s === 2) return false;
-    if (s === 3) return actId === "shout";
-    if (s === 4 || s === 13) return actId === "serve";
-    if (s === 8) return actId === "cop" || actId === "leaveM";
-    if (s === 10) return false;
-    if (s === 11) return actId === "buy" || actId === "leaveM";
+    if (s === 1) return actId === "shout";
+    if (s === 2 || s === 12) return actId === "serve";
+    if (s === 3 || s === 9) return false;
+    if (s === 7) return actId === "cop" || actId === "leaveM";
+    if (s === 10) return actId === "buy" || actId === "leaveM";
     return true;
   },
   rejectMsg() {
@@ -11980,21 +12056,29 @@ const TutFlow = {
     this._lastSaleCloseAt = performance.now();
     this.updatePill();
   },
+  onMolaviPurchase() {
+    this._molaviBoughtAny = true;
+    if (this.isActive() && this.step() === 10) {
+      UI.toast("✅ بار تازه خریدی! حالا مغازه رو ببند و برگرد دم بساط");
+      setTimeout(() => this.syncLock(), 60);
+    }
+  },
   updatePill() {
+    this.syncHudDisclosure();
     const el = $("tut-step-pill");
     if (!el) return;
     if (!this.isActive() || !gameStarted) { el.style.display = "none"; return; }
     const s = this.step();
-    if (s === 1 || s === 2) { el.style.display = "none"; return; }
+    if (s === 3) { el.style.display = "none"; return; }
     const m = this.currentMeta();
-    const stageMap = { 3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 3, 9: 3, 10: 4, 11: 4, 12: 4, 13: 5 };
+    const stageMap = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 4, 10: 4, 11: 4, 12: 5 };
     const stageNum = stageMap[s] || 1;
     const pct = Math.round((stageNum / 5) * 100);
     let labelTxt = this.waitingBuyerWalk ? "مشتری داره می‌آد..." : m.title;
-    if (s === 5 || s === 7 || s === 12) {
+    if (s === 4 || s === 6 || s === 11) {
       const doneS = Math.min(2, Math.max(0, (State.sales || 0) - (this._breatheSalesBase || 0)));
-      labelTxt = `${m.title} (${toFa(doneS)}/۲)`;
-    } else if (s === 9) {
+      labelTxt = `${m.title} (${toFa(doneS)}/2)`;
+    } else if (s === 8) {
       labelTxt = `فروش آزاد · موجودی: ${toFa(this.totalStock())}`;
     }
     el.style.display = "flex";
@@ -12006,38 +12090,82 @@ const TutFlow = {
   syncJoyPulse() {
     const joyEl = $("joy");
     if (!joyEl) return;
-    const wantJoy = this.isActive() && this.step() === 11 && inMolavi && !UI.popOpen && !Cutscene.active && this.totalStock() < 4;
+    const wantJoy = this.isActive() && this.step() === 10 && inMolavi && !UI.popOpen && !Cutscene.active && !this._molaviBoughtAny;
     joyEl.classList.toggle("tut-joy-pulse", !!wantJoy);
   },
+  showContextCard(key, el, msg, btnLabel = "فهمیدم ✓") {
+    if (!State || !State.tutEnabled || !el || !el.isConnected || this._ctxOpen) return false;
+    if (!State.seenFeatures) State.seenFeatures = {};
+    if (State.seenFeatures[key]) return false;
+    State.seenFeatures[key] = true;
+    Save.write();
+    this._ctxOpen = true;
+    TutLock.showEl(el, msg, {
+      clickNext: true,
+      allowTargetClick: true,
+      readMs: 1300,
+      btnLabel,
+      onNext: () => { this._ctxOpen = false; }
+    });
+    return true;
+  },
+  tickPostTutorialContext() {
+    if (this.isActive() || this._ctxOpen || !gameStarted || !State || !State.tutEnabled) return;
+    if (inMolavi || inHome || inKiosk || UI.popOpen || Cutscene.active || MiniGame.active || SpotlightTour.active || ControlsMotionGuide.active || (typeof TimeSkip !== "undefined" && TimeSkip.active)) return;
+    if (frameCount % 25 !== 0) return;
+    if (!State.seenFeatures) State.seenFeatures = {};
+    const now = performance.now();
+    // 1) Phone & Tasks spotlight (4s after linear tutorial finishes OR first claimable task!)
+    if (!State.seenFeatures.ctx_phone_tasks && (countClaimableTasks() > 0 || (this._finishedAt > 0 && now - this._finishedAt > 4000))) {
+      const ph = $("btn-phone-fab");
+      if (ph && this.showContextCard("ctx_phone_tasks", ph, "تسک‌ها (پاداش نقدی و سکه)، اهداف اصلی و مدیریت شاگردها توی «گوشی» هستن!")) return;
+    }
+    // 2) Territory Map spotlight after hiring 1st apprentice
+    if (!State.seenFeatures.ctx_map_expand && State.branches && State.branches.length >= 1) {
+      const rd = $("radar-wrap");
+      if (rd && this.showContextCard("ctx_map_expand", rd, "ضلع اول شاگرد داره! روی نقشه بزن و برو ضلع شرق تا امپراتوری بساطت بزرگ‌تر شه")) return;
+    }
+    // 3) Night & Home spotlight on first evening >= 22:30
+    if (!State.seenFeatures.ctx_night_home && State.clock >= 22.4 && State.clock < 24) {
+      const hb = $("corner-hub-btn");
+      if (hb && this.showContextCard("ctx_night_home", hb, "شب شد اسمال آقا! از منوی «ابزار» برو خونه پیش مریم و استراحت کن تا روز تازه شروع شه")) return;
+    }
+  },
   syncLock() {
+    this.syncHudDisclosure();
     this.syncJoyPulse();
-    if (!this.isActive() || !gameStarted || Cutscene.active || MiniGame.active || SpotlightTour.active || ControlsMotionGuide.active || (typeof TimeSkip !== "undefined" && TimeSkip.active)) {
+    if (!gameStarted || Cutscene.active || MiniGame.active || SpotlightTour.active || ControlsMotionGuide.active || (typeof TimeSkip !== "undefined" && TimeSkip.active)) {
+      TutLock.hide();
+      return;
+    }
+    if (this._ctxOpen) {
+      if (UI.popOpen) { TutLock.hide(); return; }
+      if (TutLock._activeEl && TutLock._activeEl.isConnected) {
+        const r = TutLock._activeEl.getBoundingClientRect();
+        if (r.width >= 6 && r.height >= 6) {
+          const pad = 7, vw = window.innerWidth, vh = window.innerHeight;
+          TutLock._positionChipNear(Math.max(0, Math.floor(r.left - pad)), Math.max(0, Math.floor(r.top - pad)), Math.min(vw, Math.ceil(r.right + pad)), Math.min(vh, Math.ceil(r.bottom + pad)));
+        }
+      }
+      return;
+    }
+    if (!this.isActive()) {
       TutLock.hide();
       return;
     }
     const s = this.step();
-    if (this.isFreeBreathingStep(s) || this.waitingBuyerWalk || s === 6) {
+    if (this.isFreeBreathingStep(s) || this.waitingBuyerWalk || s === 5) {
       TutLock.hide();
       return;
     }
 
-    // Opening Glass Info Cards (Click to Advance after brief reading opportunity)
-    if (s === 1 && !UI.popOpen) {
+    // Step 3: Reveal & spotlight Status Card AFTER 1st sale (Action first, HUD second!)
+    if (s === 3 && !UI.popOpen) {
       const sc = $("status-card");
       if (sc) {
-        TutLock.showEl(sc, "موجودی، آبرو و شهرتت اینجاست — هر فروش و تصمیمت اینجا دیده می‌شه", {
-          clickNext: true, readMs: 1400, btnLabel: "بعدی ◀",
-          onNext: () => this.advanceTo(2)
-        });
-        return;
-      }
-    }
-    if (s === 2 && !UI.popOpen) {
-      const hb = $("corner-hub-btn");
-      if (hb) {
-        TutLock.showEl(hb, "از دکمه‌ی «ابزار» می‌ری بازار مولوی، انبار، خانه و تنظیمات", {
+        TutLock.showEl(sc, "اولین پولت نشست تو دخل! موجودی (5M سرمایه اولیه + فروش)، آبرو و شهرتت اینجاست", {
           clickNext: true, readMs: 1400, btnLabel: "بزن بریم ◀",
-          onNext: () => this.advanceTo(3)
+          onNext: () => this.advanceTo(4)
         });
         return;
       }
@@ -12047,24 +12175,22 @@ const TutFlow = {
     if (UI.popOpen) {
       const box = $("box");
       if (!box) { TutLock.hide(); return; }
-      if (s === 4) {
+      if (s === 2) {
         const fairBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("به قیمت"));
         if (fairBtn) { TutLock.showEl(fairBtn, "اولین فروش رو «به‌قیمت» بده تا مشتری آشنات شه"); return; }
       }
-      if (s === 13) {
+      if (s === 12) {
         const overBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("قیمت بالا"));
         if (overBtn) { TutLock.showEl(overBtn, "«قیمت بالا» رو بزن تا اهرم دقت باز شه"); return; }
       }
-      if (s === 8) {
+      if (s === 7) {
         const cigBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("یک نخ سیگار"));
         if (cigBtn) { TutLock.showEl(cigBtn, "یه نخ سیگار به سرگرد رضا تعارف کن؛ فعلاً رد می‌شه ولی امنیت دائمی پول می‌خواد"); return; }
       }
-      if (s === 11) {
-        if (this.totalStock() < 4) {
-          const matchBuy = box.querySelector('[data-b="0:5"]:not(:disabled)') || box.querySelector('[data-b="0:1"]:not(:disabled)') || box.querySelector('[data-b="0:max"]:not(:disabled)');
-          if (matchBuy) { TutLock.showEl(matchBuy, "کبریت بخر تا بار بساطت شارژ شه"); return; }
-          const matchTab = box.querySelector('.mol-tab[data-moltab="1"]');
-          if (matchTab) { TutLock.showEl(matchTab, "تب «کبریت و پیپر» رو بزن"); return; }
+      if (s === 10) {
+        if (!this._molaviBoughtAny) {
+          const buyBtn = box.querySelector('[data-b$=":5"]:not(:disabled)') || box.querySelector('[data-b$=":1"]:not(:disabled)') || box.querySelector('[data-b$=":max"]:not(:disabled)');
+          if (buyBtn) { TutLock.showEl(buyBtn, "از هر جنسی که می‌خوای بخر تا بار بساطت پُر شه"); return; }
         } else {
           const closeBtn = box.querySelector("#mol-close");
           if (closeBtn) { TutLock.showEl(closeBtn, "بارت شارژ شد! حالا مغازه رو ببند"); return; }
@@ -12075,106 +12201,127 @@ const TutFlow = {
     }
 
     // 2) Outdoor / Molavi Main Screen -> Golden Edge-Glow on exact button
-    if (s === 3) {
+    if (s === 1) {
       const b = document.querySelector('[data-act-id="shout"]');
       if (b) { TutLock.showEl(b, "روی «داد بزن» بزن تا اولین مشتری بیاد سر بساط"); return; }
     }
-    if (s === 4 && Crowd.ready()) {
+    if (s === 2 && Crowd.ready()) {
       const b = document.querySelector('[data-act-id="serve"]');
       if (b) { TutLock.showEl(b, "مشتری رسید! روی «بفروش» بزن"); return; }
     }
-    if (s === 8) {
+    if (s === 7) {
       const b = document.querySelector('[data-act-id="cop"]');
       if (b) { TutLock.showEl(b, "سرگرد رضا جلو اومد! روی «راه بیا» بزن"); return; }
     }
-    if (s === 10 && !inMolavi) {
+    if (s === 9 && !inMolavi) {
       const pop = $("corner-hub-pop");
       const molItem = $("hub-molavi");
       if (pop && pop.classList.contains("open") && molItem) {
         TutLock.showEl(molItem, "روی «بازار مولوی» بزن تا بری خرید عمده"); return;
       }
       const hb = $("corner-hub-btn");
-      if (hb) { TutLock.showEl(hb, "بار بساطت کم شده! منوی «ابزار» رو باز کن و برو مولوی"); return; }
+      if (hb) {
+        const lowMsg = this.totalStock() <= 5
+          ? "بار بساطت کم شده! منوی «ابزار» رو باز کن و برو مولوی"
+          : "وقتشه از منوی «ابزار» بری مولوی و سیگار و جنس‌های پرسود بیاری!";
+        TutLock.showEl(hb, lowMsg);
+        return;
+      }
     }
-    if (s === 11 && inMolavi && this.totalStock() >= 4) {
+    if (s === 10 && inMolavi && this._molaviBoughtAny) {
       const lv = document.querySelector('[data-act-id="leaveM"]');
       if (lv) { TutLock.showEl(lv, "عالی! حالا برگرد سر بساطت تو میدان آزادی"); return; }
     }
-    if (s === 13 && Crowd.ready()) {
+    if (s === 12 && Crowd.ready()) {
       const b = document.querySelector('[data-act-id="serve"]');
       if (b) { TutLock.showEl(b, "حالا «بفروش» ← «قیمت بالا» رو امتحان کن"); return; }
     }
     TutLock.hide();
   },
   tick() {
-    if (!this.isActive() || !gameStarted) return;
+    if (!gameStarted) return;
+    if (!this.isActive()) {
+      this.tickPostTutorialContext();
+      return;
+    }
     const s = this.step();
     const now = performance.now();
     const calmOutdoor = !inMolavi && !inHome && !inKiosk && !UI.popOpen && !Cutscene.active && !MiniGame.active && !SpotlightTour.active && !ControlsMotionGuide.active && (now - (this._lastSaleCloseAt || 0) > 2000);
 
-    // Breathing Window 1 (Step 5): 2 free sales + >=10s -> Camera Angle minimal shape tutorial (Step 6)
-    if (s === 5 && calmOutdoor && !this._pendingTransition) {
+    // Breathing Window 1 (Step 4): 2 free sales + >=10s -> Camera Angle minimal shape tutorial (Step 5)
+    if (s === 4 && calmOutdoor && !this._pendingTransition) {
       const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
       const elapsed = now - (this._breatheStartAt || 0);
       if (salesDone >= 2 && elapsed >= 10000) {
         this._pendingTransition = true;
-        this.advanceTo(6);
+        this.advanceTo(5);
         return;
       }
     }
-    // Breathing Window 2 (Step 7): 2 free sales + >=12s -> First Police Encounter (Step 8)
-    if (s === 7 && calmOutdoor && !this._pendingTransition) {
+    // Breathing Window 2 (Step 6): 2 free sales + >=12s -> First Police Encounter (Step 7)
+    if (s === 6 && calmOutdoor && !this._pendingTransition) {
       const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
       const elapsed = now - (this._breatheStartAt || 0);
       if (salesDone >= 2 && elapsed >= 12000) {
         this._pendingTransition = true;
-        this.advanceTo(8);
+        this.advanceTo(7);
         return;
       }
     }
-    // Breathing Window 3 (Step 9): Natural play until stock <= 3 (or 4 sales) + >=12s -> Molavi (Step 10)
-    if (s === 9 && calmOutdoor && !this._pendingTransition) {
+    // Breathing Window 3 (Step 8): Natural play until stock <= 4 OR 4 sales (+ >=12s) -> Molavi (Step 9)
+    // Logical fix: if player ALREADY visited Molavi & bought fresh stock, skip straight to Step 11!
+    if (s === 8 && calmOutdoor && !this._pendingTransition) {
       const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
       const elapsed = now - (this._breatheStartAt || 0);
-      if ((this.totalStock() <= 3 || salesDone >= 4) && elapsed >= 12000) {
+      if ((State.molaviTrips > 0 || this._molaviBoughtAny) && this.totalStock() >= 10 && elapsed >= 8000) {
         this._pendingTransition = true;
-        this.advanceTo(10);
+        this.advanceTo(11);
+        return;
+      }
+      if ((this.totalStock() <= 4 || salesDone >= 4) && elapsed >= 12000) {
+        this._pendingTransition = true;
+        this.advanceTo(9);
         return;
       }
     }
-    // Breathing Window 4 (Step 12): 2 free sales with fresh stock + >=10s -> Overprice Lever (Step 13)
-    if (s === 12 && calmOutdoor && !this._pendingTransition) {
+    // Breathing Window 4 (Step 11): 2 free sales with fresh stock + >=10s -> Overprice Lever (Step 12)
+    if (s === 11 && calmOutdoor && !this._pendingTransition) {
       const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
       const elapsed = now - (this._breatheStartAt || 0);
       if (salesDone >= 2 && elapsed >= 10000) {
         this._pendingTransition = true;
-        this.advanceTo(13);
+        this.advanceTo(12);
         return;
       }
     }
 
-    // Molavi Step 11: golden 3D beacon over «🔥 کبریت و پیپر» & smooth auto-open when walking near
-    if (s === 11 && inMolavi && !UI.popOpen && !Cutscene.active && this.totalStock() < 4) {
-      const ms = MOLAVI_SECS[1];
-      if (ms) {
+    // Molavi Step 10: golden 3D beacon over Tobacco / Match shop & smooth auto-open when walking near
+    if (s === 10 && inMolavi && !UI.popOpen && !Cutscene.active && !this._molaviBoughtAny) {
+      const targetShop = (State.sales >= 2 && MOLAVI_SECS[0]) ? MOLAVI_SECS[0] : MOLAVI_SECS[1];
+      if (targetShop) {
         questBeam.visible = true;
-        questBeam.position.set(ms.x, 6.5, ms.z);
-        const dist = Math.hypot(me.position.x - ms.x, me.position.z - ms.z);
+        questBeam.position.set(targetShop.x, 6.5, targetShop.z);
+        const dist = Math.hypot(me.position.x - targetShop.x, me.position.z - targetShop.z);
         if (dist < 3.6 && !this._molaviMatchAutoOpened) {
           this._molaviMatchAutoOpened = true;
-          openMolaviShop(ms);
+          openMolaviShop(targetShop);
           return;
         }
       }
     }
 
-    // Gentle auto-recover if waiting buyer disappeared on Step 4 or Step 13
-    if ((s === 4 || s === 13) && !this.waitingBuyerWalk && !inMolavi && !inHome && !inKiosk && !Cutscene.active && !UI.popOpen && !MiniGame.active && !Crowd.waiting) {
+    if ((s === 2 || s === 12) && !this.waitingBuyerWalk && !inMolavi && !inHome && !inKiosk && !Cutscene.active && !UI.popOpen && !MiniGame.active && !Crowd.waiting) {
       this.spawnImmediateBuyer();
     }
     if (frameCount % 6 === 0) this.syncLock();
   },
   resume() {
+    if (this.isActive() && ((State.sales || 0) >= 10 || (State.conquered && State.conquered[0]) || (State.day || 1) >= 2)) {
+      State.tutStep = 99;
+      State.tutLinearActive = false;
+      Save.write();
+    }
+    this.syncHudDisclosure();
     if (!this.isActive()) { TutLock.hide(); this.updatePill(); return; }
     if (this.step() === 0) State.tutStep = 1;
     const s = this.step();
@@ -12186,8 +12333,8 @@ const TutFlow = {
       this._breatheSalesBase = State.sales || 0;
     }
     this.updatePill();
-    if ((s === 4 || s === 13) && !inMolavi && !Crowd.waiting) this.spawnImmediateBuyer();
-    if (s === 8 && !inMolavi) this.ensureRezaNear();
+    if ((s === 2 || s === 12) && !inMolavi && !Crowd.waiting) this.spawnImmediateBuyer();
+    if (s === 7 && !inMolavi) this.ensureRezaNear();
     UI.refreshActions();
     setTimeout(() => this.syncLock(), 180);
   },
@@ -12207,13 +12354,13 @@ const TutFlow = {
     if (!this.isActive()) return;
     const s = this.step();
     const m = this.currentMeta();
-    if (s === 11 && inMolavi) {
-      const ms = MOLAVI_SECS[1];
-      if (ms && Math.hypot(me.position.x - ms.x, me.position.z - ms.z) < 6.0) openMolaviShop(ms);
-      else UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی «🔥 کبریت و پیپر»!");
+    if (s === 10 && inMolavi) {
+      const targetShop = (State.sales >= 2 && MOLAVI_SECS[0]) ? MOLAVI_SECS[0] : MOLAVI_SECS[1];
+      if (targetShop && Math.hypot(me.position.x - targetShop.x, me.position.z - targetShop.z) < 6.0) openMolaviShop(targetShop);
+      else UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی مغازه!");
       return;
     }
-    if (s === 10 && !inMolavi) {
+    if (s === 9 && !inMolavi) {
       const chp = $("corner-hub-pop"); if (chp) chp.classList.add("open");
       this.syncLock();
     }
@@ -12232,7 +12379,7 @@ const TutFlow = {
     TutLock.hide();
     const startedAt = performance.now();
     const poll = setInterval(() => {
-      if (!this.isActive() || this.step() !== 4 || !this.waitingBuyerWalk) { clearInterval(poll); return; }
+      if (!this.isActive() || this.step() !== 2 || !this.waitingBuyerWalk) { clearInterval(poll); return; }
       const timedOut = performance.now() - startedAt > 6200;
       if (timedOut || Crowd.ready() || (Crowd.waiting && Crowd.waiting.m.position.distanceTo(stall.position) < 2.65)) {
         clearInterval(poll);
@@ -12278,35 +12425,36 @@ const TutFlow = {
     p0.cool = 0; p0.patrolLapWait = 0;
   },
   onEnterStep(s, customMsg = "") {
+    this.syncHudDisclosure();
     if (s === 0) {
       this.advanceTo(1);
-    } else if (s === 1 || s === 2) {
+    } else if (s === 1) {
       State.stallOut = stall.visible = true;
       setTimeout(() => this.syncLock(), 120);
-    } else if (s === 3) {
-      State.stallOut = stall.visible = true;
-      setTimeout(() => this.syncLock(), 120);
-    } else if (s === 4) {
+    } else if (s === 2) {
       this.spawnWalkingBuyerForTut();
-    } else if (s === 5) {
+    } else if (s === 3) {
       this.waitingBuyerWalk = false;
+      setTimeout(() => this.syncLock(), 220);
+    } else if (s === 4) {
       this._breatheStartAt = performance.now();
       this._breatheSalesBase = State.sales || 0;
       this._lastSaleCloseAt = performance.now();
       TutLock.hide();
-      UI.toast("✨ عالی! حالا آزادانه ۲ مشتری دیگه راه بنداز تا قلق کار دستت بیاد", 3800);
-    } else if (s === 6) {
+      UI.toast("✨ عالی! حالا آزادانه 2 مشتری دیگه راه بنداز تا قلق کار دستت بیاد", 3800);
+    } else if (s === 5) {
       TutLock.hide();
       Cutscene.playTut("tut_camera_angle", {}, () => {
-        this.advanceTo(7);
+        this.advanceTo(6);
       }, true);
-    } else if (s === 7) {
+    } else if (s === 6) {
       this._breatheStartAt = performance.now();
       this._breatheSalesBase = State.sales || 0;
       this._lastSaleCloseAt = performance.now();
       TutLock.hide();
-      UI.toast("👁️ حالا آزادانه دوربین رو بچرخون و ۲ فروش دیگه انجام بده", 3600);
-    } else if (s === 8) {
+      UI.toast("👁️ حالا آزادانه دوربین رو بچرخون و 2 فروش دیگه انجام بده", 3600);
+    } else if (s === 7) {
+      if (!inMolavi && !inHome && !inKiosk) State.stallOut = stall.visible = true;
       TutLock.hide();
       this.ensureRezaNear();
       Cutscene.playTut("tut_phase1_cop", { pos: Police.list[0] ? Police.list[0].m.position : me.position }, () => {
@@ -12314,31 +12462,36 @@ const TutFlow = {
         UI.refreshActions();
         setTimeout(() => this.syncLock(), 120);
       }, true);
-    } else if (s === 9) {
+    } else if (s === 8) {
       this._breatheStartAt = performance.now();
       this._breatheSalesBase = State.sales || 0;
       this._lastSaleCloseAt = performance.now();
       TutLock.hide();
-      UI.toast("✨ آفرین! آزادانه بفروش تا بارت کم شه و بریم بازار مولوی", 3800);
+      UI.toast("✨ آفرین! آزادانه بفروش تا آماده خرید عمده از بازار مولوی شی", 3800);
+    } else if (s === 9) {
+      if (inMolavi) { this.advanceTo(10); return; }
+      const msg9 = this.totalStock() <= 5
+        ? "🛒 بارت داره تموم می‌شه! از منوی «ابزار» برو بازار مولوی"
+        : "🛒 وقتشه با سرمایه‌ت بری مولوی و سیگار و جنس‌های پرسود بیاری!";
+      UI.flashNews(msg9, 4600);
+      setTimeout(() => this.syncLock(), 160);
     } else if (s === 10) {
-      UI.flashNews("🛒 بارت داره تموم می‌شه! از منوی «ابزار» برو بازار مولوی", 4600);
-      setTimeout(() => this.syncLock(), 140);
-    } else if (s === 11) {
-      if (State.cash < 50) State.cash = 60;
       this._molaviMatchAutoOpened = false;
+      this._molaviBoughtAny = false;
       TutLock.hide();
       Cutscene.playTut("tut_molavi_joy", {}, () => {
-        UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی، بار بخر و برگرد!", 4200);
+        UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی، جنس بخر و برگرد!", 4200);
       }, true);
-    } else if (s === 12) {
+    } else if (s === 11) {
       State.stallOut = stall.visible = true;
       this._breatheStartAt = performance.now();
       this._breatheSalesBase = State.sales || 0;
       this._lastSaleCloseAt = performance.now();
       TutLock.hide();
-      UI.toast("✨ بار تازه آوردی! ۲ مشتری دیگه آزادانه راه بنداز", 3600);
-    } else if (s === 13) {
+      UI.toast("✨ بار تازه آوردی! 2 مشتری دیگه آزادانه راه بنداز", 3600);
+    } else if (s === 12) {
       State.stallOut = stall.visible = true;
+      if (this.totalStock() < 1 && State.items[0]) State.items[0].qty = 3;
       TutLock.hide();
       Cutscene.playTut("tut_overprice_intro", {}, () => {
         this.spawnImmediateBuyer();
@@ -12346,15 +12499,17 @@ const TutFlow = {
         UI.refreshActions();
         setTimeout(() => this.syncLock(), 140);
       }, true);
-    } else if (s >= 14) {
+    } else if (s >= 13) {
       State.tutStep = 99;
       State.tutLinearActive = false;
       this.waitingBuyerWalk = false;
+      this._finishedAt = performance.now();
       TutLock.hide();
+      this.syncHudDisclosure();
       this.updatePill();
       Save.write();
       Cutscene.playTut("tut_phase1_outro", {}, () => {
-        UI.toast("🎉 آموزش تموم شد! از اینجا به بعد همه‌چیز آزاده و دست خودته");
+        UI.toast("🎉 آموزش اولیه تموم شد! از اینجا به بعد همه‌چیز آزاده و دست خودته");
       }, true);
     }
   },
@@ -12363,7 +12518,10 @@ const TutFlow = {
     State.tutLinearActive = false;
     this.waitingBuyerWalk = false;
     this._pendingTransition = false;
+    this._ctxOpen = false;
+    this._finishedAt = performance.now();
     TutLock.hide();
+    this.syncHudDisclosure();
     this.syncJoyPulse();
     Save.write();
     this.updatePill();
@@ -12372,15 +12530,15 @@ const TutFlow = {
     UI.toast("✅ آموزش رد شد؛ حالا همه‌چیز آزاده!");
   }
 };
-window.addEventListener("resize", () => { if (typeof TutFlow !== "undefined" && TutFlow.isActive()) setTimeout(() => TutFlow.syncLock(), 90); });
-window.addEventListener("orientationchange", () => { if (typeof TutFlow !== "undefined" && TutFlow.isActive()) setTimeout(() => TutFlow.syncLock(), 220); });
+window.addEventListener("resize", () => { if (typeof TutFlow !== "undefined" && (TutFlow.isActive() || TutFlow._ctxOpen)) setTimeout(() => TutFlow.syncLock(), 90); });
+window.addEventListener("orientationchange", () => { if (typeof TutFlow !== "undefined" && (TutFlow.isActive() || TutFlow._ctxOpen)) setTimeout(() => TutFlow.syncLock(), 220); });
 
 /* ── Dedicated Guided Progression Tasks (📋 تسک‌ها) with Exact Coin Rewards! ── */
 const GUIDE_TASKS = [
   {
     id: "t_matches_cigs", icon: "🔥", title: "شروع کار: فروش کبریت و خرید سیگار ارزون",
-    desc: "۶ تا کبریت بفروش و از مولوی «پیپر و فیلتر» و «بهمن کوچیک» بخر",
-    coins: 0, cash: 300, fame: 5,
+    desc: "6 تا کبریت بفروش و از مولوی «پیپر و فیلتر» و «بهمن کوچیک» بخر",
+    coins: 0, cash: 600, fame: 5,
     prog: () => {
       const m = Math.min(6, State.itemSales[0] || 0);
       const hasPaper = (State.items[4].qty > 0 || (State.itemSales[4] || 0) > 0) ? 1 : 0;
@@ -12391,26 +12549,26 @@ const GUIDE_TASKS = [
   {
     id: "t_samovar", icon: "🫖", title: "خرید سماور چای (ضلع دوم/سوم آزادی)",
     desc: "توی ضلع شرق یا شمال، از غرفه «سماور و ویترین» مولوی سماور چای بخر (رفتگر هم میاد چای بخواد!)",
-    coins: 0, cash: 450, fame: 5,
-    prog: () => ({ cur: State.up.tea ? 1 : 0, max: 1, text: State.up.tea ? "خریداری شد" : "۰ / ۱" })
+    coins: 0, cash: 900, fame: 5,
+    prog: () => ({ cur: State.up.tea ? 1 : 0, max: 1, text: State.up.tea ? "خریداری شد" : "0 / 1" })
   },
   {
     id: "t_potato", icon: "🥔", title: "فروش سیب‌زمینی و تخم‌مرغ داغ",
-    desc: "از غرفه «خاروبار» مولوی سیب‌زمینی بخر و ۵ تا بفروش",
-    coins: 0, cash: 650, fame: 6,
+    desc: "از غرفه «خاروبار» مولوی سیب‌زمینی بخر و 5 تا بفروش",
+    coins: 0, cash: 1200, fame: 6,
     prog: () => { const c = Math.min(5, State.itemSales[5] || 0); return { cur: c, max: 5, text: `${c} / ۵ فروش` }; }
   },
   {
-    id: "t_case", icon: "🗄️", title: "خرید بساط / ویترین بزرگ (توتوریال و ضلع آخر)",
-    desc: "از غرفه «سماور و ویترین» مولوی ویترین بزرگ بخر تا ظرفیتت ۳ برابر شه",
-    coins: 1, cash: 0, fame: 6,
-    prog: () => ({ cur: State.up.case ? 1 : 0, max: 1, text: State.up.case ? "خریداری شد" : "۰ / ۱" })
+    id: "t_case", icon: "🗄️", title: "خرید بساط / ویترین بزرگ",
+    desc: "از غرفه «سماور و ویترین» مولوی ویترین بزرگ بخر تا ظرفیتت 3 برابر شه",
+    coins: 0, cash: 2000, fame: 6,
+    prog: () => ({ cur: State.up.case ? 1 : 0, max: 1, text: State.up.case ? "خریداری شد" : "0 / 1" })
   },
   {
-    id: "t_parrot", icon: "🦜", title: "خرید طوطی سخنگو (توتوریال و ضلع آخر)",
+    id: "t_parrot", icon: "🦜", title: "خرید طوطی سخنگو",
     desc: "از «پرنده‌فروشی» مولوی طوطی بخر تا داد بزنه و مشتری بیاره سر بساطت!",
-    coins: 1, cash: 0, fame: 8,
-    prog: () => ({ cur: State.up.parrot ? 1 : 0, max: 1, text: State.up.parrot ? "خریداری شد" : "۰ / ۱" })
+    coins: 0, cash: 2500, fame: 8,
+    prog: () => ({ cur: State.up.parrot ? 1 : 0, max: 1, text: State.up.parrot ? "خریداری شد" : "0 / 1" })
   },
   {
     id: "t_azadi_0", icon: "🏴", title: "فتح ضلع جنوب آزادی + شاگرد ۱",
@@ -12422,9 +12580,9 @@ const GUIDE_TASKS = [
     }
   },
   {
-    id: "t_azadi_1", icon: "🏴", title: "فتح ضلع شرق آزادی + سماور + شاگرد ۲",
-    desc: "بعد جنوب برو ضلع شرق، سماور چای بگیر (یا تو شمال)، ۳ رشوه + ۶ آشنا و شاگرد بذار",
-    coins: 1, cash: 0, fame: 6,
+    id: "t_azadi_1", icon: "🏴", title: "فتح ضلع شرق آزادی + سماور + شاگرد 2",
+    desc: "بعد جنوب برو ضلع شرق، سماور چای بگیر، 3 رشوه + 6 آشنا و شاگرد بذار",
+    coins: 0, cash: 3500, fame: 6,
     prog: () => {
       const cq = State.conquered[1] ? 1 : 0, br = State.branches.some(b => b.side === 1) ? 1 : 0;
       const sm = State.up.tea ? 1 : 0;
@@ -12441,9 +12599,9 @@ const GUIDE_TASKS = [
     }
   },
   {
-    id: "t_azadi_3", icon: "👑", title: "تکمیل آزادی: ضلع غرب + طوطی + بساط بزرگ + شاگرد ۴",
-    desc: "آخرین ضلع آزادی (غرب) رو بگیر، طوطی و ویترین بزرگ بخر و شاگرد ۴ رو بذار تا تجریش و ایرانشهر باز شن",
-    coins: 2, cash: 0, fame: 10,
+    id: "t_azadi_3", icon: "👑", title: "تکمیل آزادی: ضلع غرب + طوطی + بساط بزرگ + شاگرد 4",
+    desc: "آخرین ضلع آزادی (غرب) رو بگیر، طوطی و ویترین بزرگ بخر و شاگرد 4 رو بذار تا تجریش و ایرانشهر باز شن",
+    coins: 1, cash: 5000, fame: 10,
     prog: () => {
       const cq = State.conquered[3] ? 1 : 0, br = State.branches.some(b => b.side === 3) ? 1 : 0;
       const pt = State.up.parrot ? 1 : 0, cs = State.up.case ? 1 : 0;
@@ -12451,24 +12609,24 @@ const GUIDE_TASKS = [
     }
   },
   {
-    id: "t_deposit", icon: "🏠", title: "پرداخت ۵۰ میلیون پول پیش صاحبخونه",
-    desc: "از دفترچه اهداف، ۵۰ میلیون ثابت پول پیش خونه رو پرداخت کن",
+    id: "t_deposit", icon: "🏠", title: "پرداخت 50M پول پیش صاحبخونه",
+    desc: "از دفترچه اهداف، 50M ثابت پول پیش خونه رو پرداخت کن",
     coins: 1, cash: 0, fame: 10,
     prog: () => ({ cur: State.depositPaid ? 1 : 0, max: 1, text: State.depositPaid ? "پرداخت شد" : `${Math.min(100, Math.round(State.cash / currentDepositCost() * 100))}٪` })
   },
   {
-    id: "t_tajrish", icon: "🏔️", title: "فتح میدان تجریش + شاگرد ۵",
-    desc: "هر ۲ مأمور تجریش رو امن کن (۶ رشوه) + ۶ آشنا + شاگرد بذار",
-    coins: 2, cash: 0, fame: 12,
+    id: "t_tajrish", icon: "🏔️", title: "فتح میدان تجریش + شاگرد 5",
+    desc: "هر 2 مأمور تجریش رو امن کن (6 رشوه) + 20 آشنا (یا شهرت 80%) + شاگرد بذار",
+    coins: 1, cash: 10000, fame: 12,
     prog: () => {
       const cq = State.conquered[4] ? 1 : 0, br = State.branches.some(b => b.side === 4) ? 1 : 0;
       return { cur: cq + br, max: 2, text: `فتح ${cq}/1 · شاگرد ${br}/1` };
     }
   },
   {
-    id: "t_park", icon: "⛲", title: "فتح پارک هنرمندان (ایرانشهر) + شاگرد ۶",
-    desc: "هر ۲ مأمور پارک رو امن کن (۶ رشوه) + ۶ آشنا + شاگرد بذار",
-    coins: 2, cash: 0, fame: 12,
+    id: "t_park", icon: "⛲", title: "فتح پارک هنرمندان (ایرانشهر) + شاگرد 6",
+    desc: "هر 2 مأمور پارک رو امن کن (6 رشوه) + 20 آشنا (یا شهرت 80%) + شاگرد بذار",
+    coins: 1, cash: 12000, fame: 12,
     prog: () => {
       const cq = State.conquered[5] ? 1 : 0, br = State.branches.some(b => b.side === 5) ? 1 : 0;
       return { cur: cq + br, max: 2, text: `فتح ${cq}/1 · شاگرد ${br}/1` };
@@ -12476,15 +12634,15 @@ const GUIDE_TASKS = [
   },
   {
     id: "t_asghar", icon: "🏢", title: "خرید مغازه اصغر آقا در مولوی",
-    desc: "مغازه دخانیات مولوی رو بخر تا خرید سیگار نصف شه و رقابت اصلی با تورم شروع شه!",
-    coins: 2, cash: 0, fame: 15,
-    prog: () => ({ cur: State.asgharOwned ? 1 : 0, max: 1, text: State.asgharOwned ? "مالک شدی" : `${Math.min(100, Math.round(State.cash / currentAsgharShopCost() * 100))}٪` })
+    desc: "مغازه دخانیات مولوی رو بخر تا خرید سیگار نصف شه و سود عمده‌فروشی بیاد!",
+    coins: 1, cash: 25000, fame: 15,
+    prog: () => ({ cur: State.asgharOwned ? 1 : 0, max: 1, text: State.asgharOwned ? "مالک شدی" : `${Math.min(100, Math.round(State.cash / currentAsgharShopCost() * 100))}%` })
   },
   {
     id: "t_tuition", icon: "🎓", title: "هدف نهایی: پرداخت شهریه دانشگاه سارا (آمریکا)",
-    desc: "از تورم جلو بیفت و قبل از پایان روز ۳۰ شهریه‌ی دانشگاه سارا رو بده!",
+    desc: "از تورم جلو بیفت و قبل از پایان روز 30 شهریه‌ی دانشگاه سارا رو بده!",
     coins: 0, cash: 0, fame: 20,
-    prog: () => ({ cur: State.tuitionPaid ? 1 : 0, max: 1, text: State.tuitionPaid ? "پیروزی! 🏆" : `${Math.min(100, Math.round(State.cash / currentTuitionGoal() * 100))}٪` })
+    prog: () => ({ cur: State.tuitionPaid ? 1 : 0, max: 1, text: State.tuitionPaid ? "پیروزی! 🏆" : `${Math.min(100, Math.round(State.cash / currentTuitionGoal() * 100))}%` })
   }
 ];
 
@@ -12727,18 +12885,18 @@ function openSecretBenefactor() {
     title: "🤫 خیّرِ ناشناس بازار",
     badge: "روز " + toFa(State.day) + " · کمک مخفیانه",
     moral: true,
-    text: "پیرمردی با پالتوی تیره آروم میاد کنار بساطت، نگاهی به اطراف می‌ندازه و یواشکی کیسه‌ی کوچیکی می‌ذاره توی دستت:\n\n«اسمال آقا، آهسته بگیر کسی نبینه... بچه‌های بازار و کسبه‌ی قدیمی شنیدن برای خرج دخترت تو آمریکا و پول پیش خونه‌ت چقدر شبانه‌روز دویدی. این ۵ تا سکه‌ی طلا رو از طرف بازار جمع کردیم؛ برو کارتو تموم کن، حلالت باشه مرد!» 🪙🪙🪙🪙🪙",
+    text: "پیرمردی با پالتوی تیره آروم میاد کنار بساطت، نگاهی به اطراف می‌ندازه و یواشکی کیسه‌ی کوچیکی می‌ذاره توی دستت:\n\n«اسمال آقا، آهسته بگیر کسی نبینه... بچه‌های بازار و کسبه‌ی قدیمی شنیدن برای خرج دخترت تو آمریکا و پول پیش خونه‌ت چقدر شبانه‌روز دویدی. این 2 تا سکه‌ی طلا رو از طرف بازار جمع کردیم؛ برو کارتو تموم کن، حلالت باشه مرد!» 🪙🪙",
     opts: [
       {
-        label: "🥹 با بغض و سپاس بگیر (+۵ سکه طلا 🪙)",
+        label: "🥹 با بغض و سپاس بگیر (+2 سکه طلا 🪙)",
         primary: true,
         fn: () => {
-          State.coins += 5;
+          State.coins += 2;
           addFamily(10, "همتِ مخفیانه‌ی کسبه‌ی بازار");
           addRep(5);
           AudioFX.chime();
-          UI.floatAt(me.position, "🪙 +۵ سکه طلا!", "#ffd166", 0.9);
-          UI.flashNews("🤫 ۵ سکه طلا گرفتی! (ارزش فعلی ۵ سکه: " + Eco.fmtShort(currentCoinSellPrice() * 5) + " — برو پیش اصغر آقا نقدشون کن!)");
+          UI.floatAt(me.position, "🪙 +2 سکه طلا!", "#ffd166", 0.9);
+          UI.flashNews("🤫 2 سکه طلا گرفتی! (ارزش فعلی 2 سکه: " + Eco.fmtShort(currentCoinSellPrice() * 2) + " — برو پیش اصغر آقا نقدشون کن!)");
           Save.write(); UI.refreshActions();
         }
       }
@@ -12837,8 +12995,10 @@ function openBranchQuickModal(idx, fromApp = false) {
       const zName = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${toFa(idx + 1)}`;
       const trig = s.tillTrigger;
       const spend = s.restockSpend;
+      const effTrig = infl(trig);
+      const effSpend = infl(spend);
       const tillNow = s.till || 0;
-      const tillPct = Math.min(100, Math.round((tillNow / Math.max(1, trig)) * 100));
+      const tillPct = Math.min(100, Math.round((tillNow / Math.max(1, effTrig)) * 100));
       const boostRem = s.boostRem || 0;
       const effortRem = s.effortRem || 0;
       const pushCool = s.pushCool || 0;
@@ -12877,7 +13037,7 @@ function openBranchQuickModal(idx, fromApp = false) {
             <span class="brq-morale-pill ${mMeta.cls}">${mMeta.txt} ${toFa(morale)}٪</span>
           </div>
           <div class="ph-bar-track"><div class="ph-bar-fill" style="width:${tillPct}%"></div></div>
-          <div class="brq-shared-pill">✅ حساب مشترک فعاله: فروش‌ها مستقیم میان تو موجودیت · هر ${Eco.fmtShort(trig)} ← ${Eco.fmtShort(spend)} خرید</div>
+          <div class="brq-shared-pill">✅ حساب مشترک فعاله · نرخ روز (با تورم): هر ${Eco.fmtShort(effTrig)} ← ${Eco.fmtShort(effSpend)} خرید</div>
         </div>
         <div class="brq-cfg-box">
           <div class="brq-cfg-hdr">
@@ -13102,10 +13262,10 @@ function openDealerQuickModal(slotIdx) {
 }
 
 function staffGap(s) {
-  const bonusFast = (s.boostRem || 0) > 0 ? 2.0 : 0;
-  const pushFast  = (s.effortRem || 0) > 0 ? 1.6 : 0;
-  const moraleAdj = (typeof s.morale === "number" && s.morale < 30) ? 1.8 : 0;
-  return Math.max(5.2, 13.5 - Math.min(s.xp || 0, 30) * 0.18 - bonusFast - pushFast - (State.cartGold ? 1.2 : 0) + moraleAdj);
+  const bonusFast = (s.boostRem || 0) > 0 ? 1.8 : 0;
+  const pushFast  = (s.effortRem || 0) > 0 ? 1.4 : 0;
+  const moraleAdj = (typeof s.morale === "number" && s.morale < 30) ? 1.6 : 0;
+  return Math.max(3.6, 10.2 - Math.min(s.xp || 0, 30) * 0.16 - bonusFast - pushFast - (State.cartGold ? 1.0 : 0) + moraleAdj);
 }
 function staffStars(s) { return "⭐".repeat(1 + Math.min(4, ((s.xp || 0) / 8) | 0)); }
 
@@ -13349,8 +13509,8 @@ function tickBranches(d) {
     }
     asgharIncomeT -= d;
     if (asgharIncomeT <= 0) {
-      asgharIncomeT = 18.0;
-      const wholesaleProfit = infl(5200);
+      asgharIncomeT = 16.0;
+      const wholesaleProfit = infl(14000);
       Eco.addCash(wholesaleProfit);
       UI.toast(`🏢 سود عمده‌فروشی مغازه مولوی: +${Eco.fmtShort(wholesaleProfit)}`);
     }
@@ -13362,7 +13522,7 @@ function tickBranches(d) {
     const sameZoneGrp = (State.at < 4 && b.side < 4) || b.side === State.at;
     const isVisHere = canSeeBranches && o.s && o.s.visible && sameZoneGrp;
     ensureBranchDefaults(b.staff);
-    const bTrig = b.staff.tillTrigger, bSpend = b.staff.restockSpend;
+    const bTrig = infl(b.staff.tillTrigger), bSpend = infl(b.staff.restockSpend);
     if ((b.staff.boostRem || 0) > 0) b.staff.boostRem = Math.max(0, b.staff.boostRem - d);
     if ((b.staff.effortRem || 0) > 0) b.staff.effortRem = Math.max(0, b.staff.effortRem - d);
     if ((b.staff.pushCool || 0) > 0) b.staff.pushCool = Math.max(0, b.staff.pushCool - d);
@@ -13439,7 +13599,7 @@ function tickBranches(d) {
     // Check available non-hot stock; if empty, emergency smart mini-restock from SHARED ACCOUNT!
     let pool = State.items.filter(x => x.qty >= 1 && !x.hot);
     if (pool.length === 0 && b.staff.autoRestock !== false) {
-      const emerBudget = Math.min(bSpend, 2000, Math.floor(State.cash * 0.6));
+      const emerBudget = Math.min(bSpend, infl(2500), Math.floor(State.cash * 0.6));
       if (emerBudget >= 20) {
         const res = smartStaffRestock(b.staff, emerBudget);
         if (res.spent > 0) {
@@ -13456,11 +13616,13 @@ function tickBranches(d) {
 
     const w = pick(pool); if (!w) return;
     const wIdx = State.items.indexOf(w);
-    const bundleMax = Math.min(Math.floor(w.qty), 1 + Math.min(2, ((b.staff.xp || 0) / 10) | 0) + (State.cartGold ? 1 : 0) + (b.side >= 4 ? 1 : 0));
+    const bundleMax = Math.min(Math.floor(w.qty), 2 + Math.min(2, ((b.staff.xp || 0) / 8) | 0) + (State.cartGold ? 1 : 0) + (b.side >= 4 ? 2 : 0));
     const soldQty = Math.max(1, Math.min(Math.floor(w.qty), 1 + ((R() * bundleMax) | 0)));
     w.qty -= soldQty;
-    const bonusMult = ((b.staff.boostRem || 0) > 0 ? 1.22 : 1.0) * ((b.staff.effortRem || 0) > 0 ? 1.12 : 1.0);
-    const got = Math.round(w.sell * soldQty * (1 - (b.staff.rate || 0.08)) * bonusMult);
+    const bonusMult = ((b.staff.boostRem || 0) > 0 ? 1.24 : 1.0) * ((b.staff.effortRem || 0) > 0 ? 1.14 : 1.0);
+    const zoneMult = b.side === 5 ? 1.65 : (b.side === 4 ? 1.50 : 1.15);
+    const fameMult = 1 + Math.min(0.28, (State.fame || 0) / 360);
+    const got = Math.round(w.sell * soldQty * (1 - (b.staff.rate || 0.08)) * bonusMult * zoneMult * fameMult);
     State.sales += soldQty;
     b.staff.xp = (b.staff.xp || 0) + 1;
     b.staff.total = (b.staff.total || 0) + got;
@@ -13688,10 +13850,10 @@ const Kiosk = {
     const kRivalStillHere = isRivalStillUndefeated(5);
     const kPrevStrikes = (State.overpriceCounts && State.overpriceCounts[b.p.id]) || 0;
     const kOverpriceTopHTML = buildOverpriceStripHTML(kPrevStrikes, kFamiliar, kRivalStillHere);
-    const kHighSub = kFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪";
+    const kHighSub = kFamiliar ? "+18% · آشنا" : "+18%";
     const opts = [
       { tile: true, shape: "shp-circle", ico: "🤝", label: "به قیمت", sub: Eco.fmtShort(listPrice), primary: true, blink: true, fn: () => R() < 0.24 ? startKioskBargain(Math.round(listPrice * 0.88)) : this.completeKioskSale(listPrice) },
-      { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف ۸٪", sub: "آبرو +۲", tileCls: "tile-disc", fn: () => { addRep(2); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
+      { tile: true, shape: "shp-diamond", ico: "🔻", label: "تخفیف 8%", sub: "آبرو +2", tileCls: "tile-disc", fn: () => { addRep(2); this.completeKioskSale(Math.round(listPrice * 0.92)); } },
       {
         tile: true, shape: "shp-hex", ico: "⚡", label: "قیمت بالا", sub: kHighSub, tileCls: "tile-high", blink: "amber",
         fn: () => {
@@ -13721,7 +13883,7 @@ const Kiosk = {
             }
             if (ok) {
               this.completeKioskSale(Math.round(listPrice * 1.18));
-              if (boycotted) UI.toast(`😠 بار سوم گرون‌فروشی! ${b.p.name} تا ۳ روز رفت پیش بساط رقیب!`, 3400);
+              if (boycotted) UI.toast(`😠 بار سوم گرون‌فروشی! ${b.p.name} تا 3 روز رفت پیش بساط رقیب!`, 3400);
             } else {
               const failMsg = handleSaleLeverFail(b.p.id, b.p.name, b.m, false, boycotted);
               Save.write();
@@ -13786,13 +13948,13 @@ const Kiosk = {
       if (!inKiosk) {
         this.staffT -= d;
         if (this.staffT <= 0) {
-          this.staffT = Math.max(5.2, staffGap(ks) * 0.85);
+          this.staffT = Math.max(3.4, staffGap(ks) * 0.68);
           const avail = this.openGoods().filter(x => (State.kioskStock[x.key] || 0) > 0);
           const g = pick(avail);
           if (g) {
-            const qtySold = Math.min(State.kioskStock[g.key], 1 + ((R() * (State.cartGold ? 2 : 1)) | 0));
+            const qtySold = Math.min(State.kioskStock[g.key], 2 + ((R() * (State.cartGold ? 3 : 2)) | 0));
             State.kioskStock[g.key] -= qtySold;
-            const kBonusMult = (ks.boostRem || 0) > 0 ? 1.20 : 1.0;
+            const kBonusMult = ((ks.boostRem || 0) > 0 ? 1.22 : 1.0) * 1.32;
             const v = Math.round(kioskSellPrice(g) * qtySold * (1 - (ks.rate || 0.08)) * kBonusMult);
             State.sales += qtySold;
             ks.xp = (ks.xp || 0) + 1; ks.today = (ks.today || 0) + v; ks.total = (ks.total || 0) + v;
@@ -13823,8 +13985,8 @@ const Kiosk = {
           boughtAny = true;
         }
       }
-      const allFull = this.openGoods().every(g => (State.kioskStock[g.key] || 0) >= g.cap);
-      if (allFull && budget > 0) {
+      const wellStocked = this.openGoods().every(g => (State.kioskStock[g.key] || 0) >= Math.floor(g.cap * 0.65));
+      if (wellStocked && budget > 0) {
         Eco.addCash(budget);
         State.kioskTill = 0;
       } else {
@@ -13886,7 +14048,7 @@ const Kiosk = {
             State.injasCoins = (State.injasCoins || 0) + 1;
             AudioFX.chime(); Haptic.success();
             UI.floatAt(me.position, "🪙 سکه اینجاس +۱ (شیرینی دکه!)", "#ff4d6d", 0.9);
-            UI.flashNews("🎭 شیرینی خرید دکه از طرف اینجاس: +۱ سکه‌ی اختصاصی اینجاس گرفتی!", 6200, "snitch-warn-alert");
+            UI.flashNews("🎭 شیرینی خرید دکه از طرف اینجاس: +1 سکه‌ی اختصاصی اینجاس گرفتی!", 6200, "snitch-warn-alert");
             Save.write();
             this.injasAgent = null;
             this.dismissBuyer();
@@ -14227,12 +14389,12 @@ function payDepositGoal() {
   const cost = currentDepositCost(); // 50M FIXED (no inflation!)
   if (!Eco.pay(cost)) return;
   State.depositPaid = true;
-  addFamily(20, "پرداخت ۵۰ میلیون پول پیش صاحبخونه");
+  addFamily(20, "پرداخت 50M پول پیش صاحبخونه");
   addRep(12, "خوش‌قولی با صاحبخونه");
   addFame(8);
   AudioFX.chime();
   logIntel("lastBigBuy", "پول پیش صاحبخونه");
-  UI.flashNews("🏠 آفرین اسمال آقا! ۵۰ میلیون پول پیش صاحبخونه پرداخت شد — دیگه خیال مریم راحته!");
+  UI.flashNews("🏠 آفرین اسمال آقا! 50M پول پیش صاحبخونه پرداخت شد — دیگه خیال مریم راحته!");
   Story.checkProgress(); Save.write();
 }
 
@@ -14343,14 +14505,14 @@ const Story = {
     if ((State.itemSales[0] || 0) < 6) {
       const hasPaper = (State.items[4].qty > 0 || (State.itemSales[4] || 0) > 0);
       const hasCig = (State.items[1].qty > 0 || (State.itemSales[1] || 0) > 0);
-      if (!hasPaper) return { text: `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/۶) و پیپر بخر`, run: goMolaviSec(1) };
-      if (!hasCig) return { text: `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/۶) و بهمن بخر`, run: goMolaviSec(0) };
-      return { text: `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/۶) · بزن برای تسک‌ها`, run: () => openTasksCenter() };
+      if (!hasPaper) return { text: `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/6) و پیپر بخر`, run: goMolaviSec(1) };
+      if (!hasCig) return { text: `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/6) و بهمن بخر`, run: goMolaviSec(0) };
+      return { text: `🔥 کبریت بفروش (${toFa(State.itemSales[0] || 0)}/6) · بزن برای تسک‌ها`, run: () => openTasksCenter() };
     }
     if (!State.up.tea) return { text: `🫖 سماور چای از مولوی بخر · ${Eco.fmtShort(infl(850))}`, run: goMolaviSec(5) };
     if ((State.itemSales[5] || 0) < 5) {
-      if ((State.items[5].qty || 0) < 1) return { text: `🥔 سیب‌زمینی از مولوی بخر (${toFa(State.itemSales[5] || 0)}/۵)`, run: goMolaviSec(2) };
-      return { text: `🥔 سیب‌زمینی بفروش (${toFa(State.itemSales[5] || 0)}/۵) · بزن برای تسک‌ها`, run: () => openTasksCenter() };
+      if ((State.items[5].qty || 0) < 1) return { text: `🥔 سیب‌زمینی از مولوی بخر (${toFa(State.itemSales[5] || 0)}/5)`, run: goMolaviSec(2) };
+      return { text: `🥔 سیب‌زمینی بفروش (${toFa(State.itemSales[5] || 0)}/5) · بزن برای تسک‌ها`, run: () => openTasksCenter() };
     }
     if (!State.up.case) return { text: `🗄️ ویترین بزرگ از مولوی بخر · ${Eco.fmtShort(infl(1600))}`, run: goMolaviSec(5) };
     if (!State.up.parrot) return { text: `🦜 طوطی سخنگو از مولوی بخر · ${Eco.fmtShort(infl(2200))}`, run: goMolaviSec(3) };
@@ -14439,7 +14601,7 @@ const Story = {
             title: "🏆 پیروزی بزرگ اسمال آقا در روز " + toFa(State.day) + "!",
             badge: "برنده شدی · حالت آزاد باز شد",
             moral: true,
-            text: "هم ۵۰ میلیون پول پیش صاحبخونه رو دادی و هم شهریه‌ی دانشگاه سارا در آمریکا رو به نرخ روز (" + Eco.fmt(currentTuitionGoal()) + ") جور کردی!\nحالا می‌تونی آزادانه در سراسر تهران بچرخی یا داستان جدیدی شروع کنی.",
+            text: "هم 50M پول پیش صاحبخونه رو دادی و هم شهریه‌ی دانشگاه سارا در آمریکا رو به نرخ روز (" + Eco.fmt(currentTuitionGoal()) + ") جور کردی!\nحالا می‌تونی آزادانه در سراسر تهران بچرخی یا داستان جدیدی شروع کنی.",
             opts: [
               { label: "🌆 ادامه در حالت آزاد", primary: true, fn: () => { UI.toast("🌆 حالت آزاد فعاله! آزادانه در تهران بچرخ اسمال آقا"); } },
               { label: "🔄 شروع داستان جدید", fn: () => { Save.clear(); location.reload(); } }
@@ -14476,7 +14638,7 @@ const Story = {
           <div class="ph-kpi-row">
             <div class="ph-kpi"><b>${Eco.fmtShort(State.cash)}</b><span>موجودی نقد</span></div>
             <div class="ph-kpi"><b>${toFa(State.coins)} 🪙</b><span>ارزش: ${Eco.fmtShort(State.coins * currentCoinSellPrice())}</span></div>
-            <div class="ph-kpi"><b>${toFa(this.claimedTotal())}/۶</b><span>مناطق فتح‌شده</span></div>
+            <div class="ph-kpi"><b>${toFa(this.claimedTotal())}/6</b><span>مناطق فتح‌شده</span></div>
           </div>
           <div class="ph-tip" style="margin:0">🎯 <b>هدف نهایی تا روز ۳۰:</b> پرداخت <b>پول پیش صاحبخونه (۵۰ میلیون ثابت)</b> + <b>شهریه دانشگاه سارا (بروز با تورم)</b>. هر هدفِ داستان که پولش جور بشه از همین‌جا پرداخت می‌شه!</div>
           <div class="shop-list">
@@ -14615,7 +14777,7 @@ function goToZone(idx) {
     UI.toast(idx === 5 ? "⛲ پارک هنرمندان · کنار حوض (رقیب و دکه‌ی ایرانشهر اینجان)" : "📍 " + z.zoneLabel);
   }
   if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
-    if (TutFlow.step() === 8) setTimeout(() => TutFlow.ensureRezaNear(), 200);
+    if (TutFlow.step() === 7) setTimeout(() => TutFlow.ensureRezaNear(), 200);
     TutFlow.updatePill();
   }
   requestShadowRefresh(); snapCamera(); UI.refreshActions();
@@ -14650,7 +14812,7 @@ function openTerritoryMenu(selectedKey = null) {
             ? `🧑‍🔧 شاگرد فعال · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(4))}٪/۸۰٪`
             : (canPlaceBranchInZone(4)
                 ? `✨ آماده شاگرد! · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(4))}٪/۸۰٪`
-                : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 ${toFa(kn)}/۲۰ (شاگرد) · ⭐ ${toFa(currentZoneFame(4))}٪/۸۰٪`));
+                : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 ${toFa(kn)}/2۰ (شاگرد) · ⭐ ${toFa(currentZoneFame(4))}٪/۸۰٪`));
     } else {
       locked = State.sales < 10 && !State.open[5];
       lockMsg = locked ? "اول ۱۰ فروش داشته باش تا مسیر پارک هنرمندان باز شه!" : "";
@@ -14660,7 +14822,7 @@ function openTerritoryMenu(selectedKey = null) {
             ? `🧑‍🔧 شاگرد فعال · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(5))}٪/۸۰٪`
             : (canPlaceBranchInZone(5)
                 ? `✨ آماده شاگرد! · ⭐ شهرت برای رفتن رقیب: ${toFa(currentZoneFame(5))}٪/۸۰٪`
-                : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 ${toFa(kn)}/۲۰ (شاگرد) · ⭐ ${toFa(currentZoneFame(5))}٪/۸۰٪`));
+                : `👮 ${toFa(bp.done)}/${toFa(bp.goal)} · 👥 ${toFa(kn)}/2۰ (شاگرد) · ⭐ ${toFa(currentZoneFame(5))}٪/۸۰٪`));
     }
     return {
       key: String(i), name: z.zoneLabel, shortName: z.name, locked, lockMsg,
@@ -14737,7 +14899,7 @@ function openTerritoryMenu(selectedKey = null) {
     box.innerHTML = phoneStatusHTML() + `
       <div class="pop-hdr">
         <h3 class="pop-title">🗺️ نقشه تهران</h3>
-        <span class="pop-badge">فتح ${toFa(Story.claimedTotal())}/۶</span>
+        <span class="pop-badge">فتح ${toFa(Story.claimedTotal())}/6</span>
         <button class="ph-chip-btn" style="flex:0;min-width:56px" id="tm-back">↩ گوشی</button>
       </div>
       <div class="tmap-wrap">
@@ -14935,8 +15097,8 @@ function enterMolavi(autoSecIdx = -1) {
   me.position.set(MX, 0, 14); me.rotation.y = Math.PI;
   requestShadowRefresh();
   UI.refreshActions();
-  if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 10) {
-    TutFlow.advanceTo(11);
+  if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 9) {
+    TutFlow.advanceTo(10);
   }
   if (autoSecIdx >= 0 && MOLAVI_SECS[autoSecIdx]) {
     setTimeout(() => {
@@ -14952,8 +15114,8 @@ function leaveMolavi() {
   if (State.daySpent > molaviStartSpent) State.molaviTrips++;
   goToZone(State.at);
   if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
-    if (TutFlow.step() === 11 && TutFlow.totalStock() >= 4) TutFlow.advanceTo(12);
-    else if (TutFlow.step() === 8) TutFlow.ensureRezaNear();
+    if (TutFlow.step() === 10 && TutFlow._molaviBoughtAny) TutFlow.advanceTo(11);
+    else if (TutFlow.step() === 7) TutFlow.ensureRezaNear();
   }
   if (hotContraband) { hotContraband = false; Police.witness(0.55, "حمل جنس زیرزمینی"); }
 }
@@ -15252,7 +15414,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
         ${isTobacco && !State.asgharOwned ? `<div class="ph-card"><div class="ph-card-top"><span class="ph-card-title">🏢 خرید مغازه‌ی دخانیات اصغر آقا</span><span class="pop-badge">${Eco.fmtShort(asgharCost)}</span></div><div class="ph-card-sub">بعد از خرید: قیمت خرید همه‌ی سیگارها <b>نصف</b> می‌شه + شارژ اتومات + درآمد عمده‌فروشی!</div><button class="opt-btn primary" id="mol-buy-asghar" ${State.cash < asgharCost ? "disabled" : ""}>🏢 خرید مغازه (${Eco.fmtShort(asgharCost)})</button></div>` : ""}
         ${isTobacco ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-quick">⚡ شارژ سریع سیگارهای باز (+۱۰ هر کدام)</button></div>` : ""}
         ${cardsHtml ? `<div class="prod-grid">${cardsHtml}</div>` : emptyShopMsg}
-        ${isTobacco && State.coins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-coin">🪙 فروش ۱ سکه (+${Eco.fmtShort(coinP)})</button>${State.coins > 1 ? `<button class="ph-chip-btn green" id="mol-coin-all">🪙 فروش همه (${toFa(State.coins)} سکه = +${Eco.fmtShort(coinP * State.coins)})</button>` : ""}</div>` : ""}
+        ${isTobacco && State.coins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn gold" id="mol-coin">🪙 فروش 1 سکه (+${Eco.fmtShort(coinP)})</button>${State.coins > 1 ? `<button class="ph-chip-btn green" id="mol-coin-all">🪙 فروش همه (${toFa(State.coins)} سکه = +${Eco.fmtShort(coinP * State.coins)})</button>` : ""}</div>` : ""}
         ${isTobacco && State.injasCoins > 0 ? `<div class="ph-actions"><button class="ph-chip-btn" id="mol-injas-coin" style="background:linear-gradient(135deg,#a60028,#6b0019);border-color:#ff4d6d;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px"><img src="${INJAS_LOGO_URI}" style="width:16px;height:16px" alt=""> فروش سکه اینجاس ۲× (+${Eco.fmtShort(coinP * 2)})</button></div>` : ""}
       </div>
       <div class="shop-footer">
@@ -15283,10 +15445,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
           logTx("buy", `خرید ${it.name}`, -bCost, q, bIdx);
           AudioFX.click(); Haptic.tap();
           if (it.hot) hotContraband = true;
-          if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 11 && TutFlow.totalStock() >= 4) {
-            UI.toast("✅ بارت شارژ شد! حالا مغازه رو ببند و برگرد دم بساط");
-            setTimeout(() => TutFlow.syncLock(), 60);
-          }
+          if (typeof TutFlow !== "undefined") TutFlow.onMolaviPurchase();
           openMolaviShop(sec, true);
         }
       };
@@ -15296,7 +15455,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
         const u = UPGRADES.find(x => x.key === btn.dataset.up);
         if (u && Eco.pay(infl(u.price))) {
           const uCost = infl(u.price); State.up[u.key] = true; logTx("other", `خرید ${u.name}`, -uCost, 1, -1); applyUpgradeVisual(u.key); AudioFX.chime(); UI.toast("✨ " + u.name + " اضافه شد!");
-          /* Upgrades purchased organically */
+          if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 10 && TutFlow.totalStock() >= 4) TutFlow.onMolaviPurchase();
           openMolaviShop(sec, true);
         }
       };
@@ -15312,7 +15471,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
         const need = Math.min(10, Math.max(0, cap - Math.floor(it.qty)));
         if (need > 0 && Eco.pay(it.buy * need, true)) { it.qty += need; bought += need; logItemStat(id, "buy", need, it.buy * need); logTx("buy", `شارژ ${it.name}`, -(it.buy * need), need, id); }
       });
-      if (bought > 0) { AudioFX.chime(); UI.toast(`⚡ ${toFa(bought)} بسته سیگار سریع خریدی!`); openMolaviShop(sec, true); }
+      if (bought > 0) { AudioFX.chime(); UI.toast(`⚡ ${toFa(bought)} بسته سیگار سریع خریدی!`); if (typeof TutFlow !== "undefined") TutFlow.onMolaviPurchase(); openMolaviShop(sec, true); }
       else UI.toast("یا پول کافی نیست یا قفسه پره!");
     };
     const sellCoins = (count) => {
@@ -15325,7 +15484,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
       /* Coin sales happen organically */
       if (State.day < 18) {
         const earlyPoliceHint = !State.conquered[0]
-          ? "\n💡 البته اگر الان اوایل بازی سر خرید پلیس اول گیر افتادی، فروش ۱ سکه برای رد کردن پلیس و باز کردن ضلع اول کاملاً منطقیه!"
+          ? "\n💡 البته اگر الان اوایل بازی سر خرید پلیس اول گیر افتادی، فروش 1 سکه برای رد کردن پلیس و باز کردن ضلع اول کاملاً منطقیه!"
           : "";
         UI.showPop({
           title: State.asgharOwned ? "🪙 فروش سکه در دخانیات اسمال آقا" : "🪙 فروش سکه پیش اصغر آقا",
@@ -15663,7 +15822,7 @@ function openWalletApp(initialTab = "ledger") {
       if (activeTab === "ledger") {
         const filteredTx = (dayFilter === 0 ? allTx : allTx.filter(x => x.d === dayFilter)).slice().reverse();
         const chipsHTML = [
-          `<button class="wl-day-chip${dayFilter === 0 ? " active" : ""}" data-wlday="0">همه (۳ روز)</button>`,
+          `<button class="wl-day-chip${dayFilter === 0 ? " active" : ""}" data-wlday="0">همه (3 روز)</button>`,
           ...validDays.map((dv, idx) => `<button class="wl-day-chip${dayFilter === dv ? " active" : ""}" data-wlday="${dv}">${idx === 0 ? "امروز" : (idx === 1 ? "دیروز" : "پریروز")} (D${toFa(dv)})</button>`)
         ].join("");
         const prevHist = [
@@ -15738,7 +15897,7 @@ function openWalletApp(initialTab = "ledger") {
           ensureBranchDefaults(b.staff);
           const zN = ZONES[b.side] ? ZONES[b.side].name : `شعبه ${toFa(idx + 1)}`;
           sellers.push({
-            ico: "🧑‍🔧", title: `${b.staff.name} · ${zN}`, sub: `فروش: ${toFa(b.staff.xp || 0)} · شارژ: ${toFa(b.staff.restocks || 0)} · هر ${Eco.fmtShort(b.staff.tillTrigger).replace(" T", "")}`,
+            ico: "🧑‍🔧", title: `${b.staff.name} · ${zN}`, sub: `فروش: ${toFa(b.staff.xp || 0)} · شارژ: ${toFa(b.staff.restocks || 0)} · هر ${Eco.fmtShort(infl(b.staff.tillTrigger)).replace(" T", "")}`,
             today: b.staff.today || 0, total: b.staff.total || 0, openFn: () => openBranchQuickModal(idx, true)
           });
         });
@@ -15802,7 +15961,7 @@ function openWalletApp(initialTab = "ledger") {
         ${tabHTML}
         <div class="sleep-strip-bar">
           <span>🪙 سکه: <b>${toFa(State.coins)}</b></span>
-          <span>🎭 اینجاس: <b>${toFa(State.injasCoins || 0)}×۲</b></span>
+          <span>🎭 اینجاس: <b>${toFa(State.injasCoins || 0)}×2</b></span>
           <span>💵 ${formatDollarShort(State.dollar)}</span>
         </div>
         <div class="ph-home-bar"></div>`;
@@ -15849,7 +16008,7 @@ function openProfileApp() {
       </div>
       <div class="ph-kpi-row">
         <div class="ph-kpi"><b>🪙 ${toFa(State.coins)}</b><span>سکه (${Eco.fmtShort(coinP)})</span></div>
-        <div class="ph-kpi"><b style="color:#ff8ea3">${toFa(State.injasCoins || 0)} ×۲</b><span>سکه اینجاس</span></div>
+        <div class="ph-kpi"><b style="color:#ff8ea3">${toFa(State.injasCoins || 0)} ×2</b><span>سکه اینجاس</span></div>
         <div class="ph-kpi"><b>${toFa(State.sales)}</b><span>کل فروش</span></div>
       </div>
       <div class="ph-home-bar"></div>`;
@@ -16083,7 +16242,7 @@ function getInjasDeltaReport(prev, now) {
   if (hasPrev && !prev.asgharOwned && now.asgharOwned) deltas.push("مغازه‌ی اصغر آقا رو در مولوی خریدی که نقطه‌ی عطف دخلت می‌شه");
   if (hasPrev && !prev.rival4 && now.rival4) deltas.push("رقیب تجریش رو شکست دادی و محله رو مال خودت کردی");
   if (hasPrev && !prev.rival5 && now.rival5) deltas.push("رقیب پارک هنرمندان کم آورد و رفت");
-  if (dConq > 0) deltas.push(`${toFa(dConq)} منطقه‌ی جدید فتح کردی (${toFa(now.conquered)}/۶)`);
+  if (dConq > 0) deltas.push(`${toFa(dConq)} منطقه‌ی جدید فتح کردی (${toFa(now.conquered)}/6)`);
   if (dBranches > 0) deltas.push(`${toFa(dBranches)} شاگرد رسمی جدید گذاشتی`);
   if (State.open[4] && !now.rival4 && dFame4 > 0) deltas.push(`شهرتت جلوی رقیب تجریش +${toFa(dFame4)}٪ رفت بالا (الان ${toFa(now.fame4)}٪)`);
   if (State.open[5] && !now.rival5 && dFame5 > 0) deltas.push(`شهرتت تو پارک هنرمندان +${toFa(dFame5)}٪ رشد کرد (الان ${toFa(now.fame5)}٪)`);
@@ -16128,7 +16287,7 @@ function getInjasFocusedCoaching(prev, now) {
   // B) Rival Strategy (Tajrish & Iranshahr)
   if (State.open[4] && !now.rival4) {
     const rem4 = Math.max(0, 80 - now.fame4);
-    tips.push(`برای زمین زدن رقیب تجریش فقط ${toFa(rem4)}٪ شهرت دیگه کم داری؛ به مشتری‌های غیرآشنا ۳ بار گرون نفروش که نرن سراغ رقیب، و اگه مأمور امن شد ازش بخواه ۱ ساعت بساط رقیب رو جمع کنه.`);
+    tips.push(`برای زمین زدن رقیب تجریش فقط ${toFa(rem4)}٪ شهرت دیگه کم داری؛ به مشتری‌های غیرآشنا ۳ بار گرون نفروش که نرن سراغ رقیب، و اگه مأمور امن شد ازش بخواه 1h بساط رقیب رو جمع کنه.`);
   } else if (State.open[5] && !now.rival5) {
     const rem5 = Math.max(0, 80 - now.fame5);
     tips.push(`توی پارک هنرمندان ${toFa(rem5)}٪ دیگه شهرت بگیری رقیب مجبور می‌شه جمع کنه و بره؛ با فروش منظم، تخفیف حساب‌شده و هماهنگی با مأمورها سریع‌تر به ۸۰٪ می‌رسی.`);
@@ -16157,7 +16316,7 @@ function getInjasFocusedCoaching(prev, now) {
       tips.push(`هدفت رو بذار روی مغازه‌ی اصغر آقا در مولوی (${Eco.fmtShort(asgharCost)})؛ اونجا خرید سیگارت رو نصف می‌کنه و درآمد عمده‌فروشی برات می‌سازه — سکه‌هاتم تا روزهای آخر نگه دار تا با تورم، پیش خودش گرون‌تر نقد کنی.`);
     }
   } else if (!State.depositPaid || !State.tuitionPaid) {
-    tips.push(`الان که مغازه‌ی اصغر آقا و شعبه‌هات برات دخل می‌سازن، چشم از هدف اصلی برندار: ${!State.depositPaid ? "۵۰ میلیون پول پیش ثابت صاحبخونه" : `شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())})`} — سکه‌هات بهترین پشتوانه‌ی روزهای آخرن.`);
+    tips.push(`الان که مغازه‌ی اصغر آقا و شعبه‌هات برات دخل می‌سازن، چشم از هدف اصلی برندار: ${!State.depositPaid ? "50M پول پیش ثابت صاحبخونه" : `شهریه‌ی دانشگاه سارا (${Eco.fmtShort(currentTuitionGoal())})`} — سکه‌هات بهترین پشتوانه‌ی روزهای آخرن.`);
   }
 
   // D) Side Missions (Tasks, Daily Quest, Elderly Father, Teen Boy, Encounters)
@@ -16778,7 +16937,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
         regBranches.forEach(({ b, idx }) => {
           const s = b.staff; if (!s) return;
           ensureBranchDefaults(s);
-          const trig = s.tillTrigger, spend = s.restockSpend;
+          const trig = infl(s.tillTrigger), spend = infl(s.restockSpend);
           const tillNow = s.till || 0;
           const tillPct = Math.min(100, Math.round((tillNow / Math.max(1, trig)) * 100));
           const boostRem = s.boostRem || 0;
@@ -16933,7 +17092,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
             logTx("other", `پاداش ${b.staff.name}`, -200, 1, -1);
             b.staff.boostRem = ONE_GAME_HOUR_SEC;
             AudioFX.chime(); Haptic.success();
-            UI.toast(`⚡ پاداش داده شد! دخل ${b.staff.name} به مدت ۱ ساعت بازی ۲۰٪ بیشتر شد!`);
+            UI.toast(`⚡ پاداش داده شد! دخل ${b.staff.name} به مدت 1h بازی ۲۰٪ بیشتر شد!`);
             Save.write();
           }
           renderBr();
@@ -16955,7 +17114,7 @@ function openBranchesApp(selRegion = "azadi", selTab = "official") {
           logTx("other", `پاداش فروشنده دکه`, -200, 1, -1);
           State.kioskStaff.boostRem = ONE_GAME_HOUR_SEC;
           AudioFX.chime(); Haptic.success();
-          UI.toast(`⚡ پاداش داده شد! دخل ${State.kioskStaff.name} در دکه به مدت ۱ ساعت بازی ۲۰٪ بیشتر شد!`);
+          UI.toast(`⚡ پاداش داده شد! دخل ${State.kioskStaff.name} در دکه به مدت 1h بازی ۲۰٪ بیشتر شد!`);
           Save.write();
         }
         renderBr();
@@ -17308,7 +17467,7 @@ function openMarketPulse() {
       <div class="ph-card">
         <div class="ph-card-title">💡 تأثیر دلار روی اقتصاد بازی</div>
         <div class="ph-card-sub">
-          • هر روز دلار آزاد <b>۵٪ رشد می‌کنه</b> و تمام هدف‌ها به جز <b>۵۰ میلیون پول پیش (ثابت)</b> با تورم بالا می‌رن.<br>
+          • هر روز دلار آزاد <b>۵٪ رشد می‌کنه</b> و تمام هدف‌ها به جز <b>50M پول پیش (ثابت)</b> با تورم بالا می‌رن.<br>
           • قیمت بروز امروز: 🛺 گاری طلایی <b>${Eco.fmtShort(currentGoldCartCost())}</b> · 🏢 مغازه اصغر <b>${Eco.fmtShort(currentAsgharShopCost())}</b> · 🎓 شهریه آمریکا <b>${Eco.fmtShort(currentTuitionGoal())}</b><br>
           • <b>سپر ضدتورم:</b> هر سکه طلا امروز <b>${Eco.fmtShort(coinP)}</b> می‌ارزه — سکه‌هاتو نگه دار و روزهای آخر به اصغر آقا بفروش!
         </div>
@@ -17812,7 +17971,7 @@ const UI = {
     renderFn(box);
     this.injectTopClose(box);
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
+    $("stock-strip").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
     if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
       setTimeout(() => TutFlow.syncLock(), 50);
       setTimeout(() => TutFlow.syncLock(), 230);
@@ -17824,7 +17983,7 @@ const UI = {
     renderFn(box);
     if (!locked) this.injectTopClose(box);
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0"; if ($("dock-fab")) $("dock-fab").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
+    $("stock-strip").style.opacity = "0"; if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
   },
   _typeTimer: null,
   _choiceGuardTimer: null,
@@ -18046,8 +18205,7 @@ const UI = {
     }
 
     $("pop").classList.add("open");
-    $("bar").style.opacity = "0"; $("stock-strip").style.opacity = "0";
-    if ($("dock-fab")) $("dock-fab").style.opacity = "0";
+    $("stock-strip").style.opacity = "0";
     if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "0"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "0";
     if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
       setTimeout(() => TutFlow.syncLock(), 40);
@@ -18068,8 +18226,7 @@ const UI = {
     this.popOpen = false; this.modalLocked = false; popClosedAt = performance.now();
     joyX = 0; joyY = 0; joyRawX = 0; joyRawY = 0; joyKnobTgtX = 0; joyKnobTgtY = 0; dragState = null;
     $("pop").classList.remove("open");
-    $("bar").style.opacity = "1"; $("stock-strip").style.opacity = "1";
-    if ($("dock-fab")) $("dock-fab").style.opacity = "1";
+    $("stock-strip").style.opacity = "1";
     if ($("btn-phone-fab")) $("btn-phone-fab").style.opacity = "1"; if ($("btn-behind-fab")) $("btn-behind-fab").style.opacity = "1";
     lastActionSig = "";
     this.refreshActions();
@@ -18116,10 +18273,10 @@ const UI = {
     let pulseId = null;
     const inPhase1Guide = !State.conquered[0] || !State.branches.some(b => b.side === 0);
     if (tutOn && !TutFlow.isFreeBreathingStep(tutStepNow)) {
-      if (tutStepNow === 3) pulseId = "shout";
-      else if (tutStepNow === 4 || tutStepNow === 13) pulseId = "serve";
-      else if (tutStepNow === 8) pulseId = inMolavi ? "leaveM" : "cop";
-      else if (tutStepNow === 11 && inMolavi) pulseId = TutFlow.totalStock() >= 4 ? "leaveM" : "buy";
+      if (tutStepNow === 1) pulseId = "shout";
+      else if (tutStepNow === 2 || tutStepNow === 12) pulseId = "serve";
+      else if (tutStepNow === 7) pulseId = inMolavi ? "leaveM" : "cop";
+      else if (tutStepNow === 10 && inMolavi) pulseId = TutFlow._molaviBoughtAny ? "leaveM" : "buy";
     } else if (ringing) pulseId = "phone";
     else if (lateNightHome) pulseId = "home";
     else {
@@ -18142,7 +18299,7 @@ const UI = {
     if (hubHome) hubHome.style.display = (!inHome && (State.clock >= 22.25 || State.clock < 6.5)) ? "flex" : "none";
     const showMol = !inMolavi && !inHome && !inKiosk;
     if (hubWrap && hubBtn) {
-      const tutMolNow = tutOn && showMol && tutStepNow === 10;
+      const tutMolNow = tutOn && showMol && tutStepNow === 9;
       hubBtn.classList.toggle("guide-alert", ((lowStock && showMol) || tutMolNow) && !hubBtn.classList.contains("amber-alert"));
       hubBtn.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#ff9f1c;color:#1b1102">!</span>' : ""}<i>☰</i><span class="hub-lbl">ابزار</span>`;
     }
@@ -18311,7 +18468,7 @@ const UI = {
                <span>|</span>
                <span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 ${toFa(bp.done)}/${toFa(bp.goal)}</span>
                <span>|</span>
-               <span class="cq-chip${kn >= ELITE_KNOWN_GOAL ? " done" : ""}">👥 ${toFa(kn)}/۲۰${hasBr ? " · 🧑‍🔧" : (canPlaceBranchInZone(State.at) ? " · شاگرد✓" : "")}</span>`
+               <span class="cq-chip${kn >= ELITE_KNOWN_GOAL ? " done" : ""}">👥 ${toFa(kn)}/2۰${hasBr ? " · 🧑‍🔧" : (canPlaceBranchInZone(State.at) ? " · شاگرد✓" : "")}</span>`
             : `<span class="cq-chip${bp.done >= bp.goal ? " done" : ""}">👮 امنیت: ${toFa(bp.done)}/${toFa(bp.goal)}</span>
                <span>|</span>
                <span class="cq-chip${kn >= SIDE_KNOWN_GOAL ? " done" : ""}">👥 آشنا: ${toFa(kn)}/${toFa(SIDE_KNOWN_GOAL)}</span>`);
@@ -18443,10 +18600,7 @@ $("pop").onclick = e => {
   if (!UI.modalLocked) { AudioFX.click(); Haptic.tap(); UI.closePop(); }
 };
 
-$("dock-fab").onclick = e => {
-  e.stopPropagation(); AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle();
-  if (!UI.popOpen && !Cutscene.active && !inMolavi && !inHome && !inKiosk) enterMolavi();
-};
+/* Legacy #dock-fab removed in v63 (replaced by #corner-hub-wrap) */
 $("cash-val").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); $("status-card").classList.toggle("meters-open"); syncTopNotificationLane(); setTimeout(syncTopNotificationLane, 220); };
 $("btn-inv-fab").onclick = () => { AudioFX.init(); AudioFX.click(); Haptic.tap(); resetIdle(); if (!UI.popOpen && !Cutscene.active) openInventory(); };
 $("btn-phone-fab").onclick = () => {
@@ -18814,9 +18968,15 @@ addEventListener("keydown", e => {
     if (e.code === "Space" || e.code === "Enter" || e.code === "Escape") { e.preventDefault(); ControlsMotionGuide.finish(); }
     return;
   }
-  if (e.code === "Escape") { if (UI.popOpen && !UI.modalLocked) UI.closePop(); else if (!UI.popOpen) openMainMenu(); return; }
+  if (e.code === "Escape") {
+    if (typeof TutLock !== "undefined" && TutLock._infoMode && typeof TutFlow !== "undefined" && TutFlow._ctxOpen) { TutLock.hide(); return; }
+    if (UI.popOpen && !UI.modalLocked) UI.closePop(); else if (!UI.popOpen) openMainMenu(); return;
+  }
   if (e.code === "Space") e.preventDefault();
   if (e.repeat) return;
+  if (typeof TutLock !== "undefined" && TutLock._infoMode && (e.code === "Space" || e.code === "Enter")) {
+    e.preventDefault(); TutLock.tryAdvanceInfo(); return;
+  }
   AudioFX.init(); resetIdle(); keys[e.code] = true;
   if (MiniGame.active && MiniGame.mode === "timing" && (e.code === "KeyE" || e.code === "Space")) {
     e.preventDefault(); MiniGame.finishTiming(); return;
@@ -18828,7 +18988,7 @@ addEventListener("keydown", e => {
     if ((e.code === "Space" || e.code === "Enter") && UI._advanceDialogue) { e.preventDefault(); UI._advanceDialogue(); }
     return;
   }
-  const tutLockedKeys = (typeof TutFlow !== "undefined" && TutFlow.isActive());
+  const tutLockedKeys = (typeof TutFlow !== "undefined" && TutFlow.isActive() && !TutFlow.isFreeBreathingStep());
   if (!tutLockedKeys) {
     if (e.code === "KeyC") { openPhone(); return; }
     if (e.code === "KeyL") { openTasksCenter(); return; }
