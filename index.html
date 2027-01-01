@@ -4827,61 +4827,237 @@ body.mg-cooldown #corner-hub-wrap {
 .ug-req-line.ok { color: #8ff7b8; }
 
 
-/* ── v58 Phase 3 Final: Dark Minimal-Shape Tut Cutscenes, Linear Phase-1 Tut & 11-Track Music HUD ── */
+/* ── v62 Unified Dark-Glass + Golden Edge-Glow Tutorial UX (ALL Tutorials) ── */
+@keyframes tutGoldBreathe {
+  0%   { box-shadow: 0 0 0 2px rgba(255, 227, 150, 0.56), 0 0 20px 4px rgba(240, 184, 84, 0.56), inset 0 0 10px rgba(255, 236, 180, 0.20); border-color: #f0b854; }
+  100% { box-shadow: 0 0 0 4px rgba(255, 234, 170, 0.82), 0 0 34px 9px rgba(240, 184, 84, 0.85), inset 0 0 16px rgba(255, 240, 195, 0.36); border-color: #fff0bd; }
+}
+@keyframes tutShapeFloat {
+  0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 10px rgba(255, 227, 150, 0.65)) drop-shadow(0 0 24px rgba(240, 184, 84, 0.38)); }
+  50%      { transform: translateY(-4px); filter: drop-shadow(0 0 15px rgba(255, 236, 178, 0.88)) drop-shadow(0 0 34px rgba(240, 184, 84, 0.56)); }
+}
+@keyframes tutCamSweep {
+  0%, 100% { transform: translateX(-26px); }
+  50%      { transform: translateX(26px); }
+}
+@keyframes tutJoyOrbit {
+  0%   { transform: translate(0px, 0px); }
+  25%  { transform: translate(11px, -8px); }
+  50%  { transform: translate(0px, -13px); }
+  75%  { transform: translate(-11px, -8px); }
+  100% { transform: translate(0px, 0px); }
+}
+@keyframes tutNeedleSlide {
+  0%, 100% { transform: translateX(-34px); }
+  50%      { transform: translateX(34px); }
+}
+@keyframes tutPulseSoft {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* ALL Tutorial Cutscenes -> Sleek Dark Backdrop + Centered Golden Edge-Glow Shape + 1 Clean Glass Text Line */
 #cutscene.tut-mode {
-  background: rgba(4, 7, 16, 0.78) !important;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: radial-gradient(circle at 50% 46%, rgba(16, 20, 34, 0.72) 0%, rgba(4, 7, 14, 0.90) 100%) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+#cutscene.tut-mode::before {
+  display: none !important;
+}
+#cutscene.tut-mode .cine-bar {
+  display: none !important;
+}
+#cutscene.tut-mode #cine-meta {
+  top: calc(16px + var(--safe-t)) !important;
+  right: 18px !important;
+  left: 18px !important;
+}
+#cutscene.tut-mode #cine-tag {
+  display: none !important;
+}
+#cutscene.tut-mode #cine-step {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  color: #ffe396 !important;
+  background: rgba(14, 19, 34, 0.62) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 227, 150, 0.36) !important;
+}
+#cutscene.tut-mode #cine-step.single-shot {
+  display: none !important;
+}
+#cutscene.tut-mode #cine-skip {
+  background: rgba(14, 19, 34, 0.58) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 227, 150, 0.34) !important;
+  color: #ffe9b3 !important;
+  font-size: 11.5px !important;
+  padding: 6px 13px !important;
 }
 #cutscene.tut-mode #cine-sub-box {
-  background: rgba(9, 15, 29, 0.94) !important;
-  border: 1.5px solid rgba(76, 201, 240, 0.58) !important;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.74), 0 0 24px rgba(76, 201, 240, 0.16) !important;
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(420px, 88vw) !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+}
+#cutscene.tut-mode #cine-speaker,
+#cutscene.tut-mode #cine-action-tip,
+#cutscene.tut-mode #cine-progress {
+  display: none !important;
+}
+#cutscene.tut-mode #cine-visual-demo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
 }
 #cine-visual-demo .tut-shape-card {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px;
 }
 #cine-visual-demo .tut-shape-svg {
-  width: 112px; height: 64px; display: block; flex-shrink: 0;
+  width: 164px;
+  height: 100px;
+  display: block;
+  overflow: visible;
+  animation: tutShapeFloat 2.4s ease-in-out infinite;
 }
 #cine-visual-demo .tut-shape-cap {
-  font-size: 11.4px; font-weight: 800; color: #c7f1ff; line-height: 1.5; text-align: right;
+  display: none;
 }
+#cutscene.tut-mode #cine-text {
+  width: 100%;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 13px 20px !important;
+  border-radius: 20px !important;
+  background: rgba(14, 19, 32, 0.66) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border: 1.2px solid rgba(255, 227, 150, 0.48) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 0 24px rgba(240, 184, 84, 0.22), inset 0 1px 0 rgba(255, 240, 195, 0.24) !important;
+  color: #fff6e2 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.75 !important;
+  text-align: center !important;
+}
+#cutscene.tut-mode #cine-read-lock-bar {
+  display: none;
+  width: 136px;
+  height: 3.5px;
+  background: rgba(255, 227, 150, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: -4px;
+}
+#cutscene.tut-mode.read-locked #cine-read-lock-bar {
+  display: block;
+}
+#cutscene.tut-mode #cine-read-lock-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #c98627, #ffe396);
+  border-radius: 99px;
+  box-shadow: 0 0 10px rgba(240, 184, 84, 0.72);
+}
+#cutscene.tut-mode #cine-next-hint {
+  margin-top: -6px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 232, 174, 0.84) !important;
+  letter-spacing: 0.01em;
+}
+#cutscene.tut-mode.read-locked #cine-skip,
+#spot-overlay.read-locked #spot-next,
+#spot-overlay.read-locked #spot-skip,
+#ctrl-motion-overlay.read-locked #cm-ok-btn {
+  opacity: 0.38 !important;
+  pointer-events: none !important;
+  cursor: wait !important;
+}
+#cine-step {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Unified Golden Edge-Glow Interactive Pill */
 #tut-step-pill {
   position: fixed;
   top: calc(56px + var(--safe-t));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 15;
+  z-index: 35 !important;
   display: none;
   align-items: center;
-  gap: 7px;
-  background: rgba(8, 15, 30, 0.92);
-  border: 1.5px solid rgba(76, 201, 240, 0.72);
+  gap: 8px;
+  background: rgba(12, 17, 30, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.2px solid rgba(255, 227, 150, 0.46);
   border-radius: 99px;
   padding: 5px 12px;
-  color: #e8f8ff;
-  font-size: 11.2px;
+  color: #fff3d6;
+  font-size: 11px;
   font-weight: 800;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(76, 201, 240, 0.25);
-  max-width: min(360px, 84vw);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.50), 0 0 18px rgba(240, 184, 84, 0.22);
+  max-width: min(370px, 88vw);
   text-align: center;
   cursor: pointer;
 }
 #tut-step-pill .tsp-dot {
   width: 18px; height: 18px; border-radius: 50%;
-  background: linear-gradient(135deg, #4cc9f0, #1f7ab8);
-  color: #061321; font-size: 9.8px; font-weight: 900;
+  background: linear-gradient(135deg, #ffe396, #d28d26);
+  color: #1a1103; font-size: 9.8px; font-weight: 900;
   display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(240, 184, 84, 0.55);
 }
 #tut-step-pill .tsp-bar {
-  width: 44px; height: 4px; border-radius: 99px;
-  background: rgba(255,255,255,0.14); overflow: hidden; flex-shrink: 0;
+  width: 42px; height: 4px; border-radius: 99px;
+  background: rgba(255, 227, 150, 0.16); overflow: hidden; flex-shrink: 0;
 }
 #tut-step-pill .tsp-bar i {
-  display: block; height: 100%; background: #4cc9f0; border-radius: 99px;
+  display: block; height: 100%;
+  background: linear-gradient(90deg, #d28d26, #ffe396);
+  border-radius: 99px;
 }
+#tut-step-pill .tsp-skip {
+  border: 1px solid rgba(255, 227, 150, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffe3b3;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#tut-step-pill .tsp-skip:hover { background: rgba(240, 184, 84, 0.26); border-color: #ffe396; }
 body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-step-pill {
   opacity: 0 !important; pointer-events: none !important;
 }
@@ -4892,66 +5068,24 @@ body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-s
     padding: 3px 10px;
   }
 }
+
 .tut-lock-dim {
-  opacity: 0.36 !important;
+  opacity: 0.34 !important;
   filter: grayscale(0.55) !important;
 }
 .tut-target-glow {
-  border-color: #4cc9f0 !important;
-  box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.72), 0 0 22px 4px rgba(76, 201, 240, 0.56) !important;
-  animation: tutCyanPulse 0.88s infinite alternate ease-in-out !important;
+  border-color: #ffe396 !important;
+  box-shadow: 0 0 0 2px rgba(255, 227, 150, 0.72), 0 0 26px 5px rgba(240, 184, 84, 0.68) !important;
+  animation: tutGoldBreathe 1.05s infinite alternate ease-in-out !important;
 }
-@keyframes tutCyanPulse {
-  from { transform: scale(1); }
-  to   { transform: scale(1.07); }
-}
-.music-now-card {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  background: rgba(76, 201, 240, 0.08); border: 1px solid rgba(76, 201, 240, 0.28);
-  border-radius: 12px; padding: 7px 10px; font-size: 11px;
-}
-.music-now-card b { color: #d8f4ff; display: block; font-size: 11.4px; }
-.music-now-card small { color: var(--muted); font-size: 9.6px; }
 
-
-/* ── v59 Guided Dark Screen Lock, 3s Read-Lock & Fixed LTR Cutscene Counter ── */
-#cine-step {
-  direction: ltr !important;
-  unicode-bidi: isolate !important;
-}
-#cutscene.tut-mode.read-locked #cine-skip,
-#spot-overlay.read-locked #spot-next,
-#spot-overlay.read-locked #spot-skip,
-#ctrl-motion-overlay.read-locked #cm-ok-btn {
-  opacity: 0.42 !important;
-  pointer-events: none !important;
-  cursor: wait !important;
-}
-#cine-read-lock-bar {
-  display: none;
-  width: 100%;
-  height: 4px;
-  background: rgba(255,255,255,0.14);
-  border-radius: 99px;
-  overflow: hidden;
-  margin-top: 6px;
-}
-#cutscene.tut-mode.read-locked #cine-read-lock-bar {
-  display: block;
-}
-#cine-read-lock-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #4cc9f0, #f0b854);
-  border-radius: 99px;
-}
-/* 4-Panel Dark Lock Backdrop (z-index 32..34: above #pop 25 & #corner-hub-pop 30, below #toast 38, #cutscene 40, #intro 50!) */
+/* 4-Panel Dark Spotlight + Golden Edge-Glow Cutout + Glassmorphic Box Beside Target */
 .tut-lock-panel {
   position: fixed;
   z-index: 32;
-  background: rgba(4, 7, 16, 0.74);
-  backdrop-filter: blur(2.5px);
-  -webkit-backdrop-filter: blur(2.5px);
+  background: rgba(4, 7, 15, 0.78);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
   display: none;
   pointer-events: auto;
   touch-action: none;
@@ -4959,62 +5093,124 @@ body.cinematic #tut-step-pill, body.pop-open #tut-step-pill, body.mg-open #tut-s
 .tut-lock-panel.full {
   inset: 0;
   pointer-events: auto;
-  background: rgba(4, 7, 16, 0.48);
-  backdrop-filter: blur(1.2px);
-  -webkit-backdrop-filter: blur(1.2px);
+  background: rgba(4, 7, 15, 0.56);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
 }
 #tut-lock-ring {
   position: fixed;
   z-index: 33;
   display: none;
   pointer-events: none;
-  border-radius: 16px;
-  border: 2.5px solid #4cc9f0;
-  box-shadow: 0 0 0 2px rgba(240, 184, 84, 0.58), 0 0 26px 5px rgba(76, 201, 240, 0.68);
-  transition: left .14s ease, top .14s ease, width .14s ease, height .14s ease;
-  animation: tutCyanPulse 0.85s infinite alternate ease-in-out;
+  border-radius: 18px;
+  border: 2px solid #ffe396;
+  box-shadow: 0 0 0 3px rgba(240, 184, 84, 0.34), 0 0 28px 7px rgba(240, 184, 84, 0.72), inset 0 0 14px rgba(255, 238, 184, 0.28);
+  transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease;
+  animation: tutGoldBreathe 1.05s infinite alternate ease-in-out;
 }
 #tut-lock-ring.warn-shake {
-  border-color: #f0b854;
-  box-shadow: 0 0 0 3px rgba(240, 184, 84, 0.88), 0 0 30px 7px rgba(240, 184, 84, 0.74);
+  border-color: #fff6d1;
+  box-shadow: 0 0 0 4px rgba(255, 227, 150, 0.92), 0 0 36px 10px rgba(240, 184, 84, 0.88);
 }
 #tut-lock-chip {
   position: fixed;
   z-index: 34;
   display: none;
   pointer-events: none;
-  background: rgba(8, 15, 30, 0.96);
-  border: 1.5px solid #4cc9f0;
-  border-radius: 14px;
-  padding: 6px 13px;
-  color: #eaf9ff;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.45;
-  max-width: min(300px, 86vw);
+  background: rgba(12, 17, 30, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.2px solid rgba(255, 227, 150, 0.54);
+  border-radius: 18px;
+  padding: 11px 15px;
+  color: #fff6e2;
+  font-size: 12.6px;
+  font-weight: 700;
+  line-height: 1.65;
+  max-width: min(310px, 86vw);
   text-align: center;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.68);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.64), 0 0 26px rgba(240, 184, 84, 0.24), inset 0 1px 0 rgba(255, 240, 195, 0.26);
 }
-#tut-step-pill {
-  z-index: 35 !important;
+#tut-lock-chip.interactive {
+  pointer-events: auto;
 }
-#tut-step-pill .tsp-skip {
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(255,255,255,0.10);
-  color: #ffd6d6;
-  font-family: inherit;
-  font-size: 9.5px;
-  font-weight: 800;
-  padding: 2px 7px;
+#tut-lock-chip .tlc-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+#tut-lock-chip .tlc-msg {
+  color: #fff6e2;
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+#tut-lock-chip .tlc-prog {
+  width: 100%;
+  height: 3px;
   border-radius: 99px;
+  background: rgba(255, 227, 150, 0.16);
+  overflow: hidden;
+}
+#tut-lock-chip .tlc-prog i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #c98627, #ffe396);
+  border-radius: 99px;
+  transition: width .12s linear;
+}
+#tut-lock-chip .tlc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+#tut-lock-chip .tlc-next-btn {
+  flex: 1;
+  border: 1px solid rgba(255, 236, 178, 0.65);
+  background: linear-gradient(135deg, #f3c160, #cf8a25);
+  color: #191103;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 7px 14px;
+  border-radius: 12px;
   cursor: pointer;
-  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(240, 184, 84, 0.36);
+  transition: all .15s ease;
 }
-#tut-step-pill .tsp-skip:hover { background: rgba(227,93,91,0.34); }
+#tut-lock-chip .tlc-next-btn:disabled {
+  opacity: 0.45;
+  cursor: wait;
+  box-shadow: none;
+}
+#tut-lock-chip .tlc-hint-sub {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: rgba(255, 227, 150, 0.80);
+}
 #joy.tut-joy-pulse {
-  box-shadow: 0 0 0 3px rgba(76,201,240,0.82), 0 0 26px 6px rgba(240,184,84,0.68) !important;
-  animation: tutCyanPulse 0.85s infinite alternate ease-in-out !important;
+  box-shadow: 0 0 0 3px rgba(255, 227, 150, 0.86), 0 0 28px 7px rgba(240, 184, 84, 0.72) !important;
+  animation: tutGoldBreathe 1.05s infinite alternate ease-in-out !important;
 }
+/* Upgrade SpotlightTour glass card to match exact same Golden Edge-Glow glass theme */
+#spot-card {
+  background: rgba(12, 17, 30, 0.74) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  border: 1.2px solid rgba(255, 227, 150, 0.54) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68), 0 0 26px rgba(240, 184, 84, 0.24), inset 0 1px 0 rgba(255, 240, 195, 0.24) !important;
+}
+.music-now-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: rgba(240, 184, 84, 0.09); border: 1px solid rgba(240, 184, 84, 0.30);
+  border-radius: 12px; padding: 7px 10px; font-size: 11px;
+}
+.music-now-card b { color: #ffefc4; display: block; font-size: 11.4px; }
+.music-now-card small { color: var(--muted); font-size: 9.6px; }
 #toast { z-index: 38 !important; }
 #eco-flash { z-index: 37 !important; }
 
@@ -5992,376 +6188,261 @@ function buildCutscene(id) {
 
 /* ── 13 Interactive First-Encounter Tutorial Cutscenes ── */
 function buildTutorialCutscene(id, ctx = {}) {
-  const [zx, zz] = zoneCenter();
-  const px = me.position.x, pz = me.position.z;
-  const tp = ctx.pos ? [ctx.pos.x, ctx.pos.y || 0, ctx.pos.z] : [px, 0, pz];
-  const frontCam = (dFrom = 3.8, dTo = 2.35, yFrom = 2.05, yTo = 1.65, lookY = 1.48) => {
-    const act = ctx.actor || null;
-    let fx = 0, fz = 1;
-    if (act) {
-      const wp = new THREE.Vector3(), wd = new THREE.Vector3();
-      act.getWorldPosition(wp); act.getWorldDirection(wd);
-      tp[0] = wp.x; tp[1] = wp.y; tp[2] = wp.z;
-      const l = Math.hypot(wd.x, wd.z);
-      if (l > 0.01) { fx = wd.x / l; fz = wd.z / l; }
-    } else {
-      const dx = px - tp[0], dz = pz - tp[2], l = Math.hypot(dx, dz);
-      if (l > 0.1) { fx = dx / l; fz = dz / l; }
-    }
-    // Slight 10-deg cinematic offset while staying dead-front on character's face
-    const rx = fz, rz = -fx;
-    return {
-      from: [tp[0] + fx * dFrom + rx * 0.45, yFrom, tp[2] + fz * dFrom + rz * 0.45],
-      to:   [tp[0] + fx * dTo   + rx * 0.20, yTo,   tp[2] + fz * dTo   + rz * 0.20],
-      look: [tp[0], lookY, tp[2]],
-      focusActor: act
-    };
-  };
-
-  if (id === "tut_controls") {
-    return {
-      tag: "🎓 شروع سریع",
-      isTut: true,
-      shots: [
-        {
-          from: [px + 5.2, 3.0, pz + 6.2], to: [px + 3.2, 2.3, pz + 4.2], look: [px, 1.3, pz],
-          demo: "stall",
-          demoCap: "حرکت + پهن بساط",
-          speaker: "🎮 حرکت",
-          text: "جوی‌استیک / WASD = حرکت  ·  کشیدن صفحه = دوربین",
-          tip: "📱 حالت افقی هم پشتیبانی می‌شه"
-        },
-        {
-          from: [stall.position.x - 3.8, 2.5, stall.position.z + 4.4], to: [stall.position.x - 1.8, 2.1, stall.position.z + 2.8], look: [stall.position.x, 1.0, stall.position.z],
-          demo: "fairSale",
-          demoCap: "مشتری ← به قیمت",
-          speaker: "🧺 فروش",
-          text: "مشتری اومد ← «💰 بفروش» · خرید بار ← 🛒 مولوی",
-          tip: "📋 قدم بعدی تو «تسک‌ها» هست"
-        },
-        {
-          from: [zx + 22, 11.5, zz + 36], to: [zx + 14, 9.0, zz + 30], look: [zx, 7.0, zz],
-          speaker: "🏴 فتح ضلع",
-          text: "6 آشنا + 3 بار راه آمدن با مأمور ← استخدام شاگرد",
-          tip: "🪙 نقد کردن سکه پیش اصغر آقا"
-        }
-      ]
-    };
-  }
-
-  if (id === "tut_customer") {
-    return {
-      tag: "🟡 مشتری",
-      isTut: true,
-      shots: [{
-        ...frontCam(3.8, 2.35, 2.05, 1.68, 1.45),
-        speaker: "💰 مشتری رسید",
-        text: "روی حباب زرد یا «بفروش» بزن تا کومبو 🔥 بگیری.",
-        tip: "صبرش تموم شه می‌ره"
-      }]
-    };
-  }
-
-  if (id === "tut_snitch") {
-    return {
-      tag: "🕵️ خبرچین",
-      isTut: true,
-      shots: [{
-        ...frontCam(3.4, 2.15, 1.92, 1.68, 1.56),
-        speaker: "🕵️ این تیپ خبرچینه!",
-        text: "کلاه و عینک تیره ← گرون نفروش و جنس زیرزمینی نده!"
-      }]
-    };
-  }
-
-  if (id === "tut_overprice") {
-    const zIdx = inKiosk ? 5 : State.at;
-    const zLbl = zIdx === 4 ? "تجریش" : "پارک هنرمندان";
-    const rv = (!inKiosk && typeof RIVAL_VENDORS !== "undefined") ? RIVAL_VENDORS[zIdx] : null;
-    const hasRivalShot = !!(rv && rv.grp && rv.grp.visible);
-    const shot1 = hasRivalShot
-      ? { from: [rv.x + 5.8, 3.3, rv.z + 6.0], to: [rv.x + 3.0, 2.25, rv.z + 3.4], look: [rv.x, 1.4, rv.z] }
-      : (inKiosk
-          ? { from: [KX - 2.6, 2.25, 2.9], to: [KX - 1.4, 1.95, 2.1], look: [KX, 1.45, -0.3] }
-          : { from: [px + 4.4, 2.65, pz + 4.8], to: [px + 2.5, 2.05, pz + 3.1], look: [px, 1.35, pz] });
-    const shot2 = (ctx.actor && !inKiosk)
-      ? frontCam(4.2, 2.55, 2.15, 1.72, 1.48)
-      : (inKiosk
-          ? { from: [KX + 2.4, 2.15, 2.7], to: [KX + 1.2, 1.88, 2.0], look: [KX, 1.42, 0.2] }
-          : { from: [px - 4.2, 2.5, pz + 4.5], to: [px - 2.4, 2.0, pz + 2.9], look: [px, 1.38, pz] });
-    return {
-      tag: "☕ رقیب در " + zLbl,
-      isTut: true,
-      shots: [
-        {
-          ...shot1,
-          speaker: "☕ رقیب بغل دستته",
-          text: `به غریبه 3 بار گرون بفروشی، 3 روز می‌ره پیش رقیب!`
-        },
-        {
-          ...shot2,
-          speaker: "⭐ 3 ستاره = آشنا",
-          demo: "timingBar",
-          text: "عقربه روی سبز ← «✋ نگه دار» رو بزن.",
-          tip: "شمارنده‌ی غریبه‌ها بالای کارت فروشه"
-        }
-      ]
-    };
-  }
-
-  if (id === "tut_lever_fail") {
-    const sx = inKiosk ? KX : stall.position.x;
-    const sz = inKiosk ? 0.2 : stall.position.z;
-    const shot1 = (ctx.actor && !inKiosk)
-      ? frontCam(4.0, 2.42, 2.10, 1.72, 1.48)
-      : (inKiosk
-          ? { from: [KX - 2.4, 2.15, 2.8], to: [KX - 1.2, 1.90, 2.0], look: [KX, 1.42, 0.0] }
-          : { from: [sx + 4.2, 2.55, sz + 4.5], to: [sx + 2.3, 1.98, sz + 2.9], look: [sx, 1.3, sz] });
-    return {
-      tag: "🎯 دقت معامله",
-      isTut: true,
-      shots: [
-        {
-          ...shot1,
-          demo: "timingBar",
-          speaker: "🎯 روی سبز نگه دار!",
-          text: "عقربه روی سبز ← «✋ نگه دار» (یا Space). خطا = -0.5⭐ و 1 روز قهر.",
-          tip: "موقع اهرم صبر صف متوقف نمی‌شه؛ صف شلوغ بود به‌قیمت بده!"
-        }
-      ]
-    };
-  }
-
-  if (id === "tut_police") {
-    const zName = (ctx.side !== undefined && ZONES[ctx.side]) ? ZONES[ctx.side].name : "آزادی";
-    return {
-      tag: "👮 پلیس " + zName,
-      isTut: true,
-      shots: [
-        {
-          ...frontCam(4.4, 2.6, 2.25, 1.75, 1.48),
-          demo: "police",
-          demoCap: "گشت روبه‌رو · راه بیا یا جمع کن",
-          speaker: "🏃 گشت مأمور",
-          text: "بساط باز ببینتت میاد سراغت! سریع «جمع کردن بساط» بزن یا «راه بیا».",
-          tip: "موقع فرار روی سبز «نگه دار» بزن"
-        },
-        {
-          ...frontCam(3.2, 2.2, 1.95, 1.68, 1.50),
-          demo: "hire",
-          demoCap: "۳ رشوه + ۶ آشنا = فتح ضلع",
-          speaker: "🤝 فتح ضلع",
-          text: "3 بار «راه بیا» + 6 آشنا = فتح ضلع و استخدام شاگرد.",
-          tip: "با 2 سکه هر 4 ضلع آزادی امن می‌شه"
-        }
-      ]
-    };
-  }
+  const z = ZONES[State.at] || ZONES[0];
+  const p = ctx.pos || me.position;
+  const px = p.x, pz = p.z;
+  const zx = z.x, zz = z.z;
 
   if (id === "tut_camera_angle") {
     return {
-      tag: "👁️ زاویه دوربین",
+      tag: "زاویه دوربین",
       isTut: true,
+      allowDragDismiss: true,
+      readDur: 1.5,
       shots: [{
         from: [px + 4.4, 2.7, pz + 4.6], to: [px - 3.6, 2.4, pz + 4.2], look: [px, 1.35, pz],
         demo: "camera",
-        demoCap: "بکش چپ و راست = چرخاندن دوربین",
-        speaker: "👁️ دوربین",
-        text: "هر وقت خواستی، انگشتت رو روی صفحه بکش تا دوربین رو این‌ور و اون‌ور بچرخونی و اطراف رو ببینی!"
+        text: "برای تغییر زاویه دوربین، صفحه رو به چپ و راست بکش"
       }]
     };
   }
   if (id === "tut_molavi_joy") {
     return {
-      tag: "🕹️ حرکت با جوی‌استیک",
+      tag: "حرکت با جوی‌استیک",
       isTut: true,
+      readDur: 1.6,
       shots: [{
         from: [MX + 3.2, 3.1, 18.2], to: [MX - 1.2, 2.8, 12.2], look: [MX - 5.4, 1.5, 3.0],
         demo: "joystick",
-        demoCap: "پایین-راست صفحه: جوی‌استیک حرکت",
-        speaker: "🕹️ بازار مولوی",
-        text: "با جوی‌استیک می‌تونی راه بری! برو دم مغازه‌ی «🔥 کبریت و پیپر» سمت چپ، کبریت بخر و دوباره برگرد دم بساط."
+        text: "با جوی‌استیک پایین-راست برو سمت ستون طلایی، بار تازه بخر و برگرد"
       }]
     };
   }
   if (id === "tut_phase1_cop") {
+    const curFee = Police.list && Police.list[0] ? Eco.fmtShort(Police.bribeCost(Police.list[0])) : Eco.fmtShort(infl(500));
     return {
-      tag: "👮 پلیس ضلع اول",
+      tag: "پلیس ضلع اول",
       isTut: true,
+      readDur: 1.8,
       shots: [{
         from: [px + 4.4, 2.5, pz + 4.6], to: [px + 2.6, 2.0, pz + 3.0], look: [px, 1.35, pz],
-        demo: "police",
-        demoCap: "اول یک رشوه‌ی کوچک (۵۰K) بده تا مأمور رو رد کنی.",
-        speaker: "👮 سرگرد رضا",
-        text: "روی «👮 راه بیا» بزن تا اولین رشوه‌ی کوچک رو پرداخت کنی."
+        demo: "cig",
+        text: `سرگرد رضا رسید! با یه نخ سیگار فعلاً ردش کن؛ برای امنیت واقعی باید پول بدی (${curFee} با تورم)`
+      }]
+    };
+  }
+  if (id === "tut_overprice_intro") {
+    return {
+      tag: "فروش گران و اهرم دقت",
+      isTut: true,
+      readDur: 1.7,
+      shots: [{
+        from: [px + 3.8, 2.4, pz + 4.2], to: [px + 2.0, 2.1, pz + 3.0], look: [px, 1.35, pz],
+        demo: "timingBar",
+        text: "با «قیمت بالا» سود بیشتری می‌گیری؛ اهرم رو روی نوار سبز نگه دار!"
       }]
     };
   }
   if (id === "tut_phase1_outro") {
     return {
-      tag: "🎓 پایان آموزش ضلع اول",
+      tag: "شروع مسیر آزاد",
       isTut: true,
+      readDur: 1.8,
+      shots: [{
+        from: [zx + 22, 11.5, zz + 36], to: [zx + 14, 9.0, zz + 30], look: [zx, 7.0, zz],
+        demo: "tasks",
+        text: "کار دستت اومد اسمال آقا! حالا آزادی، گوشی و کل تهران در اختیار توئه"
+      }]
+    };
+  }
+  if (id === "tut_controls") {
+    return {
+      tag: "شروع سریع",
+      isTut: true,
+      readDur: 1.5,
       shots: [
-        {
-          from: [zx + 22, 11.5, zz + 36], to: [zx + 14, 9.0, zz + 30], look: [zx, 7.0, zz],
-          demo: "tasks",
-          demoCap: "تسک‌ها · اهداف · کیف پول · مدیریت بساط",
-          speaker: "📱 گوشی اسمال آقا",
-          text: "توی گوشی: 📋 تسک‌ها (سکه)، 🎯 اهداف اصلی، 👛 کیف پول ۳تبه و 📊 مدیریت هر بساط (حساب مشترک)."
-        },
-        {
-          from: [zx - 20, 12.0, zz + 24], to: [zx + 18, 11.0, zz - 22], look: [zx, 7.0, zz],
-          demo: "hire",
-          demoCap: "شرق ← شمال (+سماور) ← غرب ← تجریش و ایرانشهر",
-          speaker: "🗺️ مسیر فتح تهران",
-          text: "ضلع اول تموم شد! حالا برو ضلع شرق ← شمال (سماور) ← غرب (طوطی و بساط بزرگ) تا تجریش و ایرانشهر باز شن!"
-        }
+        { from: [zx + 9.2, 4.4, zz + 9.2], to: [zx + 4.2, 2.8, zz + 5.2], look: [zx, 1.35, zz], demo: "joystick", text: "جوی‌استیک / WASD = حرکت  ·  کشیدن صفحه = دوربین" },
+        { from: [zx + 4.0, 2.6, zz + 4.6], to: [zx + 2.2, 2.2, zz + 3.4], look: [zx, 1.3, zz], demo: "fairSale", text: "مشتری اومد ← «بفروش»  ·  خرید بار تازه ← بازار مولوی" },
+        { from: [zx + 13, 6.2, zz + 11], to: [zx + 6.5, 4.0, zz + 7.5], look: [zx, 1.8, zz], demo: "hire", text: "۶ آشنا + امن کردن مأمور = فتح ضلع و استخدام شاگرد" }
+      ]
+    };
+  }
+  if (id === "tut_customer") {
+    return {
+      tag: "مشتری",
+      isTut: true,
+      readDur: 1.5,
+      shots: [{
+        from: [px + 3.4, 2.3, pz + 3.6], to: [px + 1.8, 1.9, pz + 2.4], look: [px, 1.35, pz],
+        demo: "fairSale",
+        text: "مشتری اومد سر بساط؛ روی «بفروش» بزن تا معامله کنی و کومبو بگیری"
+      }]
+    };
+  }
+  if (id === "tut_snitch") {
+    return {
+      tag: "خبرچین",
+      isTut: true,
+      readDur: 1.8,
+      shots: [{
+        from: [px + 1.5, 1.78, pz + 2.3], to: [px + 0.9, 1.72, pz + 1.55], look: [px, 1.62, pz],
+        demo: "snitch",
+        text: "این تیپ خبرچینه (کلاه و عینک تیره)؛ گرون نفروش و جنس زیرزمینی نده!"
+      }]
+    };
+  }
+  if (id === "tut_overprice") {
+    const zLbl = State.at === 4 ? "میدان تجریش" : (State.at === 5 ? "پارک ایرانشهر" : "این محله");
+    return {
+      tag: "رقیب در " + zLbl,
+      isTut: true,
+      readDur: 1.7,
+      shots: [
+        { from: [px + 3.5, 2.4, pz + 3.8], to: [px + 1.8, 2.0, pz + 2.6], look: [px, 1.35, pz], demo: "rival", text: "به غریبه ۳ بار گرون بفروشی، ۳ روز می‌ره پیش بساط رقیب!" },
+        { from: [px + 2.6, 2.1, pz + 2.8], to: [px + 1.4, 1.85, pz + 2.0], look: [px, 1.35, pz], demo: "timingBar", text: "با «قیمت بالا» عقربه رو دقیق روی نوار سبز نگه دار" }
+      ]
+    };
+  }
+  if (id === "tut_lever_fail") {
+    return {
+      tag: "دقت معامله",
+      isTut: true,
+      readDur: 1.7,
+      shots: [{
+        from: [px + 3.2, 2.2, pz + 3.5], to: [px + 1.8, 1.95, pz + 2.4], look: [px, 1.35, pz],
+        demo: "timingBar",
+        text: "عقربه روی سبز ← «نگه دار» (یا Space)؛ خطا باعث قهر ۱ روزه می‌شه"
+      }]
+    };
+  }
+  if (id === "tut_police") {
+    const zName = (ZONES[ctx.side] && ZONES[ctx.side].name) || "محله";
+    return {
+      tag: "پلیس " + zName,
+      isTut: true,
+      readDur: 1.8,
+      shots: [
+        { from: [px + 4.4, 2.5, pz + 4.6], to: [px + 2.4, 2.0, pz + 3.0], look: [px, 1.35, pz], demo: "police", text: "بساط باز ببینتت میاد سراغت؛ سریع جمع کن یا باهاش راه بیا" },
+        { from: [px + 5.8, 3.6, pz + 6.0], to: [px + 3.0, 2.4, pz + 3.8], look: [px, 1.8, pz], demo: "hire", text: "۳ بار راه اومدن نقدی + ۶ آشنا = فتح ضلع و استخدام شاگرد" }
       ]
     };
   }
   if (id === "tut_molavi") {
     return {
-      tag: "🛒 مولوی",
+      tag: "بازار مولوی",
       isTut: true,
-      shots: [
-        {
-          from: [MX + 4.4, 3.6, 11], to: [MX + 2.6, 2.6, 1], look: [MX, 1.8, -7],
-          speaker: "🚬 عمده‌فروشی مولوی",
-          text: "روی هر مغازه بزن برای خرید · ته راسته مغازه‌ی اصغر آقاست.",
-          tip: "تب‌های بالای ویترین = جابه‌جایی سریع"
-        }
-      ]
+      readDur: 1.6,
+      shots: [{
+        from: [MX + 7.5, 4.4, 15.5], to: [MX - 1.5, 3.2, 6.0], look: [MX, 1.8, -10],
+        demo: "molavi",
+        text: "روی هر مغازه بزن برای خرید عمده · ته راسته مغازه‌ی اصغر آقاست"
+      }]
     };
   }
-
   if (id === "tut_encounter") {
     return {
-      tag: "❗ دیدار ویژه",
+      tag: "دیدار ویژه",
       isTut: true,
+      readDur: 1.6,
       shots: [{
-        ...frontCam(3.9, 2.35, 2.05, 1.68, 1.48),
-        speaker: "❗ دوراهی خیابانی",
-        text: "تصمیمت روی آبرو، ⭐ شهرت و ❤️ خانه اثر می‌ذاره.",
-        tip: "«❗ گوش کن» (V) رو بزن"
+        from: [px + 3.6, 2.3, pz + 3.8], to: [px + 2.0, 1.9, pz + 2.5], look: [px, 1.35, pz],
+        demo: "encounter",
+        text: "تصمیمت توی این دیدار روی آبرو، شهرت و رابطه‌ی خانه اثر می‌ذاره"
       }]
     };
   }
-
   if (id === "tut_oldman") {
     return {
-      tag: "💬 پدر مسن",
+      tag: "پدر مسن",
       isTut: true,
+      readDur: 1.6,
       shots: [{
-        ...frontCam(3.7, 2.25, 1.98, 1.65, 1.42),
-        speaker: "💬 مأموریت ویژه",
-        text: "به پدر مسن کمک کن و جایزه بگیر.",
-        tip: "روی «💬 پدر مسن» (T) بزن"
+        from: [px + 3.2, 2.1, pz + 3.2], to: [px + 1.8, 1.8, pz + 2.2], look: [px, 1.25, pz],
+        demo: "encounter",
+        text: "به پدر مسن کمک کن تا آبرو و پاداش ویژه بگیری"
       }]
     };
   }
-
   if (id === "tut_phone_maryam") {
     return {
-      tag: "📱 تماس مریم",
+      tag: "تماس مریم",
       isTut: true,
+      readDur: 1.5,
       shots: [{
-        from: [px + 4.0, 2.4, pz + 4.2], to: [px + 2.3, 1.9, pz + 2.6], look: [px, 1.45, pz],
-        speaker: "❤️ تماس مریم",
-        text: "جواب بده تا ❤️ خانه بالا بمونه.",
-        tip: "روی «📱 زنگ!» بزن"
+        from: [px + 3.0, 2.2, pz + 3.2], to: [px + 1.6, 1.85, pz + 2.2], look: [px, 1.4, pz],
+        demo: "phone",
+        text: "مریم زنگ زده؛ جواب بده تا حال و رابطه‌ی خانه بالا بمونه"
       }]
     };
   }
-
   if (id === "tut_home") {
     return {
-      tag: "🏠 خانه",
+      tag: "خانه",
       isTut: true,
+      readDur: 1.5,
       shots: [{
-        from: [HX + 3.4, 2.4, 3.0], to: [HX + 1.6, 2.0, 1.4], look: [HX, 1.3, -1.6],
-        speaker: "😴 پایان روز",
-        text: "با مریم گپ بزن و کنار تخت «بخواب» (Z) بزن.",
-        tip: "لوازم خونه از مولوی اینجا چیده می‌شه"
+        from: [HX + 4.4, 2.8, 4.4], to: [HX + 2.0, 2.2, 2.4], look: [HX, 1.1, -1.8],
+        demo: "home",
+        text: "با مریم گپ بزن و کنار تخت «بخواب» بزن تا روز تازه شروع شه"
       }]
     };
   }
-
   if (id === "tut_inflation") {
-    const usdTxt = formatDollarFull(ctx.dollar || State.dollar);
+    const usdTxt = toFa(Math.round((ctx.dollar || State.dollar) / 1000)) + " هزار تومن";
     return {
-      tag: "📈 تورم",
+      tag: "تورم و دلار",
       isTut: true,
+      readDur: 1.7,
       shots: [{
-        from: [zx + 24, 12, zz + 34], to: [zx + 14, 9.5, zz + 27], look: [zx, 7, zz],
-        speaker: "💵 دلار: " + usdTxt,
-        text: "قیمت‌ها و سکه طلا با دلار بالا می‌رن.",
-        tip: "روی «دلار» بالا بزن ← نمودار"
+        from: [px + 5.2, 3.0, pz + 5.4], to: [px + 2.6, 2.3, pz + 3.4], look: [px, 1.45, pz],
+        demo: "inflation",
+        text: `دلار شد ${usdTxt}! قیمت جنس‌ها، سکه و رشوه‌ی پلیس هم با تورم بالا می‌ره`
       }]
     };
   }
-
   if (id === "tut_conquest_seeker") {
-    const zName = (ctx.side !== undefined && ZONES[ctx.side]) ? ZONES[ctx.side].name : "این ضلع";
+    const zName = (ZONES[ctx.side] && ZONES[ctx.side].name) || "این ضلع";
     return {
-      tag: "🙋 شاگرد حضوری",
+      tag: "استخدام شاگرد",
       isTut: true,
+      readDur: 1.7,
       shots: [{
-        ...frontCam(3.8, 2.3, 2.0, 1.68, 1.48),
-        speaker: "🧑‍🔧 " + zName + " فتح شد!",
-        text: "نزدیک رهگذر «سلام» (G) بزن و استخدامش کن.",
-        tip: "خودش می‌فروشه و از مولوی بار میاره"
+        from: [px + 3.4, 2.2, pz + 3.6], to: [px + 1.8, 1.85, pz + 2.2], look: [px, 1.35, pz],
+        demo: "hire",
+        text: `${zName} فتح شد! نزدیک رهگذر کوله‌آبی «سلام» بزن و استخدامش کن`
       }]
     };
   }
-
   if (id === "tut_tajrish") {
     return {
-      tag: "☕ رقیب تجریش",
+      tag: "رقیب تجریش",
       isTut: true,
+      readDur: 1.7,
       shots: [
-        {
-          from: [15.5, 4.8, TZ - 4.5], to: [12.5, 3.1, TZ - 7.8], look: [9.5, 1.55, TZ - 12.5],
-          speaker: "☕ رقیب تجریش",
-          text: "کاسب قهوه‌فروش رقیبته — شهرت تجریش جدا حساب می‌شه."
-        },
-        {
-          from: [16, 8.8, TZ + 22], to: [8, 6.0, TZ + 15], look: [0, 2.6, TZ - 4],
-          speaker: "⭐ فتح تجریش",
-          text: "شهرتت اینجا به 80% برسه، رقیب جمع می‌کنه می‌ره!",
-          tip: "⭐ شهرت 80% = شکست رقیب و فتح محله"
-        }
+        { from: [21, 5.2, TZ - 8], to: [17, 3.2, TZ - 13], look: [13.5, 1.55, TZ - 17.5], demo: "rival", text: "اینجا رقیب قهوه‌فروش فعاله و شهرت تجریش جدا حساب می‌شه" },
+        { from: [12, 8.5, TZ + 12], to: [6, 5.5, TZ + 4], look: [0, 2.2, TZ - 16], demo: "tasks", text: "شهرتت به ۸۰٪ برسه، رقیب جمع می‌کنه و کل میدان دست تو می‌افته" }
       ]
     };
   }
-
   if (id === "tut_park_kiosk") {
     return {
-      tag: "☕ رقیب ایرانشهر",
+      tag: "رقیب ایرانشهر",
       isTut: true,
+      readDur: 1.7,
       shots: [
-        {
-          from: [PX + 20.5, 4.6, 2.2], to: [PX + 17.5, 3.0, -1.2], look: [PX + 14.5, 1.55, -5.5],
-          speaker: "☕ رقیب ایرانشهر",
-          text: "اینجا هم رقیب قهوه‌فروش فعاله و شهرت محله جداست."
-        },
-        {
-          from: [PX - 18, 6.8, 14], to: [PX - 30, 4.5, 8], look: [PX - 41.0, 2.0, 0],
-          speaker: "⭐ فتح و دکه‌ی پارک",
-          text: "شهرت 80% = رفتن رقیب · دکه‌ی پارک غرب حوضه!",
-          tip: "⭐ شهرت 80% = فتح پارک ایرانشهر"
-        }
+        { from: [PX + 20.5, 4.6, 2.2], to: [PX + 17.5, 3.0, -1.2], look: [PX + 14.5, 1.55, -5.5], demo: "rival", text: "اینجا هم رقیب قهوه‌فروش فعاله و شهرت محله جدا حساب می‌شه" },
+        { from: [PX - 18, 6.8, 14], to: [PX - 30, 4.5, 8], look: [PX - 41.0, 2.0, 0], demo: "kiosk", text: "شهرت ۸۰٪ = رفتن رقیب · دکه‌ی پارک غرب حوض منتظر توئه" }
       ]
     };
   }
-
   return {
-    tag: "🏪 داخل دکه",
+    tag: "داخل دکه",
     isTut: true,
+    readDur: 1.6,
     shots: [{
       from: [KX + 2.8, 2.2, 2.4], to: [KX + 1.2, 1.9, 1.2], look: [KX, 1.3, -1.2],
-      speaker: "☕ دکه‌ی اسمال آقا",
-      text: "«💰 بفروش» = فروش و چانه‌زنی  ·  «📦 سفارش پیک» = شارژ قفسه",
-      tip: "مشتری‌ها باهات حرف می‌زنن!"
+      demo: "kiosk",
+      text: "«بفروش» = فروش و چانه‌زنی  ·  «سفارش پیک» = شارژ سریع قفسه‌ها"
     }]
   };
 }
@@ -9851,8 +9932,8 @@ const Crowd = {
     const c = eligible[0];
     const maxQ = State.cartGold ? 6 : (isRushHour() || State.fame >= 40 ? 4 : 3);
     const chance = clamp(0.64 + State.fame / 240 + State.rep / 300, 0.40, 0.96);
-    if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 1) {
-      TutFlow.advanceTo(2);
+    if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 3) {
+      TutFlow.advanceTo(4);
       return;
     }
     if (c && R() < chance) {
@@ -10084,6 +10165,7 @@ const Crowd = {
       if (isSnitch && (finalPrice > listPrice || want.hot)) logIntel("snitchHits", 1);
       DailyQuest.onSale();
       Story.checkProgress();
+      if (typeof TutFlow !== "undefined") TutFlow.onSaleCompleted();
       Save.write();
       leave(note, true);
     };
@@ -10173,8 +10255,8 @@ const Crowd = {
     const overpriceTopHTML = buildOverpriceStripHTML(prevStrikes, isFamiliar, rivalStillHere);
     const highSub = isFamiliar ? "+۱۸٪ · آشنا" : "+۱۸٪";
     // Fixed 2x2 RTL Grid: [TR: به قیمت, TL: تخفیف, BR: قیمت بالا, BL: ندارم]
-    const tutForceFair = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 2);
-    const tutForceOver = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 6);
+    const tutForceFair = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 4);
+    const tutForceOver = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 13);
     const clearOpStreak = () => { if (!State.overpriceZoneStreak) State.overpriceZoneStreak = {}; State.overpriceZoneStreak[State.at] = 0; };
     const opts = [
       {
@@ -10182,7 +10264,7 @@ const Crowd = {
         fn: () => {
           if (tutForceOver) { TutFlow.rejectMsg(); return; }
           clearOpStreak();
-          if (tutForceFair) { executeSaleWithUndergroundCheck(listPrice); TutFlow.advanceTo(3); return; }
+          if (tutForceFair) { executeSaleWithUndergroundCheck(listPrice); TutFlow.advanceTo(5); return; }
           if (R() < haggleOdds) startBargain(Math.round(listPrice * 0.88));
           else executeSaleWithUndergroundCheck(listPrice);
         }
@@ -10244,8 +10326,8 @@ const Crowd = {
                 if (hasUnderground) Police.witness(0.88, "لو رفتن فروش زیرزمینی");
                 leave(failMsg, false, true);
               }
-              if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 6) {
-                setTimeout(() => TutFlow.advanceTo(7), 650);
+              if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 13) {
+                setTimeout(() => TutFlow.advanceTo(14), 1150);
               } else if (rivalStillHere) scheduleOverpriceTut(c.m);
               return;
             }
@@ -10721,9 +10803,7 @@ function hireApprenticeInPerson(person, targetSide) {
   addFame(6, "استخدام شاگرد حضوری");
   logIntel("hired", 1);
   UI.flashNews(`🧑‍🔧 ${person.name} شد شاگردِ ${z.name}! خودش می‌فروشه و از مولوی جنس هم میاره!`);
-  if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 11 && targetSide === 0) {
-    setTimeout(() => TutFlow.advanceTo(12), 550);
-  }
+  /* Hiring now happens organically after Phase-1 tutorial completes */
   Story.checkProgress();
   Save.write();
   UI.refreshActions();
@@ -10836,7 +10916,7 @@ const Police = {
   nearOfficer() {
     if (inMolavi || inHome || inKiosk) return null;
     const canClearRivalHere = State.at >= 4 && !(State.rivalDefeated && State.rivalDefeated[State.at]);
-    const tutCopStep = (typeof TutFlow !== "undefined" && TutFlow.isActive() && (TutFlow.step() === 3 || TutFlow.step() === 10));
+    const tutCopStep = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 8);
     const cands = this.list
       .filter(p => p.zone === State.at && (p.bribes < SIDE_BRIBE_GOAL || canClearRivalHere) && (tutCopStep && p.i === 0 ? true : p.m.position.distanceTo(me.position) < 6.8))
       .sort((a, b) => a.m.position.distanceTo(me.position) - b.m.position.distanceTo(me.position));
@@ -10857,7 +10937,7 @@ const Police = {
       let nx = p.m.position.x, nz = p.m.position.z;
       if (p.zone < 4) {
         // Patrol clearly IN FRONT of Esmaal's stall (between the Azadi monument and the stall, matching sketch!)
-        const holdRezaTut = (p.i === 0 && typeof TutFlow !== "undefined" && TutFlow.isActive() && (TutFlow.step() === 3 || TutFlow.step() === 10));
+        const holdRezaTut = (p.i === 0 && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 8);
         if (!holdRezaTut) p.t += d * 0.18;
         const z = ZONES[p.zone];
         const baseAng = Math.atan2(z.z, z.x);
@@ -10926,7 +11006,7 @@ const Police = {
         p.fovMat.opacity = (seesTarget || p.harassing) ? 0.30 : 0.14;
         p.fovMat.color.setHex((seesTarget || p.harassing) ? 0xff3b30 : 0xff7e47);
       }
-      const tutSkipCopBust = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() !== 3 && TutFlow.step() !== 10);
+      const tutSkipCopBust = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() !== 8);
       // After initial patrol sweep, ANY unbribed officer patrolling in front confronts open stalls in FOV!
       if (!tutSkipCopBust && out && zoneGraceT <= 0 && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !(typeof ControlsMotionGuide !== "undefined" && ControlsMotionGuide.active) && !(typeof MiniGame !== "undefined" && MiniGame.active) && Director.phoneRing <= 0 && State.stallOut && p.zone === State.at && p.bribes < SIDE_BRIBE_GOAL && readyToBust) {
         const dCopStall = p.m.position.distanceTo(stall.position);
@@ -11052,8 +11132,8 @@ const Police = {
   },
   openBribeModal(p, reason, isBust, noEscapeOpt = false) {
     focusTarget = p.m;
-    const isTutSmallBribe = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 3 && p.i === 0);
-    const fee = isTutSmallBribe ? 50 : this.bribeCost(p);
+    const isTutCopIntro = (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 8 && p.i === 0);
+    const fee = this.bribeCost(p);
     const left = Math.max(0, SIDE_BRIBE_GOAL - p.bribes);
     const bp = zoneBribeProgress(p.zone);
     const canAfford = State.cash >= fee;
@@ -11080,7 +11160,7 @@ const Police = {
     } else if (isFamiliarCop) {
       if (!State.cop0IntroDone) {
         State.cop0IntroDone = true;
-        sideLine = "«ببین اسمال آقا، من خودم سیگاری‌ام کمتر اذیتت می‌کنم؛ ولی بقیه‌ی مأمورها فقط پول رو می‌شناسن!»";
+        sideLine = `«ببین اسمال آقا، با یه نخ سیگار فعلاً چشامو می‌بندم؛ ولی واسه امن شدن منطقه باید پول بدی (${Eco.fmtShort(fee)}) و با تورم هم بالا می‌ره!»`;
       } else {
         sideLine = isBust
           ? "«اسمال آقا باز جلوی چشمم بساط پهن کردی! یا راه بیا یا سریع جمع کن.»"
@@ -11130,10 +11210,8 @@ const Police = {
           } else {
             UI.toast(`مأمور رد شد · ${this.pips(p.bribes)}`);
           }
-          if (isTutSmallBribe) {
-            setTimeout(() => TutFlow.advanceTo(4), 600);
-          } else if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 10 && p.i === 0 && p.bribes >= SIDE_BRIBE_GOAL) {
-            setTimeout(() => TutFlow.advanceTo(11), 650);
+          if (isTutCopIntro) {
+            setTimeout(() => TutFlow.advanceTo(9), 650);
           }
           Save.write(); UI.refreshActions();
         }
@@ -11165,24 +11243,25 @@ const Police = {
         }
       });
     }
-    if (isFamiliarCop && freeSmokeItem) {
+    if (isFamiliarCop && !alreadySafe) {
       opts.push({
         tile: true,
         shape: "shp-diamond", ico: "🚬",
-        label: "تعارف رایگان",
-        sub: freeSmokeItem.name,
+        label: "یک نخ سیگار",
+        sub: "رشوه کوچک · موقت",
         tileCls: "tile-disc",
+        blink: isTutCopIntro ? "amber" : false,
         fn: () => {
-          freeSmokeItem.qty = Math.max(0, freeSmokeItem.qty - 1);
           State.cop0FreeTreats = (State.cop0FreeTreats || 0) + 1;
           p.harassing = false;
           p.mustEscapeLever = false;
-          p.cool = 65;
-          if (p.bribes < SIDE_BRIBE_GOAL - 1 && State.cop0FreeTreats % 2 === 1) {
-            p.bribes++; State.policeBribes[0] = p.bribes;
-          }
+          p.cool = 68;
           AudioFX.greet();
-          UI.toast(`🚬 سرگرد رضا: «دمت گرم اسمال آقا! فعلاً راحت بفروش (${this.pips(p.bribes)})»`);
+          UI.floatAt(p.m.position, "🚬 فعلاً رد شد · امنیت = پول!", "#ffe396", 0.45);
+          UI.toast(`🚬 سرگرد رضا: «این یه نخ فعلاً چشامو می‌بنده اسمال آقا، ولی واسه امن شدن منطقه باید پول بدی (${Eco.fmtShort(fee)})!»`, 4800);
+          if (isTutCopIntro) {
+            setTimeout(() => TutFlow.advanceTo(9), 750);
+          }
           Save.write(); UI.refreshActions();
         }
       });
@@ -11469,7 +11548,7 @@ const DailyQuest = {
   tick() {
     const q = State.dq;
     if (State.day < 2) {
-      const keepTutBeam = (inMolavi && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 5 && (State.items[0].qty || 0) < 1);
+      const keepTutBeam = (inMolavi && typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 11 && TutFlow.totalStock() < 4);
       if (!keepTutBeam) questBeam.visible = false;
       return;
     }
@@ -11507,71 +11586,244 @@ const DailyQuest = {
 
 /* ── v58 Minimal Geometric SVG Shape Guide Renderer for Dark Tutorial Cutscenes ── */
 function renderMinimalTutShapeSVG(kind, capText = "") {
+  const g1 = "#ffe396", g2 = "#f0b854", g3 = "#c98627", gFill = "rgba(240,184,84,0.14)";
   const icons = {
-    stall: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><rect x="14" y="26" width="84" height="24" rx="6" fill="none" stroke="#f0b854" stroke-width="2.5"/><path d="M10 26 L56 8 L102 26" fill="rgba(240,184,84,0.18)" stroke="#f0b854" stroke-width="2.5"/><circle cx="56" cy="54" r="4" fill="#4cc9f0"/></svg>`,
-    shout: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><circle cx="34" cy="32" r="14" fill="rgba(76,201,240,0.22)" stroke="#4cc9f0" stroke-width="2.5"/><path d="M56 20 A16 16 0 0 1 56 44 M68 12 A26 26 0 0 1 68 52 M80 6 A34 34 0 0 1 80 58" fill="none" stroke="#f0b854" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-    fairSale: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><circle cx="34" cy="32" r="18" fill="rgba(78,201,134,0.2)" stroke="#4ec986" stroke-width="2.5"/><path d="M26 32 L32 38 L43 25" fill="none" stroke="#4ec986" stroke-width="3" stroke-linecap="round"/><polygon points="78,16 96,32 78,48 60,32" fill="rgba(240,184,84,0.18)" stroke="#f0b854" stroke-width="2.2"/></svg>`,
-    police: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><path d="M56 8 L82 18 V34 C82 48 69 56 56 60 C43 56 30 48 30 34 V18 Z" fill="rgba(74,143,224,0.22)" stroke="#4cc9f0" stroke-width="2.5"/><circle cx="46" cy="34" r="4" fill="#4ec986"/><circle cx="56" cy="34" r="4" fill="#f0b854"/><circle cx="66" cy="34" r="4" fill="rgba(255,255,255,0.25)"/></svg>`,
-    molavi: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><rect x="20" y="22" width="72" height="30" rx="7" fill="rgba(240,184,84,0.16)" stroke="#f0b854" stroke-width="2.5"/><path d="M36 22 C36 10 76 10 76 22" fill="none" stroke="#4cc9f0" stroke-width="2.5"/><circle cx="42" cy="38" r="5" fill="#4ec986"/><circle cx="70" cy="38" r="5" fill="#f0b854"/></svg>`,
-    coin: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><circle cx="38" cy="32" r="19" fill="rgba(255,209,102,0.24)" stroke="#ffd166" stroke-width="2.8"/><circle cx="38" cy="32" r="11" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M62 32 H88 M80 24 L88 32 L80 40" fill="none" stroke="#4ec986" stroke-width="2.8" stroke-linecap="round"/></svg>`,
-    parrot: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><polygon points="56,10 76,26 70,50 42,50 36,26" fill="rgba(78,201,134,0.22)" stroke="#4ec986" stroke-width="2.5"/><circle cx="56" cy="28" r="6" fill="#ffd166"/><path d="M84 18 A12 12 0 0 1 84 40" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-    bigCase: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><rect x="12" y="18" width="28" height="34" rx="5" fill="none" stroke="#a9b2c7" stroke-width="2"/><path d="M46 35 H58 M53 29 L59 35 L53 41" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-linecap="round"/><rect x="64" y="10" width="38" height="42" rx="6" fill="rgba(240,184,84,0.18)" stroke="#f0b854" stroke-width="2.5"/></svg>`,
-    hire: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><circle cx="34" cy="22" r="9" fill="rgba(76,201,240,0.24)" stroke="#4cc9f0" stroke-width="2.2"/><rect x="20" y="34" width="28" height="18" rx="9" fill="rgba(76,201,240,0.16)" stroke="#4cc9f0" stroke-width="2.2"/><circle cx="78" cy="22" r="9" fill="rgba(78,201,134,0.24)" stroke="#4ec986" stroke-width="2.2"/><rect x="64" y="34" width="28" height="18" rx="9" fill="rgba(78,201,134,0.16)" stroke="#4ec986" stroke-width="2.2"/><path d="M48 30 H64" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="3 2"/></svg>`,
-    camera: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><path d="M22 32 H90" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M28 24 L18 32 L28 40 M84 24 L94 32 L84 40" fill="none" stroke="#f0b854" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="32" r="11" fill="rgba(76,201,240,0.22)" stroke="#4cc9f0" stroke-width="2.4"/><circle cx="56" cy="32" r="4" fill="#ffd166"/></svg>`,
-    joystick: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><circle cx="56" cy="32" r="24" fill="rgba(76,201,240,0.14)" stroke="#4cc9f0" stroke-width="2.4" stroke-dasharray="5 3"/><circle cx="56" cy="32" r="11" fill="rgba(240,184,84,0.3)" stroke="#f0b854" stroke-width="2.8"/><path d="M56 12 L52 17 H60 Z M56 52 L52 47 H60 Z M36 32 L41 28 V36 Z M76 32 L71 28 V36 Z" fill="#4cc9f0"/></svg>`,
-    tasks: `<svg class="tut-shape-svg" viewBox="0 0 112 64"><rect x="22" y="8" width="68" height="48" rx="8" fill="rgba(76,201,240,0.12)" stroke="#4cc9f0" stroke-width="2.4"/><line x1="34" y1="22" x2="78" y2="22" stroke="#4ec986" stroke-width="3" stroke-linecap="round"/><line x1="34" y1="33" x2="70" y2="33" stroke="#f0b854" stroke-width="3" stroke-linecap="round"/><line x1="34" y1="44" x2="62" y2="44" stroke="#a9b2c7" stroke-width="3" stroke-linecap="round"/></svg>`
+    camera: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M22 58 Q82 22 142 58" fill="none" stroke="${g3}" stroke-width="2" stroke-dasharray="5 5" opacity="0.72"/>
+      <path d="M22 58 Q82 78 142 58" fill="none" stroke="${g2}" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M30 48 L18 58 L30 68" fill="none" stroke="${g1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M134 48 L146 58 L134 68" fill="none" stroke="${g1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g style="animation:tutCamSweep 2.4s ease-in-out infinite">
+        <circle cx="82" cy="58" r="14" fill="${gFill}" stroke="${g1}" stroke-width="2.2"/>
+        <circle cx="82" cy="58" r="5" fill="${g1}"/>
+      </g>
+    </svg>`,
+    joystick: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <circle cx="82" cy="50" r="34" fill="${gFill}" stroke="${g2}" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M82 22 L77 29 H87 Z M82 78 L77 71 H87 Z M54 50 L61 45 V55 Z M110 50 L103 45 V55 Z" fill="${g1}" opacity="0.82"/>
+      <g style="animation:tutJoyOrbit 2.6s ease-in-out infinite">
+        <circle cx="82" cy="50" r="14" fill="rgba(255,227,150,0.24)" stroke="${g1}" stroke-width="2.6"/>
+        <circle cx="82" cy="50" r="4.5" fill="${g1}"/>
+      </g>
+    </svg>`,
+    cig: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M56 16 L84 26 V48 C84 64 70 74 56 79 C42 74 28 64 28 48 V26 Z" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <circle cx="46" cy="48" r="3.5" fill="none" stroke="${g2}" stroke-width="1.8"/>
+      <circle cx="56" cy="48" r="3.5" fill="none" stroke="${g2}" stroke-width="1.8"/>
+      <circle cx="66" cy="48" r="3.5" fill="none" stroke="${g2}" stroke-width="1.8"/>
+      <rect x="92" y="54" width="44" height="10" rx="3" fill="${gFill}" stroke="${g1}" stroke-width="2.2"/>
+      <rect x="92" y="54" width="13" height="10" rx="2" fill="rgba(240,184,84,0.42)" stroke="${g2}" stroke-width="1.6"/>
+      <circle cx="136" cy="59" r="3.5" fill="${g1}" style="animation:tutPulseSoft 1.2s ease-in-out infinite"/>
+      <path d="M136 48 Q142 38 134 28 Q128 20 137 14" fill="none" stroke="${g1}" stroke-width="2" stroke-linecap="round" opacity="0.78" style="animation:tutPulseSoft 1.8s ease-in-out infinite"/>
+    </svg>`,
+    police: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M82 14 L116 26 V49 C116 68 99 80 82 86 C65 80 48 68 48 49 V26 Z" fill="${gFill}" stroke="${g1}" stroke-width="2.6"/>
+      <circle cx="68" cy="50" r="5" fill="${g1}"/>
+      <circle cx="82" cy="50" r="5" fill="${g2}"/>
+      <circle cx="96" cy="50" r="5" fill="none" stroke="${g2}" stroke-width="2"/>
+    </svg>`,
+    timingBar: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="18" y="38" width="128" height="24" rx="12" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <rect x="66" y="40" width="32" height="20" rx="6" fill="rgba(78,201,134,0.34)" stroke="#6ef2a8" stroke-width="2"/>
+      <g style="animation:tutNeedleSlide 1.8s ease-in-out infinite">
+        <line x1="82" y1="28" x2="82" y2="72" stroke="${g1}" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="82" cy="26" r="4" fill="${g1}"/>
+      </g>
+    </svg>`,
+    stall: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="34" y="44" width="96" height="34" rx="8" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <path d="M26 44 L82 18 L138 44" fill="rgba(240,184,84,0.22)" stroke="${g1}" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="56" y1="44" x2="56" y2="78" stroke="${g2}" stroke-width="1.8" opacity="0.65"/>
+      <line x1="108" y1="44" x2="108" y2="78" stroke="${g2}" stroke-width="1.8" opacity="0.65"/>
+    </svg>`,
+    shout: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <circle cx="54" cy="50" r="18" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <path d="M84 34 A22 22 0 0 1 84 66" fill="none" stroke="${g1}" stroke-width="2.6" stroke-linecap="round" style="animation:tutPulseSoft 1.2s ease-in-out infinite"/>
+      <path d="M100 24 A34 34 0 0 1 100 76" fill="none" stroke="${g2}" stroke-width="2.4" stroke-linecap="round" style="animation:tutPulseSoft 1.5s ease-in-out infinite"/>
+      <path d="M116 14 A46 46 0 0 1 116 86" fill="none" stroke="${g3}" stroke-width="2" stroke-linecap="round" style="animation:tutPulseSoft 1.8s ease-in-out infinite"/>
+    </svg>`,
+    fairSale: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <circle cx="58" cy="50" r="24" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <path d="M47 50 L55 58 L70 41" fill="none" stroke="${g1}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="114,28 136,50 114,72 92,50" fill="${gFill}" stroke="${g2}" stroke-width="2.2"/>
+    </svg>`,
+    molavi: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="34" y="38" width="96" height="44" rx="10" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <path d="M56 38 C56 16 108 16 108 38" fill="none" stroke="${g1}" stroke-width="2.6"/>
+      <circle cx="64" cy="60" r="6" fill="${g1}"/>
+      <circle cx="100" cy="60" r="6" fill="${g2}"/>
+    </svg>`,
+    coin: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <circle cx="64" cy="50" r="26" fill="${gFill}" stroke="${g1}" stroke-width="2.8"/>
+      <circle cx="64" cy="50" r="16" fill="none" stroke="${g2}" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <path d="M100 50 H134 M124 40 L134 50 L124 60" fill="none" stroke="${g1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    parrot: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <polygon points="82,16 110,40 100,78 64,78 54,40" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <circle cx="82" cy="44" r="7" fill="${g1}"/>
+      <path d="M120 32 A16 16 0 0 1 120 62" fill="none" stroke="${g2}" stroke-width="2.5" stroke-linecap="round" style="animation:tutPulseSoft 1.3s ease-in-out infinite"/>
+    </svg>`,
+    bigCase: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="24" y="34" width="36" height="44" rx="7" fill="none" stroke="${g3}" stroke-width="2.2"/>
+      <path d="M68 56 H84 M78 49 L85 56 L78 63" fill="none" stroke="${g1}" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="92" y="20" width="50" height="58" rx="9" fill="${gFill}" stroke="${g1}" stroke-width="2.6"/>
+    </svg>`,
+    hire: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <circle cx="52" cy="34" r="12" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <rect x="34" y="52" width="36" height="24" rx="12" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <circle cx="112" cy="34" r="12" fill="${gFill}" stroke="${g2}" stroke-width="2.4"/>
+      <rect x="94" y="52" width="36" height="24" rx="12" fill="${gFill}" stroke="${g2}" stroke-width="2.4"/>
+      <path d="M72 46 H92" stroke="${g1}" stroke-width="2.6" stroke-dasharray="4 3"/>
+    </svg>`,
+    tasks: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="38" y="16" width="88" height="68" rx="12" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <line x1="56" y1="36" x2="108" y2="36" stroke="${g1}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="56" y1="51" x2="100" y2="51" stroke="${g2}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="56" y1="66" x2="90" y2="66" stroke="${g3}" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+    snitch: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M36 44 Q82 14 128 44" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <line x1="26" y1="44" x2="138" y2="44" stroke="${g1}" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="50" y="54" width="24" height="14" rx="5" fill="${gFill}" stroke="${g2}" stroke-width="2.2"/>
+      <rect x="90" y="54" width="24" height="14" rx="5" fill="${gFill}" stroke="${g2}" stroke-width="2.2"/>
+      <line x1="74" y1="61" x2="90" y2="61" stroke="${g1}" stroke-width="2.2"/>
+    </svg>`,
+    inflation: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M28 76 L62 56 L88 64 L134 24" fill="none" stroke="${g1}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M118 24 H134 V40" fill="none" stroke="${g1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="62" cy="56" r="4.5" fill="${g2}"/>
+      <circle cx="88" cy="64" r="4.5" fill="${g2}"/>
+      <circle cx="134" cy="24" r="5" fill="${g1}"/>
+    </svg>`,
+    home: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M34 48 L82 18 L130 48" fill="none" stroke="${g1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="46" y="48" width="72" height="34" rx="6" fill="${gFill}" stroke="${g1}" stroke-width="2.4"/>
+      <rect x="72" y="58" width="20" height="24" rx="4" fill="rgba(255,227,150,0.22)" stroke="${g2}" stroke-width="2"/>
+    </svg>`,
+    phone: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="58" y="14" width="48" height="72" rx="10" fill="${gFill}" stroke="${g1}" stroke-width="2.6"/>
+      <line x1="74" y1="22" x2="90" y2="22" stroke="${g2}" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="82" cy="74" r="4" fill="${g1}"/>
+      <path d="M116 36 A16 16 0 0 1 116 62 M48 36 A16 16 0 0 0 48 62" fill="none" stroke="${g2}" stroke-width="2.2" stroke-linecap="round" style="animation:tutPulseSoft 1.2s ease-in-out infinite"/>
+    </svg>`,
+    rival: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <path d="M52 34 H106 V58 C106 72 94 80 79 80 C64 80 52 72 52 58 Z" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <path d="M106 42 H118 C124 42 124 60 118 60 H106" fill="none" stroke="${g1}" stroke-width="2.4"/>
+      <path d="M68 24 Q72 16 68 10 M82 24 Q86 16 82 10 M96 24 Q100 16 96 10" fill="none" stroke="${g2}" stroke-width="2" stroke-linecap="round" style="animation:tutPulseSoft 1.6s ease-in-out infinite"/>
+    </svg>`,
+    kiosk: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <rect x="34" y="26" width="96" height="56" rx="8" fill="${gFill}" stroke="${g1}" stroke-width="2.5"/>
+      <rect x="46" y="38" width="44" height="24" rx="4" fill="rgba(255,227,150,0.18)" stroke="${g1}" stroke-width="2"/>
+      <rect x="100" y="38" width="18" height="44" rx="4" fill="none" stroke="${g2}" stroke-width="2"/>
+    </svg>`,
+    encounter: `<svg class="tut-shape-svg" viewBox="0 0 164 100">
+      <polygon points="82,14 120,50 82,86 44,50" fill="${gFill}" stroke="${g1}" stroke-width="2.6"/>
+      <line x1="82" y1="34" x2="82" y2="54" stroke="${g1}" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="82" cy="66" r="3.6" fill="${g1}"/>
+    </svg>`
   };
   const svg = icons[kind] || icons.tasks;
-  return `<div class="tut-shape-card">${svg}${capText ? `<div class="tut-shape-cap">${capText}</div>` : ""}</div>`;
+  return `<div class="tut-shape-card">${svg}</div>`;
 }
 
-/* ── v58 Mandatory Linear Phase-1 Tutorial Controller (South Side Azadi) ── */
+/* ── v62 Psychologically Paced Phase-1 Tutorial (5 Guided Beats + 4 Free-Practice Windows) ── */
 const TUT_STEPS = [
-  { id: 0,  title: "بساطت رو پهن کن",              act: "stall",   demo: "stall",    hint: "روی «پهن بساط» بزن!" },
-  { id: 1,  title: "داد بزن مشتری بیاد",           act: "shout",   demo: "shout",    hint: "روی «📣 داد بزن» بزن تا مشتری بیاد!" },
-  { id: 2,  title: "فروش اول (به‌قیمت)",           act: "serve",   demo: "fairSale", hint: "«💰 بفروش» ← «🤝 به قیمت» رو بزن!" },
-  { id: 3,  title: "پلیس و رشوه‌ی کوچک",          act: "cop",     demo: "police",   hint: "سرگرد رضا اومد! «👮 راه بیا» ← رشوه‌ی کوچک (۵۰K)!" },
-  { id: 4,  title: "بار تموم شد ← برو مولوی",     act: "molavi",  demo: "molavi",   hint: "«☰ ابزار» ← «🛒 مولوی» رو بزن!" },
-  { id: 5,  title: "خرید کبریت در مولوی",         act: "buyMat",  demo: "joystick", hint: "با جوی‌استیک برو «🔥 کبریت و پیپر»، کبریت بخر و برگرد!" },
-  { id: 6,  title: "فروش گران + اهرم دقت",        act: "serve",   demo: "timingBar",hint: "«💰 بفروش» ← «⚡ قیمت بالا» و روی سبز نگه دار!" },
-  { id: 7,  title: "فروش سکه‌ی اولی در مولوی",     act: "sellCoin",demo: "coin",     hint: "برو مولوی ← دخانیات اصغر آقا ← «فروش ۱ سکه»!" },
-  { id: 8,  title: "خرید طوطی سخنگو",             act: "buyPar",  demo: "parrot",   hint: "تو مولوی برو «پرنده‌فروشی» و طوطی سخنگو بخر!" },
-  { id: 9,  title: "خرید بساط / ویترین بزرگ",     act: "buyCase", demo: "bigCase",  hint: "تو مولوی برو «سماور و ویترین» و ویترین بزرگ بخر!" },
-  { id: 10, title: "امن کردن پلیس ضلع جنوب",       act: "cop",     demo: "police",   hint: "برگرد آزادی و ۳ تیک سرگرد رضا رو پر کن!" },
-  { id: 11, title: "استخدام شاگرد اول",           act: "greet",   demo: "hire",     hint: "نزدیک رهگذر کوله‌آبی برو ← «👋 سلام» ← «شاگردم می‌شی؟»" }
+  { id: 0,  title: "شروع کار",                 act: "intro",   hint: "توضیح را بخوان و روی «بعدی» بزن" },
+  { id: 1,  title: "وضعیت و پولت",             act: "info1",   hint: "موجودی، آبرو و شهرتت اینجاست — کلیک کن برای بعدی" },
+  { id: 2,  title: "منوی ابزار",               act: "info2",   hint: "از منوی ابزار می‌ری مولوی و انبار — کلیک کن برای شروع" },
+  { id: 3,  title: "داد بزن مشتری بیاد",      act: "shout",   hint: "روی «📣 داد بزن» بزن تا اولین مشتری بیاد سر بساط!" },
+  { id: 4,  title: "فروش اول (به‌قیمت)",       act: "serve",   hint: "روی «💰 بفروش» ← «🤝 به قیمت» بزن!" },
+  { id: 5,  title: "تمرین آزاد فروش",          act: "free",    hint: "آزادانه ۲ مشتری دیگه راه بنداز تا ریتم دستت بیاد" },
+  { id: 6,  title: "زاویه دوربین",             act: "cam",     hint: "صفحه رو به چپ و راست بکش تا زاویه دوربین بچرخه" },
+  { id: 7,  title: "تمرین دوربین و فروش",      act: "free",    hint: "دوربین رو بچرخون و ۲ فروش آزاد دیگه انجام بده" },
+  { id: 8,  title: "سرگرد رضا و یک نخ سیگار",  act: "cop",     hint: "«👮 راه بیا» ← «🚬 یک نخ سیگار» رو بزن!" },
+  { id: 9,  title: "فروش آزاد تا کم شدن بار",  act: "free",    hint: "آزادانه بفروش تا بارت کم شه و وقت خرید از مولوی برسه" },
+  { id: 10, title: "رفتن به بازار مولوی",      act: "molavi",  hint: "«☰ ابزار» ← «🛒 مولوی» رو بزن!" },
+  { id: 11, title: "خرید بار در مولوی",        act: "buyMat",  hint: "با جوی‌استیک برو سمت ستون طلایی، بار بخر و برگرد" },
+  { id: 12, title: "تمرین فروش با بار تازه",   act: "free",    hint: "با بار تازه‌ات ۲ مشتری دیگه آزادانه راه بنداز" },
+  { id: 13, title: "قیمت بالا و اهرم دقت",     act: "serve",   hint: "«💰 بفروش» ← «⚡ قیمت بالا» و اهرم رو روی سبز نگه دار!" }
 ];
 
-/* ── v60 4-Panel Dark Lock Spotlight (Real Clickable Hole + Scroll/Resize Tracking) ── */
+/* ── v62 4-Panel Dark Spotlight + Golden Edge-Glow Cutout + Frosted Glass Explanation Box ── */
 const TutLock = {
   _activeEl: null,
   _activeMsg: "",
   _scrolledEl: null,
+  _infoMode: false,
+  _infoOnNext: null,
+  _infoUnlockAt: 0,
+  _infoTimer: null,
+  _infoKey: "",
   hide() {
     ["tut-lock-top", "tut-lock-bot", "tut-lock-left", "tut-lock-right", "tut-lock-full", "tut-lock-ring", "tut-lock-chip"].forEach(id => {
       const el = $(id); if (el) el.style.display = "none";
     });
+    const chip = $("tut-lock-chip");
+    if (chip) chip.classList.remove("interactive");
+    if (this._infoTimer) { clearInterval(this._infoTimer); this._infoTimer = null; }
     this._activeEl = null;
     this._activeMsg = "";
     this._scrolledEl = null;
+    this._infoMode = false;
+    this._infoOnNext = null;
+    this._infoKey = "";
   },
   showFull(msg) {
     ["tut-lock-top", "tut-lock-bot", "tut-lock-left", "tut-lock-right", "tut-lock-ring"].forEach(id => {
       const el = $(id); if (el) el.style.display = "none";
     });
+    if (this._infoTimer) { clearInterval(this._infoTimer); this._infoTimer = null; }
     this._activeEl = null;
     this._activeMsg = msg || "";
+    this._infoMode = false;
+    this._infoOnNext = null;
+    this._infoKey = "";
     const full = $("tut-lock-full"), chip = $("tut-lock-chip");
     if (full) full.style.display = "block";
     if (chip && msg) {
+      chip.classList.remove("interactive");
       chip.style.display = "block";
-      chip.textContent = msg;
+      chip.innerHTML = `<div class="tlc-body"><div class="tlc-msg">${msg}</div></div>`;
       chip.style.left = "50%";
       chip.style.transform = "translateX(-50%)";
       chip.style.top = Math.round(window.innerHeight * 0.28) + "px";
       chip.style.bottom = "";
     }
   },
-  showEl(el, msg) {
+  _positionChipNear(l, t, rr, b) {
+    const chip = $("tut-lock-chip");
+    if (!chip) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const cw = Math.min(306, vw * 0.86);
+    chip.style.width = cw + "px";
+    chip.style.transform = "none";
+    const ch = Math.max(66, chip.offsetHeight || 82);
+    const spaceAbove = t - 14;
+    const spaceBelow = vh - (b + 14);
+    const spaceLeft  = l - 14;
+    const spaceRight = vw - (rr + 14);
+    let x, y;
+    if (spaceBelow >= ch + 8) {
+      x = clamp((l + rr) * 0.5 - cw * 0.5, 12, vw - cw - 12);
+      y = b + 14;
+    } else if (spaceAbove >= ch + 8) {
+      x = clamp((l + rr) * 0.5 - cw * 0.5, 12, vw - cw - 12);
+      y = t - ch - 14;
+    } else if (spaceLeft >= cw + 8) {
+      x = l - cw - 14;
+      y = clamp((t + b) * 0.5 - ch * 0.5, 52, vh - ch - 12);
+    } else if (spaceRight >= cw + 8) {
+      x = rr + 14;
+      y = clamp((t + b) * 0.5 - ch * 0.5, 52, vh - ch - 12);
+    } else {
+      x = clamp((l + rr) * 0.5 - cw * 0.5, 12, vw - cw - 12);
+      y = clamp((vh - ch) * 0.5, 52, vh - ch - 12);
+    }
+    chip.style.left = Math.round(x) + "px";
+    chip.style.top = Math.round(y) + "px";
+    chip.style.bottom = "";
+  },
+  showEl(el, msg, opts = {}) {
     if (!el || !el.isConnected) { this.hide(); return; }
     if (this._scrolledEl !== el) {
       this._scrolledEl = el;
@@ -11584,7 +11836,7 @@ const TutLock = {
     if (r.width < 6 || r.height < 6 || r.bottom <= 0 || r.top >= window.innerHeight) { this.hide(); return; }
     this._activeEl = el;
     this._activeMsg = msg || "";
-    const pad = 6;
+    const pad = 7;
     const vw = window.innerWidth, vh = window.innerHeight;
     const l = Math.max(0, Math.floor(r.left - pad));
     const t = Math.max(0, Math.floor(r.top - pad));
@@ -11603,22 +11855,66 @@ const TutLock = {
       ring.style.left = l + "px"; ring.style.top = t + "px";
       ring.style.width = Math.max(12, rr - l) + "px"; ring.style.height = Math.max(12, b - t) + "px";
     }
-    if (chip && msg) {
-      chip.style.display = "block";
-      chip.textContent = msg;
-      chip.style.transform = "translateX(-50%)";
-      const cx = clamp((l + rr) * 0.5, 148, vw - 148);
-      chip.style.left = Math.round(cx) + "px";
-      if (t > 96) {
-        chip.style.top = Math.max(58, t - 56) + "px";
-        chip.style.bottom = "";
-      } else {
-        chip.style.top = Math.min(vh - 76, b + 12) + "px";
-        chip.style.bottom = "";
-      }
-    } else if (chip) {
-      chip.style.display = "none";
+    if (!chip || !msg) {
+      if (chip) chip.style.display = "none";
+      return;
     }
+
+    const isInfo = !!opts.clickNext;
+    const keyNow = (isInfo ? "I:" : "A:") + msg + "|" + (opts.btnLabel || "");
+    this._infoMode = isInfo;
+    this._infoOnNext = isInfo ? (opts.onNext || null) : null;
+
+    if (this._infoKey !== keyNow) {
+      this._infoKey = keyNow;
+      if (this._infoTimer) { clearInterval(this._infoTimer); this._infoTimer = null; }
+      chip.classList.toggle("interactive", isInfo);
+      chip.style.display = "block";
+      if (isInfo) {
+        const readMs = opts.readMs || 1400;
+        const startTs = performance.now();
+        this._infoUnlockAt = startTs + readMs;
+        const btnTxt = opts.btnLabel || "بعدی ◀";
+        chip.innerHTML = `<div class="tlc-body"><div class="tlc-msg">${msg}</div><div class="tlc-prog"><i id="tlc-prog-fill"></i></div><div class="tlc-actions"><button type="button" class="tlc-next-btn" id="tlc-next-btn" disabled>⏳ بخوانید...</button></div></div>`;
+        const nb = $("tlc-next-btn");
+        if (nb) {
+          nb.onclick = (e) => {
+            e.stopPropagation();
+            this.tryAdvanceInfo();
+          };
+        }
+        const updInfo = () => {
+          const elapsed = performance.now() - startTs;
+          const pct = clamp((elapsed / readMs) * 100, 0, 100);
+          const pf = $("tlc-prog-fill");
+          if (pf) pf.style.width = pct.toFixed(0) + "%";
+          if (elapsed >= readMs) {
+            if (this._infoTimer) { clearInterval(this._infoTimer); this._infoTimer = null; }
+            const bEl = $("tlc-next-btn");
+            if (bEl) { bEl.disabled = false; bEl.textContent = btnTxt; }
+          }
+        };
+        updInfo();
+        this._infoTimer = setInterval(updInfo, 80);
+      } else {
+        chip.innerHTML = `<div class="tlc-body"><div class="tlc-msg">${msg}</div><div class="tlc-hint-sub">روی دکمه‌ی روشن‌شده بزن</div></div>`;
+      }
+    } else {
+      chip.style.display = "block";
+    }
+    this._positionChipNear(l, t, rr, b);
+  },
+  tryAdvanceInfo() {
+    if (!this._infoMode) return false;
+    if (performance.now() < (this._infoUnlockAt || 0)) {
+      this.pulseWarn();
+      return false;
+    }
+    const cb = this._infoOnNext;
+    AudioFX.click(); Haptic.tap();
+    this.hide();
+    if (cb) cb();
+    return true;
   },
   pulseWarn() {
     const ring = $("tut-lock-ring");
@@ -11631,49 +11927,78 @@ const TutLock = {
 };
 ["tut-lock-top", "tut-lock-bot", "tut-lock-left", "tut-lock-right", "tut-lock-full"].forEach(id => {
   const el = $(id);
-  if (el) el.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); TutLock.pulseWarn(); });
+  if (el) el.addEventListener("pointerdown", e => {
+    e.preventDefault(); e.stopPropagation();
+    if (TutLock._infoMode) { TutLock.tryAdvanceInfo(); return; }
+    TutLock.pulseWarn();
+  });
 });
 
 const TutFlow = {
   waitingBuyerWalk: false,
   _molaviMatchAutoOpened: false,
+  _breatheStartAt: 0,
+  _breatheSalesBase: 0,
+  _lastSaleCloseAt: 0,
+  _pendingTransition: false,
   isActive() {
-    return !!(State && State.tutEnabled && State.tutLinearActive && (State.tutStep || 0) < 12);
+    return !!(State && State.tutEnabled && State.tutLinearActive && (State.tutStep || 0) < 14);
   },
   step() { return State ? (State.tutStep || 0) : 99; },
+  isFreeBreathingStep(s = this.step()) {
+    return s === 5 || s === 7 || s === 9 || s === 12;
+  },
   currentMeta() { return TUT_STEPS[Math.min(TUT_STEPS.length - 1, Math.max(0, this.step()))]; },
   isMovementLocked() {
     if (!this.isActive() || Cutscene.active || UI.popOpen || MiniGame.active) return false;
     const s = this.step();
-    // Free movement in Molavi (step 5 walk to match shop), Reza return (10), & hiring seeker (11)!
-    return (s === 0 || s === 1 || s === 2 || s === 3 || s === 4 || s === 6 || (s === 7 && !inMolavi));
+    // ONLY lock camera/movement on strict opening info/button steps; NEVER during breathing practice or Molavi!
+    return (s === 1 || s === 2 || s === 3 || s === 4 || s === 10);
   },
   allowAction(actId) {
     if (!this.isActive()) return true;
     const s = this.step();
+    if (this.isFreeBreathingStep(s)) return true; // Full freedom during breathing practice windows!
     if (this.waitingBuyerWalk) return false;
-    if (s === 0) return actId === "stall";
-    if (s === 1) return actId === "shout";
-    if (s === 2 || s === 6) return actId === "serve";
-    if (s === 3 || s === 10) return actId === "cop" || actId === "leaveM";
-    if (s === 4) return false;
-    if (s === 5 || s === 7 || s === 8 || s === 9) return actId === "buy" || actId === "leaveM";
-    if (s === 11) return actId === "greet" || actId === "leaveM";
+    if (s === 1 || s === 2) return false;
+    if (s === 3) return actId === "shout";
+    if (s === 4 || s === 13) return actId === "serve";
+    if (s === 8) return actId === "cop" || actId === "leaveM";
+    if (s === 10) return false;
+    if (s === 11) return actId === "buy" || actId === "leaveM";
     return true;
   },
   rejectMsg() {
-    UI.toast(`🎓 ${this.currentMeta().hint}`, 2200);
+    UI.toast(`✨ ${this.currentMeta().hint}`, 2200);
     TutLock.pulseWarn();
+  },
+  totalStock() {
+    return State && State.items ? State.items.reduce((acc, it) => acc + Math.floor(it.qty || 0), 0) : 0;
+  },
+  onSaleCompleted() {
+    if (!this.isActive()) return;
+    this._lastSaleCloseAt = performance.now();
+    this.updatePill();
   },
   updatePill() {
     const el = $("tut-step-pill");
     if (!el) return;
     if (!this.isActive() || !gameStarted) { el.style.display = "none"; return; }
     const s = this.step();
+    if (s === 1 || s === 2) { el.style.display = "none"; return; }
     const m = this.currentMeta();
-    const pct = Math.round(((s + 1) / TUT_STEPS.length) * 100);
+    const stageMap = { 3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 3, 9: 3, 10: 4, 11: 4, 12: 4, 13: 5 };
+    const stageNum = stageMap[s] || 1;
+    const pct = Math.round((stageNum / 5) * 100);
+    let labelTxt = this.waitingBuyerWalk ? "مشتری داره می‌آد..." : m.title;
+    if (s === 5 || s === 7 || s === 12) {
+      const doneS = Math.min(2, Math.max(0, (State.sales || 0) - (this._breatheSalesBase || 0)));
+      labelTxt = `${m.title} (${toFa(doneS)}/۲)`;
+    } else if (s === 9) {
+      labelTxt = `فروش آزاد · موجودی: ${toFa(this.totalStock())}`;
+    }
     el.style.display = "flex";
-    el.innerHTML = `<span class="tsp-dot">${toFa(s)}</span><span>${this.waitingBuyerWalk ? "مشتری داره می‌آد..." : m.title}</span><span class="tsp-bar"><i style="width:${pct}%"></i></span><button type="button" class="tsp-skip" id="tsp-skip-btn">رد ⏭</button>`;
+    el.innerHTML = `<span class="tsp-dot">${toFa(stageNum)}</span><span>${labelTxt}</span><span class="tsp-bar"><i style="width:${pct}%"></i></span><button type="button" class="tsp-skip" id="tsp-skip-btn">رد ⏭</button>`;
     el.onclick = () => { AudioFX.click(); this.nudgeCurrent(); };
     const sk = $("tsp-skip-btn");
     if (sk) sk.onclick = (e) => { e.stopPropagation(); AudioFX.click(); this.skipAll(); };
@@ -11681,7 +12006,7 @@ const TutFlow = {
   syncJoyPulse() {
     const joyEl = $("joy");
     if (!joyEl) return;
-    const wantJoy = this.isActive() && this.step() === 5 && inMolavi && !UI.popOpen && !Cutscene.active && (State.items[0].qty || 0) < 1;
+    const wantJoy = this.isActive() && this.step() === 11 && inMolavi && !UI.popOpen && !Cutscene.active && this.totalStock() < 4;
     joyEl.classList.toggle("tut-joy-pulse", !!wantJoy);
   },
   syncLock() {
@@ -11691,112 +12016,145 @@ const TutFlow = {
       return;
     }
     const s = this.step();
-    if (this.waitingBuyerWalk) {
-      TutLock.showFull("👀 نگاه کن! مشتری داره می‌آد سر بساط...");
+    if (this.isFreeBreathingStep(s) || this.waitingBuyerWalk || s === 6) {
+      TutLock.hide();
       return;
     }
-    // 1) Inside Popups / Shops -> spotlight the EXACT required button!
+
+    // Opening Glass Info Cards (Click to Advance after brief reading opportunity)
+    if (s === 1 && !UI.popOpen) {
+      const sc = $("status-card");
+      if (sc) {
+        TutLock.showEl(sc, "موجودی، آبرو و شهرتت اینجاست — هر فروش و تصمیمت اینجا دیده می‌شه", {
+          clickNext: true, readMs: 1400, btnLabel: "بعدی ◀",
+          onNext: () => this.advanceTo(2)
+        });
+        return;
+      }
+    }
+    if (s === 2 && !UI.popOpen) {
+      const hb = $("corner-hub-btn");
+      if (hb) {
+        TutLock.showEl(hb, "از دکمه‌ی «ابزار» می‌ری بازار مولوی، انبار، خانه و تنظیمات", {
+          clickNext: true, readMs: 1400, btnLabel: "بزن بریم ◀",
+          onNext: () => this.advanceTo(3)
+        });
+        return;
+      }
+    }
+
+    // 1) Inside Popups / Shops -> Golden Edge-Glow on exact target button
     if (UI.popOpen) {
       const box = $("box");
       if (!box) { TutLock.hide(); return; }
-      if (s === 2) {
+      if (s === 4) {
         const fairBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("به قیمت"));
-        if (fairBtn) { TutLock.showEl(fairBtn, "🤝 این دکمه «به قیمت» رو بزن!"); return; }
+        if (fairBtn) { TutLock.showEl(fairBtn, "اولین فروش رو «به‌قیمت» بده تا مشتری آشنات شه"); return; }
       }
-      if (s === 6) {
+      if (s === 13) {
         const overBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("قیمت بالا"));
-        if (overBtn) { TutLock.showEl(overBtn, "⚡ «قیمت بالا» رو بزن تا اهرم دقت باز شه!"); return; }
-      }
-      if (s === 3 || s === 10) {
-        const bBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("راه بیا"));
-        if (bBtn) { TutLock.showEl(bBtn, s === 3 ? "💵 رشوه‌ی کوچک (۵۰K) بده!" : "💵 سرگرد رضا رو کامل امن کن!"); return; }
-      }
-      if (s === 5) {
-        if ((State.items[0].qty || 0) < 1) {
-          const matchBuy = box.querySelector('[data-b="0:5"]:not(:disabled)') || box.querySelector('[data-b="0:1"]:not(:disabled)') || box.querySelector('[data-b="0:max"]:not(:disabled)');
-          if (matchBuy) { TutLock.showEl(matchBuy, "🔥 کبریت بخر!"); return; }
-          const matchTab = box.querySelector('.mol-tab[data-moltab="1"]');
-          if (matchTab) { TutLock.showEl(matchTab, "🔥 اول تب «کبریت و پیپر» رو بزن!"); return; }
-        } else {
-          const closeBtn = box.querySelector("#mol-close");
-          if (closeBtn) { TutLock.showEl(closeBtn, "✅ عالی! حالا مغازه رو ببند"); return; }
-        }
-      }
-      if (s === 7) {
-        const cBtn = box.querySelector("#mol-coin");
-        if (cBtn) { TutLock.showEl(cBtn, "🪙 «فروش ۱ سکه» رو بزن!"); return; }
-        const asgTab = box.querySelector('.mol-tab[data-moltab="0"]');
-        if (asgTab) { TutLock.showEl(asgTab, "🚬 تب «دخانیات اصغر آقا» رو بزن!"); return; }
+        if (overBtn) { TutLock.showEl(overBtn, "«قیمت بالا» رو بزن تا اهرم دقت باز شه"); return; }
       }
       if (s === 8) {
-        const pBtn = box.querySelector('[data-up="parrot"]');
-        if (pBtn) { TutLock.showEl(pBtn, "🦜 طوطی سخنگو رو بخر!"); return; }
-        const pTab = box.querySelector('.mol-tab[data-moltab="3"]');
-        if (pTab) { TutLock.showEl(pTab, "🦜 تب «پرنده‌فروشی» رو بزن!"); return; }
-      }
-      if (s === 9) {
-        const kBtn = box.querySelector('[data-up="case"]');
-        if (kBtn) { TutLock.showEl(kBtn, "🗄️ ویترین / بساط بزرگ رو بخر!"); return; }
-        const kTab = box.querySelector('.mol-tab[data-moltab="5"]');
-        if (kTab) { TutLock.showEl(kTab, "🫖 تب «سماور و ویترین» رو بزن!"); return; }
+        const cigBtn = [...box.querySelectorAll(".tile-btn")].find(b => b.textContent.includes("یک نخ سیگار"));
+        if (cigBtn) { TutLock.showEl(cigBtn, "یه نخ سیگار به سرگرد رضا تعارف کن؛ فعلاً رد می‌شه ولی امنیت دائمی پول می‌خواد"); return; }
       }
       if (s === 11) {
-        const hireBtn = [...box.querySelectorAll(".opt-btn")].find(b => b.textContent.includes("شاگردم") || b.textContent.includes("یاعلی"));
-        if (hireBtn) { TutLock.showEl(hireBtn, "🧑‍🔧 استخدام شاگرد اول!"); return; }
+        if (this.totalStock() < 4) {
+          const matchBuy = box.querySelector('[data-b="0:5"]:not(:disabled)') || box.querySelector('[data-b="0:1"]:not(:disabled)') || box.querySelector('[data-b="0:max"]:not(:disabled)');
+          if (matchBuy) { TutLock.showEl(matchBuy, "کبریت بخر تا بار بساطت شارژ شه"); return; }
+          const matchTab = box.querySelector('.mol-tab[data-moltab="1"]');
+          if (matchTab) { TutLock.showEl(matchTab, "تب «کبریت و پیپر» رو بزن"); return; }
+        } else {
+          const closeBtn = box.querySelector("#mol-close");
+          if (closeBtn) { TutLock.showEl(closeBtn, "بارت شارژ شد! حالا مغازه رو ببند"); return; }
+        }
       }
       TutLock.hide();
       return;
     }
 
-    // 2) Outdoor / Molavi Main Screen -> dark lock on the exact next button!
-    if (s === 1) {
-      const b = document.querySelector('[data-act-id="shout"]');
-      if (b) { TutLock.showEl(b, "📣 روی «داد بزن» بزن تا مشتری بیاد!"); return; }
-    }
-    if (s === 2 && Crowd.ready()) {
-      const b = document.querySelector('[data-act-id="serve"]');
-      if (b) { TutLock.showEl(b, "💰 مشتری رسید! روی «بفروش» بزن!"); return; }
-    }
+    // 2) Outdoor / Molavi Main Screen -> Golden Edge-Glow on exact button
     if (s === 3) {
-      const b = document.querySelector('[data-act-id="cop"]');
-      if (b) { TutLock.showEl(b, "👮 سرگرد رضا اومد! روی «راه بیا» بزن!"); return; }
+      const b = document.querySelector('[data-act-id="shout"]');
+      if (b) { TutLock.showEl(b, "روی «داد بزن» بزن تا اولین مشتری بیاد سر بساط"); return; }
     }
-    if ((s === 4 || s === 7 || s === 8 || s === 9) && !inMolavi) {
+    if (s === 4 && Crowd.ready()) {
+      const b = document.querySelector('[data-act-id="serve"]');
+      if (b) { TutLock.showEl(b, "مشتری رسید! روی «بفروش» بزن"); return; }
+    }
+    if (s === 8) {
+      const b = document.querySelector('[data-act-id="cop"]');
+      if (b) { TutLock.showEl(b, "سرگرد رضا جلو اومد! روی «راه بیا» بزن"); return; }
+    }
+    if (s === 10 && !inMolavi) {
       const pop = $("corner-hub-pop");
       const molItem = $("hub-molavi");
       if (pop && pop.classList.contains("open") && molItem) {
-        TutLock.showEl(molItem, "🛒 روی «مولوی» بزن!"); return;
+        TutLock.showEl(molItem, "روی «بازار مولوی» بزن تا بری خرید عمده"); return;
       }
       const hb = $("corner-hub-btn");
-      if (hb) { TutLock.showEl(hb, s === 4 ? "☰ کبریت تموم شد! اول «ابزار» رو بزن!" : "☰ برای رفتن به مولوی «ابزار» رو بزن!"); return; }
+      if (hb) { TutLock.showEl(hb, "بار بساطت کم شده! منوی «ابزار» رو باز کن و برو مولوی"); return; }
     }
-    if (s === 5 && inMolavi && (State.items[0].qty || 0) >= 1) {
+    if (s === 11 && inMolavi && this.totalStock() >= 4) {
       const lv = document.querySelector('[data-act-id="leaveM"]');
-      if (lv) { TutLock.showEl(lv, "↩️ کبریت گرفتی! برگرد دم بساط!"); return; }
+      if (lv) { TutLock.showEl(lv, "عالی! حالا برگرد سر بساطت تو میدان آزادی"); return; }
     }
-    if (s === 6 && Crowd.ready()) {
+    if (s === 13 && Crowd.ready()) {
       const b = document.querySelector('[data-act-id="serve"]');
-      if (b) { TutLock.showEl(b, "💰 برای یادگیری اهرم دقت، «بفروش» رو بزن!"); return; }
-    }
-    if (s === 10 && inMolavi) {
-      const lv = document.querySelector('[data-act-id="leaveM"]');
-      if (lv) { TutLock.showEl(lv, "↩️ برگرد میدان آزادی پیش سرگرد رضا!"); return; }
-    }
-    if (s === 10 && !inMolavi) {
-      const b = document.querySelector('[data-act-id="cop"]');
-      if (b) { TutLock.showEl(b, "👮 روی «راه بیا» بزن تا ضلع جنوب امن شه!"); return; }
-    }
-    if (s === 11 && !inMolavi) {
-      const g = document.querySelector('[data-act-id="greet"]');
-      if (g) { TutLock.showEl(g, "👋 روی «سلام» بزن و شاگرد استخدام کن!"); return; }
+      if (b) { TutLock.showEl(b, "حالا «بفروش» ← «قیمت بالا» رو امتحان کن"); return; }
     }
     TutLock.hide();
   },
   tick() {
     if (!this.isActive() || !gameStarted) return;
     const s = this.step();
-    // Molavi Step 5: show golden 3D beacon over «🔥 کبریت و پیپر» & auto-open when walking up to it!
-    if (s === 5 && inMolavi && !UI.popOpen && !Cutscene.active && (State.items[0].qty || 0) < 1) {
+    const now = performance.now();
+    const calmOutdoor = !inMolavi && !inHome && !inKiosk && !UI.popOpen && !Cutscene.active && !MiniGame.active && !SpotlightTour.active && !ControlsMotionGuide.active && (now - (this._lastSaleCloseAt || 0) > 2000);
+
+    // Breathing Window 1 (Step 5): 2 free sales + >=10s -> Camera Angle minimal shape tutorial (Step 6)
+    if (s === 5 && calmOutdoor && !this._pendingTransition) {
+      const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
+      const elapsed = now - (this._breatheStartAt || 0);
+      if (salesDone >= 2 && elapsed >= 10000) {
+        this._pendingTransition = true;
+        this.advanceTo(6);
+        return;
+      }
+    }
+    // Breathing Window 2 (Step 7): 2 free sales + >=12s -> First Police Encounter (Step 8)
+    if (s === 7 && calmOutdoor && !this._pendingTransition) {
+      const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
+      const elapsed = now - (this._breatheStartAt || 0);
+      if (salesDone >= 2 && elapsed >= 12000) {
+        this._pendingTransition = true;
+        this.advanceTo(8);
+        return;
+      }
+    }
+    // Breathing Window 3 (Step 9): Natural play until stock <= 3 (or 4 sales) + >=12s -> Molavi (Step 10)
+    if (s === 9 && calmOutdoor && !this._pendingTransition) {
+      const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
+      const elapsed = now - (this._breatheStartAt || 0);
+      if ((this.totalStock() <= 3 || salesDone >= 4) && elapsed >= 12000) {
+        this._pendingTransition = true;
+        this.advanceTo(10);
+        return;
+      }
+    }
+    // Breathing Window 4 (Step 12): 2 free sales with fresh stock + >=10s -> Overprice Lever (Step 13)
+    if (s === 12 && calmOutdoor && !this._pendingTransition) {
+      const salesDone = (State.sales || 0) - (this._breatheSalesBase || 0);
+      const elapsed = now - (this._breatheStartAt || 0);
+      if (salesDone >= 2 && elapsed >= 10000) {
+        this._pendingTransition = true;
+        this.advanceTo(13);
+        return;
+      }
+    }
+
+    // Molavi Step 11: golden 3D beacon over «🔥 کبریت و پیپر» & smooth auto-open when walking near
+    if (s === 11 && inMolavi && !UI.popOpen && !Cutscene.active && this.totalStock() < 4) {
       const ms = MOLAVI_SECS[1];
       if (ms) {
         questBeam.visible = true;
@@ -11809,8 +12167,9 @@ const TutFlow = {
         }
       }
     }
-    // Auto-recover if waiting buyer somehow disappeared during Step 2 or Step 6
-    if ((s === 2 || s === 6) && !this.waitingBuyerWalk && !inMolavi && !inHome && !inKiosk && !Cutscene.active && !UI.popOpen && !MiniGame.active && !Crowd.waiting) {
+
+    // Gentle auto-recover if waiting buyer disappeared on Step 4 or Step 13
+    if ((s === 4 || s === 13) && !this.waitingBuyerWalk && !inMolavi && !inHome && !inKiosk && !Cutscene.active && !UI.popOpen && !MiniGame.active && !Crowd.waiting) {
       this.spawnImmediateBuyer();
     }
     if (frameCount % 6 === 0) this.syncLock();
@@ -11821,15 +12180,20 @@ const TutFlow = {
     const s = this.step();
     if (!inMolavi && !inHome && !inKiosk) State.stallOut = stall.visible = true;
     this.waitingBuyerWalk = false;
+    this._pendingTransition = false;
+    if (this.isFreeBreathingStep(s)) {
+      this._breatheStartAt = performance.now();
+      this._breatheSalesBase = State.sales || 0;
+    }
     this.updatePill();
-    if ((s === 2 || s === 6) && !inMolavi && !Crowd.waiting) this.spawnImmediateBuyer();
-    if ((s === 3 || s === 10) && !inMolavi) this.ensureRezaNear();
-    if (s === 11 && !inMolavi) this.ensureTutorialSeeker();
+    if ((s === 4 || s === 13) && !inMolavi && !Crowd.waiting) this.spawnImmediateBuyer();
+    if (s === 8 && !inMolavi) this.ensureRezaNear();
     UI.refreshActions();
     setTimeout(() => this.syncLock(), 180);
   },
   advanceTo(nextStep, msg = "") {
     if (!this.isActive()) return;
+    this._pendingTransition = false;
     State.tutStep = nextStep;
     Save.write();
     lastActionSig = "";
@@ -11843,36 +12207,33 @@ const TutFlow = {
     if (!this.isActive()) return;
     const s = this.step();
     const m = this.currentMeta();
-    if (s === 5 && inMolavi) {
+    if (s === 11 && inMolavi) {
       const ms = MOLAVI_SECS[1];
       if (ms && Math.hypot(me.position.x - ms.x, me.position.z - ms.z) < 6.0) openMolaviShop(ms);
-      else UI.toast("🕹️ با جوی‌استیک برو سمت چپ، دم ستون طلایی «🔥 کبریت و پیپر»!");
+      else UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی «🔥 کبریت و پیپر»!");
       return;
     }
-    if (s === 7 && inMolavi) { openMolaviShop(MOLAVI_SECS[0]); return; }
-    if (s === 8 && inMolavi) { openMolaviShop(MOLAVI_SECS[3]); return; }
-    if (s === 9 && inMolavi) { openMolaviShop(MOLAVI_SECS[5]); return; }
-    if ((s === 4 || s === 7 || s === 8 || s === 9) && !inMolavi) {
+    if (s === 10 && !inMolavi) {
       const chp = $("corner-hub-pop"); if (chp) chp.classList.add("open");
       this.syncLock();
     }
-    UI.toast(`🎓 ${m.hint}`, 3000);
+    UI.toast(`✨ ${m.hint}`, 2800);
   },
   spawnWalkingBuyerForTut() {
     if (inMolavi || inHome || inKiosk || !State.stallOut) return;
     const cand = Crowd.list.find(c => c !== Crowd.waiting && c !== Crowd.lastBuyer && !Crowd.queue.includes(c) && !isBoycotting(c.id)) || Crowd.list[0];
     if (!cand) { this.waitingBuyerWalk = false; return; }
-    const f = frontOfStall(6.8);
+    const f = frontOfStall(6.4);
     cand.m.position.set(f.x, 0, f.z);
     Crowd.assignWaiting(cand, false);
     cand.arrived = false;
     this.waitingBuyerWalk = true;
     this.updatePill();
-    this.syncLock();
+    TutLock.hide();
     const startedAt = performance.now();
     const poll = setInterval(() => {
-      if (!this.isActive() || this.step() !== 2 || !this.waitingBuyerWalk) { clearInterval(poll); return; }
-      const timedOut = performance.now() - startedAt > 6500;
+      if (!this.isActive() || this.step() !== 4 || !this.waitingBuyerWalk) { clearInterval(poll); return; }
+      const timedOut = performance.now() - startedAt > 6200;
       if (timedOut || Crowd.ready() || (Crowd.waiting && Crowd.waiting.m.position.distanceTo(stall.position) < 2.65)) {
         clearInterval(poll);
         this.waitingBuyerWalk = false;
@@ -11883,11 +12244,10 @@ const TutFlow = {
         this.updatePill();
         lastActionSig = "";
         UI.refreshActions();
-        UI.toast("💰 مشتری رسید! روی «بفروش» ← «🤝 به قیمت» بزن!", 3400);
         setTimeout(() => this.syncLock(), 90);
         setTimeout(() => this.syncLock(), 240);
       }
-    }, 160);
+    }, 150);
   },
   spawnImmediateBuyer() {
     if (inMolavi || inHome || inKiosk || !State.stallOut) return;
@@ -11910,98 +12270,83 @@ const TutFlow = {
   ensureRezaNear() {
     const p0 = Police.list && Police.list[0];
     if (!p0 || inMolavi || inHome || inKiosk) return;
-    p0.t = 0; // Center patrol angle right in front of South Azadi stall so Police.tick never teleports him away!
+    p0.t = 0;
     const fx = stall.position.x - Math.sin(stall.rotation.y) * 4.4;
     const fz = stall.position.z - Math.cos(stall.rotation.y) * 4.4;
     p0.m.position.set(fx, 0, fz);
     p0.m.visible = true;
     p0.cool = 0; p0.patrolLapWait = 0;
   },
-  ensureTutorialSeeker() {
-    if (inMolavi || inHome || inKiosk) return;
-    let sk = Crowd.list.find(c => c.seeker && c !== Crowd.waiting);
-    if (!sk) {
-      Crowd.spawn(2);
-      sk = Crowd.list[Crowd.list.length - 1];
-      if (sk) sk.seeker = true;
-    }
-    if (sk) {
-      sk.m.position.set(me.position.x + 2.2, 0, me.position.z - 1.2);
-      sk.tx = me.position.x + 2.2; sk.tz = me.position.z - 1.2;
-      UI.refreshActions();
-    }
-  },
   onEnterStep(s, customMsg = "") {
     if (s === 0) {
       this.advanceTo(1);
-    } else if (s === 1) {
+    } else if (s === 1 || s === 2) {
       State.stallOut = stall.visible = true;
-      UI.toast(customMsg || "🎓 روی «📣 داد بزن» بزن تا اولین مشتری بیاد!", 3600);
       setTimeout(() => this.syncLock(), 120);
-    } else if (s === 2) {
-      this.spawnWalkingBuyerForTut();
     } else if (s === 3) {
+      State.stallOut = stall.visible = true;
+      setTimeout(() => this.syncLock(), 120);
+    } else if (s === 4) {
+      this.spawnWalkingBuyerForTut();
+    } else if (s === 5) {
       this.waitingBuyerWalk = false;
+      this._breatheStartAt = performance.now();
+      this._breatheSalesBase = State.sales || 0;
+      this._lastSaleCloseAt = performance.now();
+      TutLock.hide();
+      UI.toast("✨ عالی! حالا آزادانه ۲ مشتری دیگه راه بنداز تا قلق کار دستت بیاد", 3800);
+    } else if (s === 6) {
       TutLock.hide();
       Cutscene.playTut("tut_camera_angle", {}, () => {
-        this.ensureRezaNear();
-        Cutscene.playTut("tut_phase1_cop", { pos: Police.list[0] ? Police.list[0].m.position : me.position }, () => {
-          UI.toast("🎓 روی «👮 راه بیا» بزن و رشوه‌ی کوچک (۵۰K) بده!", 4000);
-          lastActionSig = "";
-          UI.refreshActions();
-          setTimeout(() => this.syncLock(), 120);
-        }, true);
+        this.advanceTo(7);
       }, true);
-    } else if (s === 4) {
-      if (State.items[0]) State.items[0].qty = 0;
-      UI.updateStockStrip();
-      UI.flashNews("🛒 کبریتت تموم شد! منوی «☰ ابزار» ← «🛒 مولوی» رو بزن!", 5500);
+    } else if (s === 7) {
+      this._breatheStartAt = performance.now();
+      this._breatheSalesBase = State.sales || 0;
+      this._lastSaleCloseAt = performance.now();
+      TutLock.hide();
+      UI.toast("👁️ حالا آزادانه دوربین رو بچرخون و ۲ فروش دیگه انجام بده", 3600);
+    } else if (s === 8) {
+      TutLock.hide();
+      this.ensureRezaNear();
+      Cutscene.playTut("tut_phase1_cop", { pos: Police.list[0] ? Police.list[0].m.position : me.position }, () => {
+        lastActionSig = "";
+        UI.refreshActions();
+        setTimeout(() => this.syncLock(), 120);
+      }, true);
+    } else if (s === 9) {
+      this._breatheStartAt = performance.now();
+      this._breatheSalesBase = State.sales || 0;
+      this._lastSaleCloseAt = performance.now();
+      TutLock.hide();
+      UI.toast("✨ آفرین! آزادانه بفروش تا بارت کم شه و بریم بازار مولوی", 3800);
+    } else if (s === 10) {
+      UI.flashNews("🛒 بارت داره تموم می‌شه! از منوی «ابزار» برو بازار مولوی", 4600);
       setTimeout(() => this.syncLock(), 140);
-    } else if (s === 5) {
+    } else if (s === 11) {
       if (State.cash < 50) State.cash = 60;
       this._molaviMatchAutoOpened = false;
       TutLock.hide();
       Cutscene.playTut("tut_molavi_joy", {}, () => {
-        UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی «🔥 کبریت و پیپر»!", 4800);
+        UI.toast("🕹️ با جوی‌استیک برو سمت ستون طلایی، بار بخر و برگرد!", 4200);
       }, true);
-    } else if (s === 6) {
+    } else if (s === 12) {
       State.stallOut = stall.visible = true;
-      if ((State.items[0].qty || 0) < 2) State.items[0].qty = 5;
-      this.spawnImmediateBuyer();
-      UI.toast("🎓 حالا فروش گران: «💰 بفروش» ← «⚡ قیمت بالا» و روی سبز نگه دار!", 4400);
-      setTimeout(() => this.syncLock(), 140);
-    } else if (s === 7) {
-      if ((State.coins || 0) < 1) State.coins = 1;
-      AudioFX.chime();
-      UI.flashNews("🪙 یه سکه‌ی طلا گیرت اومد! برو مولوی ← دخانیات اصغر آقا ← «فروش ۱ سکه»!", 6000);
-      setTimeout(() => this.syncLock(), 140);
-    } else if (s === 8) {
-      if (State.cash < infl(2200) + infl(1600) + infl(3000)) State.cash = Math.max(State.cash, Math.round(infl(7600)));
-      UI.toast("🎓 عالی! حالا برو غرفه‌ی «پرنده‌فروشی» و 🦜 طوطی سخنگو بخر!", 4000);
-      if (inMolavi) setTimeout(() => { if (inMolavi && this.step() === 8) openMolaviShop(MOLAVI_SECS[3]); }, 220);
-    } else if (s === 9) {
-      if (State.cash < infl(1600) + infl(3000)) State.cash = Math.max(State.cash, Math.round(infl(4800)));
-      UI.toast("🎓 حالا برو «سماور و ویترین» و 🗄️ ویترین / بساط بزرگ بخر!", 4000);
-      if (inMolavi) setTimeout(() => { if (inMolavi && this.step() === 9) openMolaviShop(MOLAVI_SECS[5]); }, 220);
-    } else if (s === 10) {
-      if (UI.popOpen) UI.closePop();
-      const minCopCash = Math.round(infl(2600));
-      if (State.cash < minCopCash) State.cash = minCopCash;
-      UI.flashNews("🎓 عالی! برگرد آزادی و با «👮 راه بیا»، مأمور ضلع جنوب رو کامل امن کن!", 5500);
-      if (!inMolavi && !inHome && !inKiosk) this.ensureRezaNear();
-      setTimeout(() => this.syncLock(), 140);
-    } else if (s === 11) {
-      if (!State.knownIdsByZone[0]) State.knownIdsByZone[0] = [];
-      let fillId = 0;
-      while (knownCountInZone(0) < SIDE_KNOWN_GOAL && fillId < 30) {
-        if (!State.knownIdsByZone[0].includes(fillId)) State.knownIdsByZone[0].push(fillId);
-        fillId++;
-      }
-      checkSideConquest(0);
-      if (!inMolavi && !inHome && !inKiosk) this.ensureTutorialSeeker();
-      UI.flashNews("🎓 ضلع جنوب فتح شد! نزدیک رهگذر کوله‌آبی برو و «سلام» ← «شاگردم می‌شی؟»!", 5500);
-      setTimeout(() => this.syncLock(), 160);
-    } else if (s >= 12) {
+      this._breatheStartAt = performance.now();
+      this._breatheSalesBase = State.sales || 0;
+      this._lastSaleCloseAt = performance.now();
+      TutLock.hide();
+      UI.toast("✨ بار تازه آوردی! ۲ مشتری دیگه آزادانه راه بنداز", 3600);
+    } else if (s === 13) {
+      State.stallOut = stall.visible = true;
+      TutLock.hide();
+      Cutscene.playTut("tut_overprice_intro", {}, () => {
+        this.spawnImmediateBuyer();
+        lastActionSig = "";
+        UI.refreshActions();
+        setTimeout(() => this.syncLock(), 140);
+      }, true);
+    } else if (s >= 14) {
       State.tutStep = 99;
       State.tutLinearActive = false;
       this.waitingBuyerWalk = false;
@@ -12009,7 +12354,7 @@ const TutFlow = {
       this.updatePill();
       Save.write();
       Cutscene.playTut("tut_phase1_outro", {}, () => {
-        UI.toast("🎉 آزادی دست توئه! قدم بعدی: ضلع شرق ← شمال (+سماور) ← غرب!");
+        UI.toast("🎉 آموزش تموم شد! از اینجا به بعد همه‌چیز آزاده و دست خودته");
       }, true);
     }
   },
@@ -12017,13 +12362,14 @@ const TutFlow = {
     State.tutStep = 99;
     State.tutLinearActive = false;
     this.waitingBuyerWalk = false;
+    this._pendingTransition = false;
     TutLock.hide();
     this.syncJoyPulse();
     Save.write();
     this.updatePill();
     lastActionSig = "";
     UI.refreshActions();
-    UI.toast("✅ آموزش خطی رد شد؛ حالا همه‌چیز آزاده!");
+    UI.toast("✅ آموزش رد شد؛ حالا همه‌چیز آزاده!");
   }
 };
 window.addEventListener("resize", () => { if (typeof TutFlow !== "undefined" && TutFlow.isActive()) setTimeout(() => TutFlow.syncLock(), 90); });
@@ -13632,7 +13978,7 @@ const Cutscene = {
   loadShot(i, snap = false) {
     const sh = this.script.shots[i]; if (!sh) { this.finish(); return; }
     this.idx = i; this.shotTime = 0; this.fullText = sh.text; this._fullChars = Array.from(sh.text || ""); this.charIdx = 0; this.typeTimer = 0;
-    this.readLockDur = (this.script && this.script.isTut) ? 3.0 : 0;
+    this.readLockDur = (this.script && this.script.isTut) ? (this.script.readDur || 1.7) : 0;
     this.readLockLeft = this.readLockDur;
     const csEl = $("cutscene");
     if (csEl) csEl.classList.toggle("read-locked", this.readLockLeft > 0);
@@ -13647,13 +13993,7 @@ const Cutscene = {
     $("cine-speaker").textContent = sh.speaker || "";
     const demoEl = $("cine-visual-demo");
     if (demoEl) {
-      if (sh.demo === "timingBar") {
-        demoEl.innerHTML = `
-          <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
-          <div class="cine-demo-timer"><div class="cine-demo-timer-fill"></div></div>
-          <div class="cine-demo-stop-pill">✋ نگه دار</div>`;
-        demoEl.hidden = false;
-      } else if (sh.demo && typeof renderMinimalTutShapeSVG === "function") {
+      if (sh.demo && typeof renderMinimalTutShapeSVG === "function") {
         const sHtml = renderMinimalTutShapeSVG(sh.demo, sh.demoCap || "");
         if (sHtml) { demoEl.innerHTML = sHtml; demoEl.hidden = false; }
         else { demoEl.innerHTML = ""; demoEl.hidden = true; }
@@ -13664,7 +14004,10 @@ const Cutscene = {
     }
     $("cine-text").textContent = "";
     const stepEl = $("cine-step");
-    if (stepEl) stepEl.textContent = `${toFa(i + 1)} / ${toFa(this.script.shots.length)}`;
+    if (stepEl) {
+      stepEl.textContent = `${toFa(i + 1)} / ${toFa(this.script.shots.length)}`;
+      stepEl.classList.toggle("single-shot", this.script.shots.length <= 1);
+    }
     // Never show yellow tip simultaneously inside the cutscene! Queue it as a post-dismiss warning banner!
     const tipEl = $("cine-action-tip");
     if (tipEl) tipEl.style.display = "none";
@@ -13679,10 +14022,12 @@ const Cutscene = {
         subBox.style.left = "50%"; subBox.style.top = "";
       }
     }
-    if (this.script && this.script.noButtons) {
+    if (this.script && this.script.allowDragDismiss) {
+      $("cine-next-hint").textContent = "صفحه رو بکشید یا کلیک کنید";
+    } else if (this.script && this.script.noButtons) {
       $("cine-next-hint").textContent = isLast ? "برای پایان روی صفحه بزن" : "برای ادامه روی صفحه بزن";
     } else {
-      $("cine-next-hint").textContent = isLast ? "برای ادامه روی صفحه بزن" : "کلیک کن برای بعدی";
+      $("cine-next-hint").textContent = isLast ? "برای ادامه کلیک کنید" : "کلیک کنید برای بعدی ◀";
     }
     $("cine-progress-fill").style.width = (((i + 1) / this.script.shots.length) * 100) + "%";
   },
@@ -13738,7 +14083,11 @@ const Cutscene = {
       const fill = $("cine-read-lock-fill");
       if (fill && this.readLockDur > 0) fill.style.width = (((this.readLockDur - this.readLockLeft) / this.readLockDur) * 100).toFixed(1) + "%";
       const hintEl = $("cine-next-hint");
-      if (hintEl) hintEl.textContent = this.readLockLeft > 0 ? `⏳ ${toFa(Math.ceil(this.readLockLeft))} ثانیه صبر کن...` : (this.idx >= this.script.shots.length - 1 ? "برای ادامه روی صفحه بزن" : "کلیک کن برای بعدی");
+      if (hintEl) {
+        if (this.readLockLeft > 0) hintEl.textContent = "⏳ کمی فرصت خواندن...";
+        else if (this.script.allowDragDismiss) hintEl.textContent = "صفحه رو بکشید یا کلیک کنید";
+        else hintEl.textContent = this.idx >= this.script.shots.length - 1 ? "برای ادامه کلیک کنید" : "کلیک کنید برای بعدی ◀";
+      }
       if (this.readLockLeft <= 0 && $("cutscene")) $("cutscene").classList.remove("read-locked");
     }
     const _csChars = this._fullChars || (this._fullChars = Array.from(this.fullText || ""));
@@ -13843,6 +14192,34 @@ function triggerTut(id, ctx = {}, onDone = null) {
   Cutscene.playTut(id, ctx, onDone, false);
 }
 $("cutscene").onclick = () => Cutscene.advance();
+(function bindCamTutDragDismiss() {
+  const cs = $("cutscene");
+  if (!cs) return;
+  let dragX = null, moved = 0;
+  cs.addEventListener("pointerdown", e => {
+    if (!Cutscene.active || !Cutscene.script || !Cutscene.script.allowDragDismiss) return;
+    if (e.target && e.target.id === "cine-skip") return;
+    dragX = e.clientX; moved = 0;
+  });
+  cs.addEventListener("pointermove", e => {
+    if (dragX === null || !Cutscene.active || !Cutscene.script || !Cutscene.script.allowDragDismiss) return;
+    const dx = e.clientX - dragX;
+    dragX = e.clientX;
+    moved += Math.abs(dx);
+    if (moved > 10) {
+      targetYaw -= dx * 0.0068;
+      camManualTimer = 1.4;
+    }
+    if (moved > 32 && Cutscene.shotTime > 0.45) {
+      dragX = null;
+      Cutscene.readLockLeft = 0;
+      Cutscene.finish();
+    }
+  });
+  const endD = () => { dragX = null; };
+  cs.addEventListener("pointerup", endD);
+  cs.addEventListener("pointercancel", endD);
+})();
 $("cine-skip").onclick = e => { e.stopPropagation(); if (Cutscene.script && Cutscene.script.isTut && (Cutscene.readLockLeft || 0) > 0) return; Haptic.tap(); Cutscene.finish(); };
 
 function payDepositGoal() {
@@ -14238,8 +14615,7 @@ function goToZone(idx) {
     UI.toast(idx === 5 ? "⛲ پارک هنرمندان · کنار حوض (رقیب و دکه‌ی ایرانشهر اینجان)" : "📍 " + z.zoneLabel);
   }
   if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
-    if (TutFlow.step() === 10) setTimeout(() => TutFlow.ensureRezaNear(), 200);
-    if (TutFlow.step() === 11) setTimeout(() => TutFlow.ensureTutorialSeeker(), 200);
+    if (TutFlow.step() === 8) setTimeout(() => TutFlow.ensureRezaNear(), 200);
     TutFlow.updatePill();
   }
   requestShadowRefresh(); snapCamera(); UI.refreshActions();
@@ -14559,11 +14935,8 @@ function enterMolavi(autoSecIdx = -1) {
   me.position.set(MX, 0, 14); me.rotation.y = Math.PI;
   requestShadowRefresh();
   UI.refreshActions();
-  if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 4) {
-    TutFlow.advanceTo(5);
-  } else if (typeof TutFlow !== "undefined" && TutFlow.isActive() && (TutFlow.step() === 7 || TutFlow.step() === 8 || TutFlow.step() === 9)) {
-    const autoT = TutFlow.step() === 7 ? 0 : (TutFlow.step() === 8 ? 3 : 5);
-    setTimeout(() => { if (inMolavi && !UI.popOpen) openMolaviShop(MOLAVI_SECS[autoT]); }, 180);
+  if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 10) {
+    TutFlow.advanceTo(11);
   }
   if (autoSecIdx >= 0 && MOLAVI_SECS[autoSecIdx]) {
     setTimeout(() => {
@@ -14579,8 +14952,8 @@ function leaveMolavi() {
   if (State.daySpent > molaviStartSpent) State.molaviTrips++;
   goToZone(State.at);
   if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
-    if (TutFlow.step() === 5 && (State.items[0].qty || 0) >= 1) TutFlow.advanceTo(6);
-    else if (TutFlow.step() === 10) TutFlow.ensureRezaNear();
+    if (TutFlow.step() === 11 && TutFlow.totalStock() >= 4) TutFlow.advanceTo(12);
+    else if (TutFlow.step() === 8) TutFlow.ensureRezaNear();
   }
   if (hotContraband) { hotContraband = false; Police.witness(0.55, "حمل جنس زیرزمینی"); }
 }
@@ -14910,8 +15283,8 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
           logTx("buy", `خرید ${it.name}`, -bCost, q, bIdx);
           AudioFX.click(); Haptic.tap();
           if (it.hot) hotContraband = true;
-          if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 5 && bIdx === 0) {
-            UI.toast("✅ کبریت خریدی! حالا «بستن مغازه» ← «↩️ برگشت» بزن!");
+          if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 11 && TutFlow.totalStock() >= 4) {
+            UI.toast("✅ بارت شارژ شد! حالا مغازه رو ببند و برگرد دم بساط");
             setTimeout(() => TutFlow.syncLock(), 60);
           }
           openMolaviShop(sec, true);
@@ -14923,10 +15296,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
         const u = UPGRADES.find(x => x.key === btn.dataset.up);
         if (u && Eco.pay(infl(u.price))) {
           const uCost = infl(u.price); State.up[u.key] = true; logTx("other", `خرید ${u.name}`, -uCost, 1, -1); applyUpgradeVisual(u.key); AudioFX.chime(); UI.toast("✨ " + u.name + " اضافه شد!");
-          if (typeof TutFlow !== "undefined" && TutFlow.isActive()) {
-            if (TutFlow.step() === 8 && u.key === "parrot") { TutFlow.advanceTo(9); return; }
-            if (TutFlow.step() === 9 && u.key === "case") { UI.closePop(); TutFlow.advanceTo(10); return; }
-          }
+          /* Upgrades purchased organically */
           openMolaviShop(sec, true);
         }
       };
@@ -14952,14 +15322,7 @@ function openMolaviShop(specificSec = null, keepScroll = false) {
         UI.toast(`🪙 ${toFa(n)} سکه فروختی! (+${Eco.fmt(coinP * n)})`);
         openMolaviShop(sec, true);
       };
-      if (typeof TutFlow !== "undefined" && TutFlow.isActive() && TutFlow.step() === 7) {
-        const n = Math.min(1, State.coins); if (n > 0) {
-          State.coins -= n; Eco.addCash(coinP * n); logTx("other", "فروش سکه‌ی اولی", coinP * n, n, -1); AudioFX.chime();
-          UI.toast(`🪙 سکه‌ی اولی فروخته شد! (+${Eco.fmt(coinP * n)})`);
-          TutFlow.advanceTo(8);
-          return;
-        }
-      }
+      /* Coin sales happen organically */
       if (State.day < 18) {
         const earlyPoliceHint = !State.conquered[0]
           ? "\n💡 البته اگر الان اوایل بازی سر خرید پلیس اول گیر افتادی، فروش ۱ سکه برای رد کردن پلیس و باز کردن ضلع اول کاملاً منطقیه!"
@@ -17005,6 +17368,7 @@ function openHelpCenter() {
       ["🏪 دکه پارک هنرمندان", "tut_park_kiosk", {}],
       ["👁️ زاویه دوربین", "tut_camera_angle", {}],
       ["🕹️ جوی‌استیک در مولوی", "tut_molavi_joy", {}],
+      ["⚡ قیمت بالا و اهرم دقت", "tut_overprice_intro", {}],
       ["🏁 پایان آموزش ضلع اول", "tut_phase1_outro", {}]
     ];
     const grid = boxEl.querySelector("#hp-replays");
@@ -17751,14 +18115,11 @@ const UI = {
     const tutStepNow = tutOn ? TutFlow.step() : 99;
     let pulseId = null;
     const inPhase1Guide = !State.conquered[0] || !State.branches.some(b => b.side === 0);
-    if (tutOn) {
-      if (tutStepNow === 0) pulseId = "stall";
-      else if (tutStepNow === 1) pulseId = "shout";
-      else if (tutStepNow === 2 || tutStepNow === 6) pulseId = "serve";
-      else if (tutStepNow === 3 || tutStepNow === 10) pulseId = inMolavi ? "leaveM" : "cop";
-      else if (tutStepNow === 5 && inMolavi) pulseId = (State.items[0].qty || 0) >= 1 ? "leaveM" : "buy";
-      else if ((tutStepNow === 7 || tutStepNow === 8 || tutStepNow === 9) && inMolavi) pulseId = "buy";
-      else if (tutStepNow === 11) pulseId = inMolavi ? "leaveM" : "greet";
+    if (tutOn && !TutFlow.isFreeBreathingStep(tutStepNow)) {
+      if (tutStepNow === 3) pulseId = "shout";
+      else if (tutStepNow === 4 || tutStepNow === 13) pulseId = "serve";
+      else if (tutStepNow === 8) pulseId = inMolavi ? "leaveM" : "cop";
+      else if (tutStepNow === 11 && inMolavi) pulseId = TutFlow.totalStock() >= 4 ? "leaveM" : "buy";
     } else if (ringing) pulseId = "phone";
     else if (lateNightHome) pulseId = "home";
     else {
@@ -17781,7 +18142,7 @@ const UI = {
     if (hubHome) hubHome.style.display = (!inHome && (State.clock >= 22.25 || State.clock < 6.5)) ? "flex" : "none";
     const showMol = !inMolavi && !inHome && !inKiosk;
     if (hubWrap && hubBtn) {
-      const tutMolNow = tutOn && showMol && (tutStepNow === 4 || tutStepNow === 7 || tutStepNow === 8 || tutStepNow === 9);
+      const tutMolNow = tutOn && showMol && tutStepNow === 10;
       hubBtn.classList.toggle("guide-alert", ((lowStock && showMol) || tutMolNow) && !hubBtn.classList.contains("amber-alert"));
       hubBtn.innerHTML = `${lowStock && showMol ? '<span class="dock-badge" style="background:#ff9f1c;color:#1b1102">!</span>' : ""}<i>☰</i><span class="hub-lbl">ابزار</span>`;
     }
@@ -18228,7 +18589,7 @@ const SpotlightTour = {
     $("spot-step").textContent = `${this.tourTitle} · ${toFa(this.idx + 1)} / ${toFa(this.steps.length)}`;
     $("spot-txt").textContent = s.txt;
     if (typeof TutLock !== "undefined") TutLock.hide();
-    this.unlockAt = performance.now() + 3000;
+    this.unlockAt = performance.now() + 1600;
     const spOv = $("spot-overlay"), spNext = $("spot-next");
     const finalLbl = this.idx >= this.steps.length - 1 ? "فهمیدم ✓" : "بعدی ◀";
     if (spOv) spOv.classList.add("read-locked");
@@ -18284,7 +18645,7 @@ const ControlsMotionGuide = {
     closeCornerHub();
     if (typeof TutLock !== "undefined") TutLock.hide();
     const ov = $("ctrl-motion-overlay"), okBtn = $("cm-ok-btn");
-    this.unlockAt = performance.now() + 3000;
+    this.unlockAt = performance.now() + 1600;
     if (ov) {
       ov.classList.add("active", "read-locked");
       if (this._lockTimer) clearInterval(this._lockTimer);
