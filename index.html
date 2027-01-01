@@ -4397,69 +4397,98 @@ body.hub-paused::before {
 }
 
 /* ── v52 Final Polish: Nameless Direct-Tap Timing Box + Exact Controls Guide + Contextual Spotlight ── */
-#minigame-bar.timing-tap {
-  cursor: pointer !important;
-  touch-action: manipulation !important;
+#minigame-bar.timing-btn-mode {
   user-select: none !important;
-  padding: 16px 16px 14px !important;
+  padding: 13px 14px 12px !important;
   gap: 10px !important;
-  bottom: calc(52px + var(--safe-b)) !important;
+  bottom: calc(26px + var(--safe-b)) !important;
   width: min(356px, 92vw) !important;
-  border: 2px solid rgba(255, 214, 102, 0.86) !important;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 22px rgba(240, 184, 84, 0.34), inset 0 1px 0 rgba(255,255,255,0.18) !important;
-  transition: transform .08s ease;
+  border: 1.5px solid rgba(255, 214, 102, 0.80) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255,255,255,0.16) !important;
 }
-#minigame-bar.timing-tap:active {
-  transform: translateX(-50%) scale(0.97) !important;
-}
-#minigame-bar.timing-tap #mg-title,
-#minigame-bar.timing-tap #mg-btns {
+#minigame-bar.timing-btn-mode #mg-title {
   display: none !important;
 }
-#minigame-bar.timing-tap #mg-track {
-  height: 32px !important;
+#minigame-bar.timing-btn-mode #mg-track {
+  height: 28px !important;
   pointer-events: none;
 }
-#minigame-bar.timing-tap #mg-timer-track {
-  height: 5px !important;
+#minigame-bar.timing-btn-mode #mg-timer-track {
+  height: 4px !important;
   pointer-events: none;
+}
+#minigame-bar.timing-btn-mode #mg-btns {
+  display: flex !important;
+  width: 100%;
+  margin-top: 2px;
+}
+.mg-stop-action {
+  width: 100%;
+  padding: 11px 16px !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(255, 222, 130, 0.86) !important;
+  background: linear-gradient(135deg, #f0b854 0%, #c98627 100%) !important;
+  color: #1a1103 !important;
+  font-family: inherit;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 6px 20px rgba(240, 184, 84, 0.38);
+  transition: transform .07s ease, background .09s ease, border-color .09s ease, box-shadow .09s ease;
+}
+.mg-stop-action:active {
+  transform: scale(0.96);
+}
+#minigame-bar.in-green .mg-stop-action {
+  background: linear-gradient(135deg, #38e887 0%, #169852 100%) !important;
+  border-color: #dcffeb !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 22px rgba(56, 232, 135, 0.82) !important;
 }
 body.mg-timing #bar-ctx,
 body.mg-timing #bar-fixed {
-  opacity: 0.20 !important;
+  opacity: 0.14 !important;
   pointer-events: none !important;
 }
 @media (orientation: landscape) and (max-height: 580px) {
-  #minigame-bar.timing-tap {
-    bottom: calc(22px + var(--safe-b)) !important;
-    width: min(340px, 64vw) !important;
-    padding: 13px 14px 11px !important;
+  #minigame-bar.timing-btn-mode {
+    bottom: calc(12px + var(--safe-b)) !important;
+    width: min(334px, 64vw) !important;
+    padding: 10px 12px 9px !important;
+    gap: 7px !important;
   }
-  #minigame-bar.timing-tap #mg-track {
-    height: 28px !important;
+  #minigame-bar.timing-btn-mode #mg-track {
+    height: 24px !important;
+  }
+  .mg-stop-action {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
   }
 }
 
-/* Cutscene visual demo: direct tap hand over track (NO title, NO stop button!) */
-.cine-demo-tap-wrap {
-  position: relative;
-  width: 100%;
-  padding: 2px 0 8px;
+/* Cutscene visual demo: track on top + dedicated stop button below (NO title!) */
+.cine-demo-stop-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78%;
+  margin: 2px auto 0;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(135deg, #32d97c 0%, #168a4b 100%);
+  border: 1.5px solid #caffdf;
+  box-shadow: 0 0 14px rgba(56, 232, 135, 0.52);
+  animation: cineBtnGlow 2.2s ease-in-out infinite;
 }
-.cine-demo-tap-hand {
-  position: absolute;
-  left: 50%;
-  top: 56%;
-  font-size: 24px;
-  line-height: 1;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
-  animation: cineTapPulse 2.2s ease-in-out infinite;
-}
-@keyframes cineTapPulse {
-  0%, 36%   { transform: translate(-50%, 6px) scale(1.06); opacity: 0.65; }
-  46%, 54%  { transform: translate(-50%, -6px) scale(0.86); opacity: 1; }
-  66%, 100% { transform: translate(-50%, 6px) scale(1.06); opacity: 0.65; }
+@keyframes cineBtnGlow {
+  0%, 38%   { transform: scale(1); filter: brightness(0.86); }
+  47%, 53%  { transform: scale(0.95); filter: brightness(1.18); box-shadow: 0 0 22px rgba(90, 255, 165, 0.92); }
+  64%, 100% { transform: scale(1); filter: brightness(0.86); }
 }
 
 /* Exact Updated ControlsMotionGuide (Portrait & Landscape, Zero Overlap, Exact Compact Joystick Box!) */
@@ -5383,9 +5412,9 @@ function buildCutscene(id) {
       tag: "فصل اول · تهران، آذرماه",
       keepHeroVisible: true,
       shots: [
-        { from: [34, 15, 42], to: [20, 10.5, 35], look: [0, 9.5, 8], speaker: "راوی", text: "تهرانِ دم‌غروب... زیر طاقِ سفیدِ برج آزادی، هزاران آدم هر روز بی‌تفاوت از کنار هم رد می‌شن." },
-        { from: [sx + 5.6, 3.05, sz + 5.4], to: [sx + 3.4, 2.25, sz + 3.6], look: [mx, 1.32, mz], speaker: "اسمال آقا", text: "دو ماه کرایه‌خونه عقب افتاده، دلار هر روز می‌ره بالا، و شهریه‌ی ترم آخرِ سارا توی غربت روی شونه‌مه..." },
-        { from: [sx - 3.6, 2.30, sz - 3.2], to: [sx - 2.15, 1.85, sz - 2.15], look: [mx, 1.25, mz + 0.35], speaker: "اسمال آقا", text: "از همه‌ی اون سال‌ها فقط همین بساط مونده و دوازده قوطی کبریت. اما من اسمال آقام — با مردم آشنا می‌شم، ضلع به ضلع جلو می‌رم و تا عید دست خالی برنمی‌گردم." }
+        { from: [34, 15, 42], to: [20, 10.5, 35], look: [0, 9.5, 8], speaker: "راوی", text: "تهرانِ آذرماه... زیر طاقِ سفیدِ برج آزادی، دود و بوق و عجله‌ی هزاران آدمِ بی‌تفاوت از کنار هم رد می‌شه؛ اینجا کسی منتظرِ کسی نمی‌مونه." },
+        { from: [sx + 5.6, 3.05, sz + 5.4], to: [sx + 3.4, 2.25, sz + 3.6], look: [mx, 1.32, mz], speaker: "اسمال آقا", text: "صاحبخونه فقط تا آخرِ ماه برای پولِ پیشِ خونه فرصت داده، دلار هر روز یه پله می‌ره بالاتر، و اون‌ورِ آب هم چشمِ سارا به شهریه‌ی ترم آخرشه..." },
+        { from: [sx - 3.6, 2.30, sz - 3.2], to: [sx - 2.15, 1.85, sz - 2.15], look: [mx, 1.25, mz + 0.35], speaker: "اسمال آقا", text: "از همه‌ی اون سال‌ها برام همین یه بساط مونده و دوازده قوطی کبریت؛ ولی من اِسمال آقام! تو ۱۲ تا قوطی کبریت و یه بساط به من بده ببین چطوری برات پولش می‌کنم." }
       ]
     };
   }
@@ -5568,7 +5597,7 @@ function buildTutorialCutscene(id, ctx = {}) {
           ...shot2,
           speaker: "⭐ مشتری آشنا (۳ ستاره)",
           demo: "timingBar",
-          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره برسه «آشنا» می‌شه. موقع قیمت بالا وقتی عقربه رسید روی بخش سبز، مستقیم روی خودِ کادر بزن تا معامله جوش بخوره.",
+          text: "هر خرید نیم‌ستاره (۰٫۵⭐) اضافه می‌کنه؛ مشتری که به ۳ ستاره برسه «آشنا» می‌شه. موقع قیمت بالا وقتی عقربه رسید روی بخش سبز، دکمه‌ی «نگه دار» زیرش رو بزن تا معامله جوش بخوره.",
           tip: "در تجریش و ایرانشهر، شمارنده‌ی ۳ بار گرون‌فروشی غریبه‌ها بالای کارت فروش میاد."
         }
       ]
@@ -5590,9 +5619,9 @@ function buildTutorialCutscene(id, ctx = {}) {
         {
           ...shot1,
           demo: "timingBar",
-          speaker: "🎯 لحظه‌ی درست لمس کن!",
-          text: "وقتی عقربه دقیقاً رسید روی بخش سبز، مستقیم روی خودِ کادر بزن (یا Space). اگه خطا بری معامله خراب می‌شه و اون مشتری تا ۱ روز ازت خرید نمی‌کنه!",
-          tip: "توی ۲ دور اول قبل از تند شدن عقربه روی کادر بزن."
+          speaker: "🎯 لحظه‌ی درست نگه دار!",
+          text: "وقتی عقربه دقیقاً رسید روی بخش سبز، دکمه‌ی «نگه دار» زیرش رو بزن (یا Space). اگه خطا بری معامله خراب می‌شه و اون مشتری تا ۱ روز ازت خرید نمی‌کنه!",
+          tip: "توی ۲ دور اول قبل از تند شدن عقربه دکمه‌ی نگه دار رو بزن."
         }
       ]
     };
@@ -5608,7 +5637,7 @@ function buildTutorialCutscene(id, ctx = {}) {
           ...frontCam(4.4, 2.6, 2.25, 1.75, 1.48),
           speaker: "🏃 حواست به مأمور باشه",
           text: "مأمور از پشت سر گشت می‌زنه؛ اگه بساطت باز باشه و ببینتت میاد سراغت! به موقع «جمع کردن بساط» رو بزن یا باهاش راه بیا.",
-          tip: "برای فرار هم وقتی کادر اومد، روی بخش سبز مستقیم خودش رو لمس کن."
+          tip: "برای فرار هم وقتی عقربه رسید روی بخش سبز، دکمه‌ی «نگه دار» زیرش رو بزن."
         },
         {
           ...frontCam(3.2, 2.2, 1.95, 1.68, 1.50),
@@ -11944,11 +11973,9 @@ const Cutscene = {
     if (demoEl) {
       if (sh.demo === "timingBar") {
         demoEl.innerHTML = `
-          <div class="cine-demo-tap-wrap">
-            <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
-            <span class="cine-demo-tap-hand">👆</span>
-          </div>
-          <div class="cine-demo-timer"><div class="cine-demo-timer-fill"></div></div>`;
+          <div class="cine-demo-track"><div class="cine-demo-green"></div><div class="cine-demo-needle"></div></div>
+          <div class="cine-demo-timer"><div class="cine-demo-timer-fill"></div></div>
+          <div class="cine-demo-stop-pill">✋ نگه دار</div>`;
         demoEl.hidden = false;
       } else {
         demoEl.innerHTML = "";
@@ -15748,11 +15775,16 @@ const UI = {
     } else if (!pingKey) { lastGuidePingKey = ""; }
 
     let pulseId = null;
+    const inPhase1Guide = !State.conquered[0] || !State.branches.some(b => b.side === 0);
     if (ringing) pulseId = "phone";
     else if (lateNightHome) pulseId = "home";
     else {
       const top = [...ctxActs, ...fixed].filter(a => a.prio > 0).sort((a, b) => b.prio - a.prio)[0];
       if (top) pulseId = top.id;
+      else if (idleGuide && inPhase1Guide && !lowStock) {
+        if (!State.stallOut) pulseId = "stall";
+        else if (!State.up.parrot) pulseId = "shout";
+      }
     }
 
     // Update Unified Corner Hub Button (Molavi + Inventory + Sound + Menu + Help)
@@ -16250,7 +16282,15 @@ function snapCamera() {
 }
 let weatherWet = false, weatherSnow = false, weatherT = 75;
 let timeScale = 1, totalTime = 0, stepTimer = 0, autoSaveT = 0, musicNoteT = 0, idleTime = 0, hintDismissUntil = 0;
-function resetIdle() { idleTime = 0; }
+let _activeTipTxt = "", _activeTipShownAt = 0, _tipCooldownUntil = 0;
+function resetIdle() {
+  idleTime = 0;
+  if (_activeTipTxt) {
+    _activeTipTxt = "";
+    const el = $("onboard-tip");
+    if (el) el.style.display = "none";
+  }
+}
 
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -16505,6 +16545,7 @@ const MiniGame = {
     this.zL = zL; this.zW = zW; this.speedMult = speedMult || 1.0; this.cb = cb;
     const bar = $("minigame-bar"), track = $("mg-track"), zone = $("mg-zone"), btns = $("mg-btns"), titleEl = $("mg-title");
     if (!bar) { cb(true); this.active = false; return; }
+    this._barEl = bar;
     this._trackEl = track;
     this._needleEl = $("mg-needle");
     this._timerFillEl = $("mg-timer-fill");
@@ -16513,16 +16554,23 @@ const MiniGame = {
     track.classList.remove("in-zone", "in-yellow", "in-red");
     zone.style.left = (zL * 100) + "%"; zone.style.width = (zW * 100) + "%";
     btns.innerHTML = "";
-    btns.style.display = "none";
-    document.body.classList.remove("mg-stall", "mg-sell");
-    document.body.classList.add("mg-open", "mg-timing");
-    bar.classList.add("show", "timing-tap");
-    bar.onpointerdown = (e) => {
+    btns.style.display = "flex";
+    const stopBtn = document.createElement("button");
+    stopBtn.type = "button";
+    stopBtn.className = "mg-stop-action";
+    stopBtn.textContent = btnText || "✋ نگه دار";
+    stopBtn.onpointerdown = (e) => {
       if (!this.active || this.mode !== "timing") return;
       if (performance.now() - this.startTs < 140) return;
       e.preventDefault(); e.stopPropagation();
       this.finishTiming();
     };
+    btns.appendChild(stopBtn);
+    document.body.classList.remove("mg-stall", "mg-sell");
+    document.body.classList.add("mg-open", "mg-timing");
+    bar.onpointerdown = null;
+    bar.classList.remove("timing-tap", "in-green");
+    bar.classList.add("show", "timing-btn-mode");
     this._trackW = Math.max(120, track.clientWidth - 11);
     if (this._needleEl) this._needleEl.style.transform = `translate3d(${(this.pos * this._trackW).toFixed(2)}px,0,0)`;
     if (this._timerFillEl) this._timerFillEl.style.transform = "scaleX(1)";
@@ -16584,6 +16632,7 @@ const MiniGame = {
         this._trackEl.classList.toggle("in-zone", inGreen);
         this._trackEl.classList.toggle("in-yellow", inYellow);
         this._trackEl.classList.toggle("in-red", !inGreen && !inYellow);
+        if (this._barEl) this._barEl.classList.toggle("in-green", inGreen);
       }
     }
     if (elapsed >= this.dur) {
@@ -16593,7 +16642,7 @@ const MiniGame = {
   close() {
     this.active = false; this.externalBtn = ""; this.cb = null;
     const bar = $("minigame-bar");
-    if (bar) { bar.classList.remove("show", "timing-tap"); bar.onpointerdown = null; }
+    if (bar) { bar.classList.remove("show", "timing-tap", "timing-btn-mode", "in-green"); bar.onpointerdown = null; }
     const titleEl = $("mg-title");
     if (titleEl) titleEl.style.display = "";
     document.body.classList.remove("slowmo", "mg-stall", "mg-sell", "mg-open", "mg-timing");
@@ -17405,80 +17454,130 @@ function loop(now) {
     if (!hideS) { skEl.style.left = (((_vProj.x + 1) * 0.5) * _cvW).toFixed(1) + "px"; skEl.style.top = (((1 - _vProj.y) * 0.5) * _cvH).toFixed(1) + "px"; }
   }
 
-  // Smart Idle & Bottleneck Hint System (Zero Overlap: hides if toast/flash/police warning is active!)
-  if (gameStarted && !UI.popOpen && !Cutscene.active) idleTime += realDt;
-  else idleTime = 0;
+  // Smart Non-Intrusive Idle & First-Zone Guided Coaching (Zero-Overlap Slim Top Pill + Auto-Fade after 9s!)
+  if (gameStarted && !UI.popOpen && !Cutscene.active && !SpotlightTour.active && !ControlsMotionGuide.active && !MiniGame.active) {
+    idleTime += realDt;
+  } else {
+    idleTime = 0;
+  }
 
   const toastActive = now < toastTimer;
   const flashActive = now < flashTimer;
   const tipEl = $("onboard-tip");
-  const bannerBusy = nearCopWarn || toastActive || flashActive || UI.popOpen || Cutscene.active || now < hintDismissUntil;
+  const bannerBusy = nearCopWarn || toastActive || flashActive || UI.popOpen || Cutscene.active || SpotlightTour.active || ControlsMotionGuide.active || MiniGame.active || now < hintDismissUntil;
 
-  if (!bannerBusy && gameStarted && (now - _lastTipAt >= 260)) {
+  // Auto-fade any visible idle tip after 9.2s so it NEVER lingers statically or annoys the player!
+  if (_activeTipTxt && (now - _activeTipShownAt > 9200)) {
+    _activeTipTxt = "";
+    _tipCooldownUntil = now + 18000;
+    if (tipEl) tipEl.style.display = "none";
+  }
+
+  if (!bannerBusy && gameStarted && (now - _lastTipAt >= 320)) {
     _lastTipAt = now;
     let tip = "";
     const totalStock = State.items.reduce((a, it) => a + Math.floor(it.qty), 0);
     const cheapestCig = State.items[1] ? State.items[1].buy : 60;
-    const samovarPrice = infl(900);
-
+    const samovarPrice = infl(850);
     const casePrice = infl(1600), parrotPrice = infl(2200);
+    const phase1Active = !State.conquered[0] || !State.branches.some(b => b.side === 0);
+    const canShowIdle = now >= _tipCooldownUntil;
+
     if (inMolavi && !inHome) {
-      if (State.cash < cheapestCig && State.items[0].qty < 5) {
-        tip = "💡 پولت به سیگار نمی‌رسه؛ از غرفه «کبریت و پیپر» کبریت بخر و بفروش!";
-      } else if (State.sales >= 2 && State.items[4].qty === 0 && (State.itemSales[4] || 0) === 0 && idleTime > 4) {
-        tip = "💡 از غرفه «کبریت و پیپر» پیپر و فیلتر بخر و از اصغر آقا «بهمن کوچیک» بردار!";
-      } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 5) {
-        tip = "💡 پولت می‌رسه! حتماً از «سماور و ویترین» سماور چای بخر";
-      } else if (State.sales >= 6 && State.items[5].qty === 0 && (State.itemSales[5] || 0) < 5 && idleTime > 5) {
-        tip = "💡 از غرفه «خاروبار» سیب‌زمینی و تخم‌مرغ بخر؛ سودش عالیه!";
-      } else if (!State.up.case && State.cash >= casePrice && idleTime > 5) {
-        tip = "💡 از «سماور و ویترین» ویترین بزرگ بخر (جایزه: 🪙 ۱ سکه طلا در 📋 تسک‌ها!)";
-      } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 5) {
-        tip = "💡 از «پرنده‌فروشی» طوطی سخنگو بخر تا مشتری‌ها رو صدا کنه (جایزه: 🪙 ۱ سکه طلا!)";
-      } else if (idleTime > 12) {
-        tip = "💡 روی حلقه طلایی هر غرفه وایسا و «خرید عمده» بزن";
+      if (totalStock === 0 && State.cash < cheapestCig) {
+        tip = "💡 از غرفه «کبریت و پیپر» کبریت بخر و برگرد پای بساط";
+      } else if (canShowIdle && idleTime > 8.5) {
+        if (State.sales >= 2 && State.items[4].qty === 0 && (State.itemSales[4] || 0) === 0 && State.cash >= State.items[4].buy) {
+          tip = "💡 روی غرفه «کبریت و پیپر» بزن تا پیپر بخری، یا از اصغر آقا بهمن کوچیک بردار";
+        } else if (!State.up.tea && State.cash >= samovarPrice) {
+          tip = "🫖 پولت می‌رسه؛ از غرفه «سماور و ویترین» سماور چای بخر";
+        } else if (State.sales >= 6 && State.items[5].qty === 0 && (State.itemSales[5] || 0) < 5 && State.cash >= State.items[5].buy) {
+          tip = "🥔 از غرفه «خاروبار» سیب‌زمینی و تخم‌مرغ بخر؛ سودش عالیه";
+        } else if (!State.up.case && State.cash >= casePrice) {
+          tip = "🗄️ از «سماور و ویترین» ویترین بزرگ بخر (ظرفیت ۳ برابر + 🪙 ۱ سکه جایزه)";
+        } else if (!State.up.parrot && State.cash >= parrotPrice) {
+          tip = "🦜 از «پرنده‌فروشی» طوطی سخنگو بخر تا خودکار مشتری بیاره";
+        } else if (totalStock >= 8) {
+          tip = "↩️ بارت پره! دکمه‌ی «برگشت» پایین رو بزن و برگرد سر بساط";
+        } else {
+          tip = "💡 روی هر مغازه‌ای بزنی ویترینش باز می‌شه؛ بعدش با «برگشت» برو میدون";
+        }
       }
     } else if (!inHome && !inKiosk) {
-      if (idleTime > 9.1 && idleTime < 9.4) UI.refreshActions();
-      if (countClaimableTasks() > 0 && idleTime > 3) {
-        tip = "🎁 جایزه تسک آماده‌ست! روی دکمه درخشان 📋 تسک‌ها بزن و جایزه‌ت رو بگیر";
-      } else if (totalStock === 0 && State.cash < cheapestCig) {
-        tip = "💡 بارت تمومه! روی 🛒 مولوی بزن، از «کبریت و پیپر» جنس پرسود بخر و برگرد بفروش";
-      } else if (totalStock <= 4) {
-        tip = "🛒 بارت داره تموم می‌شه! بزن روی «مولوی» و جنس‌های با سود بالاتر بیار";
-      } else if (Crowd.ready() && Crowd.queue.length >= 2) {
-        tip = "🔥 صف داره طولانی می‌شه اسمال آقا! سریع‌تر مشتری‌ها رو راه بنداز تا نرن";
-      } else if (Crowd.ready() && idleTime > 5.5) {
-        tip = "💰 مشتری جلوی بساطه! روی «بفروش» بزن تا سود بگیری";
-      } else if (!State.conquered[0] && State.coins >= 1 && State.cash < Police.bribeCost(Police.list[0]) && idleTime > 7) {
-        tip = "🪙 سر پلیس اول گیر کردی؟ برو مولوی پیش اصغر آقا ۱ سکه‌ات رو نقد کن و پلیس رو بخر!";
-      } else if (!State.up.tea && State.cash >= samovarPrice && idleTime > 8) {
-        tip = "🫖 پولت به «سماور چای» می‌رسه! برو مولوی بخر تا درآمد شبانه بگیری و رفتگر بیاد سراغت";
-      } else if (State.up.tea && State.sales >= 6 && (State.itemSales[5] || 0) < 5 && State.items[5].qty === 0 && idleTime > 8) {
-        tip = "🥔 برو مولوی از خاروبار «سیب‌زمینی و تخم‌مرغ» بخر — سودش خیلی بیشتره!";
-      } else if (!State.up.case && State.cash >= casePrice && idleTime > 8) {
-        tip = "🗄️ برو مولوی «ویترین بزرگ» بخر تا ظرفیتت ۳ برابر شه + ۱ سکه جایزه بگیری";
-      } else if (!State.up.parrot && State.cash >= parrotPrice && idleTime > 8) {
-        tip = "🦜 برو مولوی «طوطی سخنگو» بخر تا خودش مشتری‌ها رو صدا بزنه + ۱ سکه جایزه!";
-      } else if (openSide >= 0 && idleTime > 7) {
-        tip = `🙋 ${ZONES[openSide].name} فتح شد! نزدیک رهگذرها «سلام» بزن و حضوری شاگرد بذار تا اتومات پول بیاره`;
-      } else if (!State.conquered[State.at] && knownCountInZone(State.at) >= SIDE_KNOWN_GOAL && zoneBribeProgress(State.at).done < zoneBribeProgress(State.at).goal && idleTime > 8) {
-        tip = `👮 ۶ نفر می‌شناسنت! پولت که رسید نزدیک مأمور${State.at >= 4 ? "های" : ""} ${ZONES[State.at].name} برو «راه بیا» بزن تا منطقه امن شه`;
-      } else if (Story.claimedAzadi() < 4 && State.conquered[State.at] && openSide < 0 && idleTime > 8) {
-        tip = `🏴 این ضلع تکمیله! از 🗺️ قلمرو برو ضلع بعدی آزادی رو فتح کن و شاگرد بذار (${Story.claimedAzadi()}/4)`;
-      } else if (Story.claimedAzadi() >= 4 && (!State.conquered[4] || !State.conquered[5] || !State.kioskOwned) && idleTime > 9) {
-        tip = "🗺️ آزادی کامل شد! حالا از قلمرو برو سراغ تجریش، پارک هنرمندان و دکه‌ی پارک";
-      } else if ((State.clock >= 22 || State.clock < 6.5) && idleTime > 10) {
-        tip = "🏠 شب شده؛ دکمه «خونه» رو بزن تا استراحت کنی و روز بعد شروع شه";
-      } else if (idleTime > 12) {
-        tip = State.stallOut
-          ? "💡 روی دکمه‌ی «📣 داد بزن» کلیک کن تا مشتری بیاد، یا از 📋 تسک‌ها ببین قدم بعدیت چیه!"
-          : "💡 دکمه‌ی «📦 بساط» رو بزن تا بساطت رو پهن کنی و فروش رو شروع کنی";
+      if (idleTime > 9.1 && idleTime < 9.5) UI.refreshActions();
+      const claimableNow = countClaimableTasks();
+      const kn0 = knownCountInZone(0);
+      const bp0 = zoneBribeProgress(0);
+      const cop0 = Police.list && Police.list[0];
+      const bribe0 = cop0 ? Police.bribeCost(cop0) : infl(350);
+      const awayCust = State.stallOut && Crowd.ready() && me.position.distanceTo(stall.position) > 3.2;
+
+      // Critical deadlock alert (0 stock): always gently informs without blocking
+      if (totalStock === 0 && State.cash < cheapestCig) {
+        tip = "🛒 بارت خالیه! از ☰ ابزار ← مولوی کبریت بخر و برگرد بفروش";
+      } else if (totalStock === 0) {
+        tip = "🛒 بارت تموم شد! از ☰ ابزار ← مولوی جنس‌های پرسودتر بیار";
+      } else if (canShowIdle && phase1Active) {
+        // Smart, calm step-by-step guidance ONLY when player pauses >= 8.5s in Phase 1 (until Zone 0 + 1st apprentice!)
+        if (!State.stallOut && idleTime > 8.5) {
+          tip = "📦 دکمه‌ی «پهن بساط» پایین رو بزن تا بساطت پهن شه و فروش شروع شه";
+        } else if (awayCust && idleTime > 7.5) {
+          tip = "🙋 مشتری منتظرته! دکمه‌ی «📦 پشت بساط» سمت راست رو بزن سریع برگردی";
+        } else if (Crowd.ready() && idleTime > 8.0) {
+          tip = "💰 مشتری جلوی بساطه! روی «بفروش» بزن تا پول و آشنا جمع کنی";
+        } else if (claimableNow > 0 && idleTime > 8.5) {
+          tip = "🎁 جایزه تسک آماده‌ست! از 📱 گوشی ← «📋 تسک‌ها» پول و سکه‌ت رو بگیر";
+        } else if (State.conquered[0] && !State.branches.some(b => b.side === 0) && idleTime > 8.5) {
+          tip = "🙋 ضلع جنوب فتح شد! نزدیک کارجوی کوله‌آبی برو «سلام» بزن و اولین شاگردت رو بذار";
+        } else if (totalStock <= 4 && idleTime > 8.0) {
+          tip = "🛒 بارت کمه؛ از ☰ ابزار ← «مولوی» جنس‌های پرسودتر بیار";
+        } else if (State.sales >= 2 && State.items[4].qty === 0 && (State.itemSales[4] || 0) === 0 && State.cash >= State.items[4].buy * 4 && idleTime > 10.5) {
+          tip = "🛒 پولت جور شده! از ☰ ابزار ← مولوی پیپر و بهمن کوچیک بیار تا دخلت دو برابر شه";
+        } else if (!State.conquered[0] && kn0 < SIDE_KNOWN_GOAL && idleTime > 10.5) {
+          tip = `👥 برای فتح ضلع اول (${toFa(kn0)}/${toFa(SIDE_KNOWN_GOAL)} آشنا): با رهگذرها «سلام» کن یا «📣 داد بزن» و بفروش`;
+        } else if (!State.conquered[0] && kn0 >= SIDE_KNOWN_GOAL && bp0.done < bp0.goal && idleTime > 9.5) {
+          if (State.cash >= bribe0) {
+            tip = `👮 آشناها کامله! نزدیک سرگرد رضا برو و «راه بیا» بزن (${toFa(bp0.done)}/${toFa(bp0.goal)}) تا ضلع اول فتح شه`;
+          } else if (State.coins >= 1) {
+            tip = "🪙 برای هماهنگی با سرگرد رضا پول کم داری؟ می‌تونی ۱ سکه پیش اصغر آقا تو مولوی نقد کنی";
+          } else {
+            tip = `👮 ${toFa(bp0.goal - bp0.done)} مرحله تا فتح ضلع اول مونده؛ بفروش تا ${Eco.fmtShort(bribe0)} برای «راه بیا» جور شه`;
+          }
+        } else if (idleTime > 11.5) {
+          tip = State.up.parrot
+            ? "🎯 روی آیکون 🎯 بالا بزن تا ببینی قدم بعدی فتح ضلع اول چیه"
+            : "📣 دکمه‌ی «داد بزن» پایین رو بزن تا مشتری سریع‌تر بیاد سمت بساطت";
+        }
+      } else if (canShowIdle && !phase1Active) {
+        // Post-Zone-1: quiet, high-threshold only (never nags an experienced player!)
+        if (claimableNow > 0 && idleTime > 11) {
+          tip = "🎁 جایزه تسک آماده‌ست؛ از 📱 گوشی ← تسک‌ها بگیرش";
+        } else if (totalStock <= 4 && idleTime > 10) {
+          tip = "🛒 بار بساطت کمه؛ از ☰ ابزار ← مولوی شارژ کن";
+        } else if (openSide >= 0 && idleTime > 12) {
+          tip = `🙋 توی ${ZONES[openSide].name} جای شاگرد خالیه؛ حضوری استخدامش کن`;
+        } else if (Story.claimedAzadi() === 1 && State.at === 0 && !State.seenTut.post_z0_move && idleTime > 11) {
+          State.seenTut.post_z0_move = true; Save.write();
+          tip = "🗺️ ضلع اول و شاگردت تکمیله! روی رادار بالا بزن و برو «ضلع شرق» رو فتح کن";
+        } else if ((State.clock >= 22 || State.clock < 6.5) && idleTime > 14) {
+          tip = "🏠 شب شده؛ از ☰ ابزار ← خونه برو استراحت کن";
+        }
       }
     }
-    tipEl.style.display = tip ? "block" : "none";
-    if (tip) tipEl.textContent = tip;
+
+    if (tip) {
+      if (tip !== _activeTipTxt) {
+        _activeTipTxt = tip;
+        _activeTipShownAt = now;
+      }
+      tipEl.style.display = "block";
+      tipEl.textContent = tip;
+    } else {
+      _activeTipTxt = "";
+      tipEl.style.display = "none";
+    }
   } else if (bannerBusy) {
+    _activeTipTxt = "";
     tipEl.style.display = "none";
   }
 
